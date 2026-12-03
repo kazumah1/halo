@@ -13,16 +13,25 @@ verifies that runtime identity before using it. The checkout's current
 report code aggregates the native trajectories.
 
 On an x86_64 Linux machine with an NVIDIA GPU, Docker and Python 3.12 or
-newer, stage the frozen cohort directory, its separately trusted freeze,
-and the locked protocol and isolation receipt. Stage the three checkpoint
-bundles and their `inputs.json` and `training.yaml` at the relative paths
-specified by the protocol. Use a new scratch directory outside the source
-checkout and input directory.
+newer, stage the frozen cohort directory and its separately trusted freeze.
+Copy the replay protocol into the directory with the isolation receipt
+and the three checkpoint bundles. Stage each bundle's `inputs.json` and
+`training.yaml` at the relative paths specified by the protocol. Use a new
+scratch directory outside the source checkout and input directory.
+[Replay protocol](evidence/replay-protocol.json)
+
+This copy retains the frozen inputs and exact vLLM arguments. It omits the
+provider-specific scheduling preamble. Its SHA-256 is
+`f4a96fac21b0a2cebb72dce3be2ad0a67dc238fe97111cb5a7a3563873a5e8ac`.
+New reports record this digest, and the archived result retains the original
+preregistration digest. The replay protocol records that original digest
+under `source_protocol_sha256`.
 
 ```bash
 python3 projects/eeg/halo/replay_sealed_on_node.py \
   --cohort "$FROZEN_COHORT" --freeze "$FREEZE" --protocol "$PROTOCOL" \
-  --protocol-sha256 "$PROTOCOL_SHA256" --scratch "$SCRATCH" \
+  --protocol-sha256 f4a96fac21b0a2cebb72dce3be2ad0a67dc238fe97111cb5a7a3563873a5e8ac \
+  --scratch "$SCRATCH" \
   --evaluator-projection 0028d5f3e984251329fb0b8bae5ad82a0ded340a
 ```
 
