@@ -71,3 +71,7 @@ def test_projection_refuses_other_trajectory_changes(terminal_qc_trajectory, def
     if defect == "later_turn":
         messages.append({"role": "assistant", "content": "I submitted the result."})
     assert project_terminal_qc(terminal_qc_trajectory) is None
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

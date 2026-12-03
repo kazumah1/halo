@@ -108,3 +108,7 @@ def test_replay_lifecycle(tmp_path, monkeypatch, mode):
     assert report["report_sha256"] == sha256((args.scratch / "report.json").read_bytes()).hexdigest()
     assert report["gpus"] == [{"model": "NVIDIA H200", "driver": "test"}]
     assert report["wall_seconds"] >= 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

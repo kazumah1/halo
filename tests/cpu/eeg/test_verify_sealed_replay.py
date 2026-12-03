@@ -56,3 +56,7 @@ def test_classifies_replay_against_archived_aggregate(tmp_path, change):
         if change == "score":
             assert result["pooled_metric_changes"][0]["metric"] == "/groups/all/trained/success/count"
             assert result["per_seed_metric_changes"][42][0]["difference"] == 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
