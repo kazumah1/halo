@@ -30,10 +30,13 @@ The fixed MMLU diagnostic could not determine whether general capability changed
 
 The analytical fixture shows the same recording with opposite contrast orders and a stricter minimum that requires abstention. It comes from a scripted controller. The one-node command has passed offline input checks, and its live GPU replay is pending. [Analytical fixture](fixture-demo.json) · [Reproduction instructions](reproduction.md)
 
+We repeated the same 53 cases and the three paired repetitions on a separate Modal H200 with a CPU evaluator sidecar. The base solved 119 of 159 episodes and LoRA solved 135. The 95% recording-clustered interval for the paired +10.1-point difference was −2.0 to +22.0 points. The LoRA score moved by seven episodes between runs, or 4.4 percentage points. Both intervals include zero. Success without the recovery prompt rose from 58 to 135 of 159 on Modal, and correct ROI-channel abstentions rose from 12 to 27 of 27. We report the runs separately. The Modal replay took 11 minutes 37 seconds from sandbox creation through verified cleanup. The timing excludes image and adapter staging.
+
 ## Platforms used
 
 - Halo ran the environments, evaluator and stock LoRA training. The rollout server used vLLM in Halo's public inference image.
 - Hugging Face hosts the pinned Qwen revisions and provided prepaid H200 Jobs compute. The pilot and final experiments together used about $4.09 in credits, measured from the account balance.
+- Modal provided the independent H200 replay with a CPU evaluator sidecar. The workspace reported $0 billed.
 - The pinned public Halo evaluator image also ran the local scripted fixtures and independent regression tests.
 
 ## Reuse and limits
