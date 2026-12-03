@@ -59,3 +59,20 @@ digest changes to the release digest and the native archive digests can
 vary. If any metric differs under the locked inputs, the verification
 reports `replication_with_differences` and lists the differences by
 arm and seed where applicable.
+
+## Check the recorded Modal replication
+
+This command checks the archived result of the separate H200 sidecar replay.
+It verifies the matched cohort and checkpoint receipts and reports each
+aggregate difference. It runs on CPU from a clean checkout without model
+weights or sealed inputs.
+
+```bash
+python3 -m projects.eeg.halo.verify_sealed_replay \
+  --original agent-docs/eeg/release/evidence/sealed-aggregate.json \
+  --protocol agent-docs/eeg/release/evidence/replay-protocol.json \
+  --scratch agent-docs/eeg/release/evidence/modal-replay
+```
+
+The recorded comparison is `replication_with_differences`. The sidecar
+execution and its timing are separate from the live one-node Docker run.

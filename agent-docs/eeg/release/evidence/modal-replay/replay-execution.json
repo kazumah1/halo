@@ -1,0 +1,16 @@
+{
+  "evaluator_image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "gpus": [
+    {
+      "driver": "620.70.06",
+      "model": "NVIDIA H200"
+    }
+  ],
+  "protocol_sha256": "f4a96fac21b0a2cebb72dce3be2ad0a67dc238fe97111cb5a7a3563873a5e8ac",
+  "report_checkout": "ceecd0f367939c7878258c2f014fc71595cd1077",
+  "report_sha256": "bcd5b28ea43353817c5c501a6b0e7532a7dc90a2183dbc2ebcf9d31c0e820e63",
+  "runtime": "modal-gvisor-sidecar",
+  "sealed_storage": "ephemeral sidecar filesystem, deleted before sandbox termination",
+  "server_image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "wall_seconds": 696.836
+}

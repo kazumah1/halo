@@ -1,6 +1,8 @@
 # Teaching a model to complete an EEG analysis through Halo
 
-Private draft for the White Circle Halo Competition. Team lead @kazumah1.
+Private draft for the White Circle Halo Competition.
+
+Team lead: @kazumah1
 
 ## The task
 
@@ -30,7 +32,7 @@ The fixed MMLU diagnostic could not determine whether general capability changed
 
 The analytical fixture shows the same recording with opposite contrast orders and a stricter minimum that requires abstention. It comes from a scripted controller. The one-node command has passed offline input checks, and its live GPU replay is pending. [Analytical fixture](fixture-demo.json) · [Reproduction instructions](reproduction.md)
 
-We repeated the same 53 cases and the three paired repetitions on a separate Modal H200 with a CPU evaluator sidecar. The base solved 119 of 159 episodes and LoRA solved 135. The 95% recording-clustered interval for the paired +10.1-point difference was −2.0 to +22.0 points. The LoRA score moved by seven episodes between runs, or 4.4 percentage points. Both intervals include zero. Success without the recovery prompt rose from 58 to 135 of 159 on Modal, and correct ROI-channel abstentions rose from 12 to 27 of 27. We report the runs separately. The Modal replay took 11 minutes 37 seconds from sandbox creation through verified cleanup. The timing excludes image and adapter staging.
+We repeated the same 53 cases and the three paired repetitions on a separate Modal H200 with a CPU evaluator sidecar. The base solved 119 of 159 episodes and LoRA solved 135. The 95% recording-clustered interval for the paired +10.1-point difference was −2.0 to +22.0 points. The LoRA score moved by seven episodes between runs, or 4.4 percentage points. Both intervals include zero. Success without the recovery prompt rose from 58 to 135 of 159 on Modal, and correct ROI-channel abstentions rose from 12 to 27 of 27. We report the runs separately. The Modal replay took 11 minutes 37 seconds from sandbox creation through verified cleanup. The timing excludes image and adapter staging. [Modal replay aggregate](evidence/modal-replay/report.json)
 
 ## Platforms used
 
@@ -41,7 +43,9 @@ We repeated the same 53 cases and the three paired repetitions on a separate Mod
 
 ## Reuse and limits
 
-The setup uses Halo and the pinned [Qwen3 base model](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554). The signals are generated for the benchmark. The results concern one posterior alpha workflow on synthetic recordings. Clinical use, transfer to real recordings, and improvement on ERP tasks are outside this evaluation.
+The project starts from Halo commit `3a2f14edf675a35eb8330a781918df6909521524`. Qwen3-4B-Instruct-2507 is the base policy, Qwen3-30B-A3B-Instruct-2507 generated teacher episodes, and the off-domain diagnostic used 100 questions from the MMLU test split. [Halo source](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524) · [Base model revision](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) · [Teacher revision](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe) · [MMLU dataset revision](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe)
+
+The signals are generated for the benchmark. The results concern one posterior alpha workflow on synthetic recordings. Clinical use, transfer to real recordings, and improvement on ERP tasks are outside this evaluation.
 
 ## Planned final post
 

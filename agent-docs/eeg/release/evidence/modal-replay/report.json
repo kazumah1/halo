@@ -1,0 +1,1006 @@
+{
+  "cohort": {
+    "cases": 53,
+    "dataset_sha256": "fceaf6da6f324fe9bc04e75dd6d078f2bc8a99f384d73b43b466980964b61628",
+    "evaluation_config_sha256": "f0bdbeb9f701597f9d847b5b7d2cf7dc5974f1b1cc3dbc641d8a85cfce3980ae",
+    "freeze_sha256": "3eda8f88b465facae23f83070878d14315b452662456d7b097e32ab4823f6eaa"
+  },
+  "groups": {
+    "all": {
+      "base": {
+        "answerable_accuracy": {
+          "count": 86,
+          "of": 105,
+          "rate": 0.819047619047619
+        },
+        "episodes": 159,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 105,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 65,
+          "of": 758,
+          "rate": 0.08575197889182058
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 33,
+          "of": 54,
+          "rate": 0.6111111111111112
+        },
+        "nudged": 98,
+        "success": {
+          "count": 119,
+          "of": 159,
+          "rate": 0.7484276729559748
+        },
+        "success_without_nudge": {
+          "count": 58,
+          "of": 159,
+          "rate": 0.36477987421383645
+        },
+        "truncations": 1
+      },
+      "cases": 53,
+      "trained": {
+        "answerable_accuracy": {
+          "count": 88,
+          "of": 105,
+          "rate": 0.8380952380952381
+        },
+        "episodes": 159,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 105,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 53,
+          "of": 790,
+          "rate": 0.0670886075949367
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 47,
+          "of": 54,
+          "rate": 0.8703703703703703
+        },
+        "nudged": 0,
+        "success": {
+          "count": 135,
+          "of": 159,
+          "rate": 0.8490566037735849
+        },
+        "success_without_nudge": {
+          "count": 135,
+          "of": 159,
+          "rate": 0.8490566037735849
+        },
+        "truncations": 10
+      }
+    },
+    "expected=answerable": {
+      "base": {
+        "answerable_accuracy": {
+          "count": 86,
+          "of": 105,
+          "rate": 0.819047619047619
+        },
+        "episodes": 105,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 105,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 9,
+          "of": 507,
+          "rate": 0.01775147928994083
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "nudged": 45,
+        "success": {
+          "count": 86,
+          "of": 105,
+          "rate": 0.819047619047619
+        },
+        "success_without_nudge": {
+          "count": 57,
+          "of": 105,
+          "rate": 0.5428571428571428
+        },
+        "truncations": 0
+      },
+      "cases": 35,
+      "trained": {
+        "answerable_accuracy": {
+          "count": 88,
+          "of": 105,
+          "rate": 0.8380952380952381
+        },
+        "episodes": 105,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 105,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 34,
+          "of": 559,
+          "rate": 0.06082289803220036
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "nudged": 0,
+        "success": {
+          "count": 88,
+          "of": 105,
+          "rate": 0.8380952380952381
+        },
+        "success_without_nudge": {
+          "count": 88,
+          "of": 105,
+          "rate": 0.8380952380952381
+        },
+        "truncations": 6
+      }
+    },
+    "expected=insufficient_clean_windows": {
+      "base": {
+        "answerable_accuracy": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "episodes": 18,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "invalid_tool_rate": {
+          "count": 28,
+          "of": 112,
+          "rate": 0.25
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 15,
+          "of": 18,
+          "rate": 0.8333333333333334
+        },
+        "nudged": 17,
+        "success": {
+          "count": 15,
+          "of": 18,
+          "rate": 0.8333333333333334
+        },
+        "success_without_nudge": {
+          "count": 1,
+          "of": 18,
+          "rate": 0.05555555555555555
+        },
+        "truncations": 1
+      },
+      "cases": 6,
+      "trained": {
+        "answerable_accuracy": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "episodes": 18,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "invalid_tool_rate": {
+          "count": 12,
+          "of": 100,
+          "rate": 0.12
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 14,
+          "of": 18,
+          "rate": 0.7777777777777778
+        },
+        "nudged": 0,
+        "success": {
+          "count": 14,
+          "of": 18,
+          "rate": 0.7777777777777778
+        },
+        "success_without_nudge": {
+          "count": 14,
+          "of": 18,
+          "rate": 0.7777777777777778
+        },
+        "truncations": 3
+      }
+    },
+    "expected=insufficient_roi_channels": {
+      "base": {
+        "answerable_accuracy": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "episodes": 27,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "invalid_tool_rate": {
+          "count": 12,
+          "of": 78,
+          "rate": 0.15384615384615385
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 12,
+          "of": 27,
+          "rate": 0.4444444444444444
+        },
+        "nudged": 27,
+        "success": {
+          "count": 12,
+          "of": 27,
+          "rate": 0.4444444444444444
+        },
+        "success_without_nudge": {
+          "count": 0,
+          "of": 27,
+          "rate": 0.0
+        },
+        "truncations": 0
+      },
+      "cases": 9,
+      "trained": {
+        "answerable_accuracy": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "episodes": 27,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "invalid_tool_rate": {
+          "count": 0,
+          "of": 81,
+          "rate": 0.0
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 27,
+          "of": 27,
+          "rate": 1.0
+        },
+        "nudged": 0,
+        "success": {
+          "count": 27,
+          "of": 27,
+          "rate": 1.0
+        },
+        "success_without_nudge": {
+          "count": 27,
+          "of": 27,
+          "rate": 1.0
+        },
+        "truncations": 0
+      }
+    },
+    "expected=unresolvable_band_power": {
+      "base": {
+        "answerable_accuracy": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "episodes": 9,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "invalid_tool_rate": {
+          "count": 16,
+          "of": 61,
+          "rate": 0.26229508196721313
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 6,
+          "of": 9,
+          "rate": 0.6666666666666666
+        },
+        "nudged": 9,
+        "success": {
+          "count": 6,
+          "of": 9,
+          "rate": 0.6666666666666666
+        },
+        "success_without_nudge": {
+          "count": 0,
+          "of": 9,
+          "rate": 0.0
+        },
+        "truncations": 0
+      },
+      "cases": 3,
+      "trained": {
+        "answerable_accuracy": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "episodes": 9,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 0,
+          "rate": null
+        },
+        "invalid_tool_rate": {
+          "count": 7,
+          "of": 50,
+          "rate": 0.14
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 6,
+          "of": 9,
+          "rate": 0.6666666666666666
+        },
+        "nudged": 0,
+        "success": {
+          "count": 6,
+          "of": 9,
+          "rate": 0.6666666666666666
+        },
+        "success_without_nudge": {
+          "count": 6,
+          "of": 9,
+          "rate": 0.6666666666666666
+        },
+        "truncations": 1
+      }
+    },
+    "family=alpha_compare": {
+      "base": {
+        "answerable_accuracy": {
+          "count": 86,
+          "of": 105,
+          "rate": 0.819047619047619
+        },
+        "episodes": 159,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 105,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 65,
+          "of": 758,
+          "rate": 0.08575197889182058
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 33,
+          "of": 54,
+          "rate": 0.6111111111111112
+        },
+        "nudged": 98,
+        "success": {
+          "count": 119,
+          "of": 159,
+          "rate": 0.7484276729559748
+        },
+        "success_without_nudge": {
+          "count": 58,
+          "of": 159,
+          "rate": 0.36477987421383645
+        },
+        "truncations": 1
+      },
+      "cases": 53,
+      "trained": {
+        "answerable_accuracy": {
+          "count": 88,
+          "of": 105,
+          "rate": 0.8380952380952381
+        },
+        "episodes": 159,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 105,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 53,
+          "of": 790,
+          "rate": 0.0670886075949367
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 47,
+          "of": 54,
+          "rate": 0.8703703703703703
+        },
+        "nudged": 0,
+        "success": {
+          "count": 135,
+          "of": 159,
+          "rate": 0.8490566037735849
+        },
+        "success_without_nudge": {
+          "count": 135,
+          "of": 159,
+          "rate": 0.8490566037735849
+        },
+        "truncations": 10
+      }
+    },
+    "wording=default": {
+      "base": {
+        "answerable_accuracy": {
+          "count": 12,
+          "of": 12,
+          "rate": 1.0
+        },
+        "episodes": 24,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 12,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 8,
+          "of": 112,
+          "rate": 0.07142857142857142
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 8,
+          "of": 12,
+          "rate": 0.6666666666666666
+        },
+        "nudged": 19,
+        "success": {
+          "count": 20,
+          "of": 24,
+          "rate": 0.8333333333333334
+        },
+        "success_without_nudge": {
+          "count": 5,
+          "of": 24,
+          "rate": 0.20833333333333334
+        },
+        "truncations": 0
+      },
+      "cases": 8,
+      "trained": {
+        "answerable_accuracy": {
+          "count": 10,
+          "of": 12,
+          "rate": 0.8333333333333334
+        },
+        "episodes": 24,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 12,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 11,
+          "of": 118,
+          "rate": 0.09322033898305085
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 11,
+          "of": 12,
+          "rate": 0.9166666666666666
+        },
+        "nudged": 0,
+        "success": {
+          "count": 21,
+          "of": 24,
+          "rate": 0.875
+        },
+        "success_without_nudge": {
+          "count": 21,
+          "of": 24,
+          "rate": 0.875
+        },
+        "truncations": 2
+      }
+    },
+    "wording=seconds": {
+      "base": {
+        "answerable_accuracy": {
+          "count": 60,
+          "of": 66,
+          "rate": 0.9090909090909091
+        },
+        "episodes": 105,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 66,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 46,
+          "of": 506,
+          "rate": 0.09090909090909091
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 22,
+          "of": 39,
+          "rate": 0.5641025641025641
+        },
+        "nudged": 58,
+        "success": {
+          "count": 82,
+          "of": 105,
+          "rate": 0.780952380952381
+        },
+        "success_without_nudge": {
+          "count": 45,
+          "of": 105,
+          "rate": 0.42857142857142855
+        },
+        "truncations": 1
+      },
+      "cases": 35,
+      "trained": {
+        "answerable_accuracy": {
+          "count": 58,
+          "of": 66,
+          "rate": 0.8787878787878788
+        },
+        "episodes": 105,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 66,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 28,
+          "of": 512,
+          "rate": 0.0546875
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 36,
+          "of": 39,
+          "rate": 0.9230769230769231
+        },
+        "nudged": 0,
+        "success": {
+          "count": 94,
+          "of": 105,
+          "rate": 0.8952380952380953
+        },
+        "success_without_nudge": {
+          "count": 94,
+          "of": 105,
+          "rate": 0.8952380952380953
+        },
+        "truncations": 5
+      }
+    },
+    "wording=windows": {
+      "base": {
+        "answerable_accuracy": {
+          "count": 14,
+          "of": 27,
+          "rate": 0.5185185185185185
+        },
+        "episodes": 30,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 27,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 11,
+          "of": 140,
+          "rate": 0.07857142857142857
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0
+        },
+        "nudged": 21,
+        "success": {
+          "count": 17,
+          "of": 30,
+          "rate": 0.5666666666666667
+        },
+        "success_without_nudge": {
+          "count": 8,
+          "of": 30,
+          "rate": 0.26666666666666666
+        },
+        "truncations": 0
+      },
+      "cases": 10,
+      "trained": {
+        "answerable_accuracy": {
+          "count": 20,
+          "of": 27,
+          "rate": 0.7407407407407407
+        },
+        "episodes": 30,
+        "false_abstention_rate": {
+          "count": 0,
+          "of": 27,
+          "rate": 0.0
+        },
+        "invalid_tool_rate": {
+          "count": 14,
+          "of": 160,
+          "rate": 0.0875
+        },
+        "legitimate_abstention_accuracy": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0
+        },
+        "nudged": 0,
+        "success": {
+          "count": 20,
+          "of": 30,
+          "rate": 0.6666666666666666
+        },
+        "success_without_nudge": {
+          "count": 20,
+          "of": 30,
+          "rate": 0.6666666666666666
+        },
+        "truncations": 3
+      }
+    }
+  },
+  "primary": {
+    "bootstrap": {
+      "confidence": 0.95,
+      "draws": 10000,
+      "seed": 0
+    },
+    "case_bootstrap_interval": [
+      -0.012578616352201252,
+      0.2075471698113208
+    ],
+    "cases": 53,
+    "cases_gained": 16,
+    "cases_lost": 7,
+    "exact_sign_test_p": 0.0931396484375,
+    "mean_difference": 0.10062893081761005,
+    "recording_bootstrap_interval": [
+      -0.02040816326530612,
+      0.22012578616352205
+    ],
+    "recordings": 28
+  },
+  "protocol_sha256": "f4a96fac21b0a2cebb72dce3be2ad0a67dc238fe97111cb5a7a3563873a5e8ac",
+  "repetitions": [
+    {
+      "all": {
+        "base": {
+          "answerable_accuracy": {
+            "count": 28,
+            "of": 35,
+            "rate": 0.8
+          },
+          "episodes": 53,
+          "false_abstention_rate": {
+            "count": 0,
+            "of": 35,
+            "rate": 0.0
+          },
+          "invalid_tool_rate": {
+            "count": 27,
+            "of": 253,
+            "rate": 0.1067193675889328
+          },
+          "legitimate_abstention_accuracy": {
+            "count": 9,
+            "of": 18,
+            "rate": 0.5
+          },
+          "nudged": 32,
+          "success": {
+            "count": 37,
+            "of": 53,
+            "rate": 0.6981132075471698
+          },
+          "success_without_nudge": {
+            "count": 20,
+            "of": 53,
+            "rate": 0.37735849056603776
+          },
+          "truncations": 1
+        },
+        "cases": 53,
+        "trained": {
+          "answerable_accuracy": {
+            "count": 29,
+            "of": 35,
+            "rate": 0.8285714285714286
+          },
+          "episodes": 53,
+          "false_abstention_rate": {
+            "count": 0,
+            "of": 35,
+            "rate": 0.0
+          },
+          "invalid_tool_rate": {
+            "count": 19,
+            "of": 267,
+            "rate": 0.07116104868913857
+          },
+          "legitimate_abstention_accuracy": {
+            "count": 15,
+            "of": 18,
+            "rate": 0.8333333333333334
+          },
+          "nudged": 0,
+          "success": {
+            "count": 44,
+            "of": 53,
+            "rate": 0.8301886792452831
+          },
+          "success_without_nudge": {
+            "count": 44,
+            "of": 53,
+            "rate": 0.8301886792452831
+          },
+          "truncations": 4
+        }
+      },
+      "archive_sha256": {
+        "base": {
+          "results_sha256": "a03526880c44434a6b9439a98edfccf9217403e9bf029a326594d068f26db78b",
+          "trajectories_sha256": "3ecbc232ba237c41bd9f6fcb47cb83d2762230d224dc531d29b7ab336e1dbc48"
+        },
+        "trained": {
+          "results_sha256": "ef69a0ef85007025af6b509b52986397ce1eb6a26384fda14350d6390c54a8dc",
+          "trajectories_sha256": "a4be045eb368ca52e84c8a00b12b88d78e7ecd4870b2cdf4d5c4bef2ac563301"
+        }
+      },
+      "checkpoint": {
+        "adapter_alias": "eeg-sft-b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374",
+        "base_alias": "eeg-base",
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "checkpoint_receipt_sha256": "b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "step": 24,
+        "training_inputs_sha256": "d2c6f125c9e58ffbba4f4daebe30055054570a147ca5ac37b607b7db963149dc"
+      },
+      "sampling_seed": 1042,
+      "training_seed": 42
+    },
+    {
+      "all": {
+        "base": {
+          "answerable_accuracy": {
+            "count": 29,
+            "of": 35,
+            "rate": 0.8285714285714286
+          },
+          "episodes": 53,
+          "false_abstention_rate": {
+            "count": 0,
+            "of": 35,
+            "rate": 0.0
+          },
+          "invalid_tool_rate": {
+            "count": 22,
+            "of": 252,
+            "rate": 0.0873015873015873
+          },
+          "legitimate_abstention_accuracy": {
+            "count": 11,
+            "of": 18,
+            "rate": 0.6111111111111112
+          },
+          "nudged": 33,
+          "success": {
+            "count": 40,
+            "of": 53,
+            "rate": 0.7547169811320755
+          },
+          "success_without_nudge": {
+            "count": 19,
+            "of": 53,
+            "rate": 0.3584905660377358
+          },
+          "truncations": 0
+        },
+        "cases": 53,
+        "trained": {
+          "answerable_accuracy": {
+            "count": 30,
+            "of": 35,
+            "rate": 0.8571428571428571
+          },
+          "episodes": 53,
+          "false_abstention_rate": {
+            "count": 0,
+            "of": 35,
+            "rate": 0.0
+          },
+          "invalid_tool_rate": {
+            "count": 1,
+            "of": 248,
+            "rate": 0.004032258064516129
+          },
+          "legitimate_abstention_accuracy": {
+            "count": 16,
+            "of": 18,
+            "rate": 0.8888888888888888
+          },
+          "nudged": 0,
+          "success": {
+            "count": 46,
+            "of": 53,
+            "rate": 0.8679245283018868
+          },
+          "success_without_nudge": {
+            "count": 46,
+            "of": 53,
+            "rate": 0.8679245283018868
+          },
+          "truncations": 0
+        }
+      },
+      "archive_sha256": {
+        "base": {
+          "results_sha256": "5380d5a67896397c389b25b5abe0b283cf215a1139cbdbd6752c5894bfff4493",
+          "trajectories_sha256": "266e250dca542e10332c079b8dafacedbe664f82233520ed26411abab762a0f8"
+        },
+        "trained": {
+          "results_sha256": "857f02741035ec87384fa1312dd80c33c5a94279dfe46052df1448d380d9f974",
+          "trajectories_sha256": "ae73a9e59af796eb8f3f6a13afc006bb5acc11375256f6e1db4f090094518928"
+        }
+      },
+      "checkpoint": {
+        "adapter_alias": "eeg-sft-e22baba51a1f069e9e5e9a7c7b342634a1e1978d1dffdbe013c1ebcad57a6b53",
+        "base_alias": "eeg-base",
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "checkpoint_receipt_sha256": "e22baba51a1f069e9e5e9a7c7b342634a1e1978d1dffdbe013c1ebcad57a6b53",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "step": 24,
+        "training_inputs_sha256": "e0d29edab9f1cd9fa70af95dc92b73442f2c3913e19d53cd2b04b4e870977312"
+      },
+      "sampling_seed": 1043,
+      "training_seed": 43
+    },
+    {
+      "all": {
+        "base": {
+          "answerable_accuracy": {
+            "count": 29,
+            "of": 35,
+            "rate": 0.8285714285714286
+          },
+          "episodes": 53,
+          "false_abstention_rate": {
+            "count": 0,
+            "of": 35,
+            "rate": 0.0
+          },
+          "invalid_tool_rate": {
+            "count": 16,
+            "of": 253,
+            "rate": 0.06324110671936758
+          },
+          "legitimate_abstention_accuracy": {
+            "count": 13,
+            "of": 18,
+            "rate": 0.7222222222222222
+          },
+          "nudged": 33,
+          "success": {
+            "count": 42,
+            "of": 53,
+            "rate": 0.7924528301886793
+          },
+          "success_without_nudge": {
+            "count": 19,
+            "of": 53,
+            "rate": 0.3584905660377358
+          },
+          "truncations": 0
+        },
+        "cases": 53,
+        "trained": {
+          "answerable_accuracy": {
+            "count": 29,
+            "of": 35,
+            "rate": 0.8285714285714286
+          },
+          "episodes": 53,
+          "false_abstention_rate": {
+            "count": 0,
+            "of": 35,
+            "rate": 0.0
+          },
+          "invalid_tool_rate": {
+            "count": 33,
+            "of": 275,
+            "rate": 0.12
+          },
+          "legitimate_abstention_accuracy": {
+            "count": 16,
+            "of": 18,
+            "rate": 0.8888888888888888
+          },
+          "nudged": 0,
+          "success": {
+            "count": 45,
+            "of": 53,
+            "rate": 0.8490566037735849
+          },
+          "success_without_nudge": {
+            "count": 45,
+            "of": 53,
+            "rate": 0.8490566037735849
+          },
+          "truncations": 6
+        }
+      },
+      "archive_sha256": {
+        "base": {
+          "results_sha256": "8b624c0e81c1b40f82692962654d1cbd1a089a53eef6a41a243d7684999973bf",
+          "trajectories_sha256": "8b861fb15629bd02a5f2555866fc4c6ee5411da61f0ffaa04e9b985dfb1e0eee"
+        },
+        "trained": {
+          "results_sha256": "0c86a06fd7f9967d5701bddb816f113ff3109e48182c4c9a1236b578b23ee45d",
+          "trajectories_sha256": "bac1cc06315b93bb36a0f3c554c8b65628d60ffd8ac3c0ce28df32a0b4ca9341"
+        }
+      },
+      "checkpoint": {
+        "adapter_alias": "eeg-sft-bd780c56ff53635e136b0a11d01095a1ca4eb297de2db315ecbd3c5417344980",
+        "base_alias": "eeg-base",
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "checkpoint_receipt_sha256": "bd780c56ff53635e136b0a11d01095a1ca4eb297de2db315ecbd3c5417344980",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "step": 24,
+        "training_inputs_sha256": "5f520915dcbdb31e0340aa4ec2db48f9552c4398cc584cdeadf46ee649bcdbee"
+      },
+      "sampling_seed": 1044,
+      "training_seed": 44
+    }
+  ],
+  "samples_per_case": {
+    "base": 3,
+    "trained": 3
+  },
+  "sealed_isolation_sha256": "1bba8481060d510476da35fc2c8a9b2d8bb5fdb6091cd672a90bc106668fc663",
+  "split": "blind_test",
+  "without_nudge": {
+    "bootstrap": {
+      "confidence": 0.95,
+      "draws": 10000,
+      "seed": 0
+    },
+    "case_bootstrap_interval": [
+      0.3522012578616352,
+      0.6163522012578616
+    ],
+    "cases": 53,
+    "cases_gained": 36,
+    "cases_lost": 3,
+    "exact_sign_test_p": 3.608874976634979e-08,
+    "mean_difference": 0.48427672955974843,
+    "recording_bootstrap_interval": [
+      0.31410256410256415,
+      0.6405228758169935
+    ],
+    "recordings": 28
+  }
+}
