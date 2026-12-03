@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,15 +31,15 @@ track: ""
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "A tool-based EEG policy for posterior alpha comparisons"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Halo runs a tool-based EEG environment for posterior alpha contrasts on synthetic recordings. Stock Halo LoRA teaches the policy to submit a measured contrast or an evidence-backed abstention. Across three matched repetitions, overall success rose from 120 to 128 of 159 episodes. The uncertainty interval includes zero. Success without the recovery prompt rose from 62 to 128 of 159."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "3a2f14edf675a35eb8330a781918df6909521524"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -57,7 +57,7 @@ run:
   command: ""       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "H200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,18 +68,26 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "binary task success"
+  unit: "fraction"
+  baseline: 0.7547169811320755  # 120/159
+  value: 0.8050314465408805     # 128/159
+  repeats: 3
+  seed: 42
+  conditions: "53 sealed synthetic spectral cases on one H200. Train seeds 42, 43 and 44, paired with sampling seeds 1042, 1043 and 1044. One sample per case, temperature 0.2, up to 8 tool calls, 10 turns, 1024 tokens per turn and 4096 per episode."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "sealed, sampling seed 1042", baseline: 0.7169811320754716, value: 0.8113207547169812}
+    - {label: "sealed, sampling seed 1043", baseline: 0.7924528301886793, value: 0.8301886792452831}
+    - {label: "sealed, sampling seed 1044", baseline: 0.7547169811320755, value: 0.7735849056603774}
+    - {label: "sealed, success without recovery prompt", baseline: 0.389937106918239, value: 0.8050314465408805}
+    - {label: "sealed, legitimate abstentions", baseline: 0.6481481481481481, value: 0.8148148148148148}
+    - {label: "sealed, answerable cases", baseline: 0.8095238095238095, value: 0.8}
+    - {label: "development, original 48", baseline: 0.7916666666666666, value: 0.875}
+    - {label: "development, supplemental 40", baseline: 0.825, value: 0.85}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -104,11 +112,11 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "examples/sft/qwen3/qwen3-4b-eeg-lora.yaml"
+  command: "python -m projects.eeg.halo.sft_worker --dataset /scratch/eeg-dataset --preflight-sha256 628a5ba2ad251a417118636dc0272c487cf308d60ddab88a6483242802fa7aa2 --run-dir /scratch/eeg-sft --durable /checkpoints/seed-42"
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
+  dataset_code: "projects/eeg/data" # Generation, verified tool replay and data export.
+  generated_with: ["Hugging Face Jobs: Qwen/Qwen3-30B-A3B-Instruct-2507"]
   eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
@@ -155,11 +163,15 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["agent-docs/eeg/release/evidence"]
+agents:
+  - {name: "Codex", model: "GPT-6"}
+  - {name: "Claude Code", model: "Claude Opus 5.5"}
+  - {name: "Devin", model: ""}
+notes: "The 95% recording-clustered interval for the overall paired difference was -7.19 to +16.98 percentage points. For success without the recovery prompt it was +25.31 to +57.05 points. The dataset uses 38 unedited teacher episodes and two exact-replay QC episodes with prose removed from the final submission turn."
+limitations: "Synthetic EEG under a fixed posterior alpha protocol. ROI-channel QC abstentions improved from 14 to 26 of 27. Clean-window abstentions declined from 15 to 13 of 18, unresolvable-power abstentions from 6 to 5 of 9, and answerable accuracy from 85 to 84 of 105. The trained arms truncated 14 of 159 episodes. The general-capability diagnostic was inconclusive because of answer-extraction errors and truncation. Clinical use, real-recording generalization, and improvement on ERP tasks are outside the evaluated scope."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra:
+  model: "Qwen/Qwen3-4B-Instruct-2507"

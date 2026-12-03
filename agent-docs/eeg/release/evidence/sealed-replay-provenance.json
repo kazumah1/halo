@@ -1,0 +1,103 @@
+{
+  "adapter_config_difference": "Target module list order only. The complete configurations agree after sorting that list.",
+  "adapter_configuration": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507",
+    "lora_alpha": 128,
+    "lora_dropout": 0.05,
+    "peft_type": "LORA",
+    "r": 64,
+    "target_modules": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ]
+  },
+  "protocol_sha256": "737616358e6b656981fee52f46f09e36f2baf6840d4a17c7029a9243033bc502",
+  "repetitions": [
+    {
+      "adapter_config_sha256": "0721a9762e2fa3b26c45b5784ea7fc5144f37dbd83634aaaf2c7479d1aa7134e",
+      "native_headers": {
+        "base": {
+          "contract_version": "v4",
+          "max_episode_tokens": 4096,
+          "max_tokens": 1024,
+          "max_turns": 10,
+          "samples": 1,
+          "sha256": "94a0ccb57876e824308429f6f3db4ac7cd4fab5ae413abff16c1b348af95100d",
+          "temperature": 0.2,
+          "top_p": 0.95
+        },
+        "trained": {
+          "contract_version": "v4",
+          "max_episode_tokens": 4096,
+          "max_tokens": 1024,
+          "max_turns": 10,
+          "samples": 1,
+          "sha256": "ccbe6dd0b615de522ad54fe953eec013dfc41e4c81e0edf2a21dfc89910e83d7",
+          "temperature": 0.2,
+          "top_p": 0.95
+        }
+      },
+      "sampling_seed": 1042,
+      "training_seed": 42
+    },
+    {
+      "adapter_config_sha256": "52c97ca5bfd60d16455ae66e766c30a306fe43d64ebd6f7530bc172992ce0f9f",
+      "native_headers": {
+        "base": {
+          "contract_version": "v4",
+          "max_episode_tokens": 4096,
+          "max_tokens": 1024,
+          "max_turns": 10,
+          "samples": 1,
+          "sha256": "627f87186476e50a7531f4f99f454041e37897e3d948ab56f59d8526e2b19665",
+          "temperature": 0.2,
+          "top_p": 0.95
+        },
+        "trained": {
+          "contract_version": "v4",
+          "max_episode_tokens": 4096,
+          "max_tokens": 1024,
+          "max_turns": 10,
+          "samples": 1,
+          "sha256": "923720fc137e899217f092e21ebc2516dde66f1c6b06247681a61ddacfc3f5d5",
+          "temperature": 0.2,
+          "top_p": 0.95
+        }
+      },
+      "sampling_seed": 1043,
+      "training_seed": 43
+    },
+    {
+      "adapter_config_sha256": "01304812b6539b6d39e53a4b67408461d9e3a976bd56ae9193634a0685e9a66f",
+      "native_headers": {
+        "base": {
+          "contract_version": "v4",
+          "max_episode_tokens": 4096,
+          "max_tokens": 1024,
+          "max_turns": 10,
+          "samples": 1,
+          "sha256": "b2879e479366c162f929550f7b2934a0424077d488b16390d2c69b15e4b2034c",
+          "temperature": 0.2,
+          "top_p": 0.95
+        },
+        "trained": {
+          "contract_version": "v4",
+          "max_episode_tokens": 4096,
+          "max_tokens": 1024,
+          "max_turns": 10,
+          "samples": 1,
+          "sha256": "eb3d25d40ac3e7ea87880662d1631caa3d9ede5c391aeaba3757d908bb070bed",
+          "temperature": 0.2,
+          "top_p": 0.95
+        }
+      },
+      "sampling_seed": 1044,
+      "training_seed": 44
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "dataset_sha256": "7c7884e7b2f7cc47c8468371ef75727a7701e1334904f5e99c961f00542b7809",
+    "max_tokens": 64,
+    "serving": {
+      "adapter_alias": "eeg-sft-b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374",
+      "base_alias": "eeg-base",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "checkpoint_receipt_sha256": "b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374",
+      "endpoint_sha256": "70803d41d06a1cd7681d35297ea73c56a9318be6aed08ee07c5ca5c82c7db8a8",
+      "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "step": 24,
+      "training_inputs_sha256": "d2c6f125c9e58ffbba4f4daebe30055054570a147ca5ac37b607b7db963149dc",
+      "vllm_version": "0.32.0"
+    },
+    "trajectory_sha256": {
+      "base": "4f5d349f1017ac54eb5b1db16bba9bfac3da00e3d779c47b9f77a62b45e1895f",
+      "trained": "ee2bd307e64414f3cad6904f3205bd00fab8d119d7a2e6246f56dd62eddd37fd"
+    },
+    "base_correct": 21,
+    "trained_correct": 21,
+    "case_bootstrap_interval": [
+      -0.05024999999999778,
+      0.06
+    ],
+    "subject_bootstrap_interval": [
+      -0.09,
+      0.11
+    ],
+    "paired_gains": 4,
+    "paired_losses": 4,
+    "exact_p_value": 1.0,
+    "outcomes": {
+      "base": {
+        "correct": 21,
+        "length_capped": 77,
+        "parsed_wrong": 1,
+        "unparsed": 1
+      },
+      "trained": {
+        "correct": 21,
+        "length_capped": 77,
+        "unparsed": 2
+      }
+    },
+    "jointly_parsed": {
+      "base_correct": 17,
+      "cases": 17,
+      "trained_correct": 17
+    },
+    "by_subject": {
+      "conceptual_physics": {
+        "base_correct": 8,
+        "cases": 25,
+        "trained_correct": 7
+      },
+      "formal_logic": {
+        "base_correct": 0,
+        "cases": 25,
+        "trained_correct": 0
+      },
+      "high_school_macroeconomics": {
+        "base_correct": 7,
+        "cases": 25,
+        "trained_correct": 4
+      },
+      "high_school_world_history": {
+        "base_correct": 6,
+        "cases": 25,
+        "trained_correct": 10
+      }
+    }
+  },
+  {
+    "dataset_sha256": "7c7884e7b2f7cc47c8468371ef75727a7701e1334904f5e99c961f00542b7809",
+    "max_tokens": 512,
+    "serving": {
+      "adapter_alias": "eeg-sft-b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374",
+      "base_alias": "eeg-base",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "checkpoint_receipt_sha256": "b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374",
+      "endpoint_sha256": "70803d41d06a1cd7681d35297ea73c56a9318be6aed08ee07c5ca5c82c7db8a8",
+      "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "step": 24,
+      "training_inputs_sha256": "d2c6f125c9e58ffbba4f4daebe30055054570a147ca5ac37b607b7db963149dc",
+      "vllm_version": "0.32.0"
+    },
+    "trajectory_sha256": {
+      "base": "fd982b83650afa36ab4f3d0d712ebec88588b01c032a9cc2d723041d50bb6823",
+      "trained": "5469102e7a22d073002e530274fd599fb07044f68c24133e60ae1b16780f45ab"
+    },
+    "base_correct": 48,
+    "trained_correct": 52,
+    "case_bootstrap_interval": [
+      -0.03,
+      0.11
+    ],
+    "subject_bootstrap_interval": [
+      0.0,
+      0.12
+    ],
+    "paired_gains": 9,
+    "paired_losses": 5,
+    "exact_p_value": 0.4239501953125,
+    "outcomes": {
+      "base": {
+        "choice_not_offered": 4,
+        "correct": 48,
+        "length_capped": 13,
+        "parsed_wrong": 18,
+        "unparsed": 17
+      },
+      "trained": {
+        "choice_not_offered": 2,
+        "correct": 52,
+        "length_capped": 13,
+        "parsed_wrong": 18,
+        "unparsed": 15
+      }
+    },
+    "jointly_parsed": {
+      "base_correct": 45,
+      "cases": 61,
+      "trained_correct": 46
+    },
+    "by_subject": {
+      "conceptual_physics": {
+        "base_correct": 14,
+        "cases": 25,
+        "trained_correct": 14
+      },
+      "formal_logic": {
+        "base_correct": 1,
+        "cases": 25,
+        "trained_correct": 5
+      },
+      "high_school_macroeconomics": {
+        "base_correct": 17,
+        "cases": 25,
+        "trained_correct": 17
+      },
+      "high_school_world_history": {
+        "base_correct": 16,
+        "cases": 25,
+        "trained_correct": 16
+      }
+    }
+  }
+]

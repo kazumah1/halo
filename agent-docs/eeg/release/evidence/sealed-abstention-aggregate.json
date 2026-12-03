@@ -1,0 +1,164 @@
+{
+  "1042": {
+    "base": {
+      "answerable": {
+        "episodes": 35,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 28
+      },
+      "insufficient_clean_windows": {
+        "episodes": 6,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 4
+      },
+      "insufficient_roi_channels": {
+        "episodes": 9,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 4
+      },
+      "unresolvable_band_power": {
+        "episodes": 3,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 2
+      }
+    },
+    "trained": {
+      "answerable": {
+        "episodes": 35,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 30
+      },
+      "insufficient_clean_windows": {
+        "episodes": 6,
+        "null_plan_calls": 5,
+        "null_plan_episodes": 2,
+        "solved": 3
+      },
+      "insufficient_roi_channels": {
+        "episodes": 9,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 9
+      },
+      "unresolvable_band_power": {
+        "episodes": 3,
+        "null_plan_calls": 2,
+        "null_plan_episodes": 1,
+        "solved": 1
+      }
+    }
+  },
+  "1043": {
+    "base": {
+      "answerable": {
+        "episodes": 35,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 29
+      },
+      "insufficient_clean_windows": {
+        "episodes": 6,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 6
+      },
+      "insufficient_roi_channels": {
+        "episodes": 9,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 5
+      },
+      "unresolvable_band_power": {
+        "episodes": 3,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 2
+      }
+    },
+    "trained": {
+      "answerable": {
+        "episodes": 35,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 28
+      },
+      "insufficient_clean_windows": {
+        "episodes": 6,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 5
+      },
+      "insufficient_roi_channels": {
+        "episodes": 9,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 9
+      },
+      "unresolvable_band_power": {
+        "episodes": 3,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 2
+      }
+    }
+  },
+  "1044": {
+    "base": {
+      "answerable": {
+        "episodes": 35,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 28
+      },
+      "insufficient_clean_windows": {
+        "episodes": 6,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 5
+      },
+      "insufficient_roi_channels": {
+        "episodes": 9,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 5
+      },
+      "unresolvable_band_power": {
+        "episodes": 3,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 2
+      }
+    },
+    "trained": {
+      "answerable": {
+        "episodes": 35,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 26
+      },
+      "insufficient_clean_windows": {
+        "episodes": 6,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 5
+      },
+      "insufficient_roi_channels": {
+        "episodes": 9,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 8
+      },
+      "unresolvable_band_power": {
+        "episodes": 3,
+        "null_plan_calls": 0,
+        "null_plan_episodes": 0,
+        "solved": 2
+      }
+    }
+  }
+}

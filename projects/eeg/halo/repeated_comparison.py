@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from hashlib import sha256
 from pathlib import Path
 
@@ -49,13 +50,13 @@ def _sealed_isolation(protocol: Path, plan: dict, cohort: dict) -> dict:
     return read_isolation_receipt(protocol.parent / locked["path"], locked["sha256"], cohort)
 
 
-def compare_repeated(
+def verify_repeated_inputs(
     cohort: Path,
     expected_freeze: Path,
     protocol: Path,
     protocol_sha256: str,
-) -> dict:
-    """Validate three trained checkpoints and three matched sampling repetitions."""
+) -> tuple[dict, dict, dict, bytes, dict, list[dict]]:
+    """Check the complete three-seed input chain before scoring or reporting."""
     plan = read_comparison_protocol(protocol, protocol_sha256)
     split = plan["split"]
     cohort_identity = verify_pilot_bundle(cohort, expected_freeze, split=split)
@@ -69,9 +70,7 @@ def compare_repeated(
     encoded = dataset.read_bytes()
     cases = expected_outcomes(cohort / "public", dataset)
 
-    pooled = {arm: {task_id: [] for task_id in cases} for arm in ("base", "trained")}
-    training_settings, sampling_settings, weight_digests = [], [], set()
-    repetitions = []
+    training_settings, receipts, weight_digests = [], [], set()
     for rep in plan["repetitions"]:
         location = protocol.parent
         digest = rep["receipt_sha256"]
@@ -86,6 +85,27 @@ def compare_repeated(
         if isolation is not None and training_identity["preflight_sha256"] != isolation["sft_preflight_sha256"]:
             raise ValueError("Checkpoint training data differs from the sealed isolation receipt")
         training_settings.append(training_identity)
+        receipts.append(receipt)
+    if any(settings != training_settings[0] for settings in training_settings[1:]):
+        raise ValueError("Training recipe or audited dataset differs across checkpoint seeds")
+    return plan, cohort_identity, freeze, encoded, cases, receipts
+
+
+def compare_repeated(
+    cohort: Path,
+    expected_freeze: Path,
+    protocol: Path,
+    protocol_sha256: str,
+) -> dict:
+    """Validate three trained checkpoints and three matched sampling repetitions."""
+    plan, cohort_identity, freeze, encoded, cases, receipts = verify_repeated_inputs(
+        cohort, expected_freeze, protocol, protocol_sha256
+    )
+    pooled = {arm: {task_id: [] for task_id in cases} for arm in ("base", "trained")}
+    sampling_settings, repetitions = [], []
+    for rep, receipt in zip(plan["repetitions"], receipts, strict=True):
+        location = protocol.parent
+        digest = rep["receipt_sha256"]
         provenance = checkpoint_provenance(receipt, digest, plan["base_alias"])
         settings, outcomes, digests = read_matched_pair(location / rep["archive"], freeze, encoded, provenance)
         if settings.pop(SAMPLING_SEED_KEY, None) != rep["sampling_seed"]:
@@ -104,16 +124,14 @@ def compare_repeated(
                 "all": seed_report["groups"]["all"],
             }
         )
-    if any(settings != training_settings[0] for settings in training_settings[1:]):
-        raise ValueError("Training recipe or audited dataset differs across checkpoint seeds")
     if any(settings != sampling_settings[0] for settings in sampling_settings[1:]):
         raise ValueError("Native settings differ across sampling repetitions")
     return compare(pooled["base"], pooled["trained"], cases) | {
-        "split": split,
+        "split": plan["split"],
         "cohort": cohort_identity,
         "protocol_sha256": protocol_sha256,
         "repetitions": repetitions,
-        **({"sealed_isolation_sha256": plan["sealed_isolation"]["sha256"]} if isolation is not None else {}),
+        **({"sealed_isolation_sha256": plan["sealed_isolation"]["sha256"]} if plan["split"] == "blind_test" else {}),
     }
 
 
@@ -123,9 +141,15 @@ if __name__ == "__main__":
     parser.add_argument("--expected-freeze", required=True, type=Path)
     parser.add_argument("--protocol", required=True, type=Path)
     parser.add_argument("--protocol-sha256", required=True)
-    parser.add_argument("--output", required=True, type=Path)
+    destination = parser.add_mutually_exclusive_group(required=True)
+    destination.add_argument("--output", type=Path)
+    destination.add_argument("--check-only", action="store_true")
     args = parser.parse_args()
-    result = compare_repeated(args.cohort, args.expected_freeze, args.protocol, args.protocol_sha256)
-    with args.output.open("x") as stream:
-        json.dump(result, stream, indent=2, sort_keys=True)
-        stream.write("\n")
+    if args.check_only:
+        verify_repeated_inputs(args.cohort, args.expected_freeze, args.protocol, args.protocol_sha256)
+        sys.stdout.write("Three-seed evaluation inputs verified\n")
+    else:
+        result = compare_repeated(args.cohort, args.expected_freeze, args.protocol, args.protocol_sha256)
+        with args.output.open("x") as stream:
+            json.dump(result, stream, indent=2, sort_keys=True)
+            stream.write("\n")

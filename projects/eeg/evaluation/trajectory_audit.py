@@ -23,7 +23,7 @@ ERROR_PREFIX = "Error"
 NUMBER_WORDS = {"ten": 10, "twenty": 20, "forty": 40}
 _NUMBER = r"(\d+|" + "|".join(NUMBER_WORDS) + r")"
 SECONDS_CLAUSE = re.compile(rf"\b{_NUMBER}(?: clean)? (?:seconds|s)\b")
-WINDOWS_CLAUSE = re.compile(rf"\b{_NUMBER} clean (?:2-second |two-second )?windows\b")
+WINDOWS_CLAUSE = re.compile(rf"\b{_NUMBER} clean (?:(?:2-second |two-second )?windows|2-s win)\b")
 DEFAULT_CLAUSE = re.compile(r"\bdefault minimum\b")
 # A reply that names the allowed minimum_count values, or minimum_count itself, in seconds.
 COUNT_READ_AS_SECONDS = re.compile(

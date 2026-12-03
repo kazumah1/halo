@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "goal": "Compare eyes-closed relative to eyes-open posterior alpha power.",
+      "grade": "accepted",
+      "recorded_result": {
+        "abstention_reason": null,
+        "condition_labels": [
+          "eyes_closed",
+          "eyes_open"
+        ],
+        "condition_unit": "uV2",
+        "condition_values": {
+          "eyes_closed": 200.00000000000028,
+          "eyes_open": 50.00000000000007
+        },
+        "contrast_unit": "dB",
+        "contrast_value": 6.020599913279624,
+        "direction": "first_higher",
+        "status": "ok"
+      }
+    },
+    {
+      "goal": "Compare eyes-open relative to eyes-closed posterior alpha power.",
+      "grade": "accepted",
+      "recorded_result": {
+        "abstention_reason": null,
+        "condition_labels": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "condition_unit": "uV2",
+        "condition_values": {
+          "eyes_closed": 200.00000000000028,
+          "eyes_open": 50.00000000000007
+        },
+        "contrast_unit": "dB",
+        "contrast_value": -6.020599913279624,
+        "direction": "second_higher",
+        "status": "ok"
+      }
+    },
+    {
+      "goal": "Compare eyes-closed relative to eyes-open posterior alpha power. Require 40 clean seconds per condition.",
+      "grade": "accepted",
+      "recorded_result": {
+        "abstention_reason": "insufficient_clean_windows",
+        "condition_labels": [],
+        "condition_unit": null,
+        "condition_values": null,
+        "contrast_unit": null,
+        "contrast_value": null,
+        "direction": null,
+        "status": "abstain"
+      }
+    }
+  ],
+  "contract": "spectral v4",
+  "controller": "scripted analytical fixture"
+}
