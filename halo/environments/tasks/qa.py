@@ -60,21 +60,22 @@ def render_choices(choices: list[Any]) -> str:
     return "\n".join(lines)
 
 
-def multiple_choice_match(predicted: str, expected: str) -> bool:
-    """``expected`` must already be a letter (:meth:`ExamQAEnvironment._expected_choice_letter` converts an index)."""
+def extract_multiple_choice(predicted: str) -> str | None:
+    """Return the first choice letter that the native multiple-choice grader recognizes."""
     pred = str(predicted).strip()
-    exp = str(expected).strip().upper()
-
-    if len(exp) != 1 or exp not in MULTIPLE_CHOICE_LETTERS:
-        return False
-
     for pattern in _MULTIPLE_CHOICE_PATTERNS:
         match = pattern.search(pred)
         if match:
-            return match.group(1).upper() == exp
+            return match.group(1).upper()
 
     # No startswith fallback: "Although I'm not sure..." must not score as choice "A".
-    return False
+    return None
+
+
+def multiple_choice_match(predicted: str, expected: str) -> bool:
+    """``expected`` must already be a letter (:meth:`ExamQAEnvironment._expected_choice_letter` converts an index)."""
+    exp = str(expected).strip().upper()
+    return len(exp) == 1 and exp in MULTIPLE_CHOICE_LETTERS and extract_multiple_choice(predicted) == exp
 
 
 def build_qa_search_environment(

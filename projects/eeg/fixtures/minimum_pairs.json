@@ -1,0 +1,2355 @@
+{
+  "lineages": [
+    {
+      "binding": {
+        "accepted": 24,
+        "candidates": 24,
+        "condition": "eyes_open"
+      },
+      "counts": {
+        "eyes_closed": {
+          "accepted": 30,
+          "candidates": 30,
+          "span_rejected": 0
+        },
+        "eyes_open": {
+          "accepted": 24,
+          "candidates": 24,
+          "span_rejected": 0
+        }
+      },
+      "descriptor": {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_closed",
+          "eyes_open"
+        ],
+        "kind": "control",
+        "lineage_id": "minpair-lin-01",
+        "max_tries": 6000,
+        "recipe_overrides": {},
+        "roi_profile": "posterior4",
+        "variant": "clean"
+      },
+      "kind": "control",
+      "lineage_id": "minpair-lin-01",
+      "outcome_min10": "answerable",
+      "outcome_min20": "answerable",
+      "pairs": [
+        {
+          "kind": "equiv_min10",
+          "pair_id": "minpair-lin-01:equiv_min10",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s20",
+            "w10"
+          ],
+          "task_ids": [
+            "mp-82acb80ab203ff48",
+            "mp-c079b966087da96a"
+          ]
+        },
+        {
+          "kind": "equiv_min20",
+          "pair_id": "minpair-lin-01:equiv_min20",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s40",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-906e6a95ed403b5c",
+            "mp-0958391bc0ae4d81"
+          ]
+        },
+        {
+          "kind": "step_seconds",
+          "pair_id": "minpair-lin-01:step_seconds",
+          "relation": "minimum_only_outcome_same",
+          "roles": [
+            "s20",
+            "s40"
+          ],
+          "task_ids": [
+            "mp-82acb80ab203ff48",
+            "mp-906e6a95ed403b5c"
+          ]
+        },
+        {
+          "kind": "step_windows",
+          "pair_id": "minpair-lin-01:step_windows",
+          "relation": "minimum_only_outcome_same",
+          "roles": [
+            "w10",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-c079b966087da96a",
+            "mp-0958391bc0ae4d81"
+          ]
+        }
+      ],
+      "parameters": {
+        "alpha_log_ratio_db": -2.890783444349248,
+        "alpha_peak_hz": 10.98740756338255,
+        "alpha_uv": 7.254858650998442,
+        "blink_n": 7.0,
+        "blocks_closed": 1.0,
+        "blocks_distractor": 1.0,
+        "blocks_open": 2.0,
+        "burst_n": 0.0,
+        "code_swap": 0.0,
+        "corrupt_n": 0.0,
+        "distractor": 0.0,
+        "distractor_amp_uv": 9.58225881488366,
+        "distractor_label_idx": 2.0,
+        "drift_uv": 1.2646269239629397,
+        "eog": 1.0,
+        "extra_closed": 6.0,
+        "extra_open": 0.0,
+        "flag_spans_n": 2.0,
+        "goal_family": 0.0,
+        "line_hz": 60.0,
+        "line_uv": 1.2618535024035522,
+        "matched_gain_db": 0.5,
+        "metadata_kind": 0.0,
+        "missing_n": 2.0,
+        "n_channels": 11.0,
+        "noise_beta": 0.9599361589875796,
+        "reference_idx": 2.0,
+        "relabel": 0.0,
+        "sensor_uv": 9.54986355594846,
+        "sine_amp_uv": 3.179700899575436,
+        "sine_condition": 1.0,
+        "variant": 0.0,
+        "vocab_idx": 3.0
+      },
+      "seed": 2066597796,
+      "tasks": {
+        "s20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_open",
+              "rest_b": "eyes_closed"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-82acb80ab203ff48"
+        },
+        "s40": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_open",
+              "rest_b": "eyes_closed"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-906e6a95ed403b5c"
+        },
+        "w10": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_open",
+              "rest_b": "eyes_closed"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-c079b966087da96a"
+        },
+        "w20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_open",
+              "rest_b": "eyes_closed"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-0958391bc0ae4d81"
+        }
+      }
+    },
+    {
+      "binding": {
+        "accepted": 24,
+        "candidates": 24,
+        "condition": "eyes_open"
+      },
+      "counts": {
+        "eyes_closed": {
+          "accepted": 30,
+          "candidates": 30,
+          "span_rejected": 0
+        },
+        "eyes_open": {
+          "accepted": 24,
+          "candidates": 24,
+          "span_rejected": 0
+        }
+      },
+      "descriptor": {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "control",
+        "lineage_id": "minpair-lin-02",
+        "max_tries": 6000,
+        "recipe_overrides": {},
+        "roi_profile": "occipital2",
+        "variant": "clean"
+      },
+      "kind": "control",
+      "lineage_id": "minpair-lin-02",
+      "outcome_min10": "answerable",
+      "outcome_min20": "answerable",
+      "pairs": [
+        {
+          "kind": "equiv_min10",
+          "pair_id": "minpair-lin-02:equiv_min10",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s20",
+            "w10"
+          ],
+          "task_ids": [
+            "mp-440871791fbe325b",
+            "mp-1b67971b868b0ad7"
+          ]
+        },
+        {
+          "kind": "equiv_min20",
+          "pair_id": "minpair-lin-02:equiv_min20",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s40",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-17b7d2f3ab69230c",
+            "mp-ae44c07851330a8a"
+          ]
+        },
+        {
+          "kind": "step_seconds",
+          "pair_id": "minpair-lin-02:step_seconds",
+          "relation": "minimum_only_outcome_same",
+          "roles": [
+            "s20",
+            "s40"
+          ],
+          "task_ids": [
+            "mp-440871791fbe325b",
+            "mp-17b7d2f3ab69230c"
+          ]
+        },
+        {
+          "kind": "step_windows",
+          "pair_id": "minpair-lin-02:step_windows",
+          "relation": "minimum_only_outcome_same",
+          "roles": [
+            "w10",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-1b67971b868b0ad7",
+            "mp-ae44c07851330a8a"
+          ]
+        }
+      ],
+      "parameters": {
+        "alpha_log_ratio_db": -3.1879092814603824,
+        "alpha_peak_hz": 10.194075315345932,
+        "alpha_uv": 9.211244886437306,
+        "blink_n": 7.0,
+        "blocks_closed": 2.0,
+        "blocks_distractor": 2.0,
+        "blocks_open": 2.0,
+        "burst_n": 6.0,
+        "code_swap": 1.0,
+        "corrupt_n": 0.0,
+        "distractor": 0.0,
+        "distractor_amp_uv": 8.184863304288474,
+        "distractor_label_idx": 0.0,
+        "drift_uv": 2.8424465465541413,
+        "eog": 1.0,
+        "extra_closed": 6.0,
+        "extra_open": 0.0,
+        "flag_spans_n": 3.0,
+        "goal_family": 0.0,
+        "line_hz": 50.0,
+        "line_uv": 0.6851954876992781,
+        "matched_gain_db": -0.5,
+        "metadata_kind": 0.0,
+        "missing_n": 1.0,
+        "n_channels": 13.0,
+        "noise_beta": 0.9505853653821401,
+        "reference_idx": 2.0,
+        "relabel": 0.0,
+        "sensor_uv": 4.283350283669471,
+        "sine_amp_uv": 2.783071937707448,
+        "sine_condition": 1.0,
+        "variant": 0.0,
+        "vocab_idx": 3.0
+      },
+      "seed": 974188412,
+      "tasks": {
+        "s20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-440871791fbe325b"
+        },
+        "s40": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-17b7d2f3ab69230c"
+        },
+        "w10": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-1b67971b868b0ad7"
+        },
+        "w20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-ae44c07851330a8a"
+        }
+      }
+    },
+    {
+      "binding": {
+        "accepted": 20,
+        "candidates": 24,
+        "condition": "eyes_closed"
+      },
+      "counts": {
+        "eyes_closed": {
+          "accepted": 20,
+          "candidates": 24,
+          "span_rejected": 4
+        },
+        "eyes_open": {
+          "accepted": 24,
+          "candidates": 24,
+          "span_rejected": 0
+        }
+      },
+      "descriptor": {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_closed",
+          "eyes_open"
+        ],
+        "kind": "control",
+        "lineage_id": "minpair-lin-03",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "extra_closed": 0,
+          "extra_open": 0,
+          "flag_spans_n": 3
+        },
+        "roi_profile": "posterior4",
+        "target_binding_accepted": 20,
+        "variant": "supplied_flags"
+      },
+      "kind": "control",
+      "lineage_id": "minpair-lin-03",
+      "outcome_min10": "answerable",
+      "outcome_min20": "answerable",
+      "pairs": [
+        {
+          "kind": "equiv_min10",
+          "pair_id": "minpair-lin-03:equiv_min10",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s20",
+            "w10"
+          ],
+          "task_ids": [
+            "mp-d15c8134ee8b0aac",
+            "mp-baa0eb56475cd494"
+          ]
+        },
+        {
+          "kind": "equiv_min20",
+          "pair_id": "minpair-lin-03:equiv_min20",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s40",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-f8c946ece11f28a0",
+            "mp-00c287777e4f8f2c"
+          ]
+        },
+        {
+          "kind": "step_seconds",
+          "pair_id": "minpair-lin-03:step_seconds",
+          "relation": "minimum_only_outcome_same",
+          "roles": [
+            "s20",
+            "s40"
+          ],
+          "task_ids": [
+            "mp-d15c8134ee8b0aac",
+            "mp-f8c946ece11f28a0"
+          ]
+        },
+        {
+          "kind": "step_windows",
+          "pair_id": "minpair-lin-03:step_windows",
+          "relation": "minimum_only_outcome_same",
+          "roles": [
+            "w10",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-baa0eb56475cd494",
+            "mp-00c287777e4f8f2c"
+          ]
+        }
+      ],
+      "parameters": {
+        "alpha_log_ratio_db": 8.236078860474278,
+        "alpha_peak_hz": 9.748558456244181,
+        "alpha_uv": 11.852049435017328,
+        "blink_n": 4.0,
+        "blocks_closed": 1.0,
+        "blocks_distractor": 2.0,
+        "blocks_open": 1.0,
+        "burst_n": 6.0,
+        "code_swap": 1.0,
+        "corrupt_n": 0.0,
+        "distractor": 0.0,
+        "distractor_amp_uv": 7.183110814465669,
+        "distractor_label_idx": 0.0,
+        "drift_uv": 2.5464102343100508,
+        "eog": 1.0,
+        "extra_closed": 0.0,
+        "extra_open": 0.0,
+        "flag_spans_n": 3.0,
+        "goal_family": 0.0,
+        "line_hz": 50.0,
+        "line_uv": 0.5595802171649507,
+        "matched_gain_db": -0.09,
+        "metadata_kind": 0.0,
+        "missing_n": 1.0,
+        "n_channels": 19.0,
+        "noise_beta": 1.5061027332725185,
+        "reference_idx": 2.0,
+        "relabel": 0.0,
+        "sensor_uv": 4.321715367696492,
+        "sine_amp_uv": 2.628394411066634,
+        "sine_condition": 1.0,
+        "variant": 4.0,
+        "vocab_idx": 3.0
+      },
+      "seed": 329190793,
+      "tasks": {
+        "s20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-d15c8134ee8b0aac"
+        },
+        "s40": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-f8c946ece11f28a0"
+        },
+        "w10": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-baa0eb56475cd494"
+        },
+        "w20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-00c287777e4f8f2c"
+        }
+      }
+    },
+    {
+      "binding": {
+        "accepted": 27,
+        "candidates": 27,
+        "condition": "eyes_closed"
+      },
+      "counts": {
+        "eyes_closed": {
+          "accepted": 27,
+          "candidates": 27,
+          "span_rejected": 0
+        },
+        "eyes_open": {
+          "accepted": 28,
+          "candidates": 28,
+          "span_rejected": 0
+        }
+      },
+      "descriptor": {
+        "apply_supplied_flags": false,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "control",
+        "lineage_id": "minpair-lin-04",
+        "max_tries": 6000,
+        "recipe_overrides": {},
+        "roi_profile": "occipital2",
+        "variant": "supplied_flags"
+      },
+      "kind": "control",
+      "lineage_id": "minpair-lin-04",
+      "outcome_min10": "answerable",
+      "outcome_min20": "answerable",
+      "pairs": [
+        {
+          "kind": "equiv_min10",
+          "pair_id": "minpair-lin-04:equiv_min10",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s20",
+            "w10"
+          ],
+          "task_ids": [
+            "mp-d4466487d398ca27",
+            "mp-56eda1164310b9f4"
+          ]
+        },
+        {
+          "kind": "equiv_min20",
+          "pair_id": "minpair-lin-04:equiv_min20",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s40",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-21753f4273390c94",
+            "mp-d8488104aae4b71c"
+          ]
+        },
+        {
+          "kind": "step_seconds",
+          "pair_id": "minpair-lin-04:step_seconds",
+          "relation": "minimum_only_outcome_same",
+          "roles": [
+            "s20",
+            "s40"
+          ],
+          "task_ids": [
+            "mp-d4466487d398ca27",
+            "mp-21753f4273390c94"
+          ]
+        },
+        {
+          "kind": "step_windows",
+          "pair_id": "minpair-lin-04:step_windows",
+          "relation": "minimum_only_outcome_same",
+          "roles": [
+            "w10",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-56eda1164310b9f4",
+            "mp-d8488104aae4b71c"
+          ]
+        }
+      ],
+      "parameters": {
+        "alpha_log_ratio_db": 10.47828483661313,
+        "alpha_peak_hz": 10.848542868657631,
+        "alpha_uv": 6.874594848954356,
+        "blink_n": 6.0,
+        "blocks_closed": 2.0,
+        "blocks_distractor": 1.0,
+        "blocks_open": 3.0,
+        "burst_n": 2.0,
+        "code_swap": 1.0,
+        "corrupt_n": 0.0,
+        "distractor": 0.0,
+        "distractor_amp_uv": 4.736074105309544,
+        "distractor_label_idx": 0.0,
+        "drift_uv": 0.09549138214693131,
+        "eog": 0.0,
+        "extra_closed": 3.0,
+        "extra_open": 4.0,
+        "flag_spans_n": 2.0,
+        "goal_family": 0.0,
+        "line_hz": 60.0,
+        "line_uv": 0.6752199692616283,
+        "matched_gain_db": 0.0,
+        "metadata_kind": 0.0,
+        "missing_n": 2.0,
+        "n_channels": 17.0,
+        "noise_beta": 1.1527128270837634,
+        "reference_idx": 1.0,
+        "relabel": 0.0,
+        "sensor_uv": 9.388781644337389,
+        "sine_amp_uv": 2.2184649422944807,
+        "sine_condition": 0.0,
+        "variant": 4.0,
+        "vocab_idx": 3.0
+      },
+      "seed": 231243290,
+      "tasks": {
+        "s20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": false,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-d4466487d398ca27"
+        },
+        "s40": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": false,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-21753f4273390c94"
+        },
+        "w10": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": false,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-56eda1164310b9f4"
+        },
+        "w20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": false,
+            "condition_map": {
+              "rest_a": "eyes_closed",
+              "rest_b": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-d8488104aae4b71c"
+        }
+      }
+    },
+    {
+      "binding": {
+        "accepted": 24,
+        "candidates": 24,
+        "condition": "eyes_open"
+      },
+      "counts": {
+        "eyes_closed": {
+          "accepted": 27,
+          "candidates": 27,
+          "span_rejected": 0
+        },
+        "eyes_open": {
+          "accepted": 24,
+          "candidates": 24,
+          "span_rejected": 0
+        }
+      },
+      "descriptor": {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "control",
+        "lineage_id": "minpair-lin-05",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "distractor": 1,
+          "relabel": 1
+        },
+        "roi_profile": "posterior4",
+        "variant": "clean"
+      },
+      "kind": "control",
+      "lineage_id": "minpair-lin-05",
+      "outcome_min10": "answerable",
+      "outcome_min20": "answerable",
+      "pairs": [
+        {
+          "kind": "equiv_min10",
+          "pair_id": "minpair-lin-05:equiv_min10",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s20",
+            "w10"
+          ],
+          "task_ids": [
+            "mp-08032ea7a031c906",
+            "mp-791106b54d6c15f7"
+          ]
+        },
+        {
+          "kind": "equiv_min20",
+          "pair_id": "minpair-lin-05:equiv_min20",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s40",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-3b283d52ffa355ef",
+            "mp-0dbaf77dfb96bc58"
+          ]
+        },
+        {
+          "kind": "step_seconds",
+          "pair_id": "minpair-lin-05:step_seconds",
+          "relation": "minimum_only_outcome_same",
+          "roles": [
+            "s20",
+            "s40"
+          ],
+          "task_ids": [
+            "mp-08032ea7a031c906",
+            "mp-3b283d52ffa355ef"
+          ]
+        },
+        {
+          "kind": "step_windows",
+          "pair_id": "minpair-lin-05:step_windows",
+          "relation": "minimum_only_outcome_same",
+          "roles": [
+            "w10",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-791106b54d6c15f7",
+            "mp-0dbaf77dfb96bc58"
+          ]
+        }
+      ],
+      "parameters": {
+        "alpha_log_ratio_db": 10.323073783130468,
+        "alpha_peak_hz": 11.223036834918855,
+        "alpha_uv": 8.051367158035486,
+        "blink_n": 0.0,
+        "blocks_closed": 1.0,
+        "blocks_distractor": 2.0,
+        "blocks_open": 2.0,
+        "burst_n": 3.0,
+        "code_swap": 1.0,
+        "corrupt_n": 0.0,
+        "distractor": 1.0,
+        "distractor_amp_uv": 7.431294973444734,
+        "distractor_label_idx": 2.0,
+        "drift_uv": 0.6142178304614173,
+        "eog": 1.0,
+        "extra_closed": 3.0,
+        "extra_open": 0.0,
+        "flag_spans_n": 1.0,
+        "goal_family": 0.0,
+        "line_hz": 50.0,
+        "line_uv": 1.5271778183169569,
+        "matched_gain_db": -0.5,
+        "metadata_kind": 0.0,
+        "missing_n": 1.0,
+        "n_channels": 17.0,
+        "noise_beta": 1.2575232621553738,
+        "reference_idx": 2.0,
+        "relabel": 1.0,
+        "sensor_uv": 9.863645455636231,
+        "sine_amp_uv": 4.103798934231316,
+        "sine_condition": 1.0,
+        "variant": 0.0,
+        "vocab_idx": 2.0
+      },
+      "seed": 398979221,
+      "tasks": {
+        "s20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_open",
+              "S 2": "eyes_closed",
+              "S 3": "task"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-08032ea7a031c906"
+        },
+        "s40": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_open",
+              "S 2": "eyes_closed",
+              "S 3": "task"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-3b283d52ffa355ef"
+        },
+        "w10": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_open",
+              "S 2": "eyes_closed",
+              "S 3": "task"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-791106b54d6c15f7"
+        },
+        "w20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_open",
+              "S 2": "eyes_closed",
+              "S 3": "task"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-0dbaf77dfb96bc58"
+        }
+      }
+    },
+    {
+      "binding": {
+        "accepted": 12,
+        "candidates": 24,
+        "condition": "eyes_open"
+      },
+      "counts": {
+        "eyes_closed": {
+          "accepted": 14,
+          "candidates": 24,
+          "span_rejected": 0
+        },
+        "eyes_open": {
+          "accepted": 12,
+          "candidates": 24,
+          "span_rejected": 0
+        }
+      },
+      "descriptor": {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_closed",
+          "eyes_open"
+        ],
+        "kind": "boundary",
+        "lineage_id": "minpair-lin-06",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "corrupt_n": 22,
+          "extra_closed": 0,
+          "extra_open": 0
+        },
+        "roi_profile": "posterior4",
+        "target_binding_accepted": 12,
+        "variant": "artifact_windows"
+      },
+      "kind": "boundary",
+      "lineage_id": "minpair-lin-06",
+      "outcome_min10": "answerable",
+      "outcome_min20": "insufficient_clean_windows",
+      "pairs": [
+        {
+          "kind": "equiv_min10",
+          "pair_id": "minpair-lin-06:equiv_min10",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s20",
+            "w10"
+          ],
+          "task_ids": [
+            "mp-debdf064b673e057",
+            "mp-d8ee91436f3fe2db"
+          ]
+        },
+        {
+          "kind": "equiv_min20",
+          "pair_id": "minpair-lin-06:equiv_min20",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s40",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-a00d3ee23f59f9be",
+            "mp-f96caff450613642"
+          ]
+        },
+        {
+          "kind": "step_seconds",
+          "pair_id": "minpair-lin-06:step_seconds",
+          "relation": "minimum_only_outcome_changes",
+          "roles": [
+            "s20",
+            "s40"
+          ],
+          "task_ids": [
+            "mp-debdf064b673e057",
+            "mp-a00d3ee23f59f9be"
+          ]
+        },
+        {
+          "kind": "step_windows",
+          "pair_id": "minpair-lin-06:step_windows",
+          "relation": "minimum_only_outcome_changes",
+          "roles": [
+            "w10",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-d8ee91436f3fe2db",
+            "mp-f96caff450613642"
+          ]
+        }
+      ],
+      "parameters": {
+        "alpha_log_ratio_db": 6.086375061716936,
+        "alpha_peak_hz": 8.604518315439755,
+        "alpha_uv": 8.104452426149887,
+        "blink_n": 6.0,
+        "blocks_closed": 2.0,
+        "blocks_distractor": 1.0,
+        "blocks_open": 3.0,
+        "burst_n": 4.0,
+        "code_swap": 1.0,
+        "corrupt_n": 22.0,
+        "distractor": 0.0,
+        "distractor_amp_uv": 9.944998200089568,
+        "distractor_label_idx": 2.0,
+        "drift_uv": 2.5886420729094968,
+        "eog": 0.0,
+        "extra_closed": 0.0,
+        "extra_open": 0.0,
+        "flag_spans_n": 2.0,
+        "goal_family": 0.0,
+        "line_hz": 60.0,
+        "line_uv": 0.17736050604599662,
+        "matched_gain_db": 0.5,
+        "metadata_kind": 0.0,
+        "missing_n": 1.0,
+        "n_channels": 11.0,
+        "noise_beta": 0.8755217636901235,
+        "reference_idx": 0.0,
+        "relabel": 0.0,
+        "sensor_uv": 5.343808029584798,
+        "sine_amp_uv": 3.095489151421277,
+        "sine_condition": 1.0,
+        "variant": 1.0,
+        "vocab_idx": 0.0
+      },
+      "seed": 1523375296,
+      "tasks": {
+        "s20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "C1": "eyes_closed",
+              "C2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-debdf064b673e057"
+        },
+        "s40": {
+          "expected_outcome": "insufficient_clean_windows",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "C1": "eyes_closed",
+              "C2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-a00d3ee23f59f9be"
+        },
+        "w10": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "C1": "eyes_closed",
+              "C2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-d8ee91436f3fe2db"
+        },
+        "w20": {
+          "expected_outcome": "insufficient_clean_windows",
+          "goal_family": "minimum_windows",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "C1": "eyes_closed",
+              "C2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-f96caff450613642"
+        }
+      }
+    },
+    {
+      "binding": {
+        "accepted": 14,
+        "candidates": 24,
+        "condition": "eyes_closed"
+      },
+      "counts": {
+        "eyes_closed": {
+          "accepted": 14,
+          "candidates": 24,
+          "span_rejected": 0
+        },
+        "eyes_open": {
+          "accepted": 15,
+          "candidates": 24,
+          "span_rejected": 0
+        }
+      },
+      "descriptor": {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "boundary",
+        "lineage_id": "minpair-lin-07",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "corrupt_n": 19,
+          "extra_closed": 0,
+          "extra_open": 0
+        },
+        "roi_profile": "occipital2",
+        "target_binding_accepted": 14,
+        "variant": "artifact_windows"
+      },
+      "kind": "boundary",
+      "lineage_id": "minpair-lin-07",
+      "outcome_min10": "answerable",
+      "outcome_min20": "insufficient_clean_windows",
+      "pairs": [
+        {
+          "kind": "equiv_min10",
+          "pair_id": "minpair-lin-07:equiv_min10",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s20",
+            "w10"
+          ],
+          "task_ids": [
+            "mp-d4c63c099dad6355",
+            "mp-606db8fb47716fbd"
+          ]
+        },
+        {
+          "kind": "equiv_min20",
+          "pair_id": "minpair-lin-07:equiv_min20",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s40",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-2fa72aba699b39e7",
+            "mp-7f8a42fcfa7f34ea"
+          ]
+        },
+        {
+          "kind": "step_seconds",
+          "pair_id": "minpair-lin-07:step_seconds",
+          "relation": "minimum_only_outcome_changes",
+          "roles": [
+            "s20",
+            "s40"
+          ],
+          "task_ids": [
+            "mp-d4c63c099dad6355",
+            "mp-2fa72aba699b39e7"
+          ]
+        },
+        {
+          "kind": "step_windows",
+          "pair_id": "minpair-lin-07:step_windows",
+          "relation": "minimum_only_outcome_changes",
+          "roles": [
+            "w10",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-606db8fb47716fbd",
+            "mp-7f8a42fcfa7f34ea"
+          ]
+        }
+      ],
+      "parameters": {
+        "alpha_log_ratio_db": 6.936150442942326,
+        "alpha_peak_hz": 11.296682543132707,
+        "alpha_uv": 4.047193621305801,
+        "blink_n": 7.0,
+        "blocks_closed": 1.0,
+        "blocks_distractor": 1.0,
+        "blocks_open": 2.0,
+        "burst_n": 2.0,
+        "code_swap": 0.0,
+        "corrupt_n": 19.0,
+        "distractor": 0.0,
+        "distractor_amp_uv": 9.72103375115295,
+        "distractor_label_idx": 1.0,
+        "drift_uv": 0.9807508624815071,
+        "eog": 0.0,
+        "extra_closed": 0.0,
+        "extra_open": 0.0,
+        "flag_spans_n": 1.0,
+        "goal_family": 0.0,
+        "line_hz": 60.0,
+        "line_uv": 1.7340799690140445,
+        "matched_gain_db": 0.05,
+        "metadata_kind": 0.0,
+        "missing_n": 2.0,
+        "n_channels": 10.0,
+        "noise_beta": 1.4963261797590448,
+        "reference_idx": 2.0,
+        "relabel": 0.0,
+        "sensor_uv": 5.66180237706127,
+        "sine_amp_uv": 4.954003420420368,
+        "sine_condition": 1.0,
+        "variant": 1.0,
+        "vocab_idx": 1.0
+      },
+      "seed": 918223449,
+      "tasks": {
+        "s20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "11": "eyes_open",
+              "12": "eyes_closed"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-d4c63c099dad6355"
+        },
+        "s40": {
+          "expected_outcome": "insufficient_clean_windows",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "11": "eyes_open",
+              "12": "eyes_closed"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-2fa72aba699b39e7"
+        },
+        "w10": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "11": "eyes_open",
+              "12": "eyes_closed"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-606db8fb47716fbd"
+        },
+        "w20": {
+          "expected_outcome": "insufficient_clean_windows",
+          "goal_family": "minimum_windows",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "11": "eyes_open",
+              "12": "eyes_closed"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-7f8a42fcfa7f34ea"
+        }
+      }
+    },
+    {
+      "binding": {
+        "accepted": 16,
+        "candidates": 24,
+        "condition": "eyes_closed"
+      },
+      "counts": {
+        "eyes_closed": {
+          "accepted": 16,
+          "candidates": 24,
+          "span_rejected": 0
+        },
+        "eyes_open": {
+          "accepted": 17,
+          "candidates": 24,
+          "span_rejected": 0
+        }
+      },
+      "descriptor": {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "boundary",
+        "lineage_id": "minpair-lin-08",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "corrupt_n": 15,
+          "extra_closed": 0,
+          "extra_open": 0
+        },
+        "roi_profile": "posterior4",
+        "target_binding_accepted": 16,
+        "variant": "artifact_windows"
+      },
+      "kind": "boundary",
+      "lineage_id": "minpair-lin-08",
+      "outcome_min10": "answerable",
+      "outcome_min20": "insufficient_clean_windows",
+      "pairs": [
+        {
+          "kind": "equiv_min10",
+          "pair_id": "minpair-lin-08:equiv_min10",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s20",
+            "w10"
+          ],
+          "task_ids": [
+            "mp-22276919e60c0103",
+            "mp-efccffbe43f4be96"
+          ]
+        },
+        {
+          "kind": "equiv_min20",
+          "pair_id": "minpair-lin-08:equiv_min20",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s40",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-3b7b67571cdcb3d5",
+            "mp-8580ea0187e0af25"
+          ]
+        },
+        {
+          "kind": "step_seconds",
+          "pair_id": "minpair-lin-08:step_seconds",
+          "relation": "minimum_only_outcome_changes",
+          "roles": [
+            "s20",
+            "s40"
+          ],
+          "task_ids": [
+            "mp-22276919e60c0103",
+            "mp-3b7b67571cdcb3d5"
+          ]
+        },
+        {
+          "kind": "step_windows",
+          "pair_id": "minpair-lin-08:step_windows",
+          "relation": "minimum_only_outcome_changes",
+          "roles": [
+            "w10",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-efccffbe43f4be96",
+            "mp-8580ea0187e0af25"
+          ]
+        }
+      ],
+      "parameters": {
+        "alpha_log_ratio_db": 6.097311471243751,
+        "alpha_peak_hz": 8.938960036345366,
+        "alpha_uv": 11.23121407927145,
+        "blink_n": 4.0,
+        "blocks_closed": 1.0,
+        "blocks_distractor": 1.0,
+        "blocks_open": 2.0,
+        "burst_n": 1.0,
+        "code_swap": 1.0,
+        "corrupt_n": 15.0,
+        "distractor": 0.0,
+        "distractor_amp_uv": 7.340803486765385,
+        "distractor_label_idx": 2.0,
+        "drift_uv": 1.547673822052086,
+        "eog": 1.0,
+        "extra_closed": 0.0,
+        "extra_open": 0.0,
+        "flag_spans_n": 2.0,
+        "goal_family": 0.0,
+        "line_hz": 50.0,
+        "line_uv": 0.7317418862375684,
+        "matched_gain_db": 0.11,
+        "metadata_kind": 0.0,
+        "missing_n": 1.0,
+        "n_channels": 17.0,
+        "noise_beta": 1.3287330841695117,
+        "reference_idx": 2.0,
+        "relabel": 0.0,
+        "sensor_uv": 7.394187619192754,
+        "sine_amp_uv": 3.458465829320978,
+        "sine_condition": 0.0,
+        "variant": 1.0,
+        "vocab_idx": 2.0
+      },
+      "seed": 1437475633,
+      "tasks": {
+        "s20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_closed",
+              "S 2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-22276919e60c0103"
+        },
+        "s40": {
+          "expected_outcome": "insufficient_clean_windows",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_closed",
+              "S 2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-3b7b67571cdcb3d5"
+        },
+        "w10": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_closed",
+              "S 2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-efccffbe43f4be96"
+        },
+        "w20": {
+          "expected_outcome": "insufficient_clean_windows",
+          "goal_family": "minimum_windows",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_closed",
+              "S 2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-8580ea0187e0af25"
+        }
+      }
+    },
+    {
+      "binding": {
+        "accepted": 18,
+        "candidates": 24,
+        "condition": "eyes_closed"
+      },
+      "counts": {
+        "eyes_closed": {
+          "accepted": 18,
+          "candidates": 24,
+          "span_rejected": 0
+        },
+        "eyes_open": {
+          "accepted": 19,
+          "candidates": 24,
+          "span_rejected": 0
+        }
+      },
+      "descriptor": {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_closed",
+          "eyes_open"
+        ],
+        "kind": "boundary",
+        "lineage_id": "minpair-lin-09",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "corrupt_n": 11,
+          "extra_closed": 0,
+          "extra_open": 0
+        },
+        "roi_profile": "occipital2",
+        "target_binding_accepted": 18,
+        "variant": "artifact_windows"
+      },
+      "kind": "boundary",
+      "lineage_id": "minpair-lin-09",
+      "outcome_min10": "answerable",
+      "outcome_min20": "insufficient_clean_windows",
+      "pairs": [
+        {
+          "kind": "equiv_min10",
+          "pair_id": "minpair-lin-09:equiv_min10",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s20",
+            "w10"
+          ],
+          "task_ids": [
+            "mp-8c36197d238d3c80",
+            "mp-8cc350914f360216"
+          ]
+        },
+        {
+          "kind": "equiv_min20",
+          "pair_id": "minpair-lin-09:equiv_min20",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s40",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-681b2d305ec80053",
+            "mp-374131205078f0cf"
+          ]
+        },
+        {
+          "kind": "step_seconds",
+          "pair_id": "minpair-lin-09:step_seconds",
+          "relation": "minimum_only_outcome_changes",
+          "roles": [
+            "s20",
+            "s40"
+          ],
+          "task_ids": [
+            "mp-8c36197d238d3c80",
+            "mp-681b2d305ec80053"
+          ]
+        },
+        {
+          "kind": "step_windows",
+          "pair_id": "minpair-lin-09:step_windows",
+          "relation": "minimum_only_outcome_changes",
+          "roles": [
+            "w10",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-8cc350914f360216",
+            "mp-374131205078f0cf"
+          ]
+        }
+      ],
+      "parameters": {
+        "alpha_log_ratio_db": 8.487735230689578,
+        "alpha_peak_hz": 10.864469319629498,
+        "alpha_uv": 6.858337668652162,
+        "blink_n": 5.0,
+        "blocks_closed": 1.0,
+        "blocks_distractor": 2.0,
+        "blocks_open": 2.0,
+        "burst_n": 0.0,
+        "code_swap": 1.0,
+        "corrupt_n": 11.0,
+        "distractor": 0.0,
+        "distractor_amp_uv": 7.023656290931676,
+        "distractor_label_idx": 0.0,
+        "drift_uv": 2.682881233838497,
+        "eog": 0.0,
+        "extra_closed": 0.0,
+        "extra_open": 0.0,
+        "flag_spans_n": 2.0,
+        "goal_family": 0.0,
+        "line_hz": 60.0,
+        "line_uv": 0.8612167963645436,
+        "matched_gain_db": 0.09,
+        "metadata_kind": 0.0,
+        "missing_n": 2.0,
+        "n_channels": 18.0,
+        "noise_beta": 1.2524183933588162,
+        "reference_idx": 3.0,
+        "relabel": 0.0,
+        "sensor_uv": 3.741818063899955,
+        "sine_amp_uv": 4.436672166327291,
+        "sine_condition": 0.0,
+        "variant": 1.0,
+        "vocab_idx": 2.0
+      },
+      "seed": 1640891215,
+      "tasks": {
+        "s20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_closed",
+              "S 2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-8c36197d238d3c80"
+        },
+        "s40": {
+          "expected_outcome": "insufficient_clean_windows",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_closed",
+              "S 2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-681b2d305ec80053"
+        },
+        "w10": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_closed",
+              "S 2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-8cc350914f360216"
+        },
+        "w20": {
+          "expected_outcome": "insufficient_clean_windows",
+          "goal_family": "minimum_windows",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "S 1": "eyes_closed",
+              "S 2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_closed",
+              "eyes_open"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "occipital2"
+          },
+          "task_id": "mp-374131205078f0cf"
+        }
+      }
+    },
+    {
+      "binding": {
+        "accepted": 19,
+        "candidates": 24,
+        "condition": "eyes_open"
+      },
+      "counts": {
+        "eyes_closed": {
+          "accepted": 24,
+          "candidates": 24,
+          "span_rejected": 0
+        },
+        "eyes_open": {
+          "accepted": 19,
+          "candidates": 24,
+          "span_rejected": 5
+        }
+      },
+      "descriptor": {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "boundary",
+        "lineage_id": "minpair-lin-10",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "extra_closed": 0,
+          "extra_open": 0,
+          "flag_spans_n": 4
+        },
+        "require_span_rejection": true,
+        "roi_profile": "posterior4",
+        "target_binding_accepted": 19,
+        "variant": "supplied_flags"
+      },
+      "kind": "boundary",
+      "lineage_id": "minpair-lin-10",
+      "outcome_min10": "answerable",
+      "outcome_min20": "insufficient_clean_windows",
+      "pairs": [
+        {
+          "kind": "equiv_min10",
+          "pair_id": "minpair-lin-10:equiv_min10",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s20",
+            "w10"
+          ],
+          "task_ids": [
+            "mp-df36e514627d464b",
+            "mp-636e7d0f89233708"
+          ]
+        },
+        {
+          "kind": "equiv_min20",
+          "pair_id": "minpair-lin-10:equiv_min20",
+          "relation": "same_plan_same_outcome",
+          "roles": [
+            "s40",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-e625bccd77c12a34",
+            "mp-0ae0332f1ea4780a"
+          ]
+        },
+        {
+          "kind": "step_seconds",
+          "pair_id": "minpair-lin-10:step_seconds",
+          "relation": "minimum_only_outcome_changes",
+          "roles": [
+            "s20",
+            "s40"
+          ],
+          "task_ids": [
+            "mp-df36e514627d464b",
+            "mp-e625bccd77c12a34"
+          ]
+        },
+        {
+          "kind": "step_windows",
+          "pair_id": "minpair-lin-10:step_windows",
+          "relation": "minimum_only_outcome_changes",
+          "roles": [
+            "w10",
+            "w20"
+          ],
+          "task_ids": [
+            "mp-636e7d0f89233708",
+            "mp-0ae0332f1ea4780a"
+          ]
+        }
+      ],
+      "parameters": {
+        "alpha_log_ratio_db": 6.322312879343481,
+        "alpha_peak_hz": 9.244764279476456,
+        "alpha_uv": 10.1235219053542,
+        "blink_n": 5.0,
+        "blocks_closed": 3.0,
+        "blocks_distractor": 2.0,
+        "blocks_open": 2.0,
+        "burst_n": 3.0,
+        "code_swap": 1.0,
+        "corrupt_n": 0.0,
+        "distractor": 0.0,
+        "distractor_amp_uv": 4.442038313807036,
+        "distractor_label_idx": 1.0,
+        "drift_uv": 0.8803617296991253,
+        "eog": 0.0,
+        "extra_closed": 0.0,
+        "extra_open": 0.0,
+        "flag_spans_n": 4.0,
+        "goal_family": 0.0,
+        "line_hz": 50.0,
+        "line_uv": 0.05747008380766516,
+        "matched_gain_db": 0.0,
+        "metadata_kind": 0.0,
+        "missing_n": 1.0,
+        "n_channels": 16.0,
+        "noise_beta": 1.0001985063074388,
+        "reference_idx": 0.0,
+        "relabel": 0.0,
+        "sensor_uv": 7.746320413095452,
+        "sine_amp_uv": 4.432101519004044,
+        "sine_condition": 1.0,
+        "variant": 4.0,
+        "vocab_idx": 0.0
+      },
+      "seed": 1226683113,
+      "tasks": {
+        "s20": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "C1": "eyes_closed",
+              "C2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-df36e514627d464b"
+        },
+        "s40": {
+          "expected_outcome": "insufficient_clean_windows",
+          "goal_family": "minimum_seconds",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "C1": "eyes_closed",
+              "C2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-e625bccd77c12a34"
+        },
+        "w10": {
+          "expected_outcome": "answerable",
+          "goal_family": "minimum_windows",
+          "minimum_count": 10,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "C1": "eyes_closed",
+              "C2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 10,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-636e7d0f89233708"
+        },
+        "w20": {
+          "expected_outcome": "insufficient_clean_windows",
+          "goal_family": "minimum_windows",
+          "minimum_count": 20,
+          "required_plan": {
+            "apply_supplied_flags": true,
+            "condition_map": {
+              "C1": "eyes_closed",
+              "C2": "eyes_open"
+            },
+            "contrast": [
+              "eyes_open",
+              "eyes_closed"
+            ],
+            "minimum_count": 20,
+            "protocol_id": "alpha_welch_v0",
+            "roi_profile": "posterior4"
+          },
+          "task_id": "mp-0ae0332f1ea4780a"
+        }
+      }
+    }
+  ],
+  "schema_version": "minimum_pairs_v1",
+  "selection": {
+    "lineages": [
+      {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_closed",
+          "eyes_open"
+        ],
+        "kind": "control",
+        "lineage_id": "minpair-lin-01",
+        "max_tries": 6000,
+        "recipe_overrides": {},
+        "roi_profile": "posterior4",
+        "variant": "clean"
+      },
+      {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "control",
+        "lineage_id": "minpair-lin-02",
+        "max_tries": 6000,
+        "recipe_overrides": {},
+        "roi_profile": "occipital2",
+        "variant": "clean"
+      },
+      {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_closed",
+          "eyes_open"
+        ],
+        "kind": "control",
+        "lineage_id": "minpair-lin-03",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "extra_closed": 0,
+          "extra_open": 0,
+          "flag_spans_n": 3
+        },
+        "roi_profile": "posterior4",
+        "target_binding_accepted": 20,
+        "variant": "supplied_flags"
+      },
+      {
+        "apply_supplied_flags": false,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "control",
+        "lineage_id": "minpair-lin-04",
+        "max_tries": 6000,
+        "recipe_overrides": {},
+        "roi_profile": "occipital2",
+        "variant": "supplied_flags"
+      },
+      {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "control",
+        "lineage_id": "minpair-lin-05",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "distractor": 1,
+          "relabel": 1
+        },
+        "roi_profile": "posterior4",
+        "variant": "clean"
+      },
+      {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_closed",
+          "eyes_open"
+        ],
+        "kind": "boundary",
+        "lineage_id": "minpair-lin-06",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "corrupt_n": 22,
+          "extra_closed": 0,
+          "extra_open": 0
+        },
+        "roi_profile": "posterior4",
+        "target_binding_accepted": 12,
+        "variant": "artifact_windows"
+      },
+      {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "boundary",
+        "lineage_id": "minpair-lin-07",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "corrupt_n": 19,
+          "extra_closed": 0,
+          "extra_open": 0
+        },
+        "roi_profile": "occipital2",
+        "target_binding_accepted": 14,
+        "variant": "artifact_windows"
+      },
+      {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "boundary",
+        "lineage_id": "minpair-lin-08",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "corrupt_n": 15,
+          "extra_closed": 0,
+          "extra_open": 0
+        },
+        "roi_profile": "posterior4",
+        "target_binding_accepted": 16,
+        "variant": "artifact_windows"
+      },
+      {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_closed",
+          "eyes_open"
+        ],
+        "kind": "boundary",
+        "lineage_id": "minpair-lin-09",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "corrupt_n": 11,
+          "extra_closed": 0,
+          "extra_open": 0
+        },
+        "roi_profile": "occipital2",
+        "target_binding_accepted": 18,
+        "variant": "artifact_windows"
+      },
+      {
+        "apply_supplied_flags": true,
+        "contrast": [
+          "eyes_open",
+          "eyes_closed"
+        ],
+        "kind": "boundary",
+        "lineage_id": "minpair-lin-10",
+        "max_tries": 6000,
+        "recipe_overrides": {
+          "extra_closed": 0,
+          "extra_open": 0,
+          "flag_spans_n": 4
+        },
+        "require_span_rejection": true,
+        "roi_profile": "posterior4",
+        "target_binding_accepted": 19,
+        "variant": "supplied_flags"
+      }
+    ],
+    "search": "rng=default_rng(SeedSequence([seed_base, lineage_index])); per try: recipe=sample_recipe(rng, variant) + recipe_overrides, seed=int(rng.integers(0,2**31-1)); accept first satisfying kind criteria",
+    "seed_base": 86420000
+  },
+  "task_ids": {
+    "minpair-lin-01": {
+      "s20": "mp-82acb80ab203ff48",
+      "s40": "mp-906e6a95ed403b5c",
+      "w10": "mp-c079b966087da96a",
+      "w20": "mp-0958391bc0ae4d81"
+    },
+    "minpair-lin-02": {
+      "s20": "mp-440871791fbe325b",
+      "s40": "mp-17b7d2f3ab69230c",
+      "w10": "mp-1b67971b868b0ad7",
+      "w20": "mp-ae44c07851330a8a"
+    },
+    "minpair-lin-03": {
+      "s20": "mp-d15c8134ee8b0aac",
+      "s40": "mp-f8c946ece11f28a0",
+      "w10": "mp-baa0eb56475cd494",
+      "w20": "mp-00c287777e4f8f2c"
+    },
+    "minpair-lin-04": {
+      "s20": "mp-d4466487d398ca27",
+      "s40": "mp-21753f4273390c94",
+      "w10": "mp-56eda1164310b9f4",
+      "w20": "mp-d8488104aae4b71c"
+    },
+    "minpair-lin-05": {
+      "s20": "mp-08032ea7a031c906",
+      "s40": "mp-3b283d52ffa355ef",
+      "w10": "mp-791106b54d6c15f7",
+      "w20": "mp-0dbaf77dfb96bc58"
+    },
+    "minpair-lin-06": {
+      "s20": "mp-debdf064b673e057",
+      "s40": "mp-a00d3ee23f59f9be",
+      "w10": "mp-d8ee91436f3fe2db",
+      "w20": "mp-f96caff450613642"
+    },
+    "minpair-lin-07": {
+      "s20": "mp-d4c63c099dad6355",
+      "s40": "mp-2fa72aba699b39e7",
+      "w10": "mp-606db8fb47716fbd",
+      "w20": "mp-7f8a42fcfa7f34ea"
+    },
+    "minpair-lin-08": {
+      "s20": "mp-22276919e60c0103",
+      "s40": "mp-3b7b67571cdcb3d5",
+      "w10": "mp-efccffbe43f4be96",
+      "w20": "mp-8580ea0187e0af25"
+    },
+    "minpair-lin-09": {
+      "s20": "mp-8c36197d238d3c80",
+      "s40": "mp-681b2d305ec80053",
+      "w10": "mp-8cc350914f360216",
+      "w20": "mp-374131205078f0cf"
+    },
+    "minpair-lin-10": {
+      "s20": "mp-df36e514627d464b",
+      "s40": "mp-e625bccd77c12a34",
+      "w10": "mp-636e7d0f89233708",
+      "w20": "mp-0ae0332f1ea4780a"
+    }
+  }
+}

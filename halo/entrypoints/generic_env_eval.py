@@ -73,7 +73,7 @@ def build_column_examples(args: argparse.Namespace) -> list[dict[str, Any]]:
     return examples
 
 
-def run_generic_env_eval(args: argparse.Namespace) -> None:
+def run_generic_env_eval(args: argparse.Namespace, *, trajectory_metadata: dict[str, Any] | None = None) -> None:
     """Evaluate over the dataset's columns, report mean reward and success@k and write results and trajectories."""
     contract = load_training_contract(args.training_config)
     trained_env = contract.env_config.to_env_config() if contract is not None else {}
@@ -121,5 +121,5 @@ def run_generic_env_eval(args: argparse.Namespace) -> None:
         split=args.split,
         rollout=rollout,
         num_samples=args.num_samples,
-        meta_extra={"env_kwargs": {**trained_env, **env_kwargs}},
+        meta_extra={"env_kwargs": {**trained_env, **env_kwargs}} | (trajectory_metadata or {}),
     )

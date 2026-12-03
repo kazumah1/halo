@@ -1,0 +1,33 @@
+# Replace dataset and output_dir with the verified DatasetDict and durable run path.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+model_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+dataset:
+- /path/to/verified-eeg-sft
+conversation_field: messages
+tools_field: tools
+train_on_completions_only: true
+train_on_last_assistant_only: false
+assistant_message_template: "<|im_start|>assistant\n"
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+num_train_epochs: 1.0
+max_length: 8192
+packing: false
+padding_free: false
+
+output_dir: /path/to/eeg-sft-output
+eval_strategy: epoch
+save_strategy: epoch
+save_total_limit: 3
+save_only_model: false
+report_to: none

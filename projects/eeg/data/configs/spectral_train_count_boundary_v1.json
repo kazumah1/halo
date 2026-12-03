@@ -1,0 +1,59 @@
+{
+  "family": "alpha_compare",
+  "master_seed": 20240511,
+  "n_lineages": 24,
+  "variant_weights": {
+    "clean": 22,
+    "artifact_windows": 14,
+    "flat_channel": 8,
+    "dead_channel": 8,
+    "supplied_flags": 12,
+    "missing_roi_channel": 8,
+    "insufficient_windows": 7,
+    "insufficient_metadata": 7,
+    "matched_power": 6,
+    "unresolvable_power": 6
+  },
+  "requests_per_lineage": 2,
+  "split_seed": 7,
+  "goal_families": {
+    "train": [
+      "direct",
+      "lab_request"
+    ],
+    "development": [
+      "direct",
+      "question",
+      "channel_explicit",
+      "lab_request",
+      "ratio_wording"
+    ],
+    "blind_test": [
+      "direct",
+      "lab_request",
+      "shorthand",
+      "narrative"
+    ]
+  },
+  "twin_fraction": 0.25,
+  "distractor_fraction": 0.3,
+  "count_boundary": {
+    "lineages": 12,
+    "seed": 9157031,
+    "binding_accepted": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "families": [
+      "direct",
+      "lab_request"
+    ],
+    "max_search": 400
+  }
+}

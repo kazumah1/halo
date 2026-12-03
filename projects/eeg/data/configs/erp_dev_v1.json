@@ -1,0 +1,26 @@
+{
+  "family": "erp_mean_contrast",
+  "master_seed": 6072113,
+  "n_lineages": 24,
+  "variant_weights": {
+    "clean": 22,
+    "artifact_trials": 14,
+    "flat_channel": 8,
+    "dead_channel": 8,
+    "supplied_flags": 12,
+    "missing_roi_channel": 8,
+    "incomplete_epochs": 7,
+    "insufficient_trials": 7,
+    "insufficient_metadata": 7,
+    "matched_mean": 6
+  },
+  "requests_per_lineage": 2,
+  "split_seed": 13,
+  "goal_families": {
+    "train": ["direct", "lab_request"],
+    "development": ["direct", "question", "channel_explicit", "lab_request", "ratio_wording"],
+    "blind_test": ["direct", "lab_request", "shorthand", "narrative"]
+  },
+  "twin_fraction": 0.25,
+  "distractor_fraction": 0.3
+}

@@ -1,0 +1,13 @@
+{
+  "version": "eeg_v0",
+  "budgets": {"tool_calls": 8, "assistant_turns": 10, "generated_tokens": 4096},
+  "alpha_welch_v0": {
+    "roi_profiles": {"posterior4": [["O1", "O2", "P3", "P4"], 3], "occipital2": [["O1", "O2"], 2]},
+    "minimum_counts": [10, 20], "window_samples": 500, "band_bins": [16, 26]
+  },
+  "erp_mean_v0": {
+    "roi_profiles": {"centroparietal3": [["CPz", "Pz", "POz"], 2], "parietal1": [["Pz"], 1]},
+    "minimum_counts": [20, 30], "epoch_offsets": [-50, 200], "baseline_offsets": [-50, 0],
+    "measurement_offsets": [75, 125]
+  }
+}

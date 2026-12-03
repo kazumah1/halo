@@ -26,8 +26,8 @@ from halo.log import configure_cli_logging
 from scripts.environments.eval_arguments import add_eval_args
 
 
-def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(
+def parse_args(parser: argparse.ArgumentParser | None = None, argv: list[str] | None = None) -> argparse.Namespace:
+    p = parser or argparse.ArgumentParser(
         description="Evaluate a model on a registered environment via an OpenAI-compatible endpoint."
     )
     p.add_argument(
@@ -81,7 +81,7 @@ def parse_args() -> argparse.Namespace:
         f"{RolloutConfig.max_tokens}; reasoning models need a lot).",
     )
     p.add_argument("--max_workers", type=int, default=32, help="Concurrent episodes.")
-    return p.parse_args()
+    return p.parse_args(argv)
 
 
 def main() -> None:
