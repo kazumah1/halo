@@ -43,3 +43,19 @@ to scratch. A successful run also records the elapsed wall time, available
 GPU and driver details, image references, and protocol and report digests
 in `replay-execution.json`. The official command, timing and public artifact
 destinations await the clean GPU replay and release decision.
+
+Verify the completed replay against the archived aggregate.
+
+```bash
+python3 -m projects.eeg.halo.verify_sealed_replay \
+  --original agent-docs/eeg/release/evidence/sealed-aggregate.json \
+  --protocol "$PROTOCOL" --scratch "$SCRATCH"
+```
+
+The verification first checks the cohort, isolation, seed and checkpoint
+identities and verifies the execution receipt. It then reports
+`exact_metrics` if the pooled and per-seed metrics match. The protocol
+digest changes to the release digest and the native archive digests can
+vary. If any metric differs under the locked inputs, the verification
+reports `replication_with_differences` and lists the differences by
+arm and seed where applicable.
