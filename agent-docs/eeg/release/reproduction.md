@@ -38,6 +38,8 @@ python3 projects/eeg/halo/replay_sealed_on_node.py \
 Add `--check-only` for the offline identity and compatibility checks.
 The live command starts the pinned public vLLM container with the base
 and three read-only LoRA adapters. The pinned Halo evaluator runs both
-arms for each seed and writes the six native archives and the summary to
-scratch. The official command, timing and public artifact destinations
-await the clean GPU replay and release decision.
+arms for each seed and writes the six native archives and `report.json`
+to scratch. A successful run also records the elapsed wall time, available
+GPU and driver details, image references, and protocol and report digests
+in `replay-execution.json`. The official command, timing and public artifact
+destinations await the clean GPU replay and release decision.

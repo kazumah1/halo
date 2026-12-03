@@ -8,7 +8,7 @@ import subprocess
 import tarfile
 import tempfile
 import time
-from hashlib import sha256
+from hashlib import file_digest, sha256
 from pathlib import Path
 
 EVALUATOR_RUNTIME_PATHS = ("examples", "halo", "packages", "projects", "pyproject.toml", "scripts", "uv.lock")
@@ -81,7 +81,27 @@ def wait_for_server(server: str) -> None:
     raise TimeoutError("The locked vLLM server did not become ready in 600 seconds")
 
 
+def query_gpus(server: str) -> list[dict[str, str]] | None:
+    try:
+        result = subprocess.run(
+            ["docker", "exec", server, "nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except subprocess.TimeoutExpired:
+        return None
+    if result.returncode or not result.stdout.strip():
+        return None
+    rows = [line.split(",") for line in result.stdout.splitlines()]
+    if any(len(row) != 2 or not all(field.strip() for field in row) for row in rows):
+        return None
+    return [{"model": name.strip(), "driver": driver.strip()} for name, driver in rows]
+
+
 def run(args: argparse.Namespace) -> None:
+    started = time.monotonic()
     protocol = args.protocol.resolve(strict=True)
     payload = protocol.read_bytes()
     if sha256(payload).hexdigest() != args.protocol_sha256:
@@ -132,7 +152,9 @@ def run(args: argparse.Namespace) -> None:
             seed = rep["training_seed"]
             target = f"/adapter-{seed}"
             server_mounts += bind(bundle, target)
-            report_mounts += bind(bundle, "/locked/" + rep["bundle"]) + bind(state, "/locked/" + rep["run_inputs"])
+            report_mounts += bind(bundle, "/locked/" + rep["bundle"])
+            for name in ("inputs.json", "training.yaml"):
+                report_mounts += bind(state / name, f"/locked/{rep['run_inputs']}/{name}")
             docker_run(
                 *prefix,
                 "--network",
@@ -223,6 +245,7 @@ def run(args: argparse.Namespace) -> None:
                 *server_command[1:],
             )
             wait_for_server(server)
+            gpus = query_gpus(server)
             for rep, bundle in zip(reps, bundles, strict=True):
                 archive = scratch / rep["archive"]
                 archive.mkdir()
@@ -304,6 +327,23 @@ def run(args: argparse.Namespace) -> None:
             "--output",
             "/output/report.json",
         )
+    with (scratch / "report.json").open("rb") as stream:
+        report_sha256 = file_digest(stream, "sha256").hexdigest()
+    with (scratch / "replay-execution.json").open("x") as stream:
+        json.dump(
+            {
+                "evaluator_image": image,
+                "gpus": gpus,
+                "protocol_sha256": args.protocol_sha256,
+                "report_sha256": report_sha256,
+                "server_image": server_image,
+                "wall_seconds": round(time.monotonic() - started, 3),
+            },
+            stream,
+            indent=2,
+            sort_keys=True,
+        )
+        stream.write("\n")
 
 
 if __name__ == "__main__":
