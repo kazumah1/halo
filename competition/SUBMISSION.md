@@ -27,7 +27,7 @@ The checkpoint receipts and result digests are recorded. The token-free one-node
 
 ## What it builds on
 
-The release inventory will record the confirmed reuse and licenses alongside the manifest.
+The environment builds on Halo. Qwen3-4B-Instruct-2507 supplied the base policy, Qwen3-30B-A3B-Instruct-2507 supplied teacher demonstrations, and 100 MMLU test questions supplied the general-capability diagnostic. The manifest identifies the exact source revisions.
 
 ## Limits
 

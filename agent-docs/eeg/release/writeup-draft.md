@@ -28,6 +28,12 @@ Success without the recovery prompt rose from 62 to 128 of 159 episodes. The 95%
 
 The fixed MMLU diagnostic could not determine whether general capability changed. At 64 tokens, 77 of 100 replies in each arm hit the cap. At 512 tokens the native grader counted 48 correct for the base and 52 for the seed-42 adapter. An independent audit found that the grader often picked an option letter from the reasoning ahead of the stated final answer. We retain both preregistered results in the evidence archive. [General-capability diagnostic](evidence/general-diagnostic-aggregate.json)
 
+## Exploratory ERP contrast-order test
+
+A separate development experiment tested whether an EEG request could reverse a reported sign. We used a fixed-order seed-42 adapter trained for nine updates. The sealed spectral evaluation above used three 24-update adapters. On each of 16 fresh answerable ERP recordings, we crossed both contrast directions with the phrases “minus” and “relative to”, holding the rest of the ORDER request, signal, tool interface and sampling seed fixed. Each goal had an independently calculated signed reference value.
+
+With “minus”, all 32 plans used the requested order and passed. With “relative to”, the model computed target minus standard on all 32 requests. It passed all 16 target-first requests and reported the opposite sign on all 16 standard-first requests. The grader rejected all 16 reversals. This identifies a direction-specific failure on synthetic recordings under one template and one matched draw per recording. The study used a single trained checkpoint and therefore cannot attribute the error to post-training.
+
 ## Demonstration and reproduction
 
 The analytical fixture shows the same recording with opposite contrast orders and a stricter minimum that requires abstention. It comes from a scripted controller. The one-node command has passed offline input checks, and its live GPU replay is pending. [Analytical fixture](fixture-demo.json) · [Reproduction instructions](reproduction.md)
@@ -49,6 +55,6 @@ The signals are generated for the benchmark. The results concern one posterior a
 
 ## Planned final post
 
-We built a Halo task for rigorous EEG alpha comparisons. The policy has to read the request, choose the right analysis, and abstain when the recording cannot support an answer. The writeup has the matched base and adapter results, a reproducible demo, and the limitations.
+On 53 synthetic EEG cases across three matched runs, fine-tuning raised success without a submission reminder from 62/159 to 128/159. Overall success went from 120/159 to 128/159, with uncertainty spanning zero. Our writeup includes the methods, replication and failure cases.
 
-Add the reviewed writeup link and exact measured result after the participant approves publication.
+Append the approved writeup URL when the participant authorizes the post.
