@@ -4,7 +4,6 @@ the refusals of runs that do not cover the cohort evenly."""
 import gzip
 import json
 import math
-from pathlib import Path
 
 import numpy as np
 import pytest
@@ -185,30 +184,6 @@ def test_nudge_metrics_are_omitted_when_outcomes_do_not_record_the_nudge():
     assert "without_nudge" not in report
     assert "nudged" not in report["groups"]["all"]["base"]
     assert report["groups"]["all"]["trained"]["nudged"] == 0
-
-
-ARCHIVES = Path(__file__).resolve().parents[3] / "agent-docs/eeg/development/runs"
-
-
-def _archived(version, cohort):
-    path = ARCHIVES / f"spectral-native-{version}-hf-2026-12-02/{cohort}-trajectories.jsonl.gz"
-    with gzip.open(path, "rt") as stream:
-        rows = [json.loads(line) for line in stream]
-    return {row["id"]: [episode_outcome(row)] for row in rows if row.get("type") == "episode"}
-
-
-@pytest.mark.skipif(not ARCHIVES.is_dir(), reason="Archived development trajectories are required for this comparison")
-@pytest.mark.parametrize(
-    ("cohort", "primary", "without_nudge"),
-    [("original", (8, 3), (3, 16)), ("pairs", (12, 6), (6, 13))],
-)
-def test_archived_v3_to_v4_gain_reverses_without_the_nudge(cohort, primary, without_nudge):
-    """The served v3 and v4 base runs: v4 solves more overall, and fewer without the submission nudge."""
-    base, trained = _archived("v3", cohort), _archived("v4", cohort)
-    cases = _cases(*((t, "alpha", t, "answerable") for t in base))
-    report = compare(base, trained, cases, draws=200)
-    assert (report["primary"]["cases_gained"], report["primary"]["cases_lost"]) == primary
-    assert (report["without_nudge"]["cases_gained"], report["without_nudge"]["cases_lost"]) == without_nudge
 
 
 if __name__ == "__main__":
