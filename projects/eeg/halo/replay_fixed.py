@@ -12,14 +12,18 @@ from pathlib import Path
 from projects.eeg.halo.release_eval import EVIDENCE, PROTOCOL_SHA256, ROOT
 from projects.eeg.halo.replay_sealed_on_node import bind, docker_run, query_gpus, wait_for_server
 
+ORIGINAL_SEED = 20261213
+EXPORT_SHA256 = "212b21b62b9bf921d2d00bb15c70538893855868647ca5fc90112ccdc2140321"
+
 BUILD = """
+import sys
 from hashlib import sha256
 from pathlib import Path
 from projects.eeg.data.alpha_transfer import build_development
 from projects.eeg.halo.freeze import freeze_development
 from projects.eeg.halo.bundle import build_pilot_bundle
 data, frozen, pilot = (Path('/results') / name for name in ('data', 'frozen', 'pilot'))
-build_development(sha256(b'halo-eeg-fresh-fixed-v1:20261213').digest(), data, per_type=8, against=[])
+build_development(sha256(('halo-eeg-fresh-fixed-v1:' + sys.argv[1]).encode()).digest(), data, per_type=8, against=[])
 freeze_development(data, frozen, minimum_cases=40, contract_version='v4')
 build_pilot_bundle(data, frozen, pilot)
 """
@@ -35,7 +39,33 @@ def check_inputs(scratch: Path, expected: dict) -> None:
             raise ValueError(f"Regenerated {filename} differs from the recorded inputs")
 
 
-def run(model: Path, scratch: Path, check_only: bool) -> None:
+def check_overlap(scratch: Path) -> dict[str, int]:
+    """Compare all generated requests to the frozen 40-row export without mounting any training data."""
+    raw = (EVIDENCE / "export-hashes.json").read_bytes()
+    if sha256(raw).hexdigest() != EXPORT_SHA256:
+        raise ValueError("Training exclusion index changed")
+    index = json.loads(raw)
+    seen = {name: set() for name in index}
+    for line in (scratch / "frozen/development.jsonl").read_bytes().splitlines():
+        row = json.loads(line)
+        task = row["task_id"]
+        record = json.loads((scratch / "data/private/provenance" / f"{task}.json").read_bytes())
+        values = {
+            "task_id": task,
+            "lineage_id": record["case_spec"]["lineage_id"],
+            "seed": record["case_spec"]["seed"],
+            "input_digest": record["input_digest"],
+            "signal_fingerprint": record["signal_fingerprint"],
+            "normalized_goal": " ".join(row["prompt"].lower().split()),
+        }
+        for name, value in values.items():
+            seen[name].add(sha256(str(value).encode()).hexdigest())
+    return {name: len(values.intersection(index[name])) for name, values in seen.items()}
+
+
+def run(model: Path, scratch: Path, check_only: bool, fresh_seed: int | None = None) -> None:
+    if fresh_seed == ORIGINAL_SEED:
+        raise ValueError("Omit --fresh-seed for the verified replay")
     start = time.monotonic()
     raw = (EVIDENCE / "replay-protocol.json").read_bytes()
     if sha256(raw).hexdigest() != PROTOCOL_SHA256:
@@ -70,8 +100,15 @@ def run(model: Path, scratch: Path, check_only: bool) -> None:
         *python,
         "-c",
         BUILD,
+        str(ORIGINAL_SEED if fresh_seed is None else fresh_seed),
     )
-    check_inputs(scratch, json.loads((EVIDENCE / "fixed-isolation.json").read_bytes()))
+    if fresh_seed is None:
+        check_inputs(scratch, json.loads((EVIDENCE / "fixed-isolation.json").read_bytes()))
+    design = {"fresh_seed": fresh_seed, "shared_with_export": check_overlap(scratch)}
+    (scratch / "design.json").write_text(json.dumps(design, indent=2) + "\n")
+    sys.stdout.write(json.dumps(design) + "\n")
+    if any(design["shared_with_export"].values()):
+        raise ValueError("Generated cohort overlaps training. Preserve the overlap report and stop before inference.")
     mounts = []
     for rep in plan["repetitions"]:
         directory = (model / rep["bundle"]).resolve(strict=True)
@@ -151,6 +188,7 @@ def run(model: Path, scratch: Path, check_only: bool) -> None:
             capture=True,
         )
     )
+    report["design"] = design
     (scratch / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     sys.stdout.write(
         json.dumps(
@@ -171,5 +209,6 @@ if __name__ == "__main__":
     parser.add_argument("--model", type=Path, required=True, help="Root of the downloaded three-adapter snapshot")
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--check-only", action="store_true", help="Regenerate and verify without allocating a GPU")
+    parser.add_argument("--fresh-seed", type=int, help="Generate a separate replication on new synthetic pairs")
     args = parser.parse_args()
-    run(args.model.resolve(strict=True), args.scratch.resolve(), args.check_only)
+    run(args.model.resolve(strict=True), args.scratch.resolve(), args.check_only, args.fresh_seed)

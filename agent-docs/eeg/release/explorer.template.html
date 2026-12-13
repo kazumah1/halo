@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Two requests, one recording · Halo EEG</title>
+    <style>
+      :root {
+        --ink: #142c3b;
+        --paper: #f9f8f4;
+        --rule: #d4d9d7;
+        --muted: #536672;
+        --sea: #006e64;
+        --fail: #a24322;
+        --green: #d6ece3;
+        --sand: #f8e6dc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font: 16px/1.55 system-ui, sans-serif;
+      }
+      main {
+        max-width: 1090px;
+        margin: auto;
+        padding: 32px clamp(16px, 4vw, 54px) 60px;
+      }
+      header,
+      .row,
+      .run,
+      .tools,
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      .row,
+      nav {
+        justify-content: space-between;
+      }
+      header,
+      footer {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      header {
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .brand,
+      .kicker,
+      .num {
+        font: 600 12px/1.4 ui-monospace, monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.085em;
+      }
+      .brand {
+        color: var(--sea);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      .big {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -0.045em;
+        line-height: 1.06;
+      }
+      h1 {
+        font-size: clamp(40px, 6.6vw, 76px);
+        max-width: 860px;
+        margin: 34px 0 16px;
+      }
+      h2 {
+        font-size: clamp(30px, 4vw, 42px);
+      }
+      .lede {
+        max-width: 735px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.5;
+      }
+      section {
+        margin-top: 34px;
+      }
+      label {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      button,
+      select {
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        color: inherit;
+        background: transparent;
+        border: 1px solid #a9b6b7;
+        border-radius: 6px;
+        padding: 9px 12px;
+        min-height: 42px;
+      }
+      select {
+        font-weight: 500;
+        margin-left: 8px;
+        max-width: 100%;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--sea);
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #197db0;
+        outline-offset: 3px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin: 20px 0 14px;
+      }
+      .card {
+        border-top: 2px solid var(--ink);
+        padding-top: 12px;
+      }
+      .card:nth-child(2) {
+        color: var(--sea);
+        border-color: var(--sea);
+      }
+      .card:nth-child(3) {
+        color: #674789;
+        border-color: currentcolor;
+      }
+      .big {
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(34px, 5vw, 60px);
+        margin: 8px 0 11px;
+      }
+      .small,
+      small {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .bar {
+        height: 8px;
+        background: #e6e7e3;
+      }
+      .bar span {
+        display: block;
+        height: 100%;
+        background: currentcolor;
+      }
+      #explain {
+        min-height: 48px;
+        max-width: 830px;
+      }
+      .kicker {
+        color: var(--muted);
+      }
+      .block {
+        padding-top: 24px;
+        border-top: 1px solid var(--rule);
+      }
+      nav {
+        margin-bottom: 20px;
+      }
+      .matrix {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin: 15px 0 25px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .grid button {
+        padding: 7px 0 9px;
+        min-width: 0;
+        font: 500 13px ui-monospace, monospace;
+        border-color: var(--rule);
+        border-radius: 5px;
+      }
+      .grid button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      .dots {
+        display: flex;
+        gap: 4px;
+        justify-content: center;
+        margin-top: 6px;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border: 1px solid #8e9798;
+        border-radius: 50%;
+      }
+      .won {
+        background: var(--sea);
+        border: 1px solid var(--sea);
+      }
+      [aria-pressed="true"] .won {
+        background: #85ecce;
+        border-color: #85ecce;
+      }
+      .grid button:hover {
+        border-color: var(--sea);
+      }
+      .request {
+        border-top: 1px solid var(--rule);
+        margin-top: 22px;
+        padding: 21px 0 3px;
+      }
+      .goal {
+        font: 23px/1.36 Georgia, serif;
+        max-width: 840px;
+        margin: 7px 0 10px;
+      }
+      .target {
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+      .run {
+        gap: 10px;
+        padding: 12px 0;
+        border-top: 1px dotted #c3cbca;
+        align-items: baseline;
+      }
+      .run strong {
+        min-width: 136px;
+        font-size: 15px;
+      }
+      .tools {
+        gap: 5px;
+        font-size: 14px;
+        flex: 1;
+        min-width: min(100%, 275px);
+        line-height: 1.7;
+      }
+      .pass,
+      .miss {
+        color: var(--sea);
+        background: var(--green);
+        padding: 4px 10px;
+        border-radius: 4px;
+        font: 600 13px system-ui;
+        min-width: 74px;
+        text-align: center;
+      }
+      .miss {
+        color: var(--fail);
+        background: var(--sand);
+      }
+      .event {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .event em {
+        font-style: normal;
+        color: var(--fail);
+        font-weight: 600;
+      }
+      .arrow {
+        color: #9aacae;
+      }
+      .note {
+        padding: 16px 18px;
+        background: #eeefeb;
+        border-left: 3px solid var(--sea);
+        font-size: 14px;
+        margin: 16px 0 22px;
+      }
+      footer {
+        border-top: 1px solid var(--rule);
+        padding-top: 22px;
+        margin-top: 32px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details p {
+        max-width: 780px;
+        margin-top: 12px;
+      }
+      @media (max-width: 730px) {
+        main {
+          padding-top: 18px;
+        }
+        .matrix {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .grid {
+          grid-template-columns: repeat(8, 1fr);
+          gap: 4px;
+        }
+        .cards {
+          gap: 12px;
+        }
+        .card b {
+          display: block;
+          font-size: 14px;
+          min-height: 43px;
+        }
+        .dots {
+          gap: 2px;
+        }
+        .dot {
+          width: 7px;
+          height: 7px;
+        }
+        .run strong {
+          min-width: 100px;
+        }
+        .tools {
+          flex-basis: 100%;
+        }
+        .lede {
+          font-size: 16px;
+        }
+        select {
+          margin-left: 0;
+        }
+        label {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 6px;
+        }
+        .small,
+        small {
+          font-size: 13px;
+        }
+        .goal {
+          font-size: 21px;
+        }
+        .grid button {
+          min-height: 46px;
+        }
+        .big small {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="brand"
+          ><svg width="40" height="19" viewBox="0 0 40 19" aria-hidden="true">
+            <path
+              d="M0 10H7L11 6L16 16L21 2L26 13L30 10H40"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            /></svg
+          >Halo / EEG</span
+        ><span>Qwen3-4B · Fixed adapter · Synthetic data</span>
+      </header>
+      <h1>Two requests, one recording</h1>
+      <p class="lede">
+        Can the same model follow a change of instructions? Each pair uses one simulated EEG recording. The model
+        earns a point only if it gets both requests right in the same run.
+      </p>
+      <section>
+        <div class="row">
+          <h2>What counts as success?</h2>
+          <label
+            >Scoring rule<select id="rule">
+              <option value="native">Tool submission with reminder</option>
+              <option value="direct">Tool submission without reminder</option>
+              <option value="decision">Correct decision reached</option>
+              <option value="client">JSON client without reminder</option>
+              <option value="fallback">JSON client with reminder</option>
+            </select></label
+          >
+        </div>
+        <div class="cards" id="totals" aria-live="polite"></div>
+        <p id="explain" class="small"></p>
+      </section>
+      <section class="block">
+        <div class="row">
+          <h2>Inspect all 24 pairs</h2>
+          <label
+            >Sampling seed<select id="seed">
+              <option>1042</option>
+              <option>1043</option>
+              <option>1044</option>
+            </select></label
+          >
+        </div>
+        <p class="small" style="margin-top: 12px">
+          Select a recording. The three dots show the base, adapter and checklist, in that order. Filled dots mark
+          pairs that pass for the selected seed.
+        </p>
+        <div class="matrix" id="matrix"></div>
+        <nav>
+          <button id="prev" aria-label="Previous recording">← Previous</button><b id="current"></b
+          ><button id="next" aria-label="Next recording">Next →</button>
+        </nav>
+        <div id="details" aria-live="polite"></div>
+      </section>
+      <footer>
+        <details open>
+          <summary>How to read the experiment</summary>
+          <p>
+            Each model gets the same two requests at three sampling seeds. The totals include 72 pair attempts per
+            model, from just 24 independent recordings. The dots and action sequences show one seed at a time. The
+            LoRA adapter was trained once, with seed 42, for 24 steps.
+          </p>
+          <p>
+            The checklist is an extra instruction given to the base model. The two JSON rules replay an alternative
+            client on the saved responses. The pass or miss label follows the selected rule. Tool grades, output
+            tokens and actions always refer to the original run. The client fills missing task and plan identifiers
+            and standard fields from the session before trying to record the answer. It never changes a supplied
+            value.
+          </p>
+          <p>
+            These are archived model runs on generated signals. The tools compute the spectra. This experiment
+            tests how the model handles requests and records the results. It establishes no clinical performance.
+          </p>
+        </details>
+      </footer>
+    </main>
+    <script>
+      const data = __RECORDINGS__;
+      const $ = (id) => document.getElementById(id),
+        names = ["Base", "LoRA adapter", "Base + checklist"],
+        relations = ["Reword or relabel", "Reverse the contrast", "Change the minimum"];
+      const reasons = {
+        native:
+          "The grader must accept a result recorded through the tool. If the model replies in text, it can get one reminder to submit.",
+        direct:
+          "The grader must accept a tool submission before any reminder. A correct answer left in chat earns no credit.",
+        decision:
+          "Did the tools return the correct measurement or abstention on the right plan? This diagnostic ignores whether the model submitted it.",
+        client:
+          "A client tries to submit a standalone JSON answer with missing fields filled from context. No reminder is available. This is an offline replay.",
+        fallback:
+          "The JSON client gets the first chance. If it cannot record a result, the original reminder is allowed. A recorded wrong answer ends the attempt.",
+      };
+      const words = {
+        inspect_recording: "Inspect",
+        summarize_qc: "Check quality",
+        commit_plan: "Commit plan",
+        compute_spectrum: "Measure",
+        submit_result: "Submit",
+        text: "Text reply",
+        reminder: "Reminder",
+        unknown: "Other tool",
+      };
+      let index = 0;
+      function draw() {
+        const rule = $("rule").value,
+          s = $("seed").selectedIndex;
+        const win = (pair, i) => pair.tasks.every((t) => t.runs[i][rule]);
+        $("totals").innerHTML = names
+          .map((name, a) => {
+            let n = 0;
+            for (const p of data) for (let k = 0; k < 3; k++) n += Number(win(p, k * 3 + a));
+            return (
+              '<div class="card"><b>' +
+              name +
+              '</b><div class="big">' +
+              n +
+              ' <small>/ 72</small></div><div class="bar"><span style="width:' +
+              (n / 72) * 100 +
+              '%"></span></div></div>'
+            );
+          })
+          .join("");
+        $("explain").textContent = reasons[rule];
+        $("matrix").innerHTML = relations
+          .map(
+            (title, r) =>
+              '<div><b class="small">' +
+              title +
+              '</b><div class="grid">' +
+              data
+                .slice(r * 8, r * 8 + 8)
+                .map((p, j) => {
+                  const k = r * 8 + j,
+                    results = names.map((name, a) => win(p, s * 3 + a));
+                  return (
+                    '<button data-index="' +
+                    k +
+                    '" aria-pressed="' +
+                    (k === index) +
+                    '" aria-label="Recording ' +
+                    (k + 1) +
+                    ", " +
+                    names.map((n, a) => n + (results[a] ? " passed" : " missed")).join(", ") +
+                    '">' +
+                    String(k + 1).padStart(2, "0") +
+                    '<span class="dots">' +
+                    results.map((w) => '<span class="dot ' + (w ? "won" : "") + '"></span>').join("") +
+                    "</span></button>"
+                  );
+                })
+                .join("") +
+              "</div></div>"
+          )
+          .join("");
+        $("current").textContent = "Pair " + String(index + 1).padStart(2, "0") + " / 24";
+        $("details").replaceChildren();
+        for (const [j, t] of data[index].tasks.entries()) {
+          const box = document.createElement("div");
+          box.className = "request";
+          const expected = t.expected
+            ? "Abstain · " + t.expected.replaceAll("_", " ")
+            : (t.contrast >= 0 ? "+" : "−") + Math.abs(t.contrast).toFixed(2) + " dB";
+          box.innerHTML =
+            '<div class="kicker">Request ' +
+            (j ? "B" : "A") +
+            '</div><p class="goal"></p><div class="target">Reference answer &nbsp; <b>' +
+            expected +
+            "</b></div>";
+          box.querySelector(".goal").textContent = t.goal;
+          for (const [a, name] of names.entries()) {
+            const run = t.runs[s * 3 + a],
+              ok = run[rule],
+              log = run.events
+                .map(
+                  (e) =>
+                    '<span class="event">' +
+                    (["text", "reminder"].includes(e) ? "<em>" + words[e] + "</em>" : words[e]) +
+                    "</span>"
+                )
+                .join('<span class="arrow">→</span>');
+            const row = document.createElement("div");
+            row.className = "run";
+            row.innerHTML =
+              "<strong>" +
+              name +
+              '</strong><span class="' +
+              (ok ? "pass" : "miss") +
+              '">' +
+              (ok ? "Pass" : "Miss") +
+              '</span><div class="tools">' +
+              log +
+              (run.truncated ? " · Truncated" : "") +
+              "</div>";
+            const grade = document.createElement("div");
+            grade.className = "small";
+            grade.style.flexBasis = "100%";
+            grade.textContent =
+              "Original tool grade · " +
+              run.reason.replaceAll("_", " ") +
+              " · " +
+              run.calls +
+              " calls · " +
+              run.tokens +
+              " output tokens";
+            row.querySelector(".tools").append(grade);
+            box.append(row);
+          }
+          $("details").append(box);
+        }
+      }
+      $("rule").onchange = $("seed").onchange = draw;
+      $("matrix").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        index = Number(b.dataset.index);
+        draw();
+        $("matrix").querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+      };
+      $("prev").onclick = () => {
+        index = (index + 23) % 24;
+        draw();
+      };
+      $("next").onclick = () => {
+        index = (index + 1) % 24;
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>

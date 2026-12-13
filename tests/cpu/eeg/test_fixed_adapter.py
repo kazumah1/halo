@@ -58,3 +58,24 @@ def test_generated_dataset_and_pair_membership_are_both_pinned(tmp_path):
         with pytest.raises(ValueError, match="Regenerated"):
             replay_fixed.check_inputs(tmp_path, expected)
         path.write_bytes(b"ok")
+
+
+def test_fresh_mode_never_silently_disables_the_original_lock(tmp_path):
+    with pytest.raises(ValueError, match="Omit"):
+        replay_fixed.run(tmp_path, tmp_path, True, replay_fixed.ORIGINAL_SEED)
+
+
+def test_fresh_mode_counts_normalized_matches_without_exposing_goals(tmp_path, monkeypatch):
+    monkeypatch.setattr(replay_fixed, "EVIDENCE", tmp_path)
+    keys = ("task_id", "lineage_id", "seed", "input_digest", "signal_fingerprint", "normalized_goal")
+    raw = json.dumps(dict.fromkeys(keys, [sha256(b"same goal").hexdigest()])).encode()
+    (tmp_path / "export-hashes.json").write_bytes(raw)
+    monkeypatch.setattr(replay_fixed, "EXPORT_SHA256", sha256(raw).hexdigest())
+    (tmp_path / "frozen").mkdir()
+    (tmp_path / "frozen/development.jsonl").write_text(json.dumps({"task_id": "a", "prompt": "SAME   goal"}))
+    directory = tmp_path / "data/private/provenance"
+    directory.mkdir(parents=True)
+    (directory / "a.json").write_text(
+        json.dumps({"case_spec": {"lineage_id": "b", "seed": 1}, "input_digest": "x", "signal_fingerprint": "y"})
+    )
+    assert replay_fixed.check_overlap(tmp_path) == dict.fromkeys(keys, 0) | {"normalized_goal": 1}
