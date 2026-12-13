@@ -1,6 +1,15 @@
 # Halo EEG posterior alpha adapter
 
-Private draft for the White Circle Halo Competition. Team lead @kazumah1. [Halo](https://github.com/whitecircle/halo)
+Hugging Face front matter for the model repository:
+
+```yaml
+license: apache-2.0
+base_model: Qwen/Qwen3-4B-Instruct-2507
+library_name: peft
+tags: [halo, lora, eeg, tool-use, white-circle-halo-competition]
+```
+
+This adapter was made for the White Circle Halo Competition (track `ft-hf`) and trained with [Halo](https://github.com/whitecircle/halo). **Team lead:** @kazumah1. Writeup: `<writeup Space URL>`
 
 ## Model and task
 
@@ -21,6 +30,8 @@ Stock Halo trained three LoRA adapters for the same 24-step recipe on one H200 p
 | Adapter license | Apache-2.0, matching the base model |
 
 ## Evidence
+
+On a preregistered holdout of 72 new recording pairs over three runs, the adapter solved both requests of a pair in 169 of 216 trials and the base in 76, a difference of +43.1 points with a 95% recording-clustered interval of +33.8 to +51.9. It solved 375 of 432 episodes, all without the recovery prompt, against 241 for the base, 95 of them without it. Truncations rose from 7 to 24 of 432. [Holdout report](evidence/holdout-report.json)
 
 On 53 sealed cases with three matched repetitions, base and LoRA solved 120 and 128 of 159 episodes. The paired difference was +5.03 percentage points, with a 95% recording-clustered interval of −7.19 to +16.98. Success without the submission recovery prompt increased from 62 to 128 of 159, a difference of +41.51 points with a 95% recording-clustered interval of +25.31 to +57.05. [Sealed aggregate](evidence/sealed-aggregate.json)
 

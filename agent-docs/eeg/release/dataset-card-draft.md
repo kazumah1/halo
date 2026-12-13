@@ -1,6 +1,15 @@
 # Dataset card draft for the synthetic EEG alpha-contrast demonstrations
 
-Private draft for participant review for the White Circle Halo Competition.
+Hugging Face front matter for the dataset repository:
+
+```yaml
+license: apache-2.0
+task_categories: [text-generation]
+tags: [halo, eeg, tool-use, synthetic, white-circle-halo-competition]
+size_categories: [n<1K]
+```
+
+This dataset was made for the White Circle Halo Competition (track `ft-hf`), and the adapters trained on it were trained with [Halo](https://github.com/whitecircle/halo). **Team lead:** @kazumah1. Writeup: `<writeup Space URL>`
 
 ## Summary
 
