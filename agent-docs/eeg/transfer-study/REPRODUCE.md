@@ -99,3 +99,15 @@ The H200 training job used 102.3 seconds of trainer time. No timing claim covers
 One initial training launch and a serving launch failed before completing startup. An initial local evaluation omitted the checkout's Halo parser, so the evaluator could not parse its arguments. A subsequent H200 queue delay exhausted a startup timeout. We corrected the mount, separated queue time from startup and kept the frozen workloads. Local memory pressure then killed individual evaluator processes. We preserved completed runs and repeated interrupted model, prompt and seed combinations in full. The balanced panel also needed the pre-generation wording correction documented in [its design](BALANCED.md). The second scoring job ran that panel and the four outstanding synthetic arms at seed 1043. All completed runs contribute, including tool errors. There was no model-driven retry or replacement of failed answers.
 
 The analysis command checks all panels by default. To run just the balanced challenge, append `--panel balanced` to the check, audit or run command. The reported study identifies one particular pair of adapter receipts. It does not silently accept new weights.
+
+## Interactive article
+
+The [article source](space/index.html) is a static Space. It replays the logged choices, including incorrect and missing submissions. Its waveforms come exclusively from synthetic examples. To regenerate cases.js from the unpacked kit and the checked-in report, run the following with NumPy installed. KIT must be an absolute path and must contain the archived trajectories.
+
+```bash
+ROOT="$PWD"
+cd agent-docs/eeg/transfer-study/space
+python "$ROOT/projects/eeg/transfer_study/space_data.py" "$KIT" "$ROOT/agent-docs/eeg/transfer-study"
+```
+
+For the release, use the [one-command evaluation and training instructions](JUDGE.md). The study packet on the Hub contains the complete model rollouts, pairing metadata, preprocessed splits and original comparator. The submitted weights are in the model repository. The original private source bundle and local review notes are excluded.

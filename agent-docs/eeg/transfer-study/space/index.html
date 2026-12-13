@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The EEG protocol test · Halo × Qwen3</title>
+<meta name="description" content="Explore how a small language model chooses the right EEG analysis, and when it should decline to give a number. Replay 24 pairs of archived tool evaluations.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Article"><div class="brand"><svg viewBox="0 0 42 24" aria-hidden="true"><path d="M0 12h7l3-6 4 14 4-18 4 21 5-17 4 10 3-4h8"/></svg>EEG protocol test</div><div class="links"><a href="#lab">Replay</a><a href="#results">Results</a><a href="#reproduce">Reproduce</a><a href="https://github.com/kazumah1/halo/tree/ft-hf-eeg">Code ↗</a></div></nav>
+<main>
+<header><div><div class="kicker">White Circle Halo Competition &nbsp; / &nbsp; ft-hf</div><h1>Is there enough EEG for an answer?</h1></div>
+<div><p>One recording has 26 clean seconds per condition. Ask for 20 and the tool can give a number. Ask for 40 and it should decline. We trained Qwen3-4B to turn those instructions into an analysis plan.</p>
+<p class="small">With the same checklist, the new adapter solved both requests in <strong>69 of 72</strong> synthetic trials. The first adapter solved <strong>59</strong>. The base model with JSON recovery solved <strong>53</strong>.</p></div></header>
+<section id="lab" aria-label="Archived synthetic experiment">
+<div class="pad head">
+<div><span class="micro">Try a comparison</span><div class="switch" id="examples">
+<button data-case="17">Threshold</button><button data-case="0">Rewording</button><button data-case="10">Sign error</button></div></div>
+<div class="switch"><label>Recording<select id="recording"></select></label><label>Sampling seed<select id="seed"><option>1042</option><option>1043</option><option>1044</option></select></label></div>
+</div>
+<figure class="scope"><figcaption class="row"><span class="micro" id="traceLabel"></span><small id="scale"></small></figcaption>
+<svg id="signal" role="img" aria-label="Two-second raw synthetic O1 and O2 signal excerpts on a shared amplitude scale"></svg>
+<div class="caption"><small>0 seconds</small><small>250 Hz · 500 samples</small><small>2 seconds</small></div>
+</figure>
+<div id="prompt" class="pad"><div class="request"><button data-q="0">Request A</button><button data-q="1">Request B</button></div><q id="goal"></q></div>
+<div class="pad" aria-live="polite">
+<h3 id="expected"></h3><p id="explain" class="small"></p>
+<table aria-label="Archived plan, computation, submission and verifier grade"><thead><tr><th>Model</th><th>Minimum</th><th>Power ratio</th><th>Tool output</th><th>Submitted</th><th>Grade</th></tr></thead><tbody id="decisions"></tbody></table>
+<div id="status" class="small"></div>
+<p class="small detail">Archived runs with identical checklists. A passing grade requires the right plan and a recorded answer backed by the tool receipt. The base + JSON score also accepts the first standalone JSON answer before a reminder. Each switch loads saved decisions without new inference.</p>
+<details class="small"><summary>Inspect the evidence for this request</summary>
+<p id="task"></p><div id="evidence"></div>
+<p>The trace shows the first two seconds of the first labeled interval, before quality checks. Gaps indicate missing samples. Tools analyze the full recording. The model sees metadata and tool responses only.</p></details>
+</div>
+<noscript>Enable JavaScript to explore the 24 synthetic pairs. The study results appear below.</noscript>
+</section>
+<article><div><div class="kicker">01 &nbsp; / &nbsp; Design</div><h2>A plausible number can still be wrong</h2></div>
+<div class="text"><p>A researcher wants to know how alpha power changes when someone closes their eyes. An assistant could compute the right power in each condition and still reverse the ratio. Or it could accept too little data and return a precise answer to a different question.</p>
+<p>Our Halo environment computes the comparison in decibels by taking ten times the base-10 logarithm of the power ratio. Reversing the order changes the sign. The model inspects the recording, checks channel quality, commits a plan, calls a Welch spectrum tool and submits its result. Two-second windows must meet the requested minimum and a separate 50% retention rule in each condition. A failed check requires a justified abstention. The verifier checks the plan and the measurement receipt.</p>
+<h3>Could a checklist do the job?</h3><p>In an earlier experiment, a checklist plus software that forwarded the base model’s JSON solved 57 of 72 pairs. Our first adapter solved 59. That narrow gap prompted a new test. Could training improve the choice of analysis, even if the base model had help submitting the answer?</p>
+<p>We started again from Qwen3-4B-Instruct-2507. We scripted 144 conversations with synthetic recordings, varied the contrast, channels, units, quality flags and artifacts, and replayed each demonstration. We reserved 16 recording lineages for validation. The other 128 trained a rank-64 LoRA adapter with stock Halo supervised fine-tuning.</p>
+<details><summary>Training and sampling settings</summary>
+<p>We fixed the checkpoint before scoring. Training used seed 42, 64 updates, four examples per update, learning rate 0.0001 and LoRA alpha 128. The first adapter used 35 training demonstrations and 24 updates. The teacher, wording, examples and training duration changed together. We cannot isolate the effect of any one change.</p>
+<p>We matched sampling seeds 1042, 1043 and 1044, temperature 0.2, top-p 0.95, 1,024 tokens per turn, 4,096 per episode and ten turns. The model never saw the pair assignments or target labels. Exact overlap checks on indexed fields found no duplicates. The highest word-set Jaccard similarity between a demonstration goal and a test goal was at most 0.4325. Related templates can still share concepts.</p></details></div></article>
+<article id="results"><div><div class="kicker">02 &nbsp; / &nbsp; Primary comparison</div><h2>Two requests, one recording</h2></div>
+<div class="text"><p>Each of 24 fresh synthetic recordings comes with two requests. Eight pairs change the minimum, eight reverse the comparison and eight express the same plan in different words. A pair passes only if the model succeeds on both requests in the same sampling run.</p>
+<figure><figcaption><strong>Pairs passed with a shared checklist</strong><br><small>24 recordings × 3 sampling seeds per model</small></figcaption>
+<div class="bars">
+<div class="bar"><span>Base via tools</span><div class="track"><div class="fill" style="width:9.7222%"></div></div><strong>7/72</strong></div>
+<div class="bar"><span>Base + JSON</span><div class="track"><div class="fill" style="width:73.6111%"></div></div><strong>53/72</strong></div>
+<div class="bar"><span>First adapter</span><div class="track"><div class="fill" style="width:81.9444%"></div></div><strong>59/72</strong></div>
+<div class="bar"><span>New adapter</span><div class="track"><div class="fill" style="width:95.8333%"></div></div><strong>69/72</strong></div></div></figure>
+<p>The new adapter chose the wrong minimum on <strong>0 of 144</strong> requests. The first adapter did so on 12. Most gains came from equivalent wording, where pair success rose from 14 to 24 of 24. On threshold changes it rose from 23 to 24.</p>
+<p class="note"><strong>Where it got worse.</strong> On reversed comparisons, success fell from 22 to 21 of 24. The new adapter missed the same question on all three seeds. With eyes closed as the reference, the new model divided in the wrong order. <button class="inline" id="failure">Replay the sign error ↑</button></p>
+<p>Across independent recordings, five improved over the first adapter, one worsened and 18 tied. The mean change was +13.9 percentage points. A recording-level bootstrap gave a 95% interval of +2.8 to +25.0 points. An exact two-sided sign test on the six non-ties gave p = 0.219. The small number of recordings limits the conclusion.</p>
+<details><summary>Controls and uncertainty</summary><p>Without the checklist, native pair counts were 32 for base, 40 for first and 66 for new. An exploratory base client supplied missing IDs and schema defaults and fell back to the native result when text could not be recorded. It still solved 53 synthetic pairs.</p>
+<p>We averaged the three matched differences per recording, then resampled recordings or people 10,000 times within relation or outcome group where applicable. Intervals are percentile estimates for fixed weights, with no correction for multiple comparisons. Repeated samples from one recording do not count as independent participants.</p></details></div></article>
+<article><div><div class="kicker">03 &nbsp; / &nbsp; Public EEG</div><h2>Does the protocol transfer to people?</h2></div>
+<div class="text"><p>We took the first minute of eyes-open and eyes-closed EEG from each of 24 people in PhysioNet’s EEG Motor Movement/Imagery Dataset. Only five had enough usable data for a measurement under their assigned protocol. Perfect performance here could hide weak measurement decisions.</p>
+<p>We kept the original results, repeated the analysis with a 1–40 Hz filter and built a separate challenge. Using signal quality alone, we selected 20 additional people with enough data and 20 without. The model had to handle both directions of the comparison.</p>
+<table aria-label="Public EEG pairs passed with checklist"><thead><tr><th>Panel</th><th>Base + JSON</th><th>First</th><th>New</th></tr></thead><tbody>
+<tr><th>First 24 people</th><td>42/72</td><td>46/72</td><td>72/72</td></tr>
+<tr><th>Same 24, filtered</th><td>47/72</td><td>53/72</td><td>70/72</td></tr>
+<tr><th>Balanced 40</th><td>62/120</td><td>85/120</td><td>119/120</td></tr>
+</tbody></table>
+<p>The new model committed the correct plan on all 240 balanced requests. It submitted 119 of 120 measurements correctly and all 120 justified abstentions. One measurement failed on its unit field. Even the base client with defaults and fallback solved only 64 of 120 pairs.</p>
+<h3>Who passed both directions on every seed?</h3>
+<table aria-label="Exploratory balanced analysis by participant"><thead><tr><th>All six requests correct</th><th>Measure</th><th>Abstain</th><th>Total</th></tr></thead><tbody>
+<tr><th>Base + JSON</th><td>13/20</td><td>3/20</td><td>16/40</td></tr><tr><th>First adapter</th><td>14/20</td><td>8/20</td><td>22/40</td></tr><tr><th>New adapter</th><td>19/20</td><td>20/20</td><td>39/40</td></tr>
+</tbody></table>
+<p class="small">Post hoc analysis of the same balanced panel. Everyone received a ten-window minimum. This selected sample cannot estimate performance at natural prevalence, across other datasets or across thresholds. The workflow has no established clinical use.</p>
+<details><summary>Signal preparation and selection</summary>
+<p>We retained the stored reference and converted each 160 Hz run to 250 Hz by polyphase resampling. We compared a native-rate Welch analysis across all 109 people. Six of 872 repeated checks changed eligibility. None changed the first 24 assigned decisions.</p>
+<p>For the balanced panel we required agreement at both sampling rates and for both electrode sets, O1/O2 and O1/O2/P3/P4. We kept all 20 remaining people who qualified and used hash order to select 20 who failed all four checks. We used four new request formats. Only 64 people had model evaluations. The 109-person survey tested signal processing.</p></details></div></article>
+<!-- Additional experiments -->
+<article><div><div class="kicker">04 &nbsp; / &nbsp; Scope</div><h2>What else changed?</h2></div><div class="text"><p>On 100 general knowledge questions from MMLU, the base model returned 70 correct single letters and the new adapter returned 71. Both made 24 of 24 unrelated tool calls correctly. These checks offer limited reassurance about transfer.</p>
+<p>Strict formatting exposed a weakness. The base model completed one of 24 code rearrangements exactly, the new adapter zero. Both failed all 24 integer-only arithmetic prompts. In a separate post hoc repeat accepting the final line, scores were 24 and 23. General instruction following remains an open question.</p></div></article>
+<article id="reproduce"><div><div class="kicker">05 &nbsp; / &nbsp; Materials</div><h2>Reproduce the comparison</h2></div>
+<div class="text"><div class="links"><a href="https://github.com/kazumah1/halo/tree/ft-hf-eeg">Source ↗</a><a href="https://huggingface.co/kazumah/halo-eeg-alpha">Adapter ↗</a><a href="https://huggingface.co/datasets/kazumah/halo-eeg-alpha">Dataset ↗</a><a href="https://github.com/kazumah1/halo/tree/ft-hf-eeg/agent-docs/eeg/transfer-study">Study reports ↗</a></div>
+<p>From the <strong>ft-hf-eeg</strong> checkout, use the documented GPU environment and a new output directory.</p>
+<pre>python -m projects.eeg.transfer_study.judge --output /tmp/eeg-result</pre>
+<p>These results come from the transfer study. Earlier sealed test results belong to the first adapters. We kept those experiments separate.</p>
+<h3>Platforms used</h3>
+<p>Halo supplied the training loop and evaluator. Hugging Face Jobs ran training and protected vLLM inference on an H200. The seed-42 transfer run spent 102.3 seconds in the trainer. The initial transfer study, including serving, diagnostics and failed starts, used about $5.34 in prepaid credits. Local Docker containers ran the pinned Halo evaluator. MNE, NumPy and SciPy handled signal preparation. Hugging Face hosts the adapter, dataset and this static replay.</p>
+<p>Earlier work used Hugging Face Jobs for teacher generation, training and comparisons. Recorded prepaid amounts for the pilot and initial runs, paired development, holdout, fixed adapter, timed-out comparison and restart were about $4.09, $0.50, $2.42, $2.09, $3.01 and $1.92 respectively. Modal provided a second-provider replay of the first sealed evaluation on one H200 with a CPU evaluator for 11 minutes 37 seconds, with $0 billed. These are partial experiment costs.</p>
+</div></article>
+</main>
+<footer><p><strong>Team lead: @kazumah1</strong> &nbsp; · &nbsp; White Circle Halo Competition &nbsp; / &nbsp; ft-hf</p>
+<p>Built on <a href="https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524">Halo</a> and <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554">Qwen3-4B-Instruct-2507</a>. The first adapter used <a href="https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe">Qwen3-30B-A3B-Instruct-2507</a> teacher episodes. The new adapter used scripted demonstrations. General knowledge items came from <a href="https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe">MMLU</a>. Codex, Claude Code and Devin contributed code and audits.</p>
+<p>Derived public EEG results use Gerwin Schalk (2009), <a href="https://doi.org/10.13026/C28G6P">EEG Motor Movement/Imagery Dataset v1.0.0</a>, via <a href="https://physionet.org/content/eegmmidb/1.0.0/">PhysioNet</a>, under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. We segmented, resampled and, where indicated, filtered baselines R01 and R02. Schalk et al. (2004), BCI2000, IEEE Transactions on Biomedical Engineering 51(6), 1034–1043. Pollard et al. (2026), <a href="https://doi.org/10.1038/s44360-026-00096-z">PhysioNet</a>. All waveforms shown above are synthetic.</p>
+</footer>
+<script src="cases.js"></script><script src="replay.js"></script>
+</body></html>

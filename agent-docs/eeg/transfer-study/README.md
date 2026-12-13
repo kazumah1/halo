@@ -2,7 +2,7 @@
 
 **Team lead:** @kazumah1
 White Circle Halo Competition · ft-hf · Development study
-[Interactive results](explorer.html) · [Reproduction](REPRODUCE.md) · [Artifact descriptions](CARDS.md)
+[Interactive article](space/index.html) · [Judge command](JUDGE.md) · [Interactive results](explorer.html) · [Reproduction](REPRODUCE.md) · [Artifact descriptions](CARDS.md)
 
 A request for 20 seconds of clean EEG asks for ten two-second windows. A request for 20 clean windows needs twice as much data. An agent can submit a perfectly formatted result for the wrong minimum. A client that forwards its answer cannot correct that mistake.
 
@@ -80,4 +80,4 @@ The first four rows use [strict scoring](unforced.json). The last row is [a post
 
 ## Platforms used
 
-Hugging Face Jobs supplied the H200 for Halo SFT and protected vLLM inference. The private training bucket held synthetic training inputs and weights. Training took 102.3 seconds inside the trainer. The entire extension used approximately $5.34 in prepaid credits. Local Docker ran the evaluator and regraded the archives. CPU preprocessing used MNE, NumPy and SciPy. See the [execution log summary, data credit and commands](REPRODUCE.md). The delivered weights are a development candidate. The previously reported sealed outcomes belong only to the original adapters.
+Hugging Face Jobs supplied the H200 for Halo SFT and protected vLLM inference. The private training bucket held synthetic training inputs and weights. Training took 102.3 seconds inside the trainer. The entire extension used approximately $5.34 in prepaid credits. Local Docker ran the evaluator and regraded the archives. CPU preprocessing used MNE, NumPy and SciPy. See the [execution log summary, data credit and commands](REPRODUCE.md). The fixed seed-42 adapter is the submission candidate. The previously reported sealed outcomes belong only to the original adapters.

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from projects.eeg.halo.release_eval import EVIDENCE, PROTOCOL_SHA256, ROOT
 from projects.eeg.halo.replay_sealed_on_node import bind, docker_run, wait_for_server
-from projects.eeg.transfer_study.report import CANDIDATE, ORIGINAL
+from projects.eeg.transfer_study.receipts import CANDIDATE, ORIGINAL
 
 PANELS = ("synthetic", "real", "filtered", "balanced")
 
@@ -26,17 +26,48 @@ def verify_panel(root, spec):
             raise ValueError(f"{root.name} {name} do not match the study")
 
 
-def run(kit, mode, output, panels=PANELS):
-    raw = (EVIDENCE / "replay-protocol.json").read_bytes()
-    if sha256(raw).hexdigest() != PROTOCOL_SHA256:
-        raise ValueError("Protocol has changed")
-    plan = json.loads(raw)
-    specs = json.loads((EVIDENCE.parents[1] / "transfer-study/isolation.json").read_bytes())
+def panel_spec(root):
+    if root.name == "blind":
+        return json.loads((root / "isolation.json").read_bytes())
+    return json.loads((EVIDENCE.parents[1] / "transfer-study/isolation.json").read_bytes())[root.name]
+
+
+def adapter_mounts(kit):
     mounts, aliases = [], []
     for label, receipt in (("original", ORIGINAL), ("candidate", CANDIDATE)):
         target = f"/locked/{label}/serving"
         mounts += bind(kit / label / "serving", target)
         aliases.append(f"eeg-sft-{receipt}={target}/adapter")
+    return mounts, aliases
+
+
+def server_args(plan, kit):
+    mounts, aliases = adapter_mounts(kit)
+    image, _, executable, *args = plan["server_argv"]
+    args = args[: args.index("--lora-modules") + 1] + aliases
+    return [
+        "--gpus",
+        "1",
+        "--ipc",
+        "host",
+        "-e",
+        "HF_HUB_DISABLE_IMPLICIT_TOKEN=1",
+        "-e",
+        "VLLM_ALLOW_RUNTIME_LORA_UPDATING=0",
+        *mounts,
+        "--entrypoint",
+        executable,
+        image,
+        *args,
+    ]
+
+
+def run(kit, mode, output, panels=PANELS):
+    raw = (EVIDENCE / "replay-protocol.json").read_bytes()
+    if sha256(raw).hexdigest() != PROTOCOL_SHA256:
+        raise ValueError("Protocol has changed")
+    plan = json.loads(raw)
+    mounts, _ = adapter_mounts(kit)
     common = [
         "run",
         "--rm",
@@ -52,7 +83,7 @@ def run(kit, mode, output, panels=PANELS):
     measure = {}
     for panel in panels:
         root = kit / "cohorts" / panel
-        verify_panel(root, specs[panel])
+        verify_panel(root, panel_spec(root))
         measure[panel] = [
             *mounts,
             *bind(root / "pilot", "/pilot"),
@@ -74,28 +105,8 @@ def run(kit, mode, output, panels=PANELS):
     archives = (kit if mode == "audit" else output) / "archives"
     if mode == "run":
         server = "plan-" + uuid.uuid4().hex
-        image, _, executable, *args = plan["server_argv"]
-        args = args[: args.index("--lora-modules") + 1] + aliases
         archives.mkdir()
-        docker_run(
-            "run",
-            "--detach",
-            "--name",
-            server,
-            "--gpus",
-            "1",
-            "--ipc",
-            "host",
-            "-e",
-            "HF_HUB_DISABLE_IMPLICIT_TOKEN=1",
-            "-e",
-            "VLLM_ALLOW_RUNTIME_LORA_UPDATING=0",
-            *mounts,
-            "--entrypoint",
-            executable,
-            image,
-            *args,
-        )
+        docker_run("run", "--detach", "--name", server, *server_args(plan, kit))
         try:
             wait_for_server(server)
             for panel in panels:
