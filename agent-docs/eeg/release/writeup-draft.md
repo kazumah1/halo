@@ -10,7 +10,9 @@ A downstream program needs a recorded result tied to the right analysis plan. A 
 
 **Under a protocol locked before any model output, fine-tuning more than doubled the pairs solved.** On 72 new recordings, each with two related requests, the adapter solved both requests in 169 of 216 pair trials across three runs, against 76 for the base: +43.1 points, 95% interval +33.8 to +51.9. It reached the correct decision on both requests in 191 pairs, against 80 for the base, close to the 200 the base reached when given a written checklist. It also recorded those decisions through the tool, which the checklist prompt rarely did: that arm earned credit on only 28 pairs.
 
-The 53-case sealed test bounds the claim. Without a reminder the base completed 62 of 159 episodes and the adapter 128. With one reminder the base recovered to 120, so the overall difference of +5.0 points (−7.2 to +17.0) is within noise. A client written for this tool's schema can also recover most of the base's missed submissions from its text replies. The adapter is for systems where the model itself has to make the tool call.
+The original 53-case sealed test gave a smaller overall gain. Without a reminder the base completed 62 of 159 episodes and the adapter 128. With one reminder the base recovered to 120, so the overall difference of +5.0 points (−7.2 to +17.0) is inconclusive. A client written for this tool's schema can also recover most of the base's missed submissions from its text replies. The adapter is for systems where the model itself has to make the tool call.
+
+[Inspect all 24 pairs from a separate fixed-checkpoint test](pair-explorer.html). Switch between tool submission and JSON recovery to see why the choice of client matters.
 
 ## Results
 
@@ -74,7 +76,25 @@ We also tested the base with a fixed checklist written by Claude Code. It reache
 
 A correct decision means the model reached the reference measurement or abstention on the right plan. The checklist often got that far. In 296 individual failures it then wrote the result as text and repeated it after a reminder. An independent regrade of all 1,296 episodes agreed with every grade. In a follow-up inspection, 295 of those 296 text objects would have passed if submitted. A workflow that accepts text directly could favor the checklist. LoRA's decision difference against that prompt was −4.2 points (95% interval −10.2 to +1.9). We have no evidence of superior analytical decisions over that prompt.
 
-The holdout recordings stay private, so only these aggregates are published. The public replay command scores the 53 sealed requests.
+The 72-recording study is available as aggregates only. The fixed-checkpoint follow-up below includes a reproducible generator and a viewer. The public replay command scores the 53 sealed requests.
+
+## Does one checkpoint work across sampling seeds?
+
+We kept the first adapter (training seed 42, step 24) fixed and generated 24 new synthetic recordings. Before inference we saved the input hashes, the three sampling seeds and the comparison with two JSON clients. Each recording contributed two requests at each seed. Both requests had to pass at the same seed. [Protocol and reproduction](fixed-adapter.md) · [Input checks](evidence/fixed-isolation.json)
+
+| Pairs out of 72 | Base | Adapter | Base + checklist |
+| --- | ---: | ---: | ---: |
+| Tool accepted both results, reminder allowed | 26 | 55 | 2 |
+| Tool accepted both without a reminder | 3 | 55 | 2 |
+| Reached both correct decisions | 44 | 69 | 60 |
+| Client submitted verbatim JSON, no reminder | 4 | 55 | 60 |
+| Client filled missing fields and allowed a reminder | 31 | 55 | 60 |
+
+The adapter gained **40.3 percentage points** over the base on accepted pairs (95% interval +26.4 to +54.2). The difference came from reversing the contrast (8 to 24 of 24) and rewording or relabeling requests (8 to 21). Changing the clean-data minimum was a tie (10 each). In 14 of the adapter's 144 episodes, it exhausted the tool budget on the stricter request. All 14 ended with a rejected submission referring to the wrong task, plan or receipt.
+
+**Changing the client changed the ranking.** When a program submitted the checklist model's JSON verbatim, that combination solved 60 pairs against the adapter's 55. The adapter's difference was −6.9 points (95% interval −20.8 to +6.9). Either approach could do better on new recordings. For a system that can accept JSON from chat, this is a strong baseline to try before training.
+
+[Explore every pair](pair-explorer.html) · [Full report](evidence/fixed-report.json). Pair 09 reverses the request and the answer flips from −2.10 to +2.10 dB. Pair 19 raises the clean-data minimum from 20 to 40 seconds. Look at request B to see how the adapter can reach the correct abstention yet fail to record it.
 
 ## Sealed test
 
@@ -134,7 +154,7 @@ The recorded Modal replay can be checked on CPU from a clean checkout. [Reproduc
 ## Platforms used
 
 - **Halo** ran the environment, the evaluator and stock LoRA training. Rollouts were served by vLLM in Halo's public inference image.
-- **Hugging Face** hosted the pinned Qwen revisions. Jobs provided H200 compute for teacher generation, training and evaluation. The seed-42 job took 121.5 seconds, including 49.18 seconds in the trainer. The combined job for seeds 43 and 44 took 205.0 seconds running serially on one H200. The account showed about $4.09 in prepaid credits for the pilot and final experiments, $0.50 for paired development and $2.42 for the holdout.
+- **Hugging Face** hosted the pinned Qwen revisions. Jobs provided H200 compute for teacher generation, training and evaluation. The seed-42 job took 121.5 seconds, including 49.18 seconds in the trainer. The combined job for seeds 43 and 44 took 205.0 seconds running serially on one H200. The account showed about $4.09 in prepaid credits for the pilot and final experiments, $0.50 for paired development and $2.42 for the holdout. For the fixed-checkpoint study, one protected H200 served 432 tool-use episodes and the 400 forced choices. The local CPU ran the Halo evaluator. The prepaid balance fell by about $2.09 over the roughly 24-minute allocation. The workloads overlapped during the first sampling run, so we draw no speed conclusions.
 - **Modal** ran the independent replay of the sealed test on one H200 with a CPU evaluator sidecar, 11 minutes 37 seconds from sandbox start to verified cleanup, excluding image and adapter staging. We used Modal to check the result on a second provider. The workspace reported $0 billed.
 
 ## Reuse and limits

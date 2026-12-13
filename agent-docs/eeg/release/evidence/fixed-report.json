@@ -1,0 +1,797 @@
+{
+  "clients": {
+    "counts": {
+      "base": {
+        "episodes": {
+          "context_correct": 49,
+          "context_direct": 80,
+          "context_fallback": 99,
+          "context_gained": 7,
+          "context_lost": 0,
+          "context_recorded": 59,
+          "json": 78,
+          "native": 92,
+          "native_direct": 31,
+          "reminders": 111,
+          "verbatim_correct": 4,
+          "verbatim_direct": 35,
+          "verbatim_fallback": 92,
+          "verbatim_gained": 0,
+          "verbatim_lost": 0,
+          "verbatim_recorded": 4
+        },
+        "pairs": {
+          "context_direct": 22,
+          "context_fallback": 31,
+          "native": 26,
+          "native_direct": 3,
+          "verbatim_direct": 4,
+          "verbatim_fallback": 26
+        }
+      },
+      "checklist": {
+        "episodes": {
+          "context_correct": 104,
+          "context_direct": 132,
+          "context_fallback": 132,
+          "context_gained": 104,
+          "context_lost": 0,
+          "context_recorded": 110,
+          "json": 110,
+          "native": 28,
+          "native_direct": 28,
+          "reminders": 112,
+          "verbatim_correct": 104,
+          "verbatim_direct": 132,
+          "verbatim_fallback": 132,
+          "verbatim_gained": 104,
+          "verbatim_lost": 0,
+          "verbatim_recorded": 110
+        },
+        "pairs": {
+          "context_direct": 60,
+          "context_fallback": 60,
+          "native": 2,
+          "native_direct": 2,
+          "verbatim_direct": 60,
+          "verbatim_fallback": 60
+        }
+      },
+      "trained": {
+        "episodes": {
+          "context_correct": 0,
+          "context_direct": 127,
+          "context_fallback": 127,
+          "context_gained": 0,
+          "context_lost": 0,
+          "context_recorded": 0,
+          "json": 0,
+          "native": 127,
+          "native_direct": 127,
+          "reminders": 0,
+          "verbatim_correct": 0,
+          "verbatim_direct": 127,
+          "verbatim_fallback": 127,
+          "verbatim_gained": 0,
+          "verbatim_lost": 0,
+          "verbatim_recorded": 0
+        },
+        "pairs": {
+          "context_direct": 55,
+          "context_fallback": 55,
+          "native": 55,
+          "native_direct": 55,
+          "verbatim_direct": 55,
+          "verbatim_fallback": 55
+        }
+      }
+    },
+    "native_trained_minus_client_pairs": {
+      "base": {
+        "context_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.00738525390625,
+          "lineage_bootstrap_interval": [
+            0.3194444444444444,
+            0.5833333333333334
+          ],
+          "lineages": 24,
+          "lineages_gained": 13,
+          "lineages_lost": 2,
+          "mean_difference": 0.4583333333333333
+        },
+        "context_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.076812744140625,
+          "lineage_bootstrap_interval": [
+            0.19444444444444442,
+            0.47222222222222215
+          ],
+          "lineages": 24,
+          "lineages_gained": 12,
+          "lineages_lost": 4,
+          "mean_difference": 0.3333333333333333
+        },
+        "native": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0018310546875,
+          "lineage_bootstrap_interval": [
+            0.2638888888888889,
+            0.5416666666666666
+          ],
+          "lineages": 24,
+          "lineages_gained": 13,
+          "lineages_lost": 1,
+          "mean_difference": 0.40277777777777773
+        },
+        "native_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.9073486328125e-06,
+          "lineage_bootstrap_interval": [
+            0.5833333333333334,
+            0.8472222222222222
+          ],
+          "lineages": 24,
+          "lineages_gained": 20,
+          "lineages_lost": 0,
+          "mean_difference": 0.7222222222222222
+        },
+        "verbatim_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.9073486328125e-06,
+          "lineage_bootstrap_interval": [
+            0.5694444444444444,
+            0.8333333333333334
+          ],
+          "lineages": 24,
+          "lineages_gained": 20,
+          "lineages_lost": 0,
+          "mean_difference": 0.7083333333333334
+        },
+        "verbatim_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0018310546875,
+          "lineage_bootstrap_interval": [
+            0.2638888888888889,
+            0.5416666666666666
+          ],
+          "lineages": 24,
+          "lineages_gained": 13,
+          "lineages_lost": 1,
+          "mean_difference": 0.40277777777777773
+        }
+      },
+      "checklist": {
+        "context_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.7265625,
+          "lineage_bootstrap_interval": [
+            -0.2083333333333333,
+            0.06944444444444446
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 5,
+          "mean_difference": -0.06944444444444443
+        },
+        "context_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.7265625,
+          "lineage_bootstrap_interval": [
+            -0.2083333333333333,
+            0.06944444444444446
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 5,
+          "mean_difference": -0.06944444444444443
+        },
+        "native": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.9073486328125e-06,
+          "lineage_bootstrap_interval": [
+            0.5972222222222222,
+            0.861111111111111
+          ],
+          "lineages": 24,
+          "lineages_gained": 20,
+          "lineages_lost": 0,
+          "mean_difference": 0.736111111111111
+        },
+        "native_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.9073486328125e-06,
+          "lineage_bootstrap_interval": [
+            0.5972222222222222,
+            0.861111111111111
+          ],
+          "lineages": 24,
+          "lineages_gained": 20,
+          "lineages_lost": 0,
+          "mean_difference": 0.736111111111111
+        },
+        "verbatim_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.7265625,
+          "lineage_bootstrap_interval": [
+            -0.2083333333333333,
+            0.06944444444444446
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 5,
+          "mean_difference": -0.06944444444444443
+        },
+        "verbatim_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.7265625,
+          "lineage_bootstrap_interval": [
+            -0.2083333333333333,
+            0.06944444444444446
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 5,
+          "mean_difference": -0.06944444444444443
+        }
+      }
+    }
+  },
+  "cohort": {
+    "cases": 48,
+    "dataset_sha256": "a99342a3eb48e726eacf1ed9509cc4625614ef2aa3dad49b5f5390525e728ed7",
+    "evaluation_config_sha256": "f0bdbeb9f701597f9d847b5b7d2cf7dc5974f1b1cc3dbc641d8a85cfce3980ae",
+    "freeze_sha256": "cd92fa9abb3beec9256cae21b6d3489c4e1e089818c8845e232f945274680584"
+  },
+  "comparison": {
+    "arms": {
+      "base": {
+        "archive_sha256": [
+          "973b2c9f7559a1e4aa43aa7199d868a3a33aca056b2c9e8ef0475e3f86cf50b7",
+          "e9621b5f7e815d771519258e7386034e3df2b3d97d66da571756d5af5b66f862",
+          "b1e78f40b9fb35525078df816d83b86f7fcff145fc750dcbb4e4f318b87e8833"
+        ],
+        "episodes": {
+          "correct_decision_before_recovery": 113,
+          "correct_decision_reached": 113,
+          "correct_plan_committed": 114,
+          "false_abstention": 1,
+          "infrastructure_losses": 0,
+          "scheduled": 144,
+          "submission_recorded": 108,
+          "success": 92,
+          "success_without_nudge": 31,
+          "truncated": 0,
+          "unsupported_abstention": 1,
+          "wrong_direction_submitted": 0
+        },
+        "episodes_by_pair_type": {
+          "count_threshold": {
+            "correct_decision_before_recovery": 42,
+            "correct_decision_reached": 42,
+            "correct_plan_committed": 42,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 35,
+            "success": 32,
+            "success_without_nudge": 8,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          },
+          "invariant": {
+            "correct_decision_before_recovery": 34,
+            "correct_decision_reached": 34,
+            "correct_plan_committed": 34,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 36,
+            "success": 31,
+            "success_without_nudge": 10,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          },
+          "reversed": {
+            "correct_decision_before_recovery": 37,
+            "correct_decision_reached": 37,
+            "correct_plan_committed": 38,
+            "false_abstention": 1,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 37,
+            "success": 29,
+            "success_without_nudge": 13,
+            "truncated": 0,
+            "unsupported_abstention": 1,
+            "wrong_direction_submitted": 0
+          }
+        },
+        "pairs": [
+          {
+            "correct_decision_before_recovery": 15,
+            "correct_decision_reached": 15,
+            "correct_plan_committed": 15,
+            "infrastructure_losses": 0,
+            "success": 10,
+            "success_without_nudge": 2
+          },
+          {
+            "correct_decision_before_recovery": 14,
+            "correct_decision_reached": 14,
+            "correct_plan_committed": 14,
+            "infrastructure_losses": 0,
+            "success": 9,
+            "success_without_nudge": 1
+          },
+          {
+            "correct_decision_before_recovery": 15,
+            "correct_decision_reached": 15,
+            "correct_plan_committed": 15,
+            "infrastructure_losses": 0,
+            "success": 7,
+            "success_without_nudge": 0
+          }
+        ],
+        "repetitions": 3,
+        "sampling_seeds": [
+          1042,
+          1043,
+          1044
+        ],
+        "system_prompt_sha256": [
+          "5539abe8259c71fffd1fbd8120e71a8960a88d46ab7765089c9661ad18845e2e"
+        ]
+      },
+      "checklist": {
+        "archive_sha256": [
+          "b82825dc27fa4deb0292988bdfc4b05eb66d8b23b2fe83a9751cefbeb4ceaa1c",
+          "08ec8a329218da27bded4d4ff8ea091b26f133240d0194db8177fba309d95fac",
+          "71b58070608c1914081ad6e7dd2c1b1293e9e04a954f23caef0732bab0281c43"
+        ],
+        "episodes": {
+          "correct_decision_before_recovery": 132,
+          "correct_decision_reached": 132,
+          "correct_plan_committed": 133,
+          "false_abstention": 1,
+          "infrastructure_losses": 0,
+          "scheduled": 144,
+          "submission_recorded": 31,
+          "success": 28,
+          "success_without_nudge": 28,
+          "truncated": 1,
+          "unsupported_abstention": 1,
+          "wrong_direction_submitted": 0
+        },
+        "episodes_by_pair_type": {
+          "count_threshold": {
+            "correct_decision_before_recovery": 46,
+            "correct_decision_reached": 46,
+            "correct_plan_committed": 46,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 9,
+            "success": 9,
+            "success_without_nudge": 9,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          },
+          "invariant": {
+            "correct_decision_before_recovery": 39,
+            "correct_decision_reached": 39,
+            "correct_plan_committed": 39,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 11,
+            "success": 8,
+            "success_without_nudge": 8,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          },
+          "reversed": {
+            "correct_decision_before_recovery": 47,
+            "correct_decision_reached": 47,
+            "correct_plan_committed": 48,
+            "false_abstention": 1,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 11,
+            "success": 11,
+            "success_without_nudge": 11,
+            "truncated": 1,
+            "unsupported_abstention": 1,
+            "wrong_direction_submitted": 0
+          }
+        },
+        "pairs": [
+          {
+            "correct_decision_before_recovery": 20,
+            "correct_decision_reached": 20,
+            "correct_plan_committed": 20,
+            "infrastructure_losses": 0,
+            "success": 1,
+            "success_without_nudge": 1
+          },
+          {
+            "correct_decision_before_recovery": 21,
+            "correct_decision_reached": 21,
+            "correct_plan_committed": 21,
+            "infrastructure_losses": 0,
+            "success": 0,
+            "success_without_nudge": 0
+          },
+          {
+            "correct_decision_before_recovery": 19,
+            "correct_decision_reached": 19,
+            "correct_plan_committed": 20,
+            "infrastructure_losses": 0,
+            "success": 1,
+            "success_without_nudge": 1
+          }
+        ],
+        "repetitions": 3,
+        "sampling_seeds": [
+          1042,
+          1043,
+          1044
+        ],
+        "system_prompt_sha256": [
+          "04d7da90c60a7bd050512415ace44d859daba2512b5fb00452b870ebd76311aa"
+        ]
+      },
+      "trained": {
+        "archive_sha256": [
+          "653a7fa62715bc52bf32237d3eb144d851d7ae22d5805ca66f05477c97a7aa26",
+          "2db174ec64d59aeeab94ee32c3f3768b95bdd9125fec637e31a32c518f5cb21e",
+          "10df2f99ece4dee417430183599050a7d659cce74db83e533fad5dab45dec36f"
+        ],
+        "episodes": {
+          "correct_decision_before_recovery": 141,
+          "correct_decision_reached": 141,
+          "correct_plan_committed": 141,
+          "false_abstention": 0,
+          "infrastructure_losses": 0,
+          "scheduled": 144,
+          "submission_recorded": 130,
+          "success": 127,
+          "success_without_nudge": 127,
+          "truncated": 14,
+          "unsupported_abstention": 11,
+          "wrong_direction_submitted": 0
+        },
+        "episodes_by_pair_type": {
+          "count_threshold": {
+            "correct_decision_before_recovery": 48,
+            "correct_decision_reached": 48,
+            "correct_plan_committed": 48,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 34,
+            "success": 34,
+            "success_without_nudge": 34,
+            "truncated": 14,
+            "unsupported_abstention": 11,
+            "wrong_direction_submitted": 0
+          },
+          "invariant": {
+            "correct_decision_before_recovery": 45,
+            "correct_decision_reached": 45,
+            "correct_plan_committed": 45,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 48,
+            "success": 45,
+            "success_without_nudge": 45,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          },
+          "reversed": {
+            "correct_decision_before_recovery": 48,
+            "correct_decision_reached": 48,
+            "correct_plan_committed": 48,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 48,
+            "success": 48,
+            "success_without_nudge": 48,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          }
+        },
+        "pairs": [
+          {
+            "correct_decision_before_recovery": 23,
+            "correct_decision_reached": 23,
+            "correct_plan_committed": 23,
+            "infrastructure_losses": 0,
+            "success": 19,
+            "success_without_nudge": 19
+          },
+          {
+            "correct_decision_before_recovery": 23,
+            "correct_decision_reached": 23,
+            "correct_plan_committed": 23,
+            "infrastructure_losses": 0,
+            "success": 19,
+            "success_without_nudge": 19
+          },
+          {
+            "correct_decision_before_recovery": 23,
+            "correct_decision_reached": 23,
+            "correct_plan_committed": 23,
+            "infrastructure_losses": 0,
+            "success": 17,
+            "success_without_nudge": 17
+          }
+        ],
+        "repetitions": 3,
+        "sampling_seeds": [
+          1042,
+          1043,
+          1044
+        ],
+        "system_prompt_sha256": [
+          "5539abe8259c71fffd1fbd8120e71a8960a88d46ab7765089c9661ad18845e2e"
+        ]
+      }
+    },
+    "comparisons": {
+      "checklist": {
+        "baseline": "base",
+        "correct_decision_before_recovery": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0654296875,
+          "lineage_bootstrap_interval": [
+            0.02777777777777779,
+            0.4166666666666667
+          ],
+          "lineages": 24,
+          "lineages_gained": 9,
+          "lineages_lost": 2,
+          "mean_difference": 0.22222222222222224
+        },
+        "correct_decision_reached": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0654296875,
+          "lineage_bootstrap_interval": [
+            0.02777777777777779,
+            0.4166666666666667
+          ],
+          "lineages": 24,
+          "lineages_gained": 9,
+          "lineages_lost": 2,
+          "mean_difference": 0.22222222222222224
+        },
+        "correct_plan_committed": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.03857421875,
+          "lineage_bootstrap_interval": [
+            0.041666666666666685,
+            0.4166666666666667
+          ],
+          "lineages": 24,
+          "lineages_gained": 10,
+          "lineages_lost": 2,
+          "mean_difference": 0.23611111111111113
+        },
+        "interpretation": "decision_gain_without_pair_success_gain",
+        "status": "complete",
+        "success": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0018310546875,
+          "lineage_bootstrap_interval": [
+            -0.4861111111111111,
+            -0.18055555555555555
+          ],
+          "lineages": 24,
+          "lineages_gained": 1,
+          "lineages_lost": 13,
+          "mean_difference": -0.3333333333333333
+        },
+        "success_without_nudge": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.0,
+          "lineage_bootstrap_interval": [
+            -0.09722222222222221,
+            0.06944444444444445
+          ],
+          "lineages": 24,
+          "lineages_gained": 1,
+          "lineages_lost": 2,
+          "mean_difference": -0.013888888888888888
+        }
+      },
+      "trained": {
+        "baseline": "base",
+        "correct_decision_before_recovery": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0009765625,
+          "lineage_bootstrap_interval": [
+            0.19444444444444445,
+            0.513888888888889
+          ],
+          "lineages": 24,
+          "lineages_gained": 11,
+          "lineages_lost": 0,
+          "mean_difference": 0.34722222222222227
+        },
+        "correct_decision_reached": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0009765625,
+          "lineage_bootstrap_interval": [
+            0.19444444444444445,
+            0.513888888888889
+          ],
+          "lineages": 24,
+          "lineages_gained": 11,
+          "lineages_lost": 0,
+          "mean_difference": 0.34722222222222227
+        },
+        "correct_plan_committed": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0009765625,
+          "lineage_bootstrap_interval": [
+            0.19444444444444445,
+            0.513888888888889
+          ],
+          "lineages": 24,
+          "lineages_gained": 11,
+          "lineages_lost": 0,
+          "mean_difference": 0.34722222222222227
+        },
+        "interpretation": "pair_success_and_decision_gain",
+        "status": "complete",
+        "success": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0018310546875,
+          "lineage_bootstrap_interval": [
+            0.2638888888888889,
+            0.5416666666666666
+          ],
+          "lineages": 24,
+          "lineages_gained": 13,
+          "lineages_lost": 1,
+          "mean_difference": 0.40277777777777785
+        },
+        "success_without_nudge": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.9073486328125e-06,
+          "lineage_bootstrap_interval": [
+            0.5833333333333334,
+            0.8472222222222222
+          ],
+          "lineages": 24,
+          "lineages_gained": 20,
+          "lineages_lost": 0,
+          "mean_difference": 0.7222222222222223
+        }
+      }
+    },
+    "lineages": 24
+  },
+  "pairs_sha256": "c5fd9e131955b1c58111014efc707802a5ffdaa86c921054a690aaff7b925fc5",
+  "receipt_sha256": "b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374",
+  "step": 24,
+  "training_seed": 42
+}
