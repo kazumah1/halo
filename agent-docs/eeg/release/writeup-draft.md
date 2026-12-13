@@ -53,7 +53,7 @@ After scoring, we compared each evaluation goal with every exported goal, includ
 
 ## Training
 
-Stock Halo LoRA SFT, 24 steps, one H200 per run, three adapters with seeds 42, 43 and 44. We paired each adapter with one sampling seed (1042, 1043 and 1044, respectively) at temperature 0.2. This design cannot separate variation due to training from variation due to sampling. We changed no Halo training code. Our code adds the environment, tools, grader, data pipeline and evaluation harness under `projects/eeg/`. [Recipe](../../../examples/sft/qwen3/qwen3-4b-eeg-lora.yaml)
+Stock Halo LoRA SFT, 24 steps, one H200 per run, three adapters with seeds 42, 43 and 44. We paired each adapter with one sampling seed (1042, 1043 and 1044, respectively) at temperature 0.2. This design cannot separate variation due to training from variation due to sampling. Halo’s training code stayed unchanged. Our code adds the environment, tools, grader, data pipeline and evaluation harness under `projects/eeg/`. [Recipe](../../../examples/sft/qwen3/qwen3-4b-eeg-lora.yaml)
 
 Before training we compared two tool interfaces on the untrained base. We kept the version in which the model copies the requested amount and unit and the tool converts it, because it solved more cases in both development cohorts (34 to 39 of 48 and 27 to 33 of 40, counting the reminder). Neither difference was conclusive.
 
@@ -79,12 +79,40 @@ These 72 recordings support a separate aggregate analysis. The replay command sc
 
 We froze 53 held-out cases, the three adapters and the paired sampling seeds before scoring, then ran base and adapter with the same serving configuration three times on an H200. The adapter's large gain is in finishing: success without the reminder rose from 62 to 128 of 159. With the reminder, the base also finishes most episodes, so the overall gain is +5.0 points and the interval includes zero. An independent replay on Modal gave 119 against 135, also with an interval that includes zero. [Abstention breakdown](evidence/sealed-abstention-aggregate.json)
 
+## Could a different client do the same job?
+
+On the 53-case test we replayed the first text reply before the reminder. A client tried to pass a standalone JSON object to the same submission tool. A stricter version copied it verbatim. A second version supplied missing session identifiers, standard status fields and the empty fields required for an abstention. Neither client changed a supplied value or consulted the expected answer. A recorded wrong answer ended the episode.
+
+| Client on the same 159 episodes | Base | Adapter |
+| --- | ---: | ---: |
+| Original tool, no reminder | 62 | 128 |
+| Accept verbatim JSON, no reminder | 69 | 128 |
+| Fill missing fields, no reminder | 125 | 128 |
+| Fill missing fields, then allow the original reminder if still unrecorded | 134 | 128 |
+
+The second client recovered 63 of the 66 additional successes without a reminder. The remaining difference was +1.9 points (95% recording bootstrap interval −9.6 to +14.0). With the reminder available, the difference was −3.8 points (−12.7 to +4.8). This was a post hoc analysis of saved responses. It tests how a program could handle the same text. It cannot predict how the model would respond to a different prompt.
+
+If you control the client, try that small change first. The adapter is useful when the downstream system requires the model itself to call the tool with a valid receipt. [Client results by seed](evidence/text-recovery.json) · [Replay implementation](../../../projects/eeg/evaluation/text_recovery.py)
+
 ## What got worse
 
 - **Truncations.** They rose from 0 to 14 of 159 sealed episodes, and 7 to 24 of 432 in the holdout.
 - **Abstentions.** On the sealed test, correct clean-window abstentions fell from 15 to 13 of 18 and answerable successes from 85 to 84 of 105. Missing-channel abstentions rose from 14 to 26 of 27. In the holdout, abstentions the evidence did not support rose from 7 to 16.
 - **A wording error the base shares.** In a separate development test on synthetic ERP recordings, with a different nine-step adapter, requests phrased "A relative to B" were answered as target minus standard whatever the order. All 16 requests that named the standard first came back with the wrong sign. The untrained base makes the same 16 reversals, so that error was already present in the base.
-- **General ability remains uncertain.** Our fixed 100-question MMLU check could not tell. At 64 tokens, 77 of 100 replies in each arm hit the cap. At 512 tokens the grader counted 48 correct for the base and 52 for the adapter, but it often took the option letter from the reasoning instead of the final answer. [Diagnostic](evidence/general-diagnostic-aggregate.json)
+
+## Did general knowledge change?
+
+We used the same 100 MMLU questions in four subjects, with 25 per subject. The original free-response diagnostic was inconclusive. At 64 tokens, 77 replies per arm hit the cap. At 512 tokens the grader sometimes took a letter from the reasoning. [Original diagnostic](evidence/general-diagnostic-aggregate.json)
+
+We followed up on the same H200 used for the fixed-adapter study. We constrained greedy decoding to a single choice, A through D, and repeated each question after moving the first two choices to the end. We scored each answer against the original option text.
+
+| Questions correct out of 100 | Base | Seed-42 adapter |
+| --- | ---: | ---: |
+| Original order | 71 | 72 |
+| Rotated order | 67 | 67 |
+| Correct in both orders | 59 | 59 |
+
+On the last measure one question improved and one got worse. Each model changed its selected answer on 28 questions after the rotation. The small difference between models gives little reason to prefer one on this sample. The order sensitivity and forced format limit what we can infer about broader abilities. [Subject breakdown](evidence/forced-choice.json)
 
 ## Use so far
 

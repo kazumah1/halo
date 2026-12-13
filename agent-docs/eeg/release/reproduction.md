@@ -137,3 +137,22 @@ python3 -m projects.eeg.evaluation.wording_overlap --export "$EXPORT" \
   --dataset "$SCRATCH/inputs/cohort/trusted/blind_test.jsonl" \
   --archives "$SCRATCH/replay" --report "$SCRATCH/replay/report.json"
 ```
+
+## Verify release files offline
+
+Use the three staged roots before upload. The inventory checks all 26 model and training payload files, the cohort freeze, the isolation receipt and the three checkpoint receipts. Check the returned card warnings separately.
+
+```bash
+python -m projects.eeg.halo.release_inventory --model "$MODEL_DIR" --training "$TRAIN_DIR" --evaluation "$EVAL_DIR"
+```
+
+## Supplemental checks
+
+- [Regenerate and score the 24 fixed-adapter pairs](fixed-adapter.md). The same recipe rebuilds the dataset from the public deterministic key.
+- To repeat the JSON client analysis on archived original results, run `python -m projects.eeg.evaluation.text_recovery --cohort "$FROZEN_COHORT" --archives "$ARCHIVES" --report agent-docs/eeg/release/evidence/sealed-aggregate.json`. This retrospective check requires the exact original native archives. The published aggregate alone cannot regenerate those transcripts.
+- For the one-letter general check, obtain the four test parquet files from [the pinned MMLU revision](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe). Preserve each subject directory under `MMLU_ROOT`. Use conceptual_physics, formal_logic, high_school_macroeconomics and high_school_world_history. The original freeze command verifies all four hashes. With the same vLLM server and adapter aliases available on loopback, run the two commands below. The second command uses the frozen questions and choices only as input. It scores all 400 one-token completions against the labels locally.
+
+```bash
+python -m projects.eeg.halo.general_regression freeze --source "$MMLU_ROOT" --output "$MMLU_FREEZE"
+python -m projects.eeg.halo.forced_choice --dataset "$MMLU_FREEZE/mmlu.jsonl" --base-url http://127.0.0.1:8000/v1 --output "$CHOICE_REPORT"
+```
