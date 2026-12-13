@@ -11,16 +11,19 @@ from projects.eeg.halo.native_artifacts import verify_native_artifacts
 from projects.eeg.halo.serving_provenance import PROVENANCE_KEY, checkpoint_provenance
 from projects.eeg.halo.sft_checkpoint import verify_pilot_adapter
 
+ADAPTER_ARMS = {"trained", "trained_checklist"}
+CHECKLIST_ARMS = {"checklist", "trained_checklist"}
+
 
 def read_native_arm(
     archive: Path, freeze: dict, encoded: bytes, provenance: dict, arm: str
 ) -> tuple[dict, dict, dict]:
     """Validate one arm against its ordered inputs, exact endpoint alias and receipt."""
-    alias = provenance["adapter_alias" if arm == "trained" else "base_alias"]
+    alias = provenance["adapter_alias" if arm in ADAPTER_ARMS else "base_alias"]
     results = (archive / f"{arm}-results.json").read_bytes()
     trajectories = (archive / f"{arm}-trajectories.jsonl").read_bytes()
     valid = verify_native_artifacts(
-        freeze, encoded, json.loads(results), trajectories, checklist_control=arm == "checklist"
+        freeze, encoded, json.loads(results), trajectories, checklist_control=arm in CHECKLIST_ARMS
     )
     metadata, *episodes = [json.loads(line) for line in trajectories.splitlines()]
     if (

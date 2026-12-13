@@ -7,7 +7,7 @@ import pytest
 
 from projects.eeg.contracts.spectral_tools import SYSTEM_PROMPTS
 from projects.eeg.evaluation.checklist import CHECKLIST_META_KEY, checklist_provenance, locked_checklist_prompt
-from projects.eeg.halo import fixed_report, replay_fixed
+from projects.eeg.halo import fixed_adapter, fixed_report, replay_fixed
 
 
 def test_only_checklist_metadata_and_seed_may_change():
@@ -19,6 +19,9 @@ def test_only_checklist_metadata_and_seed_may_change():
     }
     expected = fixed_report.settings(standard, "base", 1042)
     assert fixed_report.settings(checklist, "checklist", 1042) == expected
+    assert fixed_report.settings(checklist, "trained_checklist", 1042) == expected
+    with pytest.raises(ValueError, match="prompt"):
+        fixed_report.settings(standard, "trained_checklist", 1042)
     assert fixed_report.settings(standard | {"temperature": 1}, "trained", 1042) != expected
     for meta in (standard | {"eeg_sampling_seed": 1043}, checklist, standard | {CHECKLIST_META_KEY: {}}):
         with pytest.raises(ValueError):
@@ -40,6 +43,11 @@ def test_client_must_solve_both_requests_in_the_same_repetition(tmp_path, monkey
     assert summary["counts"]["base"]["episodes"]["native"] == 4
     assert summary["counts"]["base"]["pairs"]["native"] == 1
     assert summary["native_trained_minus_client_pairs"]["base"]["native"]["mean_difference"] == pytest.approx(2 / 3)
+    arms["trained_checklist"] = [archive("ab")] * 3
+    crossed = fixed_report.client_scores(tmp_path, tasks, tasks, arms)
+    delta = crossed["native_trained_checklist_minus_client_pairs"]
+    assert delta["checklist"]["verbatim_direct"]["mean_difference"] == pytest.approx(2 / 3)
+    assert delta["trained"]["native"]["mean_difference"] == 0
     arms["trained"][0] = arms["trained"][0].replace(b'"a"', b'"b"')
     with pytest.raises(ValueError, match="Incomplete"):
         fixed_report.client_scores(tmp_path, tasks, tasks, arms)
@@ -79,3 +87,10 @@ def test_fresh_mode_counts_normalized_matches_without_exposing_goals(tmp_path, m
         json.dumps({"case_spec": {"lineage_id": "b", "seed": 1}, "input_digest": "x", "signal_fingerprint": "y"})
     )
     assert replay_fixed.check_overlap(tmp_path) == dict.fromkeys(keys, 0) | {"normalized_goal": 1}
+
+
+def test_four_arm_comparison_requires_new_recordings(tmp_path):
+    assert fixed_adapter.study_arms(False) == ("base", "trained", "checklist")
+    assert fixed_adapter.study_arms(True) == (*fixed_adapter.ARMS, "trained_checklist")
+    with pytest.raises(ValueError, match="fresh seed"):
+        replay_fixed.run(tmp_path, tmp_path, True, cross_prompts=True)

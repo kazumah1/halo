@@ -13,6 +13,10 @@ SEEDS = (1042, 1043, 1044)
 ARMS = ("base", "trained", "checklist")
 
 
+def study_arms(cross_prompts):
+    return (*ARMS, "trained_checklist") if cross_prompts else ARMS
+
+
 def validate(cohort, freeze_file, pairs, bundle):
     freeze, identity, receipt = verify_inputs(cohort, freeze_file, bundle, RECEIPT)
     if freeze["split"] != "development" or receipt["seed"] != 42 or receipt["step"] != 24:
@@ -34,6 +38,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--base-url")
     mode.add_argument("--check-only", action="store_true")
+    parser.add_argument("--cross-prompts", action="store_true")
     args = parser.parse_args()
     freeze, identity, receipt, _ = validate(args.cohort, args.freeze, args.pairs, args.bundle)
     sys.stdout.write(json.dumps(identity) + "\n")
@@ -45,7 +50,7 @@ def main():
     for seed in SEEDS:
         directory = args.output / str(seed)
         directory.mkdir(mode=0o700)
-        for arm in ARMS:
+        for arm in study_arms(args.cross_prompts):
             request = argparse.Namespace(
                 arm=arm,
                 cohort=args.cohort,

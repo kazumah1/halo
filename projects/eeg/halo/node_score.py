@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from projects.eeg.evaluation.checklist import checklist_provenance
 from projects.eeg.evaluation.matched_comparison import expected_outcomes, section4_metrics
 from projects.eeg.halo.bundle import verify_pilot_bundle
-from projects.eeg.halo.pilot_comparison import read_native_arm
+from projects.eeg.halo.pilot_comparison import ADAPTER_ARMS, CHECKLIST_ARMS, read_native_arm
 from projects.eeg.halo.sealed_isolation import read_comparison_protocol, read_isolation_receipt
 from projects.eeg.halo.serving_provenance import SAMPLING_SEED_KEY, checkpoint_provenance
 from projects.eeg.halo.sft_checkpoint import verify_pilot_adapter
@@ -151,12 +151,12 @@ def run_score(
     scores = {}
     settings = None
     for arm in arms:
-        alias = provenance["adapter_alias" if arm == "trained" else "base_alias"]
+        alias = provenance["adapter_alias" if arm in ADAPTER_ARMS else "base_alias"]
         cmd = [
             sys.executable,
             "-m",
             "projects.eeg.halo.evaluate",
-            *(["--checklist-control"] if arm == "checklist" else []),
+            *(["--checklist-control"] if arm in CHECKLIST_ARMS else []),
             "--training_config",
             str(config),
             "--dataset",
@@ -201,7 +201,7 @@ def run_score(
         settings = metadata
         scores[arm] = {"archive_sha256": digests, **section4_metrics(outcomes, cases, list(cases))}
     return {
-        **({"checklist": checklist_provenance()} if args.arm == "checklist" else {}),
+        **({"checklist": checklist_provenance()} if args.arm in CHECKLIST_ARMS else {}),
         "cohort": identity,
         "serving_checkpoint": provenance,
         "sampling_seed": args.sampling_seed,

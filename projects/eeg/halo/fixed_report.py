@@ -11,8 +11,8 @@ from projects.eeg.contracts.spectral_tools import SYSTEM_PROMPTS
 from projects.eeg.evaluation.checklist import CHECKLIST_META_KEY, checklist_provenance, locked_checklist_prompt
 from projects.eeg.evaluation.pair_transfer import compare, lineage_difference, read_archive
 from projects.eeg.evaluation.text_recovery import score
-from projects.eeg.halo.fixed_adapter import ARMS, RECEIPT, SEEDS, validate
-from projects.eeg.halo.pilot_comparison import read_native_arm
+from projects.eeg.halo.fixed_adapter import RECEIPT, SEEDS, study_arms, validate
+from projects.eeg.halo.pilot_comparison import CHECKLIST_ARMS, read_native_arm
 from projects.eeg.halo.serving_provenance import SAMPLING_SEED_KEY, checkpoint_provenance
 
 POLICIES = ("native", "native_direct", "verbatim_direct", "context_direct", "verbatim_fallback", "context_fallback")
@@ -21,7 +21,7 @@ POLICIES = ("native", "native_direct", "verbatim_direct", "context_direct", "ver
 def settings(metadata, arm, seed):
     meta = metadata.copy()
     env = meta["env_kwargs"].copy()
-    checklist = arm == "checklist"
+    checklist = arm in CHECKLIST_ARMS
     prompt = locked_checklist_prompt("v4") if checklist else SYSTEM_PROMPTS["v4"]
     if meta.pop("system_prompt", None) != prompt or meta.pop(SAMPLING_SEED_KEY, None) != seed:
         raise ValueError("Unexpected system prompt or sampling seed")
@@ -59,21 +59,29 @@ def client_scores(cohort, items, tasks, arms):
                 for lineage, ids in members.items():
                     pairs[lineage] += int(all(scored[i][key] for i in ids))
         results[arm] = {"episodes": dict(totals), "pairs": {k: sum(v.values()) for k, v in counts[arm].items()}}
-    comparisons = {}
-    for arm in ("base", "checklist"):
-        comparisons[arm] = {}
+
+    def contrast(candidate, arm):
+        comparisons = {}
         for policy in POLICIES:
-            changes = {k: (counts["trained"]["native"][k] - counts[arm][policy][k]) / len(SEEDS) for k in members}
-            comparisons[arm][policy] = lineage_difference(changes, strata)
-    return {"counts": results, "native_trained_minus_client_pairs": comparisons}
+            changes = {k: (counts[candidate]["native"][k] - counts[arm][policy][k]) / len(SEEDS) for k in members}
+            comparisons[policy] = lineage_difference(changes, strata)
+        return comparisons
+
+    report = {"counts": results}
+    for candidate in ("trained", "trained_checklist"):
+        if candidate in arms:
+            report[f"native_{candidate}_minus_client_pairs"] = {
+                arm: contrast(candidate, arm) for arm in arms if arm != candidate and arm != "trained_checklist"
+            }
+    return report
 
 
-def report(cohort, freeze_file, pairs, bundle, archives):
+def report(cohort, freeze_file, pairs, bundle, archives, cross_prompts=False):
     freeze, identity, receipt, tasks = validate(cohort, freeze_file, pairs, bundle)
     encoded = (cohort / "trusted/development.jsonl").read_bytes()
     items = {row["task_id"]: row for row in map(json.loads, encoded.splitlines())}
     provenance = checkpoint_provenance(receipt, RECEIPT, "eeg-base")
-    arms = {name: [] for name in ARMS}
+    arms = {name: [] for name in study_arms(cross_prompts)}
     reference = None
     for seed in SEEDS:
         directory = archives / str(seed)
@@ -114,6 +122,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("cohort", "freeze", "pairs", "bundle", "archives"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--cross-prompts", action="store_true")
     args = parser.parse_args()
-    result = report(args.cohort, args.freeze, args.pairs, args.bundle, args.archives)
+    result = report(args.cohort, args.freeze, args.pairs, args.bundle, args.archives, args.cross_prompts)
     sys.stdout.write(json.dumps(result, indent=2, sort_keys=True) + "\n")

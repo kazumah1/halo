@@ -63,7 +63,11 @@ def check_overlap(scratch: Path) -> dict[str, int]:
     return {name: len(values.intersection(index[name])) for name, values in seen.items()}
 
 
-def run(model: Path, scratch: Path, check_only: bool, fresh_seed: int | None = None) -> None:
+def run(
+    model: Path, scratch: Path, check_only: bool, fresh_seed: int | None = None, cross_prompts: bool = False
+) -> None:
+    if cross_prompts and fresh_seed is None:
+        raise ValueError("The four-arm study requires a fresh seed")
     if fresh_seed == ORIGINAL_SEED:
         raise ValueError("Omit --fresh-seed for the verified replay")
     start = time.monotonic()
@@ -128,6 +132,7 @@ def run(model: Path, scratch: Path, check_only: bool, fresh_seed: int | None = N
         "/results/data/trusted/pairs.json",
         "--bundle",
         "/adapter-42",
+        *(["--cross-prompts"] if cross_prompts else []),
     ]
     evaluator = [*python, "-m", "projects.eeg.halo.fixed_adapter", *inputs]
     docker_run(*base, "--network", "none", *evaluator, "--check-only")
@@ -210,5 +215,6 @@ if __name__ == "__main__":
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--check-only", action="store_true", help="Regenerate and verify without allocating a GPU")
     parser.add_argument("--fresh-seed", type=int, help="Generate a separate replication on new synthetic pairs")
+    parser.add_argument("--cross-prompts", action="store_true", help="Also run the adapter with the locked checklist")
     args = parser.parse_args()
-    run(args.model.resolve(strict=True), args.scratch.resolve(), args.check_only, args.fresh_seed)
+    run(args.model.resolve(strict=True), args.scratch.resolve(), args.check_only, args.fresh_seed, args.cross_prompts)
