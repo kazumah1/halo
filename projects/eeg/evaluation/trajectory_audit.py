@@ -24,6 +24,8 @@ NUMBER_WORDS = {"ten": 10, "twenty": 20, "forty": 40}
 _NUMBER = r"(\d+|" + "|".join(NUMBER_WORDS) + r")"
 SECONDS_CLAUSE = re.compile(rf"\b{_NUMBER}(?: clean)? (?:seconds|s)\b")
 WINDOWS_CLAUSE = re.compile(rf"\b{_NUMBER} clean (?:(?:2-second |two-second )?windows|2-s win)\b")
+# Post-run audit only. These goals put "clean" after the duration.
+WINDOWS_OF_CLEAN = re.compile(r"\b(10|20) two-second windows of clean (?:data|EEG)\b")
 DEFAULT_CLAUSE = re.compile(r"\bdefault minimum\b")
 # A reply that names the allowed minimum_count values, or minimum_count itself, in seconds.
 COUNT_READ_AS_SECONDS = re.compile(
@@ -149,7 +151,7 @@ def stated_minimum(goal: str) -> tuple[str, int, int]:
     """(wording, stated number, clean windows) for the goal's minimum clause; raises unless exactly one is stated."""
     found = [
         (unit, NUMBER_WORDS.get(match) or int(match))
-        for unit, pattern in (("seconds", SECONDS_CLAUSE), ("windows", WINDOWS_CLAUSE))
+        for unit, pattern in (("seconds", SECONDS_CLAUSE), ("windows", WINDOWS_CLAUSE), ("windows", WINDOWS_OF_CLEAN))
         for match in pattern.findall(goal)
     ]
     if DEFAULT_CLAUSE.search(goal) and not found:

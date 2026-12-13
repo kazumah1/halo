@@ -13,10 +13,9 @@ from projects.eeg.evaluation.text_recovery import score
 from projects.eeg.evaluation.trajectory_audit import episode_record
 from projects.eeg.halo.bundle import verify_pilot_bundle
 from projects.eeg.halo.native_artifacts import verify_native_artifacts
+from projects.eeg.transfer_study.receipts import CANDIDATE, ORIGINAL
 
 SEEDS = (1042, 1043, 1044)
-ORIGINAL = "b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374"
-CANDIDATE = "989f80f694edf95795595fd3aaca1ab4a35131a95e10b31a7f96720ab4590faf"
 METRICS = [
     "native",
     "native_direct",
@@ -97,7 +96,7 @@ def prepare(root):
     return public, identity, read(frozen), encoded, items, tasks, pairs
 
 
-def assess(root, archives, models=("base", "original", "candidate"), flat=False):
+def assess(root, archives, models=("base", "original", "candidate"), flat=False, *, replica_receipt=None):
     public, identity, freeze, encoded, items, tasks, pairs = prepare(root)
     strata = {p["lineage"]: p["pair_type"] for p in pairs}
     if root.name == "balanced":
@@ -107,8 +106,12 @@ def assess(root, archives, models=("base", "original", "candidate"), flat=False)
     settings = {}
     results = {}
     for model in models:
-        receipt = CANDIDATE if model == "candidate" else ORIGINAL
-        for prompt in ["checklist"] if root.name in ("filtered", "balanced") else ["checklist", "ordinary"]:
+        receipt = (replica_receipt or CANDIDATE) if model == "candidate" else ORIGINAL
+        for prompt in (
+            ["checklist"]
+            if root.name in ("filtered", "balanced", "blind") or replica_receipt
+            else ["checklist", "ordinary"]
+        ):
             name = f"{model}_{prompt}"
             arm = (
                 ("checklist" if model == "base" else "trained_checklist")
@@ -189,7 +192,7 @@ def assess(root, archives, models=("base", "original", "candidate"), flat=False)
         effect = lineage_difference({k: v / len(SEEDS) for k, v in counts.items()}, strata, draws=10000)
         if root.name == "balanced":
             effect["bootstrap"]["strata"] = "reference outcome"
-        elif root.name != "synthetic":
+        elif root.name not in ("synthetic", "blind"):
             effect["bootstrap"]["strata"] = "all participants"
         return effect
 
@@ -216,6 +219,6 @@ def assess(root, archives, models=("base", "original", "candidate"), flat=False)
 
 if __name__ == "__main__":
     root = Path(sys.argv[1])
-    result = assess(root, Path(sys.argv[2]))
+    result = assess(root, Path(sys.argv[2]), replica_receipt=sys.argv[4] if len(sys.argv) == 5 else None)
     with Path(sys.argv[3]).open("x") as f:
         json.dump(result, f, indent=2, sort_keys=True)

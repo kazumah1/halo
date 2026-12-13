@@ -8,16 +8,28 @@ from urllib.parse import urlsplit
 from projects.eeg.halo.node_score import run_score, verify_inputs
 
 
-def run(panel, output, url, original, candidate):
-    root = Path("/pilot")
+def run(
+    panel,
+    output,
+    url,
+    original,
+    candidate,
+    *,
+    pilot=Path("/pilot"),
+    freeze_path=Path("/freeze.json"),
+    locked=Path("/locked"),
+    only_seed=None,
+    replica=None,
+):
+    root = pilot
     output.mkdir(exist_ok=True)
     info = {}
     for name, receipt in (("original", original), ("candidate", candidate)):
-        bundle = Path("/locked") / name / "serving"
-        freeze, identity, record = verify_inputs(root, Path("/freeze.json"), bundle, receipt)
+        bundle = locked / name / "serving"
+        freeze, identity, record = verify_inputs(root.resolve(strict=True), freeze_path, bundle, receipt)
         if (
             freeze["split"] != "development"
-            or record["seed"] != 42
+            or record["seed"] != (replica if replica and name == "candidate" else 42)
             or record["step"] != {"candidate": 64, "original": 24}[name]
         ):
             raise ValueError("Unexpected cohort or checkpoint")
@@ -25,8 +37,10 @@ def run(panel, output, url, original, candidate):
     if not url:
         return
     for offset, seed in enumerate((1042, 1043, 1044)):
-        order = ["base", "original", "candidate"]
-        for checklist in [True] if panel in ("filtered", "balanced") else [True, False]:
+        if only_seed is not None and seed != only_seed:
+            continue
+        order = ["candidate"] if replica else ["base", "original", "candidate"]
+        for checklist in [True] if panel in ("filtered", "balanced", "blind") or replica else [True, False]:
             for model in order[offset:] + order[:offset]:
                 arm = (
                     ("base" if model == "base" else "trained")
@@ -55,5 +69,7 @@ if __name__ == "__main__":
     for field in ("panel", "candidate", "original"):
         parser.add_argument("--" + field, required=True)
     parser.add_argument("--url")
+    parser.add_argument("--only-seed", type=int, choices=(1042, 1043, 1044))
+    parser.add_argument("--replica", type=int, choices=(43, 44))
     parser.add_argument("--output", type=Path, default=Path("/results"))
     run(**vars(parser.parse_args()))

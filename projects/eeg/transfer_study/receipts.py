@@ -1,0 +1,4 @@
+"""Pinned adapter receipts for the EEG planning study."""
+
+ORIGINAL = "b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374"
+CANDIDATE = "989f80f694edf95795595fd3aaca1ab4a35131a95e10b31a7f96720ab4590faf"

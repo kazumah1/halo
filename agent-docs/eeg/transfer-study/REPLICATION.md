@@ -1,0 +1,5 @@
+# Replication protocol
+
+We kept the submitted seed 42 weights fixed. For two additional runs we changed the Halo seed and data seed together to 43 or 44, using the same preflight data and 64 updates. Run all 24 original synthetic pairs with the checklist and the same three inference seeds per adapter. Report every result. Reference base and original runs come from the earlier matched study and are not contemporaneous. No checkpoint selection or pooling of inference seeds as independent people. A separate forced-choice diagnostic uses the same pinned 100 general knowledge items in two answer orders as before.
+
+The earlier strict instruction and arithmetic tasks showed floor effects. A new exploratory screen uses 32 new code-ordering items and 32 arithmetic items with an explicit final line, seed 1042 and greedy generation. The entire final line must match and the generation must finish normally. This tests the fixed adapter against the base. Keep all misses and do not combine it with the first screen.

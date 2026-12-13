@@ -1,0 +1,18 @@
+{
+  "identity": {
+    "cases": 48,
+    "dataset_sha256": "21883d7973dfd4a91f11fbb0f8df9f1d366529ede743ad6cd3531caf98d844c0",
+    "freeze_sha256": "2e18a8bccd85cc833962aa209ba8808a7e3a91989654bbf2580e2d49bc889287",
+    "evaluation_config_sha256": "f0bdbeb9f701597f9d847b5b7d2cf7dc5974f1b1cc3dbc641d8a85cfce3980ae"
+  },
+  "overlaps": {
+    "input_digest": 0,
+    "lineage_id": 0,
+    "normalized_goal": 0,
+    "seed": 0,
+    "signal_fingerprint": 0,
+    "task_id": 0
+  },
+  "maximum_candidate_word_set_jaccard": 0.3333333333333333,
+  "pairs_sha256": "a8d72aeff1e2c06e6d2d94254b88de44907e2cc8886764092cf872d8bf640ac4"
+}
