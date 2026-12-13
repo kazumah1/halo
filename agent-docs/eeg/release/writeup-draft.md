@@ -8,15 +8,16 @@ An EEG researcher asks for eyes-closed alpha power relative to eyes-open. A tool
 
 A downstream program needs a recorded result tied to the right analysis plan. A plausible answer left in chat never enters the results table. We tested whether a small model could carry a request through that final step, including when the evidence was insufficient.
 
-**The clearest gain was completion without a reminder.** On 53 synthetic requests across three repetitions, Qwen3-4B completed 62 of 159 episodes correctly without a reminder. After Halo fine-tuning it completed 128. When a reminder was allowed, the base recovered to 120 and the trained model stayed at 128. The overall difference of +5.0 percentage points has a 95% interval from −7.2 to +17.0. We cannot establish an overall gain on this set.
+**Under a protocol locked before any model output, fine-tuning more than doubled the pairs solved.** On 72 new recordings, each with two related requests, the adapter solved both requests in 169 of 216 pair trials across three runs, against 76 for the base: +43.1 points, 95% interval +33.8 to +51.9. It reached the correct decision on both requests in 191 pairs, against 80 for the base, close to the 200 the base reached when given a written checklist. It also recorded those decisions through the tool, which the checklist prompt rarely did: that arm earned credit on only 28 pairs.
 
-A separate test required two related requests on the same recording to succeed. The model went from 76 to 169 successful pairs out of 216. A checklist control shows why it matters to distinguish deciding correctly from recording the result.
+The 53-case sealed test bounds the claim. Without a reminder the base completed 62 of 159 episodes and the adapter 128. With one reminder the base recovered to 120, so the overall difference of +5.0 points (−7.2 to +17.0) is within noise. A client written for this tool's schema can also recover most of the base's missed submissions from its text replies. The adapter is for systems where the model itself has to make the tool call.
 
 ## Results
 
 | Test | Base | Adapter | Difference, 95% interval |
 | --- | --- | --- | --- |
 | Holdout, both requests of a pair solved (72 pairs × 3 runs) | 76 / 216 | 169 / 216 | +43.1 points, +33.8 to +51.9 |
+| Holdout, correct decision on both requests, solved or not | 80 / 216 | 191 / 216 | +51.4 points, +41.7 to +60.6 |
 | Holdout, episodes solved | 241 / 432 | 375 / 432 | |
 | Holdout, episodes solved without the reminder | 95 / 432 | 375 / 432 | |
 | Sealed, solved without the reminder (53 cases × 3 runs) | 62 / 159 | 128 / 159 | +41.5 points, +25.3 to +57.1 |
@@ -53,7 +54,7 @@ After scoring, we compared each evaluation goal with every exported goal, includ
 
 ## Training
 
-Stock Halo LoRA SFT, 24 steps, one H200 per run, three adapters with seeds 42, 43 and 44. We paired each adapter with one sampling seed (1042, 1043 and 1044, respectively) at temperature 0.2. This design cannot separate variation due to training from variation due to sampling. Halo’s training code stayed unchanged. Our code adds the environment, tools, grader, data pipeline and evaluation harness under `projects/eeg/`. [Recipe](../../../examples/sft/qwen3/qwen3-4b-eeg-lora.yaml)
+Stock Halo LoRA SFT, 24 steps, one H200 per run, three adapters with seeds 42, 43 and 44. We paired each adapter with one sampling seed (1042, 1043 and 1044, respectively) at temperature 0.2. This design cannot separate variation due to training from variation due to sampling. Halo's training code stayed unchanged. Our code adds the environment, tools, grader, data pipeline and evaluation harness under `projects/eeg/`. [Recipe](../../../examples/sft/qwen3/qwen3-4b-eeg-lora.yaml)
 
 Before training we compared two tool interfaces on the untrained base. We kept the version in which the model copies the requested amount and unit and the tool converts it, because it solved more cases in both development cohorts (34 to 39 of 48 and 27 to 33 of 40, counting the reminder). Neither difference was conclusive.
 
@@ -69,11 +70,11 @@ We locked the protocol before serving any model: the 72 recording pairs, 24 of e
 
 Averaged over the three runs, the adapter did better on 49 of the 72 pairs and worse on 5. The gain held in each run, though its size varied: 48, 53 and 68 of 72 pairs solved, against 27, 25 and 24 for the base.
 
-We also tested the base with a fixed checklist written by Claude Code. It reached both correct decisions on 200 of 216 pairs, compared with 191 for LoRA, yet earned credit on only 28. The checklist scored 22.2 points below base on accepted pairs (95% interval −32.4 to −12.0). The report's automated label describes the lack of a gain but misses the size of this loss.
+We also tested the base with a fixed checklist written by Claude Code. It reached both correct decisions on 200 of 216 pairs, compared with 191 for LoRA, yet earned credit on only 28. The checklist scored 22.2 points below base on accepted pairs (95% interval −32.4 to −12.0).
 
 A correct decision means the model reached the reference measurement or abstention on the right plan. The checklist often got that far. In 296 individual failures it then wrote the result as text and repeated it after a reminder. An independent regrade of all 1,296 episodes agreed with every grade. In a follow-up inspection, 295 of those 296 text objects would have passed if submitted. A workflow that accepts text directly could favor the checklist. LoRA's decision difference against that prompt was −4.2 points (95% interval −10.2 to +1.9). We have no evidence of superior analytical decisions over that prompt.
 
-These 72 recordings support a separate aggregate analysis. The replay command scores the original 53 requests.
+The holdout recordings stay private, so only these aggregates are published. The public replay command scores the 53 sealed requests.
 
 ## Sealed test
 
@@ -90,9 +91,9 @@ On the 53-case test we replayed the first text reply before the reminder. A clie
 | Fill missing fields, no reminder | 125 | 128 |
 | Fill missing fields, then allow the original reminder if still unrecorded | 134 | 128 |
 
-The second client recovered 63 of the 66 additional successes without a reminder. The remaining difference was +1.9 points (95% recording bootstrap interval −9.6 to +14.0). With the reminder available, the difference was −3.8 points (−12.7 to +4.8). This was a post hoc analysis of saved responses. It tests how a program could handle the same text. It cannot predict how the model would respond to a different prompt.
+The verbatim client recovered 7 of the 66 additional successes without a reminder, and the adapter's advantage stayed at +37.1 points (95% recording bootstrap interval +21.1 to +52.8). The client that fills missing fields recovered 63 of 66. It needs code written for this one tool: the session identifiers, the status fields and the abstention format. With it the remaining difference was +1.9 points (−9.6 to +14.0), and −3.8 points (−12.7 to +4.8) with the reminder available. This was a post hoc analysis of saved responses. It tests how a program could handle the same text. It cannot predict how the model would respond to a different prompt.
 
-If you control the client, try that small change first. The adapter is useful when the downstream system requires the model itself to call the tool with a valid receipt. [Client results by seed](evidence/text-recovery.json) · [Replay implementation](../../../projects/eeg/evaluation/text_recovery.py)
+A team that owns the client and a single fixed tool can write that code and get most of the gain without training. The adapter helps where the model must make a valid tool call itself, for example in an agent harness that passes tool calls through unchanged. [Client results by seed](evidence/text-recovery.json) · [Replay implementation](../../../projects/eeg/evaluation/text_recovery.py)
 
 ## What got worse
 
