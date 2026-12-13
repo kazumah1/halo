@@ -3,6 +3,7 @@
 import argparse
 import json
 import subprocess
+import sys
 import uuid
 from hashlib import sha256
 from pathlib import Path
@@ -25,7 +26,7 @@ def verify_panel(root, spec):
             raise ValueError(f"{root.name} {name} do not match the study")
 
 
-def run(kit, mode, output):
+def run(kit, mode, output, panels=PANELS):
     raw = (EVIDENCE / "replay-protocol.json").read_bytes()
     if sha256(raw).hexdigest() != PROTOCOL_SHA256:
         raise ValueError("Protocol has changed")
@@ -49,7 +50,7 @@ def run(kit, mode, output):
     ]
     python = ["--entrypoint", "python", plan["evaluator_image"], "-B", "-m"]
     measure = {}
-    for panel in PANELS:
+    for panel in panels:
         root = kit / "cohorts" / panel
         verify_panel(root, specs[panel])
         measure[panel] = [
@@ -97,7 +98,7 @@ def run(kit, mode, output):
         )
         try:
             wait_for_server(server)
-            for panel in PANELS:
+            for panel in panels:
                 (archives / panel).mkdir()
                 docker_run(
                     *common,
@@ -110,7 +111,7 @@ def run(kit, mode, output):
                 )
         finally:
             subprocess.run(["docker", "rm", "-f", server], check=True)
-    for panel in PANELS:
+    for panel in panels:
         docker_run(
             *common,
             "--network",
@@ -124,6 +125,12 @@ def run(kit, mode, output):
             "/archives",
             f"/out/{panel}.json",
         )
+        scores = json.loads((output / f"{panel}.json").read_bytes())["results"]
+        for name, row in scores.items():
+            counts = row["pairs"]
+            sys.stdout.write(
+                f"{panel} {name} ({len(row['trials'])} trials)  native {counts['native']}, first JSON or direct {counts['verbatim_direct']}, correct plan {counts['correct_plan_committed']}\n"
+            )
 
 
 if __name__ == "__main__":
@@ -131,7 +138,13 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=["check", "audit", "run"])
     parser.add_argument("kit", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--panel", choices=PANELS, help="Default is all four panels")
     args = parser.parse_args()
     if args.mode != "check" and args.output is None:
         parser.error("Supply a new output directory")
-    run(args.kit.resolve(strict=True), args.mode, args.output.resolve() if args.output else None)
+    run(
+        args.kit.resolve(strict=True),
+        args.mode,
+        args.output.resolve() if args.output else None,
+        [args.panel] if args.panel else PANELS,
+    )

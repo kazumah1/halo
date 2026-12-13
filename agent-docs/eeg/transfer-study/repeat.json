@@ -1,0 +1,1062 @@
+{
+  "aliases": {
+    "base": "eeg-base",
+    "candidate": "eeg-sft-989f80f694edf95795595fd3aaca1ab4a35131a95e10b31a7f96720ab4590faf",
+    "original": "eeg-sft-b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374"
+  },
+  "mmlu": "7c7884e7b2f7cc47c8468371ef75727a7701e1334904f5e99c961f00542b7809",
+  "records": [
+    {
+      "id": 0,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f62e262f12956e20520f6a4bb57dda093a10a52ee89f4144efccab59d1457c8e"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f62e262f12956e20520f6a4bb57dda093a10a52ee89f4144efccab59d1457c8e"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f62e262f12956e20520f6a4bb57dda093a10a52ee89f4144efccab59d1457c8e"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "1ea328a9451cf121aab37708f85ce91d81a9638e2edf902e3b80fe9844f134d2"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "8789ea79eeeb50bad51d0e21209b79be00229dd9ceef1e38f6cf6f802e54caa1"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "8789ea79eeeb50bad51d0e21209b79be00229dd9ceef1e38f6cf6f802e54caa1"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "15db02b4d75565f584d1380a6d50afedc19bab13a2d6c0a42005436aa983024c"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "15db02b4d75565f584d1380a6d50afedc19bab13a2d6c0a42005436aa983024c"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "89b717fce38e93007d5a139f30d3438887af6fe98a7f1400a0307d2022b18b92"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "cab8238414aba619767b96ef4f558ed69582e4c6f1e277b8bfbddb0abf3c700c"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "cab8238414aba619767b96ef4f558ed69582e4c6f1e277b8bfbddb0abf3c700c"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "cab8238414aba619767b96ef4f558ed69582e4c6f1e277b8bfbddb0abf3c700c"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "066b5c58c087b110356dcec4e6af32b74d1d22c59f858c5232a26d0672233684"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "4cf2502c030a7d8782037c1cb4bf2086fa76863c63ef335ace310bbbafe4f374"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "9e9a02025b08ac12af63a1590e2c33b943344eab321ae3deeb65524d4cd6bd42"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f26913fc035edf07d8e44eb800028c28b243e25536e632b6e78abd0072ddf459"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "c5dc78b5c8127505d87353539d78f783f3b3aacb3b19cc1bec4dc69dbe61c9d5"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "dc531cbe79f0cecf0c6f07a168210fb4093b50196a45f61a17456034aed922a5"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "0b82f6e862284eea684c603dd15d789b8b0add510fb8539eef52fa26a1c1f248"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "5fe104599288a120ae507427a8e5918ef6cf667d8291747867110dc951f81bee"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "0b82f6e862284eea684c603dd15d789b8b0add510fb8539eef52fa26a1c1f248"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "c03bf042f1f69cc5106532164c12fcff1a478fce672e17ce736d990139b6d70b"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "44790721ebf660cec50dec9d2bbecd091d9993ca16860611ad2367275f4e5a8d"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "c03bf042f1f69cc5106532164c12fcff1a478fce672e17ce736d990139b6d70b"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "1a2ae0f49ca39a2408210a1d815260f945de5148408202c284384dea3799ee88"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "823f75e5fd0bae5cda04b5174036a9d19251b1a9386dca6c362549096375005c"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "55497dc7da1f27669d1e6392ba573027b8b8cb8ee96c097ca3744bcc59b79b7c"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "80699cb76d4e7902bdc1b67bea7c80343bacf9d4861a166f999161e7bc1e5494"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "1f321a8b6fd6984af647afa43bd39507087bbeaa6dd73605c6f912231a8162f7"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "98f85b7f8690f338a624dfa557ee842770d96e68cfb203cf36e08e0f590eaf46"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "98d24ba51a4f50504e7a805007f89481298c38ed9a84e798d3b133d119cc1492"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "8b164b14731301835d6b3867343816d585aa7a35318fa33ec35a7f788ff43b44"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f8b2c148a2e62b43ec107dfa0c94c408f5fb5b98aaf34606468f152f98e1fa2a"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "a281955a009921ea130d1ef64df2d36bda1e52529d98a463c74353e13027a780"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "472bbd26cae9e4cf2938473ba45fb3ac03c42cb9d8aad8277211395c3a6d5f1b"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "76c1e316c7a360fcc1eb117a4d6bebb8a45a99858e9e64a00a98af8b18092a23"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "6734bd88677305dc193b06b54bb87d952b9b8bc98d37ca4dc592e3a21c80002c"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "cdf224998e3e73c506961843524c304356833e114dcf4da26577d1a0857bb52d"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "ea3e2f7d18a4e39c3aa232ad406d8a676dbc56a2c71bfe411f48767ebaa838a8"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "a355f7ec9a6a4e560c373e85c47315f8f28e3b505f0b8007e0fc3f2cd9fd10a8"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "a355f7ec9a6a4e560c373e85c47315f8f28e3b505f0b8007e0fc3f2cd9fd10a8"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "a355f7ec9a6a4e560c373e85c47315f8f28e3b505f0b8007e0fc3f2cd9fd10a8"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f564ce945ef43987820a78ea72344063941c59d0488d022046336cefb9b1c4f1"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "79be2c6f6f1e001bf377c57cc24300c714008acf5ec0fbfa7b8bccc7d2817e36"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f564ce945ef43987820a78ea72344063941c59d0488d022046336cefb9b1c4f1"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "324beed006199fdceaf64fbac588e1629d2eb25bf1fce406a0cf84c5f9c6cb8f"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "4788fe1d71e0337694531bcb67eb9afadee35a5e6b008bb5ab5310f8599151f8"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "84df7e417606b864392c62436ae52dfb4d2696454a5b62fe4daeb51fd9adaf8b"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "b2914f2bdfbee9cb1add121a98208b676eadb3f31e07b25fcf9cf7dcabc7e967"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "8c6c0f2d9ca98df451830c045f09d883f4df391339a88c2e71cdc905257f43d7"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "8c6c0f2d9ca98df451830c045f09d883f4df391339a88c2e71cdc905257f43d7"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "26ed2f9771efa76cf66acfd4457d2a28e990ffde5c9181a29a8bdb5f0665dd28"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "0cca9d162049fd32378813c26a2138ac4b5600b641e16d1f23cf1af5a55785fd"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "0cca9d162049fd32378813c26a2138ac4b5600b641e16d1f23cf1af5a55785fd"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "12023e2a61adfbfe114d70c8155eb3bd792e00f460ab3dc56b0b31bf7d1bdafd"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "534ea18c73cdc90a164cebe377c66e011d204dbc944a697af24f0fbb7af400c3"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "12023e2a61adfbfe114d70c8155eb3bd792e00f460ab3dc56b0b31bf7d1bdafd"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "2f42247545df02c60259307028f03cf5bbfbfa15947e6fb0d3447591e3877757"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f7d2df341e3168858ca22286a92421c02bf3c9339e13fcd5414e503941bcb263"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "2f42247545df02c60259307028f03cf5bbfbfa15947e6fb0d3447591e3877757"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "b37a2467e681c9372dc7180fb074ed395d0278010f64302eb16de5d508b3a805"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "05431e81a11c7d812e6cd40b54112adac140c384ee63c97be35669fd7b04744f"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "e83513560c3ad3e8207c30e4e6a521fb8127559ab0b21d162094256d04e15ff6"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "2a8ad929c5bd79cff36a77e8f5e73a033740a2becdd7b805ce6bdefa0656e29a"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "290bc6308d8bdfa037bf722eae2a79a33e3901139ad35fee6377ce6b43080434"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "ff671c8f6de92dfa86ae7416898882c699c9d8ceb5bab505acb0817aac8033a9"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "c286531e86909a3faa4cdc3ac7a78c85f54b64ebdb2811651dcd4e8bae236a84"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "35de559a44047ca8550aeed8dea9cfac4077647d5eb734882bfc30d65bd00c24"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "fd7f04ddf340d84a47166795c34475c6fc705046ea3f69661183837bd9fc4a95"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "71615e71a5201f12a9f990338c34c6a1ce329af343f8ca939fa0d95d8671284c"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "2f4a5fc480573a24eee2a524521157edde31cdef55c54aa4b7ea0d5f312e42b2"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "71615e71a5201f12a9f990338c34c6a1ce329af343f8ca939fa0d95d8671284c"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "33a96f0e6873356b78a4626ad13fbf571bb8b64d95b06377f1e71f2adb102edf"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "c42757cd6096db68d2064cf94fb28274c3f168181bbf53d2b0828ae0bd64f5ee"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "d50313fc9a286e38875c307bb919395ae234d8b14a538bc5bc01c67f435259bc"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "e53ba6ff86affade28fe2d40e6a40b486bf05cefaf4f8f2e00b41db04927a0be"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "863282a5e6c8a131b4a617be8a5201c77b5c6d557b0571856713f8bb62464a22"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "e53ba6ff86affade28fe2d40e6a40b486bf05cefaf4f8f2e00b41db04927a0be"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "9a9aee5269665a1f95cb99a94056321f7f53b3c8bd2ae8bc463ec0dd79b2f0eb"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "ab5319e88c90c7c1e3848b5d40915c6b8ee87a54c95d54e896bf2da597d2e757"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "0a860b979f26409a6a801c17b2a8727f35db8c2ac4245610a692c3039dd8b9a0"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "e4b6a64fba6cb4fa3abd2a89eb54e22936e0a8174441f543ba5e581c35d5848f"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "14c0fa90eaeac528edf28386ab940448b5a27a45c327f216c76570f57e1efb7a"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "6db2ae3ca350428f125d2c2150dc50a98f7547f2184567002621fe7fbda09792"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "c656c5bb4ff5bbac46d724579d3d04e70d3a0199a4c07af2976703a962b95fb6"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "3359e4f512b974b8c7e3f67c28dbe840ed231edf333250f2176226270e1ca08d"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "293ac1664f5b20e9fe5de1b2ecac4e44e283caf2ab8c2a08e9d8be5965335910"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "4b5001c623e932d089d67eb6f2c01c5867d727d0ccb73a3ac270c72270a480a8"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "162c94bfa3dad7f163bb07988ad39efa1bdc2f29bbbc15771acfb6ab03b4fe2b"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "162c94bfa3dad7f163bb07988ad39efa1bdc2f29bbbc15771acfb6ab03b4fe2b"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "448b152d1eff9b64defd5b47c640af45002335c772e0525aa6e35eebf289073c"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "5e3766df0e27d21a963f84be3811f1e0d204e469740563f55834c85dc6a36ef9"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "141dc19021d89749e6b1e42f155b12ed7042471599519f171f1f9abeb1e8c03d"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "4a8b82a870d470a22f0e15f474bda2f20de2dcb44a1cf83f92e98dd8e4f475f9"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "4a8b82a870d470a22f0e15f474bda2f20de2dcb44a1cf83f92e98dd8e4f475f9"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "4a8b82a870d470a22f0e15f474bda2f20de2dcb44a1cf83f92e98dd8e4f475f9"
+        }
+      }
+    },
+    {
+      "id": 32,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "09c84202cb0e6b3be741c74404aad5bff0223bb1873ff1d688fcf6aaf05f8877"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "4bb1cfd77ac1a01469e1c885e4db2a629d7a59a44d7a31b723bb744419ce11fe"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "09c84202cb0e6b3be741c74404aad5bff0223bb1873ff1d688fcf6aaf05f8877"
+        }
+      }
+    },
+    {
+      "id": 33,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "0024536bfd1c047c87fd9876c54521b1deec3a411b0f6caaf4513b27d506dd7a"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "2aa54d77efc0dc5aff115dc7c8e50dcf5ec0e3a57d26cb628f030a97495b3b16"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "6db2ae3ca350428f125d2c2150dc50a98f7547f2184567002621fe7fbda09792"
+        }
+      }
+    },
+    {
+      "id": 34,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "9c5f6993b5039d24330c5962f0d80a68145298727234228617d801d8787625ca"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "6c01fee76921c79c2e8e6b3ad9b137f93a7def891285d215767fd365970d9e1e"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "6c01fee76921c79c2e8e6b3ad9b137f93a7def891285d215767fd365970d9e1e"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "321bd00ccb0f2b6a54c95ce96504c64622e97e35c02f4221d5d1993c695a5854"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "321bd00ccb0f2b6a54c95ce96504c64622e97e35c02f4221d5d1993c695a5854"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "321bd00ccb0f2b6a54c95ce96504c64622e97e35c02f4221d5d1993c695a5854"
+        }
+      }
+    },
+    {
+      "id": 36,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "d2787b2cb2799c923476151e1f6239ef326e2d394c7ebedd2e4ce7f53b4a3bf9"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "479ec979b6ae74c6de1776e20dbbe182d7908b1fb5ed148859267f9196f342c0"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "ab5c67532d568750b551cec058b99d1c3b90bfc622b0763113ee5191be42bd5a"
+        }
+      }
+    },
+    {
+      "id": 37,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "5fd4769f1abdb7c54e128ca78277207e3b5748c399a3a72677e8932e137fa29f"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "606066519050cf89968d91479e990310f4900963ed581a2f895102400c65b631"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "5fd4769f1abdb7c54e128ca78277207e3b5748c399a3a72677e8932e137fa29f"
+        }
+      }
+    },
+    {
+      "id": 38,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "91ecdab6a8361d981991999da012031ccf61313975375ddce9f343b624feb518"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "c99d9611abdf7a30f9c3c098b59d51893c731b9c94c08157689a52236faac140"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "91ecdab6a8361d981991999da012031ccf61313975375ddce9f343b624feb518"
+        }
+      }
+    },
+    {
+      "id": 39,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "64524f134234bfc403abf785b4067d2100caf65c413872c1efbfd472040e498c"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "80efb33e830a0f91463adf4df7bef1d1dd90d4832d67ee11ebb5b6946272cfe7"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "64524f134234bfc403abf785b4067d2100caf65c413872c1efbfd472040e498c"
+        }
+      }
+    },
+    {
+      "id": 40,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "7619a28a6b633bec46aa77e61a56af5da6729f8775a3c90b1cd50592e9ae4dff"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f0e5832ee8e05c8a8b9889891681d1611e235232ac43d5c4362bdeb40de26334"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "a57b2403cc104c500a3589307fc0f1c625ab9d1b3e41ef0ff18e08a4ddfb643b"
+        }
+      }
+    },
+    {
+      "id": 41,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "bd103fabd1f6c99501dbd3494c7cd6bb643c4ae0c662b760855f7a059262f388"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f3ba4b0e83f18dee04a6f10abaac8d36c06a5d76f48c2a5f178d4b70cef2a18f"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f3ba4b0e83f18dee04a6f10abaac8d36c06a5d76f48c2a5f178d4b70cef2a18f"
+        }
+      }
+    },
+    {
+      "id": 42,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "2546aebd765e349f773f7430cd77836d829cbea02cf6a569a4012ce0aeba6813"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "5b0bf3af832d38b9a6c1959d952d993b7fe1aeb36486ba52567bb22d1a95fb33"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "5b0bf3af832d38b9a6c1959d952d993b7fe1aeb36486ba52567bb22d1a95fb33"
+        }
+      }
+    },
+    {
+      "id": 43,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "8b7cb94909a14f1376175910bf69918619863481dc6303fb5cf722cc91517c38"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "721c8bbd9ce17e04c7f3832871cfebd4aa06e4ec5eb7371cd5a2beb069e87316"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "6db2ae3ca350428f125d2c2150dc50a98f7547f2184567002621fe7fbda09792"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "2035f72759529e412236a37ad268cbb64806ab64685d67a3c45c19a0861fe5f5"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "4d07ac0059d626cf2adc4f4bd624b239802499502a04b68be98f14d06851642a"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "7e86d566a7f237906a9f549e1cbcb95bec6694662195cd65952f1dbc5b347008"
+        }
+      }
+    },
+    {
+      "id": 45,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f225d61383f830318cb4d3da90b826606f5717d60462ee15622b8426bcf3f9d9"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f225d61383f830318cb4d3da90b826606f5717d60462ee15622b8426bcf3f9d9"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "f225d61383f830318cb4d3da90b826606f5717d60462ee15622b8426bcf3f9d9"
+        }
+      }
+    },
+    {
+      "id": 46,
+      "kind": "arithmetic",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "08269a1421b3b671fbfa16f3f5d5f047ae8d4a29b30872b6478efa0f742a164b"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "c52b9d8ba8818a52050cf8b5a3e1f0e0cd64daac44238d4bedaf630348b15f5c"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "c52b9d8ba8818a52050cf8b5a3e1f0e0cd64daac44238d4bedaf630348b15f5c"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "kind": "instructions",
+      "outcomes": {
+        "base": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "b0b3e469f4e4f080ae82470cc14139bac6ab09be09b34f7a29106f322dcc8508"
+        },
+        "candidate": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "b0b3e469f4e4f080ae82470cc14139bac6ab09be09b34f7a29106f322dcc8508"
+        },
+        "original": {
+          "finish": "stop",
+          "passed": false,
+          "sha256": "b0b3e469f4e4f080ae82470cc14139bac6ab09be09b34f7a29106f322dcc8508"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "arithmetic": {
+      "base": {
+        "capped": 0,
+        "losses_vs_base": 0,
+        "passed": 0,
+        "wins_vs_base": 0
+      },
+      "candidate": {
+        "capped": 0,
+        "losses_vs_base": 0,
+        "passed": 0,
+        "wins_vs_base": 0
+      },
+      "count": 24,
+      "original": {
+        "capped": 0,
+        "losses_vs_base": 0,
+        "passed": 0,
+        "wins_vs_base": 0
+      }
+    },
+    "instructions": {
+      "base": {
+        "capped": 0,
+        "losses_vs_base": 0,
+        "passed": 0,
+        "wins_vs_base": 0
+      },
+      "candidate": {
+        "capped": 0,
+        "losses_vs_base": 0,
+        "passed": 0,
+        "wins_vs_base": 0
+      },
+      "count": 24,
+      "original": {
+        "capped": 0,
+        "losses_vs_base": 0,
+        "passed": 0,
+        "wins_vs_base": 0
+      }
+    }
+  }
+}

@@ -17,7 +17,16 @@ from projects.eeg.halo.native_artifacts import verify_native_artifacts
 SEEDS = (1042, 1043, 1044)
 ORIGINAL = "b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374"
 CANDIDATE = "989f80f694edf95795595fd3aaca1ab4a35131a95e10b31a7f96720ab4590faf"
-METRICS = ["native", "native_direct", "verbatim_direct", "correct_plan_committed", "correct_decision_reached"]
+METRICS = [
+    "native",
+    "native_direct",
+    "verbatim_direct",
+    "verbatim_fallback",
+    "context_direct",
+    "context_fallback",
+    "correct_plan_committed",
+    "correct_decision_reached",
+]
 
 
 def read(path):
@@ -177,7 +186,12 @@ def assess(root, archives, models=("base", "original", "candidate"), flat=False)
             if (a["recording"], a["seed"]) != (b["recording"], b["seed"]):
                 raise ValueError("Unpaired")
             counts[a["recording"]] += int(a[k]) - int(b[other or k])
-        return lineage_difference({k: v / 3 for k, v in counts.items()}, strata, draws=10000)
+        effect = lineage_difference({k: v / len(SEEDS) for k, v in counts.items()}, strata, draws=10000)
+        if root.name == "balanced":
+            effect["bootstrap"]["strata"] = "reference outcome"
+        elif root.name != "synthetic":
+            effect["bootstrap"]["strata"] = "all participants"
+        return effect
 
     contrasts = {}
     for prompt in settings:
@@ -188,6 +202,11 @@ def assess(root, archives, models=("base", "original", "candidate"), flat=False)
             contrasts[prompt + "_vs_base_client"] = delta(
                 "candidate_" + prompt, "base_" + prompt, other="verbatim_direct"
             )
+            for policy in ("verbatim_direct", "verbatim_fallback", "context_direct", "context_fallback"):
+                contrasts[prompt + "_native_vs_checklist_" + policy] = delta(
+                    "candidate_" + prompt, "base_checklist", other=policy
+                )
+                contrasts[prompt + "_same_" + policy] = delta("candidate_" + prompt, "base_" + prompt, policy)
         contrasts[prompt + "_original_vs_base"] = delta("original_" + prompt, "base_" + prompt)
         contrasts[prompt + "_original_vs_base_client"] = delta(
             "original_" + prompt, "base_" + prompt, other="verbatim_direct"

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should the model abstain? · Halo EEG</title>
+<style>
+:root{color:#152d34;background:#f7f6f1;font:16px/1.5 system-ui,sans-serif;--teal:#006758;--dim:#465e61}
+*{box-sizing:border-box}body{margin:0 auto;width:min(1050px,92%);padding:36px 0 54px}header{display:flex;justify-content:space-between;color:var(--teal);border-bottom:1px solid #bcc7c4}
+header,b,small{font:600 .77rem/1.7 ui-monospace,monospace;letter-spacing:.055em;text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.03em}h1{font-size:clamp(2.4rem,5.8vw,4rem);margin:30px 0 0}h2{font-size:2rem;margin:22px 0 10px}
+p{max-width:79ch;color:var(--dim);margin:12px 0 22px}section{background:white;border:1px solid #d4ddd9;padding:clamp(14px,3vw,32px);margin:12px 0 28px}
+nav,.opts{display:flex;gap:10px;flex-wrap:wrap}button,select{border:1px solid #b8c7c4;border-radius:4px;padding:10px 13px;background:white;color:inherit;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#123837;color:white;border-color:#123837}label{display:grid;gap:6px;color:var(--dim);font-size:.88rem}select{max-width:100%;color:#142f30}
+.row{display:grid;grid-template-columns:135px 1fr 88px;gap:16px;align-items:center;margin:16px 0;font-variant-numeric:tabular-nums}
+.row>span:last-child{text-align:right;font-weight:600}.bar{background:#ecf0ed;height:22px}.bar div{height:100%;background:var(--teal)}.row:first-child .bar div{background:#8c6540}.row:nth-child(2) .bar div{background:#497586}
+#detail{margin:20px 0 0;font-size:.94rem}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:10px 4px;border-bottom:1px solid #dde4e2}th:first-child,td:first-child{text-align:left}th{font-size:.85rem}strong{color:#152d34}
+.matrix{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px}.matrix span{height:24px;background:#e6ece9}.matrix span[data-score="1"]{background:#b7d6ca}.matrix span[data-score="2"]{background:#5caa98}.matrix span[data-score="3"]{background:#006758}
+small{color:var(--dim)}summary{cursor:pointer;color:var(--teal)}.scroll{overflow:auto}
+@media(max-width:660px){.row{grid-template-columns:83px 1fr 64px;font-size:.87rem;gap:9px}header{font-size:.63rem}label,select,button{width:100%}nav{display:grid;grid-template-columns:1fr 1fr}button{font-size:.85rem;padding:8px 4px}.matrix{gap:1px}th{font-size:.76rem}td{font-size:.86rem}body{padding-top:16px}}
+</style>
+<header><span>Halo EEG / Development study</span><span>Qwen3 · 4B</span></header>
+<h1>When should the model abstain?</h1>
+<p>Ask for the change in alpha power with eyes closed, then reverse the question. A pair passes only if the model handles both requests in the same run. Sometimes the recording is too noisy to support either answer.</p>
+<nav id="panels" aria-label="Recording set"></nav>
+<section>
+<div class="opts">
+<label>Instructions<select id="prompt"><option value="checklist">With checklist</option><option value="ordinary">Ordinary prompt</option></select></label>
+<label>How a pair earns credit<select id="metric">
+<option value="native">Model submits through tools</option>
+<option value="native_direct">Tool submission before reminder</option>
+<option value="verbatim_direct">Client accepts JSON before reminder</option>
+<option value="verbatim_fallback">JSON or native fallback</option>
+<option value="context_direct">Fill missing IDs and defaults</option>
+<option value="context_fallback">Fill defaults or use native fallback</option>
+<option value="correct_plan_committed">Correct plan committed</option>
+<option value="correct_decision_reached">Correct decision reached</option></select></label>
+</div>
+<p id="caption"></p><div id="bars" aria-live="polite"></div>
+<p id="detail"></p>
+<details><summary>Show each recording</summary><p>Each column is one recording. Darker squares mean more successes across the three sampling seeds, from zero to three. Counts on the right show recordings that passed all three times.</p><div id="map"></div></details>
+</section>
+<h2>Measurements and abstentions</h2>
+<p id="note"></p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Measure correctly</th><th>Abstain correctly</th><th>All requests</th></tr></thead><tbody id="split"></tbody></table></div>
+<h2>How often is there enough evidence?</h2>
+<p>The same 109 people were checked under each protocol. Counts below show how many qualify for a numerical result. This is a signal quality calculation, independent of model performance.</p>
+<div class="scroll"><table><thead><tr><th>Channels</th><th>Minimum</th><th>Unfiltered</th><th>1–40 Hz</th></tr></thead>
+<tbody id="qc"></tbody></table></div>
+<p>A minimum of 10 windows still requires at least half of 30 windows. Filtering can change which recordings qualify. Across the 872 checks, resampling changed the qualify-or-abstain outcome six times. The same people appear repeatedly.</p>
+<small>Methods and scope</small>
+<p>Original and new adapters used training seed 42. Repeated sampling measures variability for these weights. The EEG models choose tools and see their outputs. They never read the raw voltages. All participant data come from <a href="https://physionet.org/content/eegmmidb/1.0.0/">Schalk, EEGMMIDB v1.0.0, PhysioNet</a>, under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. This research concerns recording a protocol result and makes no clinical inference.</p>
+<script>
+const data=__STUDY__;
+const $=s=>document.getElementById(s), labels=['Base','Original','New adapter'];
+const info={
+synthetic:['Synthetic','24 fresh recordings. Each pair changes the minimum, reverses the comparison or preserves the requested analysis.'],
+real:['Public EEG','24 people. Five qualify for a number. The other 19 require abstention in both directions.'],
+filtered:['Filtered EEG','The same 24 people after a 1–40 Hz filter. Eight qualify for a number. This sensitivity check reuses the participants.'],
+balanced:['Balanced EEG','40 different people selected for equal numbers of measurable and insufficient recordings. This stress test deliberately changes the prevalence.']};
+let panel='balanced';
+for(const [key,[name]] of Object.entries(info)){
+ const b=document.createElement('button');b.textContent=name;b.dataset.key=key;b.onclick=()=>{panel=key;draw()};$('panels').append(b)
+}
+function draw(){
+ for(const b of $('panels').children)b.setAttribute('aria-pressed',b.dataset.key===panel)
+ const subset=data[panel], prompt=$('prompt'),m=$('metric').value;
+ prompt.disabled=!subset.base_ordinary;if(prompt.disabled)prompt.value='checklist';
+ const series=['base','original','candidate'].map(name=>subset[name+'_'+prompt.value]);
+ $('caption').textContent=info[panel][1]+' Three sampling seeds per recording.';
+ const row=(i,inside,total)=>'<div class="row"><span>'+labels[i]+'</span>'+inside+'<span>'+total+'</span></div>';
+ const n=series[0].trials.length;
+ $('bars').innerHTML=series.map((r,i)=>row(i,'<div class="bar"><div style="width:'+100*r.pairs[m]/n+'%"></div></div>',r.pairs[m]+' / '+n)).join('');
+ $('map').innerHTML=series.map((r,i)=>{
+ const a={};for(const t of r.trials)a[t.recording]=(a[t.recording]||0)+Number(t[m]);
+ return row(i,'<div class="matrix" style="--n:'+n/3+'">'+Object.entries(a).map(([key,v])=>'<span data-score="'+v+'" title="'+key+' · '+v+'/3"></span>').join('')+'</div>',Object.values(a).filter(v=>v===3).length+' / '+n/3)
+ }).join('');
+ const b=series[0].pairs.verbatim_direct,c=series[2].pairs.native;
+ $('detail').innerHTML='<strong>Practical comparison under these instructions</strong><br>The new adapter submitted '+c+' of '+n+' pairs through tools. A client that accepted the base model’s first standalone JSON unchanged before a reminder recovered a total of '+b+' pairs, including direct tool submissions. Client recovery is an offline replay. Optional defaults supply missing identifiers and schema fields. Fallback keeps the native outcome if the client cannot record a submission.';
+ $('note').textContent='Individual requests under the selected instructions, always using native tool submission. A correct abstention must have the required evidence and reason.';
+ $('split').innerHTML=series.map(({episodes:e},i)=>'<tr><td>'+labels[i]+'</td><td>'+e.answer_success+' / '+e.answer_cases+'</td><td>'+e.abstain_success+' / '+e.abstain_cases+'</td><td>'+e.native+' / '+(2*n)+'</td></tr>').join('')
+}
+$('qc').innerHTML=data.qc.map(([r,n,a,b])=>'<tr><td>'+r+'</td><td>'+n+' windows</td><td>'+a+' / 109</td><td>'+b+' / 109</td></tr>').join('');
+$('metric').onchange=draw;$('prompt').onchange=draw;draw()
+</script></html>

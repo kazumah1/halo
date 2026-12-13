@@ -82,7 +82,7 @@ def grade(kind, expected, choice):
         return False
 
 
-def run(dataset, url, output):
+def run(dataset, url, output, repeat=None):
     if re.fullmatch(r"https://[a-f0-9]{24}--8000\.hf\.jobs/v1", url):
         headers = {"Authorization": "Bearer " + os.environ["EEG_HF_JOB_TOKEN"]}
     elif url == "http://127.0.0.1:8000/v1":
@@ -121,6 +121,9 @@ def run(dataset, url, output):
             choice = body["choices"][0]
             if choice["finish_reason"] not in ("length", "stop", "tool_calls"):
                 raise ValueError("Unexpected finish")
+            if repeat is not None:
+                with repeat.open("a") as log:
+                    log.write(json.dumps({"kind": kind, "expected": expected, "choice": choice}) + "\n")
             outcomes[key] = {
                 "passed": grade(kind, expected, choice),
                 "finish": choice["finish_reason"],
@@ -128,8 +131,12 @@ def run(dataset, url, output):
             }
         return {"id": i, "kind": kind, "outcomes": outcomes}
 
+    items = cases(dataset)
+    if repeat is not None:
+        repeat.touch(mode=0o600, exist_ok=False)
+        items = (item for item in items if item[0] in ("instructions", "arithmetic"))
     with ThreadPoolExecutor(4) as pool:
-        records = list(pool.map(predict, enumerate(cases(dataset))))
+        records = list(pool.map(predict, enumerate(items)))
     summary = {}
     for kind in sorted({r["kind"] for r in records}):
         rows = [r["outcomes"] for r in records if r["kind"] == kind]
@@ -157,4 +164,5 @@ if __name__ == "__main__":
     parser.add_argument("dataset", type=Path)
     parser.add_argument("url")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--repeat", type=Path, help="Repeat synthetic text tasks and save exact responses here")
     run(**vars(parser.parse_args()))

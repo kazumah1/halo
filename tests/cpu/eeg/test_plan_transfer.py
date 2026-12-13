@@ -88,3 +88,78 @@ def test_study_models_are_distinct():
         (root / "eeg-preflight.json").read_bytes()
     )
     assert json.loads((root / "forced-choice.json").read_text())["receipt_sha256"] == report.CANDIDATE
+
+
+def test_coverage_and_balanced_selection():
+    pytest.importorskip("mne")
+    select = pytest.importorskip("projects.eeg.transfer_study.balanced").select
+    root = Path(__file__).resolve().parents[3] / "agent-docs/eeg/transfer-study"
+    survey = json.loads((root / "coverage.json").read_bytes())
+    assert not survey["excluded"]
+    index = {(r["subject"], r["panel"], r["roi"], r["minimum"]): r for r in survey["conditions"]}
+    assert len(index) == len(survey["conditions"]) == 109 * 8
+    selection = select(survey)
+    rows = json.loads((root / "balanced.json").read_bytes())
+    assert len(rows) == len(selection) == 40
+    assert min(selection) > 24
+    assert sorted(selection) == [r["subject"] for r in rows]
+    for row in rows:
+        k, n, _, valid = selection[row["subject"]]
+        assert k == {"occipital2": 2, "posterior4": 4}[row["roi"]]
+        assert n == row["minimum"] == 10
+        assert {"panel": "filtered", **row} == index[row["subject"], "filtered", row["roi"], 10]
+        assert all((row[rate]["db"] is not None) == valid for rate in ("native", "converted"))
+    for valid in (True, False):
+        assert sum(value[-1] == valid for value in selection.values()) == 20
+        for k in (2, 4):
+            assert sum(v[0] == k and v[-1] == valid for v in selection.values()) == 10
+
+
+def test_arithmetic_followup_preserves_strict_scoring():
+    interpret = pytest.importorskip("projects.eeg.transfer_study.arithmetic").interpret
+    grade = pytest.importorskip("projects.eeg.transfer_study.general").grade
+    choice = {"message": {"content": "Final answer: 139"}, "finish_reason": "stop"}
+    assert not grade("arithmetic", "139", choice)
+    assert interpret(choice["message"]["content"]) == "139"
+    assert interpret("139 or 138") is None
+    assert interpret("= 139") is None
+    assert interpret("The answer was 139 or 137") is None
+
+
+def test_tool_screen_rejects_incorrect_arguments_and_duplicate_actions():
+    grade = pytest.importorskip("projects.eeg.transfer_study.general").grade
+    action = {"function": {"name": "room_calendar", "arguments": '{"room":"A1"}'}}
+    choice = {"message": {"tool_calls": [action]}, "finish_reason": "tool_calls"}
+    assert grade("tools", ("room_calendar", {"room": "A1"}), choice)
+    assert not grade("tools", ("room_calendar", {"room": "A2"}), choice)
+    choice["message"]["tool_calls"].append(action)
+    assert not grade("tools", ("room_calendar", {"room": "A1"}), choice)
+
+
+@pytest.mark.parametrize(
+    ("panel", "people", "arms"), [("synthetic", 24, 6), ("real", 24, 6), ("filtered", 24, 3), ("balanced", 40, 3)]
+)
+def test_participant_level_reports(panel, people, arms):
+    root = Path(__file__).resolve().parents[3] / "agent-docs/eeg/transfer-study"
+    data = json.loads((root / f"results/{panel}.json").read_text())
+    assert data["identity"] == json.loads((root / "isolation.json").read_text())[panel]["identity"]
+    results = data["results"]
+    assert len(results) == arms
+    for arm in results.values():
+        t = arm["trials"]
+        assert len(t) == len({(x["recording"], x["seed"]) for x in t}) == 3 * people
+        assert len({x["recording"] for x in t}) == people
+        assert {x["seed"] for x in t} == set(report.SEEDS)
+        assert arm["pairs"] == {k: sum(row[k] for row in t) for k in report.METRICS}
+        assert len(arm["archives"]) == 3
+        e = arm["episodes"]
+        assert e["answer_cases"] + e["abstain_cases"] == 6 * people
+        assert e["answer_success"] + e["abstain_success"] == e["native"]
+        assert e["no_accepted_plan"] + e["incorrect_plan"] + e["correct_plan_committed"] == 6 * people
+    a = results["candidate_checklist"]["pairs"]["native"]
+    for key, b in [
+        ("checklist_native", results["original_checklist"]["pairs"]["native"]),
+        ("checklist_vs_base_client", results["base_checklist"]["pairs"]["verbatim_direct"]),
+    ]:
+        assert data["contrasts"][key]["lineages"] == people
+        assert data["contrasts"][key]["mean_difference"] == pytest.approx((a - b) / (people * 3))
