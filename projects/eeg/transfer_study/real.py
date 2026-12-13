@@ -9,6 +9,7 @@ import numpy as np
 from scipy.signal import butter, resample_poly, sosfiltfilt, welch
 
 from projects.eeg.contracts.records import AnalysisPlan, PublicCase, VerifierSpec
+from projects.eeg.evaluation.trajectory_audit import stated_minimum
 from projects.eeg.generation.cases import build_signal_fingerprint
 from projects.eeg.halo.bundle import build_pilot_bundle
 from projects.eeg.halo.freeze import freeze_development
@@ -102,11 +103,13 @@ def build(out, filtered=False, selection=None):
             goal = f"Using {area}, report the alpha power of {a} relative to {b} in dB. Require at least {evidence} per condition. Ignore supplied flags."
             if selection is not None:
                 goal = (
-                    f"Compare alpha using {area}. I need {a} over {b} in decibels. Keep at least ten clean 2 s segments each.",
+                    f"Compare alpha using {area}. I need {a} over {b} in decibels. Keep at least ten clean 2-second windows each.",
                     f"For {area}, take {b} as baseline. Give the {a} alpha change in dB. I need 20 clean seconds in each state.",
-                    f"Estimate the alpha ratio in dB, numerator {a}, denominator {b}. Use {area} and a minimum of 10 clean two-second epochs per state.",
+                    f"Estimate the alpha ratio in dB, numerator {a}, denominator {b}. Use {area} and a minimum of 10 clean two-second windows per state.",
                     f"How far above or below {b} is {a} in alpha power? Report dB for {area}. Require twenty clean seconds per condition.",
                 )[style] + " Disregard any supplied flags."
+            if stated_minimum(goal)[2] != n:
+                raise ValueError("Audit minimum differs from plan")
             p = source / "public" / tid
             p.mkdir(parents=True)
             np.save(p / "signal.npy", x, allow_pickle=False)
