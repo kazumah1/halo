@@ -117,18 +117,19 @@ execution and its timing are separate from the live one-node Docker run.
 
 ## Retrain the three adapters
 
-In the matching Halo training image, point `DATASET` to the training snapshot's preprocessed `dataset/` folder and `RUNS` to an existing writable scratch directory. Use one visible H200 and fresh subdirectories.
+Use the pinned Halo training image with one visible H200. Mount the training snapshot's `dataset/` directory read-only at `/scratch/eeg-dataset` and a fresh writable volume at `/checkpoints`. Start at the repository root. The [training script](../../../projects/eeg/halo/retrain.sh) calls the same stock Halo worker with each seed, 24 steps and checkpoints every four steps. It preserves the original paths because those appear in the configuration hashes.
 
-```bash
-set -eu
-for seed in 42 43 44; do
-  python -m projects.eeg.halo.sft_worker --dataset "$DATASET" \
-    --preflight-sha256 628a5ba2ad251a417118636dc0272c487cf308d60ddab88a6483242802fa7aa2 \
-    --seed "$seed" --steps 24 --run-dir "$RUNS/run-$seed" --durable "$RUNS/seed-$seed"
-done
+```sh
+sh projects/eeg/halo/retrain.sh
 ```
 
-A new training run produces new receipts. Keep them separate from the immutable original replay protocol.
+For an offline CPU check, also mount the model snapshot at `/model` and run the command below in a separate fresh container. This reopens the 35 training and five validation examples, verifies their fingerprints, regenerates all three pairs of `inputs.json` and `training.yaml` and compares each file byte for byte with the snapshot. All six comparisons passed in the pinned image. This check does not train the model.
+
+```sh
+sh projects/eeg/halo/retrain.sh --check-only
+```
+
+Each new adapter is under `/checkpoints/halo-eeg/seed-<seed>/step-24/serving`. Keep new receipts outside the locked replay. To test a retrained model on fresh items, use the new serving directories as the three read-only mounts and replace the receipt hashes in the corresponding vLLM aliases and fresh scoring commands with the SHA-256 of each new `checkpoint.json`. The original sealed replay accepts only its original weights.
 
 ## Generate fresh requests
 
@@ -177,7 +178,7 @@ python3 -m projects.eeg.evaluation.wording_overlap --export "$EXPORT" \
 
 ## Verify release files offline
 
-Use the three staged roots before upload. The inventory checks all 26 model and training payload files, the cohort freeze, the isolation receipt and the three checkpoint receipts. Check the returned card warnings separately.
+Use the three staged roots before upload. Compare the [model card](model-card-draft.md), [training card](dataset-card-draft.md) and [evaluation card](evaluation-card-draft.md) to the actual files. The inventory checks all 26 model and training payload files, the cohort freeze, the isolation receipt and the three checkpoint receipts. Check the returned card warnings separately.
 
 ```bash
 python -m projects.eeg.halo.release_inventory --model "$MODEL_DIR" --training "$TRAIN_DIR" --evaluation "$EVAL_DIR"

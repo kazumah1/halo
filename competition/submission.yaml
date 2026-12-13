@@ -56,7 +56,7 @@ base_commit: "3a2f14edf675a35eb8330a781918df6909521524"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  config: "agent-docs/eeg/release/evidence/replay-protocol.json"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
@@ -120,7 +120,7 @@ finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "examples/sft/qwen3/qwen3-4b-eeg-lora.yaml"
-  command: "python -m projects.eeg.halo.sft_worker --dataset /scratch/eeg-dataset --preflight-sha256 628a5ba2ad251a417118636dc0272c487cf308d60ddab88a6483242802fa7aa2 --run-dir /scratch/eeg-sft --durable /checkpoints/seed-42"
+  command: "sh projects/eeg/halo/retrain.sh"
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "projects/eeg/data" # Generation, verified tool replay and data export.
   generated_with: ["Hugging Face Jobs: Qwen/Qwen3-30B-A3B-Instruct-2507"]

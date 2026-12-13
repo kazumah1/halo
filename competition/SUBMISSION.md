@@ -29,7 +29,7 @@ In a supplemental test with one fixed adapter (training seed 42) on 24 fresh syn
 
 ## How to reproduce
 
-The checkpoint receipts and result digests are recorded. The token-free one-node command passed offline verification and awaits its own live run. [Reproduction instructions](../agent-docs/eeg/release/reproduction.md) · [Sealed aggregates](../agent-docs/eeg/release/evidence/sealed-aggregate.json)
+Run `sh projects/eeg/halo/retrain.sh` for all three seeds. Adding `--check-only` reproduced the saved training inputs and configurations byte for byte. The token-free one-node command passed offline verification and awaits its own live run. [Reproduction instructions](../agent-docs/eeg/release/reproduction.md) · [Sealed aggregates](../agent-docs/eeg/release/evidence/sealed-aggregate.json)
 
 ## Agents and trajectories
 
