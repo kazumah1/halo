@@ -83,4 +83,6 @@ The reviewed pilot uses the exact verifier. The optional native archive importer
 
 ## License and reuse
 
-The recording generator uses synthetic inputs. The source code is distributed under the [Halo License](../../../LICENSE), including supplemental terms. The dataset artifact license and release location are **pending participant review**.
+The recording generator uses synthetic inputs. The source code is distributed under the [Halo License](../../../LICENSE), including supplemental terms. The separate dataset is designated Apache-2.0. Its release location is pending. The adapters were trained with Halo for the White Circle Halo Competition. [Study and limitations](writeup-draft.md)
+
+The original 53 evaluation requests shared no normalized goal or recording fingerprint with the 40 exported examples. Eight goals met a character similarity threshold of 0.90. [Isolation receipt](evidence/isolation.json) · [Post hoc sensitivity analysis](evidence/wording-overlap.json)

@@ -1,0 +1,13 @@
+{
+  "cohort_dataset_sha256": "fceaf6da6f324fe9bc04e75dd6d078f2bc8a99f384d73b43b466980964b61628",
+  "cohort_freeze_sha256": "3eda8f88b465facae23f83070878d14315b452662456d7b097e32ab4823f6eaa",
+  "counts": {},
+  "eligible": true,
+  "export_manifest_sha256": "f910f29c4876f644a965788a09681ba923153e733d99620a5656008b1bc405c2",
+  "sealed_cases": 53,
+  "sealed_cases_with_shared_goal": 0,
+  "sealed_collection_config_sha256": "99d35a1264c3f07b27ae3ae4abc699d12f5820cddf64037623f7f78505d97bea",
+  "sft_preflight_sha256": "628a5ba2ad251a417118636dc0272c487cf308d60ddab88a6483242802fa7aa2",
+  "training_collection_config_sha256": "99d35a1264c3f07b27ae3ae4abc699d12f5820cddf64037623f7f78505d97bea",
+  "training_rows": 40
+}

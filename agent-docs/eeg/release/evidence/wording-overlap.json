@@ -1,0 +1,71 @@
+{
+  "export_rows": 40,
+  "evaluation_cases": 53,
+  "sensitivity": [
+    {
+      "exclude_at_or_above": 0.8,
+      "cases_retained": 38,
+      "episodes_per_arm": 114,
+      "base": {
+        "success": 81,
+        "without_reminder": 41
+      },
+      "trained": {
+        "success": 84,
+        "without_reminder": 84
+      }
+    },
+    {
+      "exclude_at_or_above": 0.9,
+      "cases_retained": 45,
+      "episodes_per_arm": 135,
+      "base": {
+        "success": 100,
+        "without_reminder": 48
+      },
+      "trained": {
+        "success": 104,
+        "without_reminder": 104
+      }
+    },
+    {
+      "exclude_at_or_above": 0.95,
+      "cases_retained": 50,
+      "episodes_per_arm": 150,
+      "base": {
+        "success": 114,
+        "without_reminder": 57
+      },
+      "trained": {
+        "success": 119,
+        "without_reminder": 119
+      }
+    },
+    {
+      "exclude_at_or_above": 0.99,
+      "cases_retained": 53,
+      "episodes_per_arm": 159,
+      "base": {
+        "success": 120,
+        "without_reminder": 62
+      },
+      "trained": {
+        "success": 128,
+        "without_reminder": 128
+      }
+    },
+    {
+      "exclude_at_or_above": 1.0,
+      "cases_retained": 53,
+      "episodes_per_arm": 159,
+      "base": {
+        "success": 120,
+        "without_reminder": 62
+      },
+      "trained": {
+        "success": 128,
+        "without_reminder": 128
+      }
+    }
+  ]
+}

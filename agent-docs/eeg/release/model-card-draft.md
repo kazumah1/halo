@@ -18,7 +18,7 @@ Stock Halo trained three LoRA adapters for the same 24-step recipe on one H200 p
 | Base revision | `cdbee75f17c01a7cc42f958dc650907174af0554`, [Apache-2.0](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/blob/cdbee75f17c01a7cc42f958dc650907174af0554/LICENSE) |
 | Training and validation dataset revisions | Export manifest SHA-256 `f910f29c4876f644a965788a09681ba923153e733d99620a5656008b1bc405c2` and preflight SHA-256 `628a5ba2ad251a417118636dc0272c487cf308d60ddab88a6483242802fa7aa2` |
 | Actual recipe, seeds, steps, and hardware | Stock Halo LoRA, seeds 42, 43 and 44, 24 steps, one H200 per run. [Recipe](../../../examples/sft/qwen3/qwen3-4b-eeg-lora.yaml) |
-| Adapter license | Pending release review |
+| Adapter license | Apache-2.0, matching the base model |
 
 ## Evidence
 
@@ -27,3 +27,5 @@ On 53 sealed cases with three matched repetitions, base and LoRA solved 120 and 
 Clean-window abstentions fell from 15 to 13 of 18, unresolvable-power abstentions from 6 to 5 of 9, and ROI-channel abstentions rose from 14 to 26 of 27. Answerable success was 85 versus 84 of 105, and truncation rose from 0 to 14 of 159 episodes. These results cover the synthetic spectral workflow. [Abstention breakdown](evidence/sealed-abstention-aggregate.json) · [Scripted fixture](fixture-demo.json)
 
 The fixed MMLU diagnostic was inconclusive. At 64 tokens, 77 of 100 replies in each arm hit the cap. At 512 tokens the native grader recorded 48 correct for the base and 52 for the seed-42 adapter, but it often took an option letter from the reasoning. Where the grader and the final-answer audit both extracted a letter, they disagreed on 18 of 43 base replies and 15 of 54 trained replies. The result cannot establish retention or regression of general capability. [Diagnostic aggregate](evidence/general-diagnostic-aggregate.json)
+
+On a separate preregistered test with 72 fresh synthetic recordings, both requests were accepted on 76 of 216 base pairs and 169 of 216 LoRA pairs. The checklist control reached both correct decisions on 200 pairs versus 191 for LoRA, but recorded only 28 accepted pairs. [Paired aggregate](evidence/holdout-report.json) · [Study and limitations](writeup-draft.md)

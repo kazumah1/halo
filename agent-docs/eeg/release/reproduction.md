@@ -12,6 +12,22 @@ under the seven paths checked by the launcher. The launcher independently
 verifies that runtime identity before using it. The checkout's current
 report code aggregates the native trajectories.
 
+## Run the paired evaluation
+
+Use a full Git clone of the release branch on an x86_64 Linux host with Docker, Python 3.12+, one H200 and the NVIDIA container runtime. The host launches the pinned Halo 1.3.0 evaluator and vLLM images. It needs access to the Docker daemon and the historical evaluator commit. A checkout without Git history or a container without Docker cannot run this launcher.
+
+Set `MODEL_REV` and `EVAL_REV` to the corresponding Hugging Face `owner/repo@40-character-commit` identifiers. The model snapshot contains `seed-{42,43,44}/serving/` and each seed's `state/inputs.json` and `state/training.yaml`. The evaluation snapshot contains `cohort/public/`, `cohort/trusted/` and the [isolation receipt](evidence/isolation.json) at its root. The two public revisions and live timing are pending.
+
+```bash
+python3 -m projects.eeg.halo.release_eval --model "$MODEL_REV" --evaluation "$EVAL_REV" --scratch "$SCRATCH"
+```
+
+Choose a new scratch path outside the checkout. The launcher downloads only the required paths anonymously. It verifies each adapter and the frozen cohort before starting inference. It prints per-seed and pooled successes with and without recovery and writes `comparison.json` alongside `replay/report.json`. For a staged copy, replace the two revision arguments with `--inputs "$LOCK_DIRECTORY" --cohort "$FROZEN_COHORT"`. Add `--check-only` to stop before inference. The staged check passed on a clean clone. It validates inputs only.
+
+The protocol deliberately binds three different adapters to three sampling seeds. This command reproduces that paired design. It does not estimate one fixed adapter across three sampling seeds.
+
+## Original low-level launcher
+
 On an x86_64 Linux machine with an NVIDIA GPU, Docker and Python 3.12 or
 newer, stage the frozen cohort directory and its separately trusted freeze.
 Copy the replay protocol into the directory with the isolation receipt
@@ -76,3 +92,48 @@ python3 -m projects.eeg.halo.verify_sealed_replay \
 
 The recorded comparison is `replication_with_differences`. The sidecar
 execution and its timing are separate from the live one-node Docker run.
+
+## Retrain the three adapters
+
+In the matching Halo training image, point `DATASET` to the training snapshot's preprocessed `dataset/` folder and `RUNS` to an existing writable scratch directory. Use one visible H200 and fresh subdirectories.
+
+```bash
+set -eu
+for seed in 42 43 44; do
+  python -m projects.eeg.halo.sft_worker --dataset "$DATASET" \
+    --preflight-sha256 628a5ba2ad251a417118636dc0272c487cf308d60ddab88a6483242802fa7aa2 \
+    --seed "$seed" --steps 24 --run-dir "$RUNS/run-$seed" --durable "$RUNS/seed-$seed"
+done
+```
+
+A new training run produces new receipts. Keep them separate from the immutable original replay protocol.
+
+## Generate fresh requests
+
+From a Git checkout inside the matching Halo image, run the following in a fresh shell. Change the master seed for new signal draws. This exercises data generation and verification. Random task IDs mean repeated builds need saved assignments for identical IDs.
+
+```bash
+set -eu
+out=$(mktemp -d)
+python - "$out/config.json" 20261213 <<'PYTHON'
+import json, pathlib, sys
+cfg = json.loads(pathlib.Path("projects/eeg/data/configs/spectral_dev_v1.json").read_text())
+cfg["master_seed"] = int(sys.argv[2])
+pathlib.Path(sys.argv[1]).write_text(json.dumps(cfg))
+PYTHON
+python -m projects.eeg.data.collection --config "$out/config.json" --output "$out/source" --include-blind --n-lineages 40
+python -m projects.eeg.halo.freeze --source "$out/source" --output "$out/frozen" --split blind_test --minimum-cases 1 --contract-version v4
+python -m projects.eeg.halo.freeze --source "$out/source" --output "$out/frozen" --split blind_test --contract-version v4 --verify
+```
+
+The example produced five held-out requests from four lineages. It creates a fresh split for separate evaluation. The sealed replay rejects substituted items by design.
+
+## Check sensitivity to wording
+
+Run this after a completed replay, with `EXPORT` pointing to the training snapshot's `export/` directory. This reports only aggregate counts for the new run. The archived [sensitivity results](evidence/wording-overlap.json) use the original six trajectory files.
+
+```bash
+python3 -m projects.eeg.evaluation.wording_overlap --export "$EXPORT" \
+  --dataset "$SCRATCH/inputs/cohort/trusted/blind_test.jsonl" \
+  --archives "$SCRATCH/replay" --report "$SCRATCH/replay/report.json"
+```
