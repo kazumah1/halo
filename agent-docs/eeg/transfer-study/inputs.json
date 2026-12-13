@@ -1,0 +1,10 @@
+{
+  "contract_sha256": "94141fdcfbd6649e4e8ac6f6203c5592614d65a343c063a131428521bb12b077",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "preflight_sha256": "b9901a2dd3e39c54da91feb84abb5f2aebe8169405345c4fe9c8376f00f9408d",
+  "splits": {
+    "test": "ddbd98172c65fd954a33208768ee6d2f5f42ddf9f3d334162d84d2c6cec81ca2",
+    "train": "5256d5092f593181d4d7dd67f201f20bcad5d86717f2efa32443c5498283f2d3"
+  },
+  "training_config_sha256": "c6ed408a36f7e381087a0e3630e1fdba80041dcba8e5e36c5034057032af6ec3"
+}

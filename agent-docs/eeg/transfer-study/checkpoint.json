@@ -1,0 +1,18 @@
+{
+  "adapter": {
+    "adapter_config.json": "555bdd843097bc4fbe4546a564dd9259ba18571f694527e481a0ef6cd3bad852",
+    "adapter_model.safetensors": "1a58b62fc2cc67ad7cddd6758cf9d3bbc6b0d3d36d81168ae42bf20ef5d98911"
+  },
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "resume_state": {
+    "optimizer.pt": "58a0ee73c394b566ff063cf148cce7a4a7b826c14188401f882f6c2c8f5313cf",
+    "rng_state.pth": "3cceb3cc9385558b200eae7c6914252d7f4b5b3b571de0ace2f5e6529a16e562",
+    "scheduler.pt": "d8cde9979a5f2b4e918482253bd5b0e692a52e868acec126011285cb8d310f76",
+    "trainer_state.json": "d11a7e33d78a9bf5a27cf56dc54f1a6892308b20294a486b690737a03acec331"
+  },
+  "seed": 42,
+  "step": 64,
+  "training_config_sha256": "c6ed408a36f7e381087a0e3630e1fdba80041dcba8e5e36c5034057032af6ec3",
+  "training_inputs_sha256": "6b661002ecf51e4b97aacd2867fa962ddd047cc0c8e26e3521bdc7eb126b9a2b"
+}

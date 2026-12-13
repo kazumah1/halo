@@ -1,0 +1,458 @@
+[
+  {
+    "subject": 1,
+    "roi": "posterior4",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 2,
+    "roi": "occipital2",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        16,
+        3
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        16,
+        3
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 3,
+    "roi": "posterior4",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 4,
+    "roi": "occipital2",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        29,
+        13
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        29,
+        11
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 5,
+    "roi": "posterior4",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 6,
+    "roi": "occipital2",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        30,
+        30
+      ],
+      "db": 0.7519612778854768
+    },
+    "converted": {
+      "clean_windows": [
+        30,
+        30
+      ],
+      "db": 0.7516959720836474
+    }
+  },
+  {
+    "subject": 7,
+    "roi": "posterior4",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 8,
+    "roi": "occipital2",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        26,
+        13
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        25,
+        12
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 9,
+    "roi": "posterior4",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 10,
+    "roi": "occipital2",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 11,
+    "roi": "posterior4",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        28,
+        7
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        28,
+        7
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 12,
+    "roi": "occipital2",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        30,
+        30
+      ],
+      "db": 2.2938407297381875
+    },
+    "converted": {
+      "clean_windows": [
+        30,
+        29
+      ],
+      "db": 2.3602802452372487
+    }
+  },
+  {
+    "subject": 13,
+    "roi": "posterior4",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 14,
+    "roi": "occipital2",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        21,
+        3
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        21,
+        1
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 15,
+    "roi": "posterior4",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 16,
+    "roi": "occipital2",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        30,
+        29
+      ],
+      "db": 4.4685906322209625
+    },
+    "converted": {
+      "clean_windows": [
+        30,
+        29
+      ],
+      "db": 4.466955697197802
+    }
+  },
+  {
+    "subject": 17,
+    "roi": "posterior4",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 18,
+    "roi": "occipital2",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        16,
+        25
+      ],
+      "db": 3.850212827768276
+    },
+    "converted": {
+      "clean_windows": [
+        15,
+        25
+      ],
+      "db": 3.7544763000469743
+    }
+  },
+  {
+    "subject": 19,
+    "roi": "posterior4",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        5,
+        6
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        3,
+        1
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 20,
+    "roi": "occipital2",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        28,
+        23
+      ],
+      "db": 6.0143051802047856
+    },
+    "converted": {
+      "clean_windows": [
+        27,
+        23
+      ],
+      "db": 6.135798484576104
+    }
+  },
+  {
+    "subject": 21,
+    "roi": "posterior4",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        11,
+        5
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        11,
+        3
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 22,
+    "roi": "occipital2",
+    "minimum": 10,
+    "native": {
+      "clean_windows": [
+        0,
+        2
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        2
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 23,
+    "roi": "posterior4",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  },
+  {
+    "subject": 24,
+    "roi": "occipital2",
+    "minimum": 20,
+    "native": {
+      "clean_windows": [
+        4,
+        0
+      ],
+      "db": null
+    },
+    "converted": {
+      "clean_windows": [
+        0,
+        0
+      ],
+      "db": null
+    }
+  }
+]
