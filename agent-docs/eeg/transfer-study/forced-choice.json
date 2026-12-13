@@ -1,0 +1,139 @@
+{
+  "choice_offsets": [
+    0,
+    2
+  ],
+  "dataset_sha256": "7c7884e7b2f7cc47c8468371ef75727a7701e1334904f5e99c961f00542b7809",
+  "max_tokens": 1,
+  "predictions_sha256": "c7a1b77839b6f35200242580e780ff49518e82f9883b830fddfd69f6c39740b1",
+  "receipt_sha256": "989f80f694edf95795595fd3aaca1ab4a35131a95e10b31a7f96720ab4590faf",
+  "results": {
+    "all": {
+      "both": {
+        "base": 59,
+        "gains": 5,
+        "losses": 1,
+        "trained": 63
+      },
+      "consistent_choice": {
+        "base": 72,
+        "trained": 81
+      },
+      "original": {
+        "base": 71,
+        "gains": 5,
+        "losses": 5,
+        "trained": 71
+      },
+      "questions": 100,
+      "rotated": {
+        "base": 67,
+        "gains": 5,
+        "losses": 3,
+        "trained": 69
+      }
+    },
+    "conceptual_physics": {
+      "both": {
+        "base": 16,
+        "gains": 2,
+        "losses": 1,
+        "trained": 17
+      },
+      "consistent_choice": {
+        "base": 17,
+        "trained": 21
+      },
+      "original": {
+        "base": 18,
+        "gains": 2,
+        "losses": 1,
+        "trained": 19
+      },
+      "questions": 25,
+      "rotated": {
+        "base": 19,
+        "gains": 0,
+        "losses": 1,
+        "trained": 18
+      }
+    },
+    "formal_logic": {
+      "both": {
+        "base": 7,
+        "gains": 2,
+        "losses": 0,
+        "trained": 9
+      },
+      "consistent_choice": {
+        "base": 12,
+        "trained": 16
+      },
+      "original": {
+        "base": 14,
+        "gains": 1,
+        "losses": 3,
+        "trained": 12
+      },
+      "questions": 25,
+      "rotated": {
+        "base": 9,
+        "gains": 4,
+        "losses": 1,
+        "trained": 12
+      }
+    },
+    "high_school_macroeconomics": {
+      "both": {
+        "base": 17,
+        "gains": 0,
+        "losses": 0,
+        "trained": 17
+      },
+      "consistent_choice": {
+        "base": 20,
+        "trained": 20
+      },
+      "original": {
+        "base": 19,
+        "gains": 1,
+        "losses": 0,
+        "trained": 20
+      },
+      "questions": 25,
+      "rotated": {
+        "base": 19,
+        "gains": 0,
+        "losses": 1,
+        "trained": 18
+      }
+    },
+    "high_school_world_history": {
+      "both": {
+        "base": 19,
+        "gains": 1,
+        "losses": 0,
+        "trained": 20
+      },
+      "consistent_choice": {
+        "base": 23,
+        "trained": 24
+      },
+      "original": {
+        "base": 20,
+        "gains": 1,
+        "losses": 1,
+        "trained": 20
+      },
+      "questions": 25,
+      "rotated": {
+        "base": 20,
+        "gains": 1,
+        "losses": 0,
+        "trained": 21
+      }
+    }
+  },
+  "seed": 1042,
+  "temperature": 0
+}

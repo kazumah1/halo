@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from projects.eeg.transfer_study import report
+from projects.eeg.transfer_study.replay import verify_panel
 
 
 def _tone():
@@ -58,3 +59,32 @@ def test_no_duplicate_seed_or_subject_counting():
     assert gains["lineages"] == 2
     assert gains["mean_difference"] == 0
     assert gains["lineage_bootstrap_interval"] == pytest.approx([-1 / 3, 1 / 3])
+
+
+@pytest.mark.parametrize(
+    "filename", ["frozen/freeze.json", "data/trusted/pairs.json", "pilot/trusted/development.jsonl"]
+)
+def test_panel_binds_tasks_pairs_and_freeze(tmp_path, filename):
+
+    files = ["frozen/freeze.json", "data/trusted/pairs.json", "pilot/trusted/development.jsonl"]
+    for name in files:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True)
+        path.write_text(name)
+    freeze, pairs, dataset = [report.digest(name.encode()) for name in files]
+    spec = {"identity": {"freeze_sha256": freeze, "dataset_sha256": dataset}, "pairs_sha256": pairs}
+    verify_panel(tmp_path, spec)
+    (tmp_path / filename).write_text("changed")
+    with pytest.raises(ValueError, match="do not match"):
+        verify_panel(tmp_path, spec)
+
+
+def test_study_models_are_distinct():
+    root = Path(__file__).resolve().parents[3] / "agent-docs/eeg/transfer-study"
+    receipt = (root / "checkpoint.json").read_bytes()
+    assert report.digest(receipt) == report.CANDIDATE != report.ORIGINAL
+    assert json.loads(receipt)["training_inputs_sha256"] == report.digest((root / "inputs.json").read_bytes())
+    assert json.loads((root / "inputs.json").read_text())["preflight_sha256"] == report.digest(
+        (root / "eeg-preflight.json").read_bytes()
+    )
+    assert json.loads((root / "forced-choice.json").read_text())["receipt_sha256"] == report.CANDIDATE

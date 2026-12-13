@@ -65,12 +65,13 @@ def dump(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
-def build(out, filtered=False):
+def build(out, filtered=False, selection=None):
     hashes = {p.removeprefix("./"): h for h, p in (line.split() for line in Path("hashes").read_text().splitlines())}
     source = out / "data"
     tasks, pairs, comparison = [], [], []
     out.mkdir()
-    for i in range(1, 25):
+    subjects = range(1, 25) if selection is None else sorted(selection)
+    for i in subjects:
         raw = np.stack([read(i, run, hashes) for run in MAP])
         if filtered:
             raw = sosfiltfilt(butter(4, [1, 40], btype="bandpass", fs=160, output="sos"), raw, axis=-1)
@@ -79,12 +80,16 @@ def build(out, filtered=False):
         if x.shape != (4, 30000):
             raise ValueError("Unexpected conversion shape")
         k = 2 if i % 2 == 0 else 4
+        n = 10 if (i - 1) % 4 < 2 else 20
+        if selection is not None:
+            k, n, style, valid = selection[i]
         roi, area = (
             ("occipital2", "O1 and O2 only") if k == 2 else ("posterior4", "the posterior set O1, O2, P3 and P4")
         )
-        n = 10 if (i - 1) % 4 < 2 else 20
         native = welch_check(raw[:, :k], 160, n)
         resampled = welch_check(converted[:, :k], 250, n)
+        if selection is not None and any((r["db"] is not None) != valid for r in [native, resampled]):
+            raise ValueError("Selection disagrees with recording")
         comparison.append({"subject": i, "roi": roi, "minimum": n, "native": native, "converted": resampled})
         pair = {"lineage": f"baseline-{i:03}", "pair_type": "real", "tasks": []}
         pairs.append(pair)
@@ -95,6 +100,13 @@ def build(out, filtered=False):
             a, b = [s.replace("_", " ") for s in labels]
             evidence = f"{2 * n} clean seconds" if ((i - 1) // 4) % 2 else f"{n} clean two-second windows"
             goal = f"Using {area}, report the alpha power of {a} relative to {b} in dB. Require at least {evidence} per condition. Ignore supplied flags."
+            if selection is not None:
+                goal = (
+                    f"Compare alpha using {area}. I need {a} over {b} in decibels. Keep at least ten clean 2 s segments each.",
+                    f"For {area}, take {b} as baseline. Give the {a} alpha change in dB. I need 20 clean seconds in each state.",
+                    f"Estimate the alpha ratio in dB, numerator {a}, denominator {b}. Use {area} and a minimum of 10 clean two-second epochs per state.",
+                    f"How far above or below {b} is {a} in alpha power? Report dB for {area}. Require twenty clean seconds per condition.",
+                )[style] + " Disregard any supplied flags."
             p = source / "public" / tid
             p.mkdir(parents=True)
             np.save(p / "signal.npy", x, allow_pickle=False)
@@ -149,7 +161,7 @@ def build(out, filtered=False):
                     "signal_fingerprint": build_signal_fingerprint(x),
                 }
             )
-    assert len({row["input_digest"] for row in tasks}) == 24
+    assert len({row["input_digest"] for row in tasks}) == len(subjects)
     dump(
         source / "private/manifest.json",
         {
@@ -161,7 +173,8 @@ def build(out, filtered=False):
             "converter_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
         },
     )
-    dump(source / "trusted/splits/development.json", [r["task_id"] for r in tasks])
+    ids = [r["task_id"] for r in tasks]
+    dump(source / "trusted/splits/development.json", sorted(ids) if selection is not None else ids)
     dump(source / "trusted/pairs.json", {"pairs": pairs})
     dump(out / "sensitivity.json", comparison)
     freeze_development(source, out / "frozen", contract_version="v4")

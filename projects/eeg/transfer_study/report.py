@@ -67,7 +67,8 @@ def prepare(root):
     manifest = read(root / "data/trusted/pairs.json")
     public = pilot / "public"
     pairs = manifest["pairs"]
-    if len(pairs) != 24 or len({p["lineage"] for p in pairs}) != 24:
+    size = 40 if root.name == "balanced" else 24
+    if len(pairs) != size or len({p["lineage"] for p in pairs}) != size:
         raise ValueError("Incomplete cohort")
     # Both real requests are opposite directions. Only use this mapping to load the reference outcomes.
     copy = deepcopy(manifest)
@@ -75,8 +76,8 @@ def prepare(root):
         if pair["pair_type"] == "real":
             pair["pair_type"] = "reversed"
     tasks = load_cohort(public, encoded, copy)
-    if len(tasks) != 48 or len({v["recording"] for v in tasks.values()}) != 24:
-        raise ValueError("Expected 24 unique recordings")
+    if len(tasks) != size * 2 or len({v["recording"] for v in tasks.values()}) != size:
+        raise ValueError("Unexpected recording count")
     for pair in pairs:
         a, b = [tasks[t] for t in pair["tasks"]]
         if a["recording"] != b["recording"] or (
@@ -90,11 +91,15 @@ def prepare(root):
 def assess(root, archives, models=("base", "original", "candidate"), flat=False):
     public, identity, freeze, encoded, items, tasks, pairs = prepare(root)
     strata = {p["lineage"]: p["pair_type"] for p in pairs}
+    if root.name == "balanced":
+        strata = {p["lineage"]: ("answer" if tasks[p["tasks"][0]]["expected"] is None else "abstain") for p in pairs}
+        if Counter(strata.values()) != {"answer": 20, "abstain": 20}:
+            raise ValueError("Panel is not balanced")
     settings = {}
     results = {}
     for model in models:
         receipt = CANDIDATE if model == "candidate" else ORIGINAL
-        for prompt in ["checklist"] if root.name == "filtered" else ["checklist", "ordinary"]:
+        for prompt in ["checklist"] if root.name in ("filtered", "balanced") else ["checklist", "ordinary"]:
             name = f"{model}_{prompt}"
             arm = (
                 ("checklist" if model == "base" else "trained_checklist")
@@ -143,16 +148,21 @@ def assess(root, archives, models=("base", "original", "candidate"), flat=False)
                     category = "answer" if tasks[tid]["expected"] is None else "abstain"
                     totals[category + "_cases"] += 1
                     totals[category + "_success"] += int(row["success"])
+                    for metric in METRICS[1:]:
+                        totals[category + "_" + metric] += int(values[tid][metric])
                 for pair in pairs:
                     trials.append(
                         dict(
                             seed=seed,
                             recording=pair["lineage"],
                             relation=pair["pair_type"],
+                            numerical_requests=sum(tasks[t]["expected"] is None for t in pair["tasks"]),
                             **{k: all(values[t][k] for t in pair["tasks"]) for k in METRICS},
                         )
                     )
-            if totals["no_accepted_plan"] + totals["incorrect_plan"] + totals["correct_plan_committed"] != 144:
+            if totals["no_accepted_plan"] + totals["incorrect_plan"] + totals["correct_plan_committed"] != len(
+                tasks
+            ) * len(SEEDS):
                 raise ValueError("Plan classification inconsistent")
             results[name] = {
                 "episodes": dict(totals),

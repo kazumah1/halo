@@ -46,7 +46,8 @@ def check(root):
             b = words(p["goal"])
             maximum = max(maximum, len(a & b) / len(a | b))
     n = {k: len(observed[k] & index[k]) for k in index if observed[k]}
-    if any(n.values()) or len(tasks) != 48 or len(observed["input_digest"]) != 24 or maximum >= 0.8:
+    size = 40 if root.name == "balanced" else 24
+    if any(n.values()) or len(tasks) != size * 2 or len(observed["input_digest"]) != size or maximum >= 0.8:
         raise ValueError((n, maximum))
     return {
         "identity": identity,
@@ -61,5 +62,5 @@ def digest_bytes(p):
 
 
 if __name__ == "__main__":
-    result = {name: check(Path(name)) for name in ("synthetic", "real", "filtered")}
+    result = {name: check(Path(name)) for name in ("synthetic", "real", "filtered", "balanced")}
     sys.stdout.write(json.dumps(result, indent=2) + "\n")

@@ -50,5 +50,22 @@
     },
     "maximum_candidate_word_set_jaccard": 0.30434782608695654,
     "pairs_sha256": "30ca49a2c3a701bfb09a16cb6404c3569ba973d689f479dda1b7ec5a1ae19df8"
+  },
+  "balanced": {
+    "identity": {
+      "cases": 80,
+      "dataset_sha256": "16f52a80fabbeb69cf018573cf4e2317bfcd09bf02e1c70f4ad1180352b2e2ba",
+      "freeze_sha256": "4d06ef79534972d46203cc30c43ce8b0dc5ebfa50a75b94dd453359b9b689dcb",
+      "evaluation_config_sha256": "f0bdbeb9f701597f9d847b5b7d2cf7dc5974f1b1cc3dbc641d8a85cfce3980ae"
+    },
+    "overlaps": {
+      "input_digest": 0,
+      "lineage_id": 0,
+      "normalized_goal": 0,
+      "signal_fingerprint": 0,
+      "task_id": 0
+    },
+    "maximum_candidate_word_set_jaccard": 0.43243243243243246,
+    "pairs_sha256": "5676d9a62219311e078ef0224b84a5696767f285b4e4edbbce0ae239c2c46f3c"
   }
 }

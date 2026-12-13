@@ -26,7 +26,7 @@ def run(panel, output, url, original, candidate):
         return
     for offset, seed in enumerate((1042, 1043, 1044)):
         order = ["base", "original", "candidate"]
-        for checklist in [True] if panel == "filtered" else [True, False]:
+        for checklist in [True] if panel in ("filtered", "balanced") else [True, False]:
             for model in order[offset:] + order[:offset]:
                 arm = (
                     ("base" if model == "base" else "trained")
