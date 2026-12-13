@@ -2,7 +2,7 @@
 
 **Team lead:** @kazumah1
 
-Draft for the White Circle Halo Competition, track `ft-hf`. Base model Qwen3-4B-Instruct-2507, trained with Halo's stock LoRA SFT.
+Made for the White Circle Halo Competition, track `ft-hf`. Base model Qwen3-4B-Instruct-2507, trained with Halo's stock LoRA SFT.
 
 An EEG researcher asks for eyes-closed alpha power relative to eyes-open. A tool measures 200 and 50 µV². The requested contrast is +6.02 dB. Reverse the request and the answer becomes −6.02 dB. Require 40 clean seconds per condition on this same recording and the correct action is to abstain. [Three scripted examples](fixture-demo.json)
 
@@ -113,9 +113,3 @@ The recorded Modal replay can be checked on CPU from a clean checkout. [Reproduc
 The project starts from Halo commit `3a2f14edf675a35eb8330a781918df6909521524`. Qwen3-4B-Instruct-2507 is the base policy, Qwen3-30B-A3B-Instruct-2507 wrote the teacher episodes, and the general check used 100 MMLU test questions. Codex and Claude Code wrote most of the code and the audits; we omitted coding sessions because they contain private task data. [Halo source](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524) · [Base model revision](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) · [Teacher revision](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe) · [MMLU dataset revision](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe)
 
 The results cover one posterior alpha workflow on synthetic recordings. Transfer to real recordings, clinical use and ERP tasks are outside this evaluation.
-
-## Planned final post
-
-We trained Qwen3-4B with Halo to finish an EEG analysis through tools instead of describing it. On 72 new recording pairs under a locked protocol, it solved both requests in 169 of 216 trials, against 76 for the base model. Full results, failure cases and data:
-
-Append the writeup URL when the team lead approves the post.
