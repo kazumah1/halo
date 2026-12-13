@@ -26,6 +26,7 @@ from projects.eeg.contracts.spectral_tools import (
     USER_TEMPLATE,
 )
 from projects.eeg.environment.episode import ERPEpisode, SpectralEpisode
+from projects.eeg.evaluation.checklist import locked_checklist_prompt
 
 
 class EEGEnvironment(NativeToolUseEnvironment):
@@ -36,7 +37,14 @@ class EEGEnvironment(NativeToolUseEnvironment):
     DEFAULT_TOOL_SUCCESS_REWARD = 0.0
     DEFAULT_TOOL_ERROR_PENALTY = 0.0
 
-    def __init__(self, public_root: str, *, contract_version: EEGContractVersion = "v0", **kwargs):
+    def __init__(
+        self,
+        public_root: str,
+        *,
+        contract_version: EEGContractVersion = "v0",
+        checklist_control: bool = False,
+        **kwargs,
+    ):
         self.public_root = Path(public_root).resolve(strict=True)
         self.contract_version = contract_version
         erp = contract_version == ERP_CONTRACT_VERSION
@@ -61,7 +69,11 @@ class EEGEnvironment(NativeToolUseEnvironment):
             )
         super().__init__(
             tool_registry=registry,
-            system_prompt=EEG_SYSTEM_PROMPTS[contract_version],
+            system_prompt=(
+                locked_checklist_prompt(contract_version)
+                if checklist_control
+                else EEG_SYSTEM_PROMPTS[contract_version]
+            ),
             max_tool_calls_per_turn=TOOL_LIMIT,
             **kwargs,
         )

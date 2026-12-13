@@ -1,0 +1,224 @@
+{
+  "bootstrap": {
+    "confidence": 0.95,
+    "draws": 10000,
+    "seed": 0
+  },
+  "episodes_per_arm": 159,
+  "per_seed": [
+    {
+      "base": {
+        "context_correct": 22,
+        "context_direct": 40,
+        "context_fallback": 43,
+        "context_gained": 5,
+        "context_lost": 0,
+        "context_recorded": 27,
+        "json": 27,
+        "native": 38,
+        "native_direct": 18,
+        "reminders": 34,
+        "verbatim_correct": 3,
+        "verbatim_direct": 21,
+        "verbatim_fallback": 38,
+        "verbatim_gained": 0,
+        "verbatim_lost": 0,
+        "verbatim_recorded": 4
+      },
+      "sampling_seed": 1042,
+      "trained": {
+        "context_correct": 0,
+        "context_direct": 43,
+        "context_fallback": 43,
+        "context_gained": 0,
+        "context_lost": 0,
+        "context_recorded": 0,
+        "json": 0,
+        "native": 43,
+        "native_direct": 43,
+        "reminders": 0,
+        "verbatim_correct": 0,
+        "verbatim_direct": 43,
+        "verbatim_fallback": 43,
+        "verbatim_gained": 0,
+        "verbatim_lost": 0,
+        "verbatim_recorded": 0
+      },
+      "training_seed": 42
+    },
+    {
+      "base": {
+        "context_correct": 18,
+        "context_direct": 43,
+        "context_fallback": 46,
+        "context_gained": 4,
+        "context_lost": 0,
+        "context_recorded": 23,
+        "json": 23,
+        "native": 42,
+        "native_direct": 25,
+        "reminders": 28,
+        "verbatim_correct": 1,
+        "verbatim_direct": 26,
+        "verbatim_fallback": 42,
+        "verbatim_gained": 0,
+        "verbatim_lost": 0,
+        "verbatim_recorded": 4
+      },
+      "sampling_seed": 1043,
+      "trained": {
+        "context_correct": 0,
+        "context_direct": 44,
+        "context_fallback": 44,
+        "context_gained": 0,
+        "context_lost": 0,
+        "context_recorded": 0,
+        "json": 0,
+        "native": 44,
+        "native_direct": 44,
+        "reminders": 0,
+        "verbatim_correct": 0,
+        "verbatim_direct": 44,
+        "verbatim_fallback": 44,
+        "verbatim_gained": 0,
+        "verbatim_lost": 0,
+        "verbatim_recorded": 0
+      },
+      "training_seed": 43
+    },
+    {
+      "base": {
+        "context_correct": 23,
+        "context_direct": 42,
+        "context_fallback": 45,
+        "context_gained": 5,
+        "context_lost": 0,
+        "context_recorded": 26,
+        "json": 26,
+        "native": 40,
+        "native_direct": 19,
+        "reminders": 33,
+        "verbatim_correct": 3,
+        "verbatim_direct": 22,
+        "verbatim_fallback": 40,
+        "verbatim_gained": 0,
+        "verbatim_lost": 0,
+        "verbatim_recorded": 4
+      },
+      "sampling_seed": 1044,
+      "trained": {
+        "context_correct": 0,
+        "context_direct": 41,
+        "context_fallback": 41,
+        "context_gained": 0,
+        "context_lost": 0,
+        "context_recorded": 0,
+        "json": 0,
+        "native": 41,
+        "native_direct": 41,
+        "reminders": 0,
+        "verbatim_correct": 0,
+        "verbatim_direct": 41,
+        "verbatim_fallback": 41,
+        "verbatim_gained": 0,
+        "verbatim_lost": 0,
+        "verbatim_recorded": 0
+      },
+      "training_seed": 44
+    }
+  ],
+  "post_hoc": true,
+  "source_report_sha256": "f2c226692983a2ffc4813cb85f9de8a7be8af5233f548369c53e463837c551df",
+  "totals": {
+    "base": {
+      "context_correct": 63,
+      "context_direct": 125,
+      "context_fallback": 134,
+      "context_gained": 14,
+      "context_lost": 0,
+      "context_recorded": 76,
+      "json": 76,
+      "native": 120,
+      "native_direct": 62,
+      "reminders": 95,
+      "verbatim_correct": 7,
+      "verbatim_direct": 69,
+      "verbatim_fallback": 120,
+      "verbatim_gained": 0,
+      "verbatim_lost": 0,
+      "verbatim_recorded": 12
+    },
+    "trained": {
+      "context_correct": 0,
+      "context_direct": 128,
+      "context_fallback": 128,
+      "context_gained": 0,
+      "context_lost": 0,
+      "context_recorded": 0,
+      "json": 0,
+      "native": 128,
+      "native_direct": 128,
+      "reminders": 0,
+      "verbatim_correct": 0,
+      "verbatim_direct": 128,
+      "verbatim_fallback": 128,
+      "verbatim_gained": 0,
+      "verbatim_lost": 0,
+      "verbatim_recorded": 0
+    }
+  },
+  "trained_minus_base": {
+    "context_direct": {
+      "case_bootstrap_interval": [
+        -0.08176100628930817,
+        0.11949685534591196
+      ],
+      "cases": 53,
+      "mean_difference": 0.018867924528301886,
+      "recording_bootstrap_interval": [
+        -0.09615384615384617,
+        0.14035087719298245
+      ],
+      "recordings": 28
+    },
+    "context_fallback": {
+      "case_bootstrap_interval": [
+        -0.11949685534591195,
+        0.04402515723270441
+      ],
+      "cases": 53,
+      "mean_difference": -0.03773584905660377,
+      "recording_bootstrap_interval": [
+        -0.12727272727272726,
+        0.04848484848484849
+      ],
+      "recordings": 28
+    },
+    "verbatim_direct": {
+      "case_bootstrap_interval": [
+        0.23899371069182385,
+        0.5031446540880503
+      ],
+      "cases": 53,
+      "mean_difference": 0.3710691823899371,
+      "recording_bootstrap_interval": [
+        0.21088435374149658,
+        0.5283018867924528
+      ],
+      "recordings": 28
+    },
+    "verbatim_fallback": {
+      "case_bootstrap_interval": [
+        -0.05660377358490566,
+        0.15723270440251574
+      ],
+      "cases": 53,
+      "mean_difference": 0.05031446540880503,
+      "recording_bootstrap_interval": [
+        -0.0718954248366013,
+        0.16981132075471694
+      ],
+      "recordings": 28
+    }
+  }
+}

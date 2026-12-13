@@ -8,7 +8,9 @@ import subprocess
 import sys
 from hashlib import sha256
 from pathlib import Path
+from urllib.parse import urlsplit
 
+from projects.eeg.evaluation.checklist import checklist_provenance
 from projects.eeg.evaluation.matched_comparison import expected_outcomes, section4_metrics
 from projects.eeg.halo.bundle import verify_pilot_bundle
 from projects.eeg.halo.pilot_comparison import read_native_arm
@@ -76,9 +78,51 @@ def verify_sealed_run(args: argparse.Namespace, freeze: dict, cohort: dict, chec
     return {"sealed_protocol_sha256": args.protocol_sha256, "sealed_isolation_sha256": isolation_sha256}
 
 
-def run_score(args: argparse.Namespace, freeze: dict, identity: dict, receipt: dict) -> dict:
+def endpoint_auth(base_url: str, *, protected_hf_job: bool, split: str) -> tuple[list[str], dict[str, str]]:
+    """Use the HF proxy token through the environment when scoring a development cohort."""
+    if not protected_hf_job:
+        return ["--api_key", "node-local"], {}
+    if split != "development":
+        raise ValueError("Protected evaluation requires a development cohort and the HTTPS HF Jobs /v1 endpoint")
+    return protected_hf_auth(base_url)
+
+
+def protected_hf_auth(base_url: str) -> tuple[list[str], dict[str, str]]:
+    """Construct authentication only for the provider's protected HTTPS Jobs proxy."""
+    url = urlsplit(base_url)
+    host = url.hostname or ""
+    if (
+        url.scheme != "https"
+        or url.netloc != host
+        or not re.fullmatch(r"[0-9a-f]+--[0-9]+\.hf\.jobs", host)
+        or url.path.rstrip("/") != "/v1"
+        or url.query
+        or url.fragment
+    ):
+        raise ValueError("Protected evaluation requires the HTTPS HF Jobs /v1 endpoint")
+    token = os.environ.get("EEG_HF_JOB_TOKEN", "").strip()
+    if not token:
+        raise ValueError("Set EEG_HF_JOB_TOKEN when using a protected HF Jobs endpoint")
+    return [], {"OPENAI_API_KEY": token}
+
+
+def run_score(
+    args: argparse.Namespace,
+    freeze: dict,
+    identity: dict,
+    receipt: dict,
+    *,
+    auth: tuple[list[str], dict[str, str]] | None = None,
+) -> dict:
     if not 0 <= args.sampling_seed < 2**63:
         raise ValueError("Sampling seed must be a nonnegative signed 64-bit integer")
+    auth_args, auth_env = (
+        auth
+        if auth is not None
+        else endpoint_auth(
+            args.base_url, protected_hf_job=getattr(args, "protected_hf_job", False), split=freeze["split"]
+        )
+    )
     archive = args.output_dir
     arms = ("base", "trained") if args.arm == "pair" else (args.arm,)
     for arm in arms:
@@ -96,11 +140,12 @@ def run_score(args: argparse.Namespace, freeze: dict, identity: dict, receipt: d
     scores = {}
     settings = None
     for arm in arms:
-        alias = provenance["base_alias" if arm == "base" else "adapter_alias"]
+        alias = provenance["adapter_alias" if arm == "trained" else "base_alias"]
         cmd = [
             sys.executable,
             "-m",
             "projects.eeg.halo.evaluate",
+            *(["--checklist-control"] if arm == "checklist" else []),
             "--training_config",
             str(config),
             "--dataset",
@@ -113,8 +158,7 @@ def run_score(args: argparse.Namespace, freeze: dict, identity: dict, receipt: d
             "task_id",
             "--base_url",
             args.base_url,
-            "--api_key",
-            "node-local",
+            *auth_args,
             "--model",
             alias,
             "--num_examples",
@@ -134,7 +178,11 @@ def run_score(args: argparse.Namespace, freeze: dict, identity: dict, receipt: d
             "--save_trajectories",
             str(archive / f"{arm}-trajectories.jsonl"),
         ]
-        env = os.environ | {"HALO_EVAL_EXTRA_BODY": json.dumps({"seed": args.sampling_seed})}
+        env = os.environ.copy()
+        env.pop("EEG_HF_JOB_TOKEN", None)
+        if auth_env:
+            env.pop("VLLM_API_KEY", None)
+        env.update(auth_env, HALO_EVAL_EXTRA_BODY=json.dumps({"seed": args.sampling_seed}))
         subprocess.run(cmd, env=env, check=True)
         metadata, outcomes, digests = read_native_arm(archive, freeze, encoded, provenance, arm)
         if metadata.get(SAMPLING_SEED_KEY) != args.sampling_seed or (settings is not None and metadata != settings):
@@ -142,6 +190,7 @@ def run_score(args: argparse.Namespace, freeze: dict, identity: dict, receipt: d
         settings = metadata
         scores[arm] = {"archive_sha256": digests, **section4_metrics(outcomes, cases, list(cases))}
     return {
+        **({"checklist": checklist_provenance()} if args.arm == "checklist" else {}),
         "cohort": identity,
         "serving_checkpoint": provenance,
         "sampling_seed": args.sampling_seed,
@@ -165,8 +214,13 @@ if __name__ == "__main__":
     preflight.add_argument("--sampling-seed", type=int)
     score = commands.add_parser("score")
     score.add_argument("--base-url", required=True)
+    score.add_argument(
+        "--protected-hf-job",
+        action="store_true",
+        help="Authenticate to the Hugging Face Jobs proxy with EEG_HF_JOB_TOKEN.",
+    )
     score.add_argument("--sampling-seed", type=int, required=True)
-    score.add_argument("--arm", choices=("base", "trained", "pair"), required=True)
+    score.add_argument("--arm", choices=("base", "trained", "pair", "checklist"), required=True)
     score.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     freeze, identity, receipt = verify_inputs(args.cohort, args.expected_freeze, args.bundle, args.receipt_sha256)

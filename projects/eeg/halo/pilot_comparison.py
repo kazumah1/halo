@@ -16,10 +16,12 @@ def read_native_arm(
     archive: Path, freeze: dict, encoded: bytes, provenance: dict, arm: str
 ) -> tuple[dict, dict, dict]:
     """Validate one arm against its ordered inputs, exact endpoint alias and receipt."""
-    alias = provenance["base_alias" if arm == "base" else "adapter_alias"]
+    alias = provenance["adapter_alias" if arm == "trained" else "base_alias"]
     results = (archive / f"{arm}-results.json").read_bytes()
     trajectories = (archive / f"{arm}-trajectories.jsonl").read_bytes()
-    valid = verify_native_artifacts(freeze, encoded, json.loads(results), trajectories)
+    valid = verify_native_artifacts(
+        freeze, encoded, json.loads(results), trajectories, checklist_control=arm == "checklist"
+    )
     metadata, *episodes = [json.loads(line) for line in trajectories.splitlines()]
     if (
         metadata.pop(PROVENANCE_KEY, None) != provenance

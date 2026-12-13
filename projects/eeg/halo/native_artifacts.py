@@ -6,6 +6,7 @@ from pathlib import Path
 
 from projects.eeg.contracts.erp_tools import EEG_SYSTEM_PROMPTS, EEGContractVersion
 from projects.eeg.contracts.spectral_tools import EVAL_TURN_TOKEN_LIMIT
+from projects.eeg.evaluation.checklist import CHECKLIST_META_KEY, checklist_provenance, locked_checklist_prompt
 from projects.eeg.halo.smoke_inputs import build_evaluation_config
 
 
@@ -29,7 +30,13 @@ def _require_native_header(meta: dict, contract_version: EEGContractVersion) -> 
 
 
 def _check_episode(
-    task_id: str, index: int, prompt: str, result: dict, episode: dict, contract_version: EEGContractVersion
+    task_id: str,
+    index: int,
+    prompt: str,
+    result: dict,
+    episode: dict,
+    contract_version: EEGContractVersion,
+    system_prompt: str,
 ) -> bool:
     if (episode.get("type"), episode.get("index"), episode.get("id"), episode.get("sample_index")) != (
         "episode",
@@ -50,11 +57,7 @@ def _check_episode(
     if any(episode.get(key) != value for key, value in trajectory.items()):
         raise ValueError(f"native trajectory payload differs from the base result for {task_id}")
     messages = trajectory.get("messages") or []
-    if (
-        not messages
-        or messages[0].get("role") != "system"
-        or messages[0].get("content") != EEG_SYSTEM_PROMPTS[contract_version]
-    ):
+    if not messages or messages[0].get("role") != "system" or messages[0].get("content") != system_prompt:
         raise ValueError(f"native trajectory uses a different system prompt for {task_id}")
     user_turns = [message.get("content") for message in messages if message.get("role") == "user"]
     prefix = f"{prompt}\nRecording handle: "
@@ -68,7 +71,9 @@ def _check_episode(
     return True
 
 
-def verify_native_artifacts(freeze: dict, dataset: bytes, base: list[dict], trajectories: bytes) -> dict:
+def verify_native_artifacts(
+    freeze: dict, dataset: bytes, base: list[dict], trajectories: bytes, *, checklist_control: bool = False
+) -> dict:
     """Verify reproducible inputs and paired native outputs; provider provenance is checked separately."""
     if hashlib.sha256(dataset).hexdigest() != freeze["dataset_sha256"]:
         raise ValueError("served dataset digest does not match the freeze")
@@ -92,11 +97,18 @@ def verify_native_artifacts(freeze: dict, dataset: bytes, base: list[dict], traj
     if contract_version not in EEG_SYSTEM_PROMPTS:
         raise ValueError("unknown frozen EEG contract")
     _require_native_header(meta, contract_version)
+    system_prompt = EEG_SYSTEM_PROMPTS[contract_version]
+    if checklist_control:
+        system_prompt = locked_checklist_prompt(contract_version)
+        if meta.get(CHECKLIST_META_KEY) != checklist_provenance() or meta.get("system_prompt") != system_prompt:
+            raise ValueError("native checklist header differs from the locked prompt")
+    elif CHECKLIST_META_KEY in meta:
+        raise ValueError("native trajectory unexpectedly uses the checklist control")
     count = 0
     for index, (row, base_row, episode) in enumerate(zip(rows, base, episodes, strict=True)):
         if len(base_row["samples"]) != 1:
             raise ValueError("base result has a different sample count")
         count += _check_episode(
-            row["task_id"], index, row["prompt"], base_row["samples"][0], episode, contract_version
+            row["task_id"], index, row["prompt"], base_row["samples"][0], episode, contract_version, system_prompt
         )
     return {"model_alias": meta["model"], "episodes": len(episodes), "native_trajectories": count}

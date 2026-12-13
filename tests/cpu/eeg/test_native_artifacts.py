@@ -4,6 +4,7 @@ import json
 import pytest
 
 from projects.eeg.contracts.spectral_tools import SYSTEM_PROMPTS
+from projects.eeg.evaluation.checklist import CHECKLIST_META_KEY, checklist_provenance, locked_checklist_prompt
 from projects.eeg.halo.native_artifacts import verify_native_artifacts
 
 
@@ -65,6 +66,27 @@ def test_v1_native_artifact_requires_matching_prompt_and_scoring_contract():
         del trajectory["info"]["eeg_contract_version"]
     with pytest.raises(ValueError, match="different grading contract"):
         verify_native_artifacts(freeze, dataset, base, _jsonl(rows))
+
+
+@pytest.mark.parametrize("mutation", [None, "header", "episode", "undeclared"])
+def test_checklist_requires_explicit_selection_and_a_matching_locked_prompt(mutation):
+    freeze, dataset, base, rows = _case()
+    freeze["contract_version"] = "v4"
+    prompt = locked_checklist_prompt("v4")
+    rows[0].update({"system_prompt": prompt, CHECKLIST_META_KEY: checklist_provenance()})
+    for trajectory in (rows[1], base[0]["samples"][0]["trajectory"]):
+        trajectory["messages"][0]["content"] = prompt if mutation != "episode" else SYSTEM_PROMPTS["v4"]
+        trajectory["info"]["eeg_contract_version"] = "v4"
+    if mutation == "header":
+        rows[0][CHECKLIST_META_KEY]["system_prompt_sha256"] = "unverified"
+    if mutation:
+        with pytest.raises(ValueError, match="checklist|system prompt"):
+            verify_native_artifacts(freeze, dataset, base, _jsonl(rows), checklist_control=mutation != "undeclared")
+    else:
+        assert (
+            verify_native_artifacts(freeze, dataset, base, _jsonl(rows), checklist_control=True)["native_trajectories"]
+            == 1
+        )
 
 
 @pytest.mark.parametrize(

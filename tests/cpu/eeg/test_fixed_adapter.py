@@ -1,0 +1,60 @@
+"""Failure and aggregation checks for the fixed-adapter development run."""
+
+import json
+from hashlib import sha256
+
+import pytest
+
+from projects.eeg.contracts.spectral_tools import SYSTEM_PROMPTS
+from projects.eeg.evaluation.checklist import CHECKLIST_META_KEY, checklist_provenance, locked_checklist_prompt
+from projects.eeg.halo import fixed_report, replay_fixed
+
+
+def test_only_checklist_metadata_and_seed_may_change():
+    standard = {"env_kwargs": {}, "system_prompt": SYSTEM_PROMPTS["v4"], "eeg_sampling_seed": 1042}
+    checklist = standard | {
+        "system_prompt": locked_checklist_prompt("v4"),
+        CHECKLIST_META_KEY: checklist_provenance(),
+        "env_kwargs": {"checklist_control": True},
+    }
+    expected = fixed_report.settings(standard, "base", 1042)
+    assert fixed_report.settings(checklist, "checklist", 1042) == expected
+    assert fixed_report.settings(standard | {"temperature": 1}, "trained", 1042) != expected
+    for meta in (standard | {"eeg_sampling_seed": 1043}, checklist, standard | {CHECKLIST_META_KEY: {}}):
+        with pytest.raises(ValueError):
+            fixed_report.settings(meta, "base", 1042)
+
+
+def test_client_must_solve_both_requests_in_the_same_repetition(tmp_path, monkeypatch):
+    def archive(successful):
+        rows = [{"type": "meta"}] + [{"type": "episode", "id": i, "ok": i in successful} for i in ("a", "b")]
+        return "\n".join(map(json.dumps, rows)).encode()
+
+    tasks = dict.fromkeys(("a", "b"), {"lineage": "r", "pair_type": "invariant"})
+    arms = {"trained": [archive("ab")] * 3, "base": [archive("a"), archive("b"), archive("ab")]}
+    arms["checklist"] = arms["base"]
+    monkeypatch.setattr(
+        fixed_report, "score", lambda public, item, row: dict.fromkeys(fixed_report.POLICIES, row["ok"])
+    )
+    summary = fixed_report.client_scores(tmp_path, tasks, tasks, arms)
+    assert summary["counts"]["base"]["episodes"]["native"] == 4
+    assert summary["counts"]["base"]["pairs"]["native"] == 1
+    assert summary["native_trained_minus_client_pairs"]["base"]["native"]["mean_difference"] == pytest.approx(2 / 3)
+    arms["trained"][0] = arms["trained"][0].replace(b'"a"', b'"b"')
+    with pytest.raises(ValueError, match="Incomplete"):
+        fixed_report.client_scores(tmp_path, tasks, tasks, arms)
+
+
+def test_generated_dataset_and_pair_membership_are_both_pinned(tmp_path):
+    dataset, pairs = tmp_path / "frozen/development.jsonl", tmp_path / "data/trusted/pairs.json"
+    for path in (dataset, pairs):
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"ok")
+    digest = sha256(b"ok").hexdigest()
+    expected = {"identity": {"dataset_sha256": digest}, "pairs_sha256": digest}
+    replay_fixed.check_inputs(tmp_path, expected)
+    for path in (pairs, dataset):
+        path.write_bytes(b"changed")
+        with pytest.raises(ValueError, match="Regenerated"):
+            replay_fixed.check_inputs(tmp_path, expected)
+        path.write_bytes(b"ok")
