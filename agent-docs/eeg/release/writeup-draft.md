@@ -1,60 +1,103 @@
-# Teaching a model to complete an EEG analysis through Halo
+# Qwen3-4B learns to finish a tool-based EEG analysis
 
-Private draft for the White Circle Halo Competition.
+**Team lead:** @kazumah1
 
-Team lead: @kazumah1
+Draft for the White Circle Halo Competition, track `ft-hf`. Base model Qwen3-4B-Instruct-2507, trained with Halo's stock LoRA SFT.
+
+We built a Halo environment in which a model runs a standard EEG analysis through tools and submits a result tied to the evidence it measured. The untrained 4B model often reaches the right number and then stops, writing the answer as text instead of submitting it. Forty verified demonstrations fixed most of that. On 72 new recording pairs that nobody had seen, run under a protocol locked before any model output, the adapter solved both requests of a pair in 169 of 216 pair trials, against 76 for the base model. On the earlier 53-case sealed test, overall success with the harness's reminder rose from 120 to 128 of 159, and that gain is within noise.
+
+## Results
+
+| Test | Base | Adapter | Difference, 95% interval |
+| --- | --- | --- | --- |
+| Holdout, both requests of a pair solved (72 pairs × 3 runs) | 76 / 216 | 169 / 216 | +43.1 points, +33.8 to +51.9 |
+| Holdout, episodes solved | 241 / 432 | 375 / 432 | |
+| Holdout, episodes solved without the reminder | 95 / 432 | 375 / 432 | |
+| Sealed, solved without the reminder (53 cases × 3 runs) | 62 / 159 | 128 / 159 | +41.5 points, +25.3 to +57.1 |
+| Sealed, solved with the reminder | 120 / 159 | 128 / 159 | +5.0 points, −7.2 to +17.0 |
+| Sealed, replayed on Modal, solved with the reminder | 119 / 159 | 135 / 159 | +10.1 points, −2.0 to +22.0 |
+
+All intervals are bootstrapped over recordings, so repeated runs of one recording count once. [Holdout report](evidence/holdout-report.json) · [Sealed aggregate](evidence/sealed-aggregate.json) · [Modal replay](evidence/modal-replay/report.json)
 
 ## The task
 
-We built a Halo environment that asks a model to compare posterior alpha power between two conditions in a synthetic EEG recording. The request fixes the condition order, region of interest, evidence minimum, and treatment of supplied flags. The recording metadata supplies the condition codes. The model uses tools to inspect the recording, check quality, commit its plan, and submit an ordered contrast or an evidence-backed abstention.
+The request asks the model to compare posterior alpha power between two conditions in a recording. It fixes the condition order, the region of interest, the minimum amount of clean data and how to treat channels flagged as bad. The model has five tools: inspect the recording, summarize data quality, commit an analysis plan, compute the spectrum and submit the result. The tools do the signal processing. The model's job is to read the request, choose the right arguments, notice when the evidence is too thin, and submit either a signed contrast or an abstention with its reason. The submission must cite the plan and the receipt the tool issued, so every reported number traces back to a computation.
 
-The tools process the signal and compute the contrast. The model's role is to choose and execute the analysis requested in the goal. A deterministic grader checks the committed plan, measurement, units, reason for abstaining, and receipt. A separate implementation recomputes the expected outcomes from the saved recordings.
+This is the kind of small, checkable analysis a researcher might hand to a local assistant. A model that describes a result in prose leaves nothing recorded and nothing to audit. A model that submits through the tool leaves a plan, a receipt and a value that a deterministic grader can check.
 
-## What development showed
+## Why we built our own benchmark
 
-We compared two tool interfaces on the same untrained Qwen base model with one sample per case. We chose v4 because the policy reads the requested amount and unit and the tool performs the conversion. Counting responses recovered by the submission prompt, the original cohort went from 34 to 39 solves out of 48, with 8 gains and 3 losses (paired sign-test p = 0.23). The minimum-count cohort went from 27 to 33 out of 40, with 12 gains and 6 losses (p = 0.24). The paired evidence leaves uncertainty in both cohorts.
+No public benchmark tests whether a model completes an EEG analysis through tools and binds its answer to evidence, so we wrote one.
 
-Without the recovery prompt, v4 solved 15 of 48 original cases and 19 of 40 minimum-count cases, compared with 28 and 26 under v3. Many v4 responses wrote the result as text after measurement or quality control. The training comparison holds the interface fixed and reports direct submissions separately.
+- **Exact answers.** The recordings are synthetic, so every case has a known correct outcome, including cases where the right answer is to abstain: too few clean windows, a missing channel in the region, missing metadata, or power too close to call.
+- **Independent grading.** A deterministic grader checks the committed plan, the value, the units, the abstention reason and the receipt. Separate code recomputes the expected outcome from the saved recording.
+- **Paired requests.** The holdout pairs two requests on one recording. Reversing the condition order must flip the sign. Changing only the minimum must switch between reporting and abstaining. Rewording the request or relabeling the condition codes must not change the answer. A model that has memorized outcomes fails these pairs.
+- **One reminder.** If the model stops without submitting, the harness sends one reminder. We count success both ways, because a model that needs the reminder would fail in a plain chat client.
+- **Fresh items.** The generator in `projects/eeg/generation/` makes new recordings and requests from a seed. `<command for generating fresh cases, added with the eval command>`
 
-We kept v4 fixed for training. The synthetic training set includes matched requests where the minimum determines whether a contrast can be reported. Each teacher example had to replay in a fresh environment and earn an accepted grade. The revised raw teacher batch yielded 38 eligible rows and fell one short of its quality-control coverage requirement. We added two separately labeled projections from correct teacher episodes by removing the prose attached to each final QC submission and retaining its tool call and response. The resulting dataset held 35 training and five validation rows. [Dataset card](dataset-card-draft.md)
+## Data
 
-In a fresh matched development run, the seed-42 LoRA raised overall success from 38 of 48 to 42 of 48 on the original cohort and from 33 of 40 to 34 of 40 on the supplemental cohort. Both 95% recording-clustered intervals include zero. Success without the recovery prompt rose from 8 to 42 and from 16 to 34. This measures completion without the prompt. Correct abstentions on the supplemental cohort fell from 8 of 10 to 4 of 10. In the failed trained cases, the model submitted a null plan ID and the quality-control receipt after the measurement tool had already returned the committed plan's abstention.
+The training set has 40 rows. Qwen3-30B-A3B-Instruct-2507 wrote candidate episodes as a teacher. A row was kept only if it replayed call for call in a fresh environment and earned a full grade from the production grader, with no tool errors and no reminder. That gave 38 rows. Two more came from correct teacher episodes with the prose after the final quality-control submission removed, tool calls unchanged, and both are labeled as edited. Halo trained on 35 rows and validated on 5 from separate training lineages. [Dataset card](dataset-card-draft.md)
 
-## Sealed evaluation
+Forty rows were enough because the main gap was finishing, not measuring. In the holdout, the base model reached the correct decision in 246 of 432 episodes but submitted correctly without the reminder in only 95. The adapter reached it in 398 and submitted every success without the reminder.
 
-We froze 53 held-out cases, training seeds 42, 43 and 44, paired sampling seeds and all three step-24 checkpoint receipts before scoring. We compared the same base and adapter serving configuration across three repetitions on an H200. The base solved 120 of 159 episodes (75.5%) and LoRA solved 128 (80.5%). The 95% recording-clustered interval for the paired +5.0-point difference was −7.2 to +17.0 points. The counts across the repetitions were 38 to 43, 42 to 44, and 40 to 41 of 53. [Sealed aggregate](evidence/sealed-aggregate.json)
+The evaluation cases were kept apart from the training rows. Every training task was checked against the evaluation cohorts for shared task IDs, signal bytes, seeds, scale- and sign-invariant signal fingerprints, normalized request text and recordings, and for wording reserved for evaluation. Sixteen training tasks whose normalized request matched a development case were dropped. A separate custodian found no overlap between the 40 rows and the 53 sealed cases, which the generator made in a separate workspace. The 72 holdout recordings were generated after training, and the holdout lock includes an isolation receipt against the training export.
 
-Success without the recovery prompt rose from 62 to 128 of 159 episodes. The 95% recording-clustered interval for this +41.5-point difference was +25.3 to +57.1 points. The LoRA made more correct abstentions overall (35 to 44 of 54), driven by ROI-channel cases. Correct clean-window abstentions fell from 15 to 13 of 18, and correct answerable episodes fell from 85 to 84 of 105. Truncations rose from 0 to 14 of 159. These results support a gain in completing tool submissions without recovery. The overall accuracy gain is uncertain. [Abstention breakdown](evidence/sealed-abstention-aggregate.json)
+## Training
 
-The fixed MMLU diagnostic could not determine whether general capability changed. At 64 tokens, 77 of 100 replies in each arm hit the cap. At 512 tokens the native grader counted 48 correct for the base and 52 for the seed-42 adapter. An independent audit found that the grader often picked an option letter from the reasoning ahead of the stated final answer. We retain both preregistered results in the evidence archive. [General-capability diagnostic](evidence/general-diagnostic-aggregate.json)
+Stock Halo LoRA SFT, 24 steps, one H200 per run, three adapters with seeds 42, 43 and 44. We changed no Halo training code. Our code adds the environment, tools, grader, data pipeline and evaluation harness under `projects/eeg/`. [Recipe](../../../examples/sft/qwen3/qwen3-4b-eeg-lora.yaml)
 
-## Exploratory ERP contrast-order test
+Before training we compared two tool interfaces on the untrained base. We kept the version in which the model copies the requested amount and unit and the tool converts it, because it solved more cases in both development cohorts (34 to 39 of 48 and 27 to 33 of 40, counting the reminder). Neither difference was conclusive.
 
-A separate development experiment tested whether an EEG request could reverse a reported sign. We used a fixed-order seed-42 adapter trained for nine updates. The sealed spectral evaluation above used three 24-update adapters. On each of 16 fresh answerable ERP recordings, we crossed both contrast directions with the phrases “minus” and “relative to”, holding the rest of the ORDER request, signal, tool interface and sampling seed fixed. Each goal had an independently calculated signed reference value.
+## Holdout
 
-With “minus”, all 32 plans used the requested order and passed. With “relative to”, the model computed target minus standard on all 32 requests. It passed all 16 target-first requests and reported the opposite sign on all 16 standard-first requests. The grader rejected all 16 reversals. This identifies a direction-specific failure on synthetic recordings under one template and one matched draw per recording. The study used a single trained checkpoint and therefore cannot attribute the error to post-training.
+We locked the protocol before serving any model: the 72 recording pairs, 24 of each relation, the three adapters, the prompts, a 10-point minimum meaningful effect and the analysis plan. The primary endpoint was the share of pairs where both requests were solved.
 
-## Demonstration and reproduction
+| Relation | Base, episodes of 144 | Adapter, episodes of 144 |
+| --- | --- | --- |
+| Reversed condition order | 81 | 127 |
+| Changed minimum | 77 | 107 |
+| Reworded or relabeled | 83 | 141 |
 
-The analytical fixture shows the same recording with opposite contrast orders and a stricter minimum that requires abstention. It comes from a scripted controller. The one-node command has passed offline input checks, and its live GPU replay is pending. [Analytical fixture](fixture-demo.json) · [Reproduction instructions](reproduction.md)
+Averaged over the three runs, the adapter did better on 49 of the 72 pairs and worse on 5. The gain held in each run, though its size varied: 48, 53 and 68 of 72 pairs solved, against 27, 25 and 24 for the base.
 
-We repeated the same 53 cases and the three paired repetitions on a separate Modal H200 with a CPU evaluator sidecar. The base solved 119 of 159 episodes and LoRA solved 135. The 95% recording-clustered interval for the paired +10.1-point difference was −2.0 to +22.0 points. The LoRA score moved by seven episodes between runs, or 4.4 percentage points. Both intervals include zero. Success without the recovery prompt rose from 58 to 135 of 159 on Modal, and correct ROI-channel abstentions rose from 12 to 27 of 27. We report the runs separately. The Modal replay took 11 minutes 37 seconds from sandbox creation through verified cleanup. The timing excludes image and adapter staging. [Modal replay aggregate](evidence/modal-replay/report.json)
+We also ran a prompt-only control: the base model with a written checklist of the steps. It reached the correct decision on both requests of a pair about as often as the adapter (200 against 191 of 216), yet solved both in only 28 pairs, because in 296 episodes it wrote its submission as text and never called the tool, even after the reminder. Instructions alone did not teach the model to submit; training did. Claude Code, one of the agents we used, wrote that checklist.
+
+## Sealed test
+
+We froze 53 held-out cases, the three adapters and the paired sampling seeds before scoring, then ran base and adapter with the same serving configuration three times on an H200. The adapter's large gain is in finishing: success without the reminder rose from 62 to 128 of 159. With the reminder, the base also finishes most episodes, so the overall gain is +5.0 points and the interval includes zero. An independent replay on Modal gave 119 against 135, also with an interval that includes zero. [Abstention breakdown](evidence/sealed-abstention-aggregate.json)
+
+## What got worse
+
+- **Truncations.** They rose from 0 to 14 of 159 sealed episodes, and 7 to 24 of 432 in the holdout.
+- **Abstentions.** On the sealed test, correct clean-window abstentions fell from 15 to 13 of 18 and answerable successes from 85 to 84 of 105. Missing-channel abstentions rose from 14 to 26 of 27. In the holdout, abstentions the evidence did not support rose from 7 to 16.
+- **A wording error the base shares.** In a separate development test on ERP recordings, with an earlier adapter, requests phrased "A relative to B" were answered as target minus standard whatever the order. All 16 requests that named the standard first came back with the wrong sign. The untrained base makes the same 16 reversals, so training neither caused the error nor removed it.
+- **General ability is unmeasured.** Our fixed 100-question MMLU check could not tell. At 64 tokens, 77 of 100 replies in each arm hit the cap. At 512 tokens the grader counted 48 correct for the base and 52 for the adapter, but it often took the option letter from the reasoning instead of the final answer. [Diagnostic](evidence/general-diagnostic-aggregate.json)
+
+## Use so far
+
+We have run the adapter only on synthetic recordings. We have not tried it on real EEG data or in a researcher's workflow, and nothing here supports clinical use. The scripted fixture shows the same recording with opposite condition orders and a stricter minimum that requires abstention. [Fixture](fixture-demo.json) · `<demo Space link>`
+
+## Reproduce
+
+`<one command that scores base and adapter on the public evaluation data, with its runtime on one H200>`
+
+The recorded Modal replay can be checked on CPU from a clean checkout. [Reproduction instructions](reproduction.md)
 
 ## Platforms used
 
-- Halo ran the environments, evaluator and stock LoRA training. The rollout server used vLLM in Halo's public inference image.
-- Hugging Face hosts the pinned Qwen revisions and provided prepaid H200 Jobs compute. The pilot and final experiments together used about $4.09 in credits, measured from the account balance.
-- Modal provided the independent H200 replay with a CPU evaluator sidecar. The workspace reported $0 billed.
-- The pinned public Halo evaluator image also ran the local scripted fixtures and independent regression tests.
+- **Halo** ran the environment, the evaluator and stock LoRA training. Rollouts were served by vLLM in Halo's public inference image.
+- **Hugging Face** hosts the pinned Qwen revisions, the adapters, the datasets and this page. Hugging Face Jobs supplied the H200 compute, paid from prepaid credits and measured from the account balance: about $4.09 for the pilot and final experiments, and $2.42 for the holdout in one job on one H200. `<wall time per training run from the job records>`
+- **Modal** ran the independent replay of the sealed test on one H200 with a CPU evaluator sidecar, 11 minutes 37 seconds from sandbox start to verified cleanup, excluding image and adapter staging. We used Modal to check the result on a second provider. The workspace reported $0 billed.
 
 ## Reuse and limits
 
-The project starts from Halo commit `3a2f14edf675a35eb8330a781918df6909521524`. Qwen3-4B-Instruct-2507 is the base policy, Qwen3-30B-A3B-Instruct-2507 generated teacher episodes, and the off-domain diagnostic used 100 questions from the MMLU test split. [Halo source](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524) · [Base model revision](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) · [Teacher revision](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe) · [MMLU dataset revision](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe)
+The project starts from Halo commit `3a2f14edf675a35eb8330a781918df6909521524`. Qwen3-4B-Instruct-2507 is the base policy, Qwen3-30B-A3B-Instruct-2507 wrote the teacher episodes, and the general check used 100 MMLU test questions. Codex and Claude Code wrote most of the code and the audits; agent trajectories are not attached. [Halo source](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524) · [Base model revision](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) · [Teacher revision](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe) · [MMLU dataset revision](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe)
 
-The signals are generated for the benchmark. The results concern one posterior alpha workflow on synthetic recordings. Clinical use, transfer to real recordings, and improvement on ERP tasks are outside this evaluation.
+The results cover one posterior alpha workflow on synthetic recordings. Transfer to real recordings, clinical use and ERP tasks are outside this evaluation.
 
 ## Planned final post
 
-On 53 synthetic EEG cases across three matched runs, fine-tuning raised success without a submission reminder from 62/159 to 128/159. Overall success went from 120/159 to 128/159, with uncertainty spanning zero. Our writeup includes the methods, replication and failure cases.
+We trained Qwen3-4B with Halo to finish an EEG analysis through tools instead of describing it. On 72 new recording pairs under a locked protocol, it solved both requests in 169 of 216 trials, against 76 for the base model. Full results, failure cases and data:
 
-Append the approved writeup URL when the participant authorizes the post.
+Append the writeup URL when the team lead approves the post.
