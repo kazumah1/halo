@@ -15,13 +15,15 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-A Halo environment asks a model to run a posterior alpha contrast on a synthetic EEG recording through five tools and submit a measured contrast or an evidence-backed abstention tied to the tool's receipt. The untrained model often reaches the right value and stops without submitting it. Stock Halo LoRA on 40 verified teacher episodes teaches Qwen3-4B to finish the analysis by calling the submission tool. The dataset uses 38 unedited teacher episodes and two exact-replay QC episodes with prose removed from the final submission turn.
+A Halo environment asks a model to run a posterior alpha contrast on a synthetic EEG recording through five tools and submit a measured contrast or an evidence-backed abstention tied to the tool's receipt. The untrained model often reaches the right value and stops without submitting it. We used stock Halo LoRA to train Qwen3-4B on 35 verified demonstrations and held out five for validation. The dataset uses 38 unedited teacher episodes and two exact-replay QC episodes with prose removed from the final submission turn.
 
 ## Result
 
 On a preregistered holdout of 72 new recording pairs over three runs, the adapter solved both requests of a pair in 169 of 216 trials against 76 for the base, a difference of +43.1 points with a 95% recording-clustered interval of +33.8 to +51.9.
 
 On one H200, over three matched repetitions on 53 sealed cases, the base solved 120 of 159 episodes and LoRA solved 128. The 95% recording-clustered interval for the paired difference was −7.19 to +16.98 percentage points. Success without the recovery prompt rose from 62 to 128 of 159 episodes, with an interval of +25.31 to +57.05 points. An independent replay on a Modal H200 gave 119 against 135 of 159, with an interval of −2.0 to +22.0 points.
+
+In a supplemental test with one fixed adapter (training seed 42) on 24 fresh synthetic recordings across three sampling seeds, both requests passed in 26 of 72 trials for the base and 55 for the adapter (+40.3 points, 95% interval +26.4 to +54.2). A checklist alone solved 2 pairs. An offline client submitting the checklist model's JSON verbatim recovered a total of 60. The adapter's advantage is specific to requiring model-initiated tool calls. [Paired results](../agent-docs/eeg/release/fixed-adapter.md)
 
 ## How to reproduce
 
@@ -37,7 +39,7 @@ The environment builds on Halo. Qwen3-4B-Instruct-2507 supplied the base policy,
 
 ## Limits
 
-Synthetic EEG under a fixed posterior alpha protocol. ROI-channel QC abstentions improved from 14 to 26 of 27. Clean-window abstentions declined from 15 to 13 of 18, unresolvable-power abstentions from 6 to 5 of 9, and answerable accuracy from 85 to 84 of 105. The trained arms truncated 14 of 159 sealed episodes and 24 of 432 holdout episodes, against 0 and 7 for the base. The general-capability diagnostic was inconclusive because of answer-extraction errors and truncation. Clinical use, real-recording generalization, and improvement on ERP tasks are outside the evaluated scope.
+Synthetic EEG under a fixed posterior alpha protocol. ROI-channel QC abstentions improved from 14 to 26 of 27. Clean-window abstentions declined from 15 to 13 of 18, unresolvable-power abstentions from 6 to 5 of 9, and answerable accuracy from 85 to 84 of 105. The trained arms truncated 14 of 159 sealed episodes and 24 of 432 holdout episodes, against 0 and 7 for the base. The free-response general check was inconclusive. Base and adapter each answered 59 of 100 forced-choice questions correctly in both option orders. Clinical use, real-recording generalization, and improvement on ERP tasks are outside the evaluated scope.
 
 ## Acknowledgment
 
