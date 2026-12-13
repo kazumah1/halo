@@ -26,6 +26,24 @@ Choose a new scratch path outside the checkout. The launcher downloads only the 
 
 The protocol deliberately binds three different adapters to three sampling seeds. This command reproduces that paired design. It does not estimate one fixed adapter across three sampling seeds.
 
+## Run inside the Halo image
+
+This path needs no Docker socket and no Git history. The checkout's evaluator sources must match, by content, the locked evaluator or a later version whose changes leave its scoring path untouched. First stage the inputs and print the vLLM launch on a host with Docker and one GPU:
+
+```bash
+python -m projects.eeg.halo.served_release_eval --model "$MODEL_REV" --evaluation "$EVAL_REV" \
+  --scratch "$SCRATCH" --print-server-command
+```
+
+Run the printed command, which starts the pinned vLLM image with the locked arguments and the three adapters, on the host network. Then score both arms for the three paired seeds from inside the Halo image with the same scratch:
+
+```bash
+python -m projects.eeg.halo.served_release_eval --model "$MODEL_REV" --evaluation "$EVAL_REV" \
+  --scratch "$SCRATCH" --server-url http://127.0.0.1:8000/v1
+```
+
+It links the cohort at `/pilot`, the path in its frozen evaluation config, so `/pilot` must be free. Each repetition runs through `node_score` with the sealed checks and sampling seed. It writes `report.json` and `summary.json`, which hold per-seed and pooled successes with and without recovery. Use `--check-only` in place of `--server-url` to verify the inputs without inference.
+
 ## Original low-level launcher
 
 On an x86_64 Linux machine with an NVIDIA GPU, Docker and Python 3.12 or
@@ -127,6 +145,18 @@ python -m projects.eeg.halo.freeze --source "$out/source" --output "$out/frozen"
 ```
 
 The example produced five held-out requests from four lineages. It creates a fresh split for separate evaluation. The sealed replay rejects substituted items by design.
+
+To score base and adapter on the fresh split, build the evaluator bundle at `/pilot` and score each paired seed against the vLLM server from the previous section. Repeat with `seed-43`/`1043` and `seed-44`/`1044`, reading each receipt digest from the [replay protocol](evidence/replay-protocol.json).
+
+```bash
+python -m projects.eeg.halo.bundle build --source "$out/source" --frozen "$out/frozen" --output /pilot --split blind_test
+mkdir "$out/seed-42"
+python -m projects.eeg.halo.node_score --cohort /pilot --expected-freeze "$out/frozen/freeze.json" \
+  --bundle "$SCRATCH/inputs/seed-42/serving" --receipt-sha256 "$RECEIPT_42" --fresh-cohort \
+  score --base-url http://127.0.0.1:8000/v1 --arm pair --sampling-seed 1042 --output-dir "$out/seed-42"
+```
+
+The bundle carries the same frozen sampling settings and grader as the sealed cohort. `--fresh-cohort` refuses the sealed cohort and any sealed input.
 
 ## Check sensitivity to wording
 

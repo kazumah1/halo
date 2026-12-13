@@ -18,6 +18,8 @@ from projects.eeg.halo.sealed_isolation import read_comparison_protocol, read_is
 from projects.eeg.halo.serving_provenance import SAMPLING_SEED_KEY, checkpoint_provenance
 from projects.eeg.halo.sft_checkpoint import verify_pilot_adapter
 
+RELEASE_PROTOCOL = Path(__file__).resolve().parents[3] / "agent-docs/eeg/release/evidence/replay-protocol.json"
+
 
 def verify_inputs(cohort: Path, expected_freeze: Path, bundle: Path, digest: str) -> tuple[dict, dict, dict]:
     freeze = json.loads(expected_freeze.read_bytes())
@@ -104,6 +106,15 @@ def protected_hf_auth(base_url: str) -> tuple[list[str], dict[str, str]]:
     if not token:
         raise ValueError("Set EEG_HF_JOB_TOKEN when using a protected HF Jobs endpoint")
     return [], {"OPENAI_API_KEY": token}
+
+
+def verify_fresh_cohort(args: argparse.Namespace, cohort: dict) -> dict:
+    """Admit a newly generated cohort without sealed inputs; raises for the sealed cohort or any sealed input."""
+    if any((args.protocol, args.protocol_sha256, args.isolation_receipt, args.training_inputs)):
+        raise ValueError("A fresh cohort takes no sealed scoring inputs; drop --fresh-cohort to score the sealed run")
+    if cohort["freeze_sha256"] == json.loads(RELEASE_PROTOCOL.read_bytes())["cohort_freeze_sha256"]:
+        raise ValueError("The sealed cohort is scored only under its locked protocol; drop --fresh-cohort")
+    return {"fresh_cohort": True}
 
 
 def run_score(
@@ -209,6 +220,7 @@ if __name__ == "__main__":
     parser.add_argument("--protocol-sha256")
     parser.add_argument("--isolation-receipt", type=Path)
     parser.add_argument("--training-inputs", type=Path)
+    parser.add_argument("--fresh-cohort", action="store_true", help="Score a newly generated, unsealed cohort")
     commands = parser.add_subparsers(dest="command", required=True)
     preflight = commands.add_parser("preflight")
     preflight.add_argument("--sampling-seed", type=int)
@@ -224,7 +236,11 @@ if __name__ == "__main__":
     score.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     freeze, identity, receipt = verify_inputs(args.cohort, args.expected_freeze, args.bundle, args.receipt_sha256)
-    sealed = verify_sealed_run(args, freeze, identity, receipt)
+    sealed = (
+        verify_fresh_cohort(args, identity)
+        if args.fresh_cohort
+        else verify_sealed_run(args, freeze, identity, receipt)
+    )
     if args.command == "preflight":
         sys.stdout.write(f"{receipt['base_model']} {receipt['model_revision']}\n")
     else:

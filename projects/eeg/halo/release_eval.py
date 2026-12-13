@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[3]
 EVIDENCE = ROOT / "agent-docs/eeg/release/evidence"
 PROTOCOL_SHA256 = "f4a96fac21b0a2cebb72dce3be2ad0a67dc238fe97111cb5a7a3563873a5e8ac"
 PROJECTION = "0028d5f3e984251329fb0b8bae5ad82a0ded340a"
+RELEASE_FILES = {
+    "model": ("seed-*/serving/*", "seed-*/state/inputs.json", "seed-*/state/training.yaml"),
+    "dataset": ("cohort/*", "isolation.json"),
+}
 
 
 def hub_revision(value: str) -> tuple[str, str]:
@@ -31,10 +35,7 @@ def stage(inputs: Path, model: tuple[str, str], evaluation: tuple[str, str]) -> 
         raise ValueError("Release protocol has changed")
     image = json.loads(protocol)["evaluator_image"]
     inputs.mkdir(mode=0o700)
-    for kind, (repo, revision), patterns in (
-        ("model", model, ("seed-*/serving/*", "seed-*/state/inputs.json", "seed-*/state/training.yaml")),
-        ("dataset", evaluation, ("cohort/*", "isolation.json")),
-    ):
+    for kind, (repo, revision) in (("model", model), ("dataset", evaluation)):
         docker_run(
             "run",
             "--rm",
@@ -56,7 +57,7 @@ def stage(inputs: Path, model: tuple[str, str], evaluation: tuple[str, str]) -> 
             revision,
             "--local-dir",
             "/inputs",
-            *(arg for pattern in patterns for arg in ("--include", pattern)),
+            *(arg for pattern in RELEASE_FILES[kind] for arg in ("--include", pattern)),
         )
     (inputs / "protocol.json").write_bytes(protocol)
 
