@@ -1,0 +1,27 @@
+{
+  "identity": {
+    "cases": 48,
+    "dataset_sha256": "a99342a3eb48e726eacf1ed9509cc4625614ef2aa3dad49b5f5390525e728ed7",
+    "freeze_sha256": "cd92fa9abb3beec9256cae21b6d3489c4e1e089818c8845e232f945274680584",
+    "evaluation_config_sha256": "f0bdbeb9f701597f9d847b5b7d2cf7dc5974f1b1cc3dbc641d8a85cfce3980ae"
+  },
+  "comparison_rows": 40,
+  "shared": {
+    "input_digest": 0,
+    "lineage_id": 0,
+    "normalized_goal": 0,
+    "seed": 0,
+    "signal_fingerprint": 0,
+    "task_id": 0
+  },
+  "goals": 48,
+  "max_similarity": 0.8178438661710037,
+  "at_or_above": {
+    "0.8": 7,
+    "0.9": 0,
+    "0.95": 0,
+    "0.99": 0,
+    "1.0": 0
+  },
+  "pairs_sha256": "c5fd9e131955b1c58111014efc707802a5ffdaa86c921054a690aaff7b925fc5"
+}
