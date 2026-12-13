@@ -12,6 +12,8 @@ A downstream program needs a recorded result tied to the right analysis plan. A 
 
 **If you can change the client, try the checklist first.** In a post hoc replay, a client that submitted the checklist model's JSON verbatim solved 200 of 216 pairs without a reminder. The adapter stayed at 169. Training helped most when the model had to initiate the final tool call itself.
 
+**What if both models get the checklist?** On another 24 recordings, adding it to the same adapter raised pair success from 41 to 59 of 72. With the checklist, the base solved 4 through the tool and 57 when a client submitted its JSON. The adapter solved 59 either way. We cannot distinguish 59 from 57 reliably. [Full four-arm report](evidence/checklist-transfer.json)
+
 The original 53-case sealed test gave a smaller overall gain. Without a reminder the base completed 62 of 159 episodes and the adapter 128. With one reminder the base recovered to 120, so the overall difference of +5.0 points (−7.2 to +17.0) is inconclusive. A client written for this tool's schema can also recover most of the base's missed submissions from its text replies. The adapter is for systems where the model itself has to make the tool call.
 
 [Inspect all 24 pairs from a separate fixed-checkpoint test](pair-explorer.html). Switch between tool submission and JSON recovery to see why the choice of client matters.
@@ -110,6 +112,20 @@ The adapter gained **40.3 percentage points** over the base on accepted pairs (9
 
 [Explore every pair](pair-explorer.html) · [Full report](evidence/fixed-report.json). Pair 09 reverses the request and the answer flips from −2.10 to +2.10 dB. Pair 19 raises the clean-data minimum from 20 to 40 seconds. Look at request B to see how the adapter can reach the correct abstention yet fail to record it.
 
+## Give both models the checklist
+
+We fixed the adapter, the checklist, the evaluator and three sampling seeds before drawing 24 more recordings. Every model saw the same two requests per recording. We ran both prompts on both models. One attempt timed out during the second arm. We discarded the entire attempt and restarted all 12 runs. All 576 episodes in the restart were graded.
+
+| Both requests correct, out of 72 | Base | Adapter | Adapter minus base, 95% interval |
+| --- | ---: | ---: | --- |
+| Ordinary prompt, tool submission | 44 | 41 | −4.2 points (−23.6 to +15.3) |
+| Checklist, tool submission | 4 | 59 | +76.4 points (+61.1 to +90.3) |
+| Checklist, tool or verbatim JSON before a reminder | 57 | 59 | +2.8 points (−9.7 to +15.3) |
+
+The ordinary-prompt advantage from the earlier study did not repeat. The checklist improved this adapter by 25.0 points (+16.7 to +31.9). The gain came from the pairs where only the evidence threshold changed. Success rose from 5 to 23 of 24. Rewordings stayed at 15 and reversals at 21. On 18 of 19 requests where the adapter had run out of tool calls after submitting a null plan ID, it succeeded with the checklist. Wrong plans still accounted for 13 of the 14 remaining failed requests.
+
+For a harness that requires the model to call the submission tool, we would use the adapter with the checklist. If the harness can submit JSON, the two models were close here and the larger earlier study favored the checklist client over the ordinary adapter. [Design, failures and replication](checklist-transfer.md)
+
 ## Sealed test
 
 We froze 53 held-out cases, the three adapters and the paired sampling seeds before scoring, then ran base and adapter with the same serving configuration three times on an H200. The adapter's large gain is in finishing: success without the reminder rose from 62 to 128 of 159. With the reminder, the base also finishes most episodes, so the overall gain is +5.0 points and the interval includes zero. An independent replay on Modal gave 119 against 135, also with an interval that includes zero. [Abstention breakdown](evidence/sealed-abstention-aggregate.json)
@@ -168,11 +184,11 @@ The recorded Modal replay can be checked on CPU from a clean checkout. [Reproduc
 ## Platforms used
 
 - **Halo** ran the environment, the evaluator and stock LoRA training. Rollouts were served by vLLM in Halo's public inference image.
-- **Hugging Face** hosted the pinned Qwen revisions. Jobs provided H200 compute for teacher generation, training and evaluation. The seed-42 job took 121.5 seconds, including 49.18 seconds in the trainer. The combined job for seeds 43 and 44 took 205.0 seconds running serially on one H200. The account showed about $4.09 in prepaid credits for the pilot and final experiments, $0.50 for paired development and $2.42 for the holdout. For the fixed-checkpoint study, one protected H200 served 432 tool-use episodes and the 400 forced choices. The local CPU ran the Halo evaluator. The prepaid balance fell by about $2.09 over the roughly 24-minute allocation. The workloads overlapped during the first sampling run, so we draw no speed conclusions.
+- **Hugging Face** hosted the pinned Qwen revisions. Jobs provided H200 compute for teacher generation, training and evaluation. The seed-42 job took 121.5 seconds, including 49.18 seconds in the trainer. The combined job for seeds 43 and 44 took 205.0 seconds running serially on one H200. The account showed about $4.09 in prepaid credits for the pilot and final experiments, $0.50 for paired development and $2.42 for the holdout. For the fixed-checkpoint study, one protected H200 served 432 tool-use episodes and the 400 forced choices. The local CPU ran the Halo evaluator. The prepaid balance fell by about $2.09 over the roughly 24-minute allocation. The workloads overlapped during the first sampling run, so we draw no speed conclusions. The four-arm study used a separate protected H200 and local evaluator. Two startup failures cost no credits. A timed-out run used about $3.01. The complete restart took about 22 minutes and the prepaid balance fell by about $1.92 including the later adjustment.
 - **Modal** ran the independent replay of the sealed test on one H200 with a CPU evaluator sidecar, 11 minutes 37 seconds from sandbox start to verified cleanup, excluding image and adapter staging. We used Modal to check the result on a second provider. The workspace reported $0 billed.
 
 ## Reuse and limits
 
-The project starts from Halo commit `3a2f14edf675a35eb8330a781918df6909521524`. Qwen3-4B-Instruct-2507 is the base policy, Qwen3-30B-A3B-Instruct-2507 wrote the teacher episodes, and the general check used 100 MMLU test questions. Codex and Claude Code wrote most of the code and the audits; we omitted coding sessions because they contain private task data. [Halo source](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524) · [Base model revision](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) · [Teacher revision](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe) · [MMLU dataset revision](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe)
+The project starts from Halo commit `3a2f14edf675a35eb8330a781918df6909521524`. Qwen3-4B-Instruct-2507 is the base policy, Qwen3-30B-A3B-Instruct-2507 wrote the teacher episodes, and the general check used 100 MMLU test questions. Codex, Claude Code and Devin contributed code and audits. We omitted coding sessions because they contain private task data. [Halo source](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524) · [Base model revision](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) · [Teacher revision](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe) · [MMLU dataset revision](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe)
 
 The results cover one posterior alpha workflow on synthetic recordings. Transfer to real recordings, clinical use and ERP tasks are outside this evaluation.

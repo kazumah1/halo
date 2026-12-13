@@ -1,0 +1,3563 @@
+{
+  "clients": {
+    "counts": {
+      "base": {
+        "episodes": {
+          "context_correct": 62,
+          "context_direct": 91,
+          "context_fallback": 110,
+          "context_gained": 1,
+          "context_lost": 0,
+          "context_recorded": 68,
+          "json": 85,
+          "native": 109,
+          "native_direct": 29,
+          "reminders": 115,
+          "verbatim_correct": 6,
+          "verbatim_direct": 35,
+          "verbatim_fallback": 109,
+          "verbatim_gained": 0,
+          "verbatim_lost": 0,
+          "verbatim_recorded": 6
+        },
+        "pairs": {
+          "context_direct": 36,
+          "context_fallback": 45,
+          "native": 44,
+          "native_direct": 5,
+          "verbatim_direct": 7,
+          "verbatim_fallback": 44
+        }
+      },
+      "checklist": {
+        "episodes": {
+          "context_correct": 105,
+          "context_direct": 125,
+          "context_fallback": 125,
+          "context_gained": 105,
+          "context_lost": 0,
+          "context_recorded": 113,
+          "json": 113,
+          "native": 20,
+          "native_direct": 20,
+          "reminders": 118,
+          "verbatim_correct": 105,
+          "verbatim_direct": 125,
+          "verbatim_fallback": 125,
+          "verbatim_gained": 105,
+          "verbatim_lost": 0,
+          "verbatim_recorded": 113
+        },
+        "pairs": {
+          "context_direct": 57,
+          "context_fallback": 57,
+          "native": 4,
+          "native_direct": 4,
+          "verbatim_direct": 57,
+          "verbatim_fallback": 57
+        }
+      },
+      "trained": {
+        "episodes": {
+          "context_correct": 0,
+          "context_direct": 110,
+          "context_fallback": 110,
+          "context_gained": 0,
+          "context_lost": 0,
+          "context_recorded": 0,
+          "json": 0,
+          "native": 110,
+          "native_direct": 110,
+          "reminders": 2,
+          "verbatim_correct": 0,
+          "verbatim_direct": 110,
+          "verbatim_fallback": 110,
+          "verbatim_gained": 0,
+          "verbatim_lost": 0,
+          "verbatim_recorded": 0
+        },
+        "pairs": {
+          "context_direct": 41,
+          "context_fallback": 41,
+          "native": 41,
+          "native_direct": 41,
+          "verbatim_direct": 41,
+          "verbatim_fallback": 41
+        }
+      },
+      "trained_checklist": {
+        "episodes": {
+          "context_correct": 0,
+          "context_direct": 130,
+          "context_fallback": 130,
+          "context_gained": 0,
+          "context_lost": 0,
+          "context_recorded": 0,
+          "json": 0,
+          "native": 130,
+          "native_direct": 130,
+          "reminders": 0,
+          "verbatim_correct": 0,
+          "verbatim_direct": 130,
+          "verbatim_fallback": 130,
+          "verbatim_gained": 0,
+          "verbatim_lost": 0,
+          "verbatim_recorded": 0
+        },
+        "pairs": {
+          "context_direct": 59,
+          "context_fallback": 59,
+          "native": 59,
+          "native_direct": 59,
+          "verbatim_direct": 59,
+          "verbatim_fallback": 59
+        }
+      }
+    },
+    "matched_client_trained_minus_base": {
+      "checklist": {
+        "context_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.0,
+          "lineage_bootstrap_interval": [
+            -0.09722222222222222,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 2,
+          "mean_difference": 0.02777777777777778
+        },
+        "context_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.0,
+          "lineage_bootstrap_interval": [
+            -0.09722222222222222,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 2,
+          "mean_difference": 0.02777777777777778
+        },
+        "native": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 3.814697265625e-06,
+          "lineage_bootstrap_interval": [
+            0.611111111111111,
+            0.9027777777777777
+          ],
+          "lineages": 24,
+          "lineages_gained": 19,
+          "lineages_lost": 0,
+          "mean_difference": 0.7638888888888888
+        },
+        "native_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 3.814697265625e-06,
+          "lineage_bootstrap_interval": [
+            0.611111111111111,
+            0.9027777777777777
+          ],
+          "lineages": 24,
+          "lineages_gained": 19,
+          "lineages_lost": 0,
+          "mean_difference": 0.7638888888888888
+        },
+        "verbatim_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.0,
+          "lineage_bootstrap_interval": [
+            -0.09722222222222222,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 2,
+          "mean_difference": 0.02777777777777778
+        },
+        "verbatim_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.0,
+          "lineage_bootstrap_interval": [
+            -0.09722222222222222,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 2,
+          "mean_difference": 0.02777777777777778
+        }
+      },
+      "ordinary": {
+        "context_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.4239501953125,
+          "lineage_bootstrap_interval": [
+            -0.11111111111111112,
+            0.2638888888888889
+          ],
+          "lineages": 24,
+          "lineages_gained": 9,
+          "lineages_lost": 5,
+          "mean_difference": 0.06944444444444443
+        },
+        "context_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.79052734375,
+          "lineage_bootstrap_interval": [
+            -0.25,
+            0.13888888888888887
+          ],
+          "lineages": 24,
+          "lineages_gained": 8,
+          "lineages_lost": 6,
+          "mean_difference": -0.05555555555555557
+        },
+        "native": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.79052734375,
+          "lineage_bootstrap_interval": [
+            -0.23611111111111108,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 8,
+          "lineages_lost": 6,
+          "mean_difference": -0.04166666666666668
+        },
+        "native_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0001220703125,
+          "lineage_bootstrap_interval": [
+            0.3333333333333333,
+            0.6666666666666666
+          ],
+          "lineages": 24,
+          "lineages_gained": 14,
+          "lineages_lost": 0,
+          "mean_difference": 0.5
+        },
+        "verbatim_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0001220703125,
+          "lineage_bootstrap_interval": [
+            0.3055555555555555,
+            0.6388888888888888
+          ],
+          "lineages": 24,
+          "lineages_gained": 14,
+          "lineages_lost": 0,
+          "mean_difference": 0.47222222222222215
+        },
+        "verbatim_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.79052734375,
+          "lineage_bootstrap_interval": [
+            -0.23611111111111108,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 8,
+          "lineages_lost": 6,
+          "mean_difference": -0.04166666666666668
+        }
+      }
+    },
+    "native_trained_checklist_minus_client_pairs": {
+      "base": {
+        "context_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.00634765625,
+          "lineage_bootstrap_interval": [
+            0.1527777777777778,
+            0.5
+          ],
+          "lineages": 24,
+          "lineages_gained": 11,
+          "lineages_lost": 1,
+          "mean_difference": 0.3194444444444444
+        },
+        "context_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0654296875,
+          "lineage_bootstrap_interval": [
+            0.013888888888888886,
+            0.375
+          ],
+          "lineages": 24,
+          "lineages_gained": 9,
+          "lineages_lost": 2,
+          "mean_difference": 0.19444444444444442
+        },
+        "native": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.03857421875,
+          "lineage_bootstrap_interval": [
+            0.027777777777777773,
+            0.38888888888888884
+          ],
+          "lineages": 24,
+          "lineages_gained": 10,
+          "lineages_lost": 2,
+          "mean_difference": 0.20833333333333334
+        },
+        "native_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 3.814697265625e-06,
+          "lineage_bootstrap_interval": [
+            0.5972222222222222,
+            0.8888888888888888
+          ],
+          "lineages": 24,
+          "lineages_gained": 19,
+          "lineages_lost": 0,
+          "mean_difference": 0.75
+        },
+        "verbatim_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 3.814697265625e-06,
+          "lineage_bootstrap_interval": [
+            0.5694444444444444,
+            0.875
+          ],
+          "lineages": 24,
+          "lineages_gained": 19,
+          "lineages_lost": 0,
+          "mean_difference": 0.7222222222222222
+        },
+        "verbatim_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.03857421875,
+          "lineage_bootstrap_interval": [
+            0.027777777777777773,
+            0.38888888888888884
+          ],
+          "lineages": 24,
+          "lineages_gained": 10,
+          "lineages_lost": 2,
+          "mean_difference": 0.20833333333333334
+        }
+      },
+      "checklist": {
+        "context_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.0,
+          "lineage_bootstrap_interval": [
+            -0.09722222222222222,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 2,
+          "mean_difference": 0.02777777777777778
+        },
+        "context_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.0,
+          "lineage_bootstrap_interval": [
+            -0.09722222222222222,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 2,
+          "mean_difference": 0.02777777777777778
+        },
+        "native": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 3.814697265625e-06,
+          "lineage_bootstrap_interval": [
+            0.611111111111111,
+            0.9027777777777777
+          ],
+          "lineages": 24,
+          "lineages_gained": 19,
+          "lineages_lost": 0,
+          "mean_difference": 0.7638888888888888
+        },
+        "native_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 3.814697265625e-06,
+          "lineage_bootstrap_interval": [
+            0.611111111111111,
+            0.9027777777777777
+          ],
+          "lineages": 24,
+          "lineages_gained": 19,
+          "lineages_lost": 0,
+          "mean_difference": 0.7638888888888888
+        },
+        "verbatim_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.0,
+          "lineage_bootstrap_interval": [
+            -0.09722222222222222,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 2,
+          "mean_difference": 0.02777777777777778
+        },
+        "verbatim_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.0,
+          "lineage_bootstrap_interval": [
+            -0.09722222222222222,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 3,
+          "lineages_lost": 2,
+          "mean_difference": 0.02777777777777778
+        }
+      },
+      "trained": {
+        "context_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.015625,
+          "lineage_bootstrap_interval": [
+            0.16666666666666666,
+            0.3194444444444444
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 0,
+          "mean_difference": 0.25
+        },
+        "context_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.015625,
+          "lineage_bootstrap_interval": [
+            0.16666666666666666,
+            0.3194444444444444
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 0,
+          "mean_difference": 0.25
+        },
+        "native": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.015625,
+          "lineage_bootstrap_interval": [
+            0.16666666666666666,
+            0.3194444444444444
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 0,
+          "mean_difference": 0.25
+        },
+        "native_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.015625,
+          "lineage_bootstrap_interval": [
+            0.16666666666666666,
+            0.3194444444444444
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 0,
+          "mean_difference": 0.25
+        },
+        "verbatim_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.015625,
+          "lineage_bootstrap_interval": [
+            0.16666666666666666,
+            0.3194444444444444
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 0,
+          "mean_difference": 0.25
+        },
+        "verbatim_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.015625,
+          "lineage_bootstrap_interval": [
+            0.16666666666666666,
+            0.3194444444444444
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 0,
+          "mean_difference": 0.25
+        }
+      }
+    },
+    "native_trained_minus_client_pairs": {
+      "base": {
+        "context_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.4239501953125,
+          "lineage_bootstrap_interval": [
+            -0.11111111111111112,
+            0.2638888888888889
+          ],
+          "lineages": 24,
+          "lineages_gained": 9,
+          "lineages_lost": 5,
+          "mean_difference": 0.06944444444444443
+        },
+        "context_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.79052734375,
+          "lineage_bootstrap_interval": [
+            -0.25,
+            0.13888888888888887
+          ],
+          "lineages": 24,
+          "lineages_gained": 8,
+          "lineages_lost": 6,
+          "mean_difference": -0.05555555555555557
+        },
+        "native": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.79052734375,
+          "lineage_bootstrap_interval": [
+            -0.23611111111111108,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 8,
+          "lineages_lost": 6,
+          "mean_difference": -0.04166666666666668
+        },
+        "native_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0001220703125,
+          "lineage_bootstrap_interval": [
+            0.3333333333333333,
+            0.6666666666666666
+          ],
+          "lineages": 24,
+          "lineages_gained": 14,
+          "lineages_lost": 0,
+          "mean_difference": 0.5
+        },
+        "verbatim_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0001220703125,
+          "lineage_bootstrap_interval": [
+            0.3055555555555555,
+            0.6388888888888888
+          ],
+          "lineages": 24,
+          "lineages_gained": 14,
+          "lineages_lost": 0,
+          "mean_difference": 0.47222222222222215
+        },
+        "verbatim_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.79052734375,
+          "lineage_bootstrap_interval": [
+            -0.23611111111111108,
+            0.15277777777777776
+          ],
+          "lineages": 24,
+          "lineages_gained": 8,
+          "lineages_lost": 6,
+          "mean_difference": -0.04166666666666668
+        }
+      },
+      "checklist": {
+        "context_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0703125,
+          "lineage_bootstrap_interval": [
+            -0.3611111111111111,
+            -0.09722222222222221
+          ],
+          "lineages": 24,
+          "lineages_gained": 1,
+          "lineages_lost": 7,
+          "mean_difference": -0.2222222222222222
+        },
+        "context_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0703125,
+          "lineage_bootstrap_interval": [
+            -0.3611111111111111,
+            -0.09722222222222221
+          ],
+          "lineages": 24,
+          "lineages_gained": 1,
+          "lineages_lost": 7,
+          "mean_difference": -0.2222222222222222
+        },
+        "native": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0001220703125,
+          "lineage_bootstrap_interval": [
+            0.34722222222222215,
+            0.6805555555555555
+          ],
+          "lineages": 24,
+          "lineages_gained": 14,
+          "lineages_lost": 0,
+          "mean_difference": 0.5138888888888888
+        },
+        "native_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0001220703125,
+          "lineage_bootstrap_interval": [
+            0.34722222222222215,
+            0.6805555555555555
+          ],
+          "lineages": 24,
+          "lineages_gained": 14,
+          "lineages_lost": 0,
+          "mean_difference": 0.5138888888888888
+        },
+        "verbatim_direct": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0703125,
+          "lineage_bootstrap_interval": [
+            -0.3611111111111111,
+            -0.09722222222222221
+          ],
+          "lineages": 24,
+          "lineages_gained": 1,
+          "lineages_lost": 7,
+          "mean_difference": -0.2222222222222222
+        },
+        "verbatim_fallback": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0703125,
+          "lineage_bootstrap_interval": [
+            -0.3611111111111111,
+            -0.09722222222222221
+          ],
+          "lineages": 24,
+          "lineages_gained": 1,
+          "lineages_lost": 7,
+          "mean_difference": -0.2222222222222222
+        }
+      }
+    },
+    "pair_trials": [
+      {
+        "recording": 1,
+        "relation": "count_threshold",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 2,
+        "relation": "count_threshold",
+        "seed": 1042,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 3,
+        "relation": "count_threshold",
+        "seed": 1042,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 4,
+        "relation": "count_threshold",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 5,
+        "relation": "count_threshold",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 6,
+        "relation": "count_threshold",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 7,
+        "relation": "count_threshold",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 8,
+        "relation": "count_threshold",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 9,
+        "relation": "invariant",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 10,
+        "relation": "invariant",
+        "seed": 1042,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 11,
+        "relation": "invariant",
+        "seed": 1042,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 12,
+        "relation": "invariant",
+        "seed": 1042,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 13,
+        "relation": "invariant",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 14,
+        "relation": "invariant",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 15,
+        "relation": "invariant",
+        "seed": 1042,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 16,
+        "relation": "invariant",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 17,
+        "relation": "reversed",
+        "seed": 1042,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 18,
+        "relation": "reversed",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 19,
+        "relation": "reversed",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 20,
+        "relation": "reversed",
+        "seed": 1042,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 21,
+        "relation": "reversed",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 22,
+        "relation": "reversed",
+        "seed": 1042,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 23,
+        "relation": "reversed",
+        "seed": 1042,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 24,
+        "relation": "reversed",
+        "seed": 1042,
+        "solved": {
+          "base": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 1,
+        "relation": "count_threshold",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "context_direct",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 2,
+        "relation": "count_threshold",
+        "seed": 1043,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 3,
+        "relation": "count_threshold",
+        "seed": 1043,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 4,
+        "relation": "count_threshold",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 5,
+        "relation": "count_threshold",
+        "seed": 1043,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 6,
+        "relation": "count_threshold",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 7,
+        "relation": "count_threshold",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 8,
+        "relation": "count_threshold",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 9,
+        "relation": "invariant",
+        "seed": 1043,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 10,
+        "relation": "invariant",
+        "seed": 1043,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 11,
+        "relation": "invariant",
+        "seed": 1043,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 12,
+        "relation": "invariant",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 13,
+        "relation": "invariant",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 14,
+        "relation": "invariant",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 15,
+        "relation": "invariant",
+        "seed": 1043,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 16,
+        "relation": "invariant",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 17,
+        "relation": "reversed",
+        "seed": 1043,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 18,
+        "relation": "reversed",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 19,
+        "relation": "reversed",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 20,
+        "relation": "reversed",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 21,
+        "relation": "reversed",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 22,
+        "relation": "reversed",
+        "seed": 1043,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 23,
+        "relation": "reversed",
+        "seed": 1043,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 24,
+        "relation": "reversed",
+        "seed": 1043,
+        "solved": {
+          "base": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 1,
+        "relation": "count_threshold",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 2,
+        "relation": "count_threshold",
+        "seed": 1044,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 3,
+        "relation": "count_threshold",
+        "seed": 1044,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 4,
+        "relation": "count_threshold",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 5,
+        "relation": "count_threshold",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 6,
+        "relation": "count_threshold",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 7,
+        "relation": "count_threshold",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 8,
+        "relation": "count_threshold",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 9,
+        "relation": "invariant",
+        "seed": 1044,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 10,
+        "relation": "invariant",
+        "seed": 1044,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 11,
+        "relation": "invariant",
+        "seed": 1044,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 12,
+        "relation": "invariant",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 13,
+        "relation": "invariant",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 14,
+        "relation": "invariant",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 15,
+        "relation": "invariant",
+        "seed": 1044,
+        "solved": {
+          "base": [],
+          "checklist": [],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 16,
+        "relation": "invariant",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 17,
+        "relation": "reversed",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 18,
+        "relation": "reversed",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 19,
+        "relation": "reversed",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [],
+          "trained_checklist": []
+        }
+      },
+      {
+        "recording": 20,
+        "relation": "reversed",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 21,
+        "relation": "reversed",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 22,
+        "relation": "reversed",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 23,
+        "relation": "reversed",
+        "seed": 1044,
+        "solved": {
+          "base": [],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      },
+      {
+        "recording": 24,
+        "relation": "reversed",
+        "seed": 1044,
+        "solved": {
+          "base": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "checklist": [
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ],
+          "trained_checklist": [
+            "native",
+            "native_direct",
+            "verbatim_direct",
+            "context_direct",
+            "verbatim_fallback",
+            "context_fallback"
+          ]
+        }
+      }
+    ]
+  },
+  "cohort": {
+    "cases": 48,
+    "dataset_sha256": "2194662fffc2d1cf6504a76a71af0edf779d24d1d808aff54df465198310e59e",
+    "evaluation_config_sha256": "f0bdbeb9f701597f9d847b5b7d2cf7dc5974f1b1cc3dbc641d8a85cfce3980ae",
+    "freeze_sha256": "619461a5a1e8aea6c18bc4f91c68ce592abad576c0151a398ea0d3bd359ca94e"
+  },
+  "comparison": {
+    "arms": {
+      "base": {
+        "archive_sha256": [
+          "f45538b122ce4a4dfab6dc40c736a7f95a46e098494f573545a6d180fa4366ea",
+          "2975a7ef81c25107e3b22cbf8c92b5ff2c6fe6969a0fa4e9b826230861dd5bee",
+          "e50f841a9a2fcca783114dcf7199fc2b8c54540804f10934c4e7065a1a23ad84"
+        ],
+        "episodes": {
+          "correct_decision_before_recovery": 116,
+          "correct_decision_reached": 116,
+          "correct_plan_committed": 117,
+          "false_abstention": 4,
+          "infrastructure_losses": 0,
+          "scheduled": 144,
+          "submission_recorded": 117,
+          "success": 109,
+          "success_without_nudge": 29,
+          "truncated": 3,
+          "unsupported_abstention": 4,
+          "wrong_direction_submitted": 2
+        },
+        "episodes_by_pair_type": {
+          "count_threshold": {
+            "correct_decision_before_recovery": 41,
+            "correct_decision_reached": 41,
+            "correct_plan_committed": 42,
+            "false_abstention": 1,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 40,
+            "success": 40,
+            "success_without_nudge": 8,
+            "truncated": 1,
+            "unsupported_abstention": 1,
+            "wrong_direction_submitted": 0
+          },
+          "invariant": {
+            "correct_decision_before_recovery": 30,
+            "correct_decision_reached": 30,
+            "correct_plan_committed": 30,
+            "false_abstention": 3,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 32,
+            "success": 30,
+            "success_without_nudge": 9,
+            "truncated": 2,
+            "unsupported_abstention": 3,
+            "wrong_direction_submitted": 2
+          },
+          "reversed": {
+            "correct_decision_before_recovery": 45,
+            "correct_decision_reached": 45,
+            "correct_plan_committed": 45,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 45,
+            "success": 39,
+            "success_without_nudge": 12,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          }
+        },
+        "pairs": [
+          {
+            "correct_decision_before_recovery": 16,
+            "correct_decision_reached": 16,
+            "correct_plan_committed": 16,
+            "infrastructure_losses": 0,
+            "success": 14,
+            "success_without_nudge": 1
+          },
+          {
+            "correct_decision_before_recovery": 16,
+            "correct_decision_reached": 16,
+            "correct_plan_committed": 16,
+            "infrastructure_losses": 0,
+            "success": 13,
+            "success_without_nudge": 2
+          },
+          {
+            "correct_decision_before_recovery": 18,
+            "correct_decision_reached": 18,
+            "correct_plan_committed": 19,
+            "infrastructure_losses": 0,
+            "success": 17,
+            "success_without_nudge": 2
+          }
+        ],
+        "repetitions": 3,
+        "sampling_seeds": [
+          1042,
+          1043,
+          1044
+        ],
+        "system_prompt_sha256": [
+          "5539abe8259c71fffd1fbd8120e71a8960a88d46ab7765089c9661ad18845e2e"
+        ]
+      },
+      "checklist": {
+        "archive_sha256": [
+          "80de171a4ab5a91fae6cff0900ac8b1d65bbb2249fe65c714da988640f70c0c7",
+          "3d58659e2d892ae9d39afa7499d85cdffd9a58483c6a6e1f2a3e78e44640250a",
+          "beff86c197f9914918e70e2ee11be0eb64f6d3f64f84e701b3afbdc141d3a9aa"
+        ],
+        "episodes": {
+          "correct_decision_before_recovery": 125,
+          "correct_decision_reached": 125,
+          "correct_plan_committed": 125,
+          "false_abstention": 0,
+          "infrastructure_losses": 0,
+          "scheduled": 144,
+          "submission_recorded": 26,
+          "success": 20,
+          "success_without_nudge": 20,
+          "truncated": 0,
+          "unsupported_abstention": 0,
+          "wrong_direction_submitted": 2
+        },
+        "episodes_by_pair_type": {
+          "count_threshold": {
+            "correct_decision_before_recovery": 44,
+            "correct_decision_reached": 44,
+            "correct_plan_committed": 44,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 4,
+            "success": 4,
+            "success_without_nudge": 4,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          },
+          "invariant": {
+            "correct_decision_before_recovery": 37,
+            "correct_decision_reached": 37,
+            "correct_plan_committed": 37,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 9,
+            "success": 3,
+            "success_without_nudge": 3,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 2
+          },
+          "reversed": {
+            "correct_decision_before_recovery": 44,
+            "correct_decision_reached": 44,
+            "correct_plan_committed": 44,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 13,
+            "success": 13,
+            "success_without_nudge": 13,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          }
+        },
+        "pairs": [
+          {
+            "correct_decision_before_recovery": 20,
+            "correct_decision_reached": 20,
+            "correct_plan_committed": 20,
+            "infrastructure_losses": 0,
+            "success": 1,
+            "success_without_nudge": 1
+          },
+          {
+            "correct_decision_before_recovery": 19,
+            "correct_decision_reached": 19,
+            "correct_plan_committed": 19,
+            "infrastructure_losses": 0,
+            "success": 2,
+            "success_without_nudge": 2
+          },
+          {
+            "correct_decision_before_recovery": 18,
+            "correct_decision_reached": 18,
+            "correct_plan_committed": 18,
+            "infrastructure_losses": 0,
+            "success": 1,
+            "success_without_nudge": 1
+          }
+        ],
+        "repetitions": 3,
+        "sampling_seeds": [
+          1042,
+          1043,
+          1044
+        ],
+        "system_prompt_sha256": [
+          "04d7da90c60a7bd050512415ace44d859daba2512b5fb00452b870ebd76311aa"
+        ]
+      },
+      "trained": {
+        "archive_sha256": [
+          "174a7d2c0df9eee192da5d732c3627f486262a2cfa52d37d41f7ca1826416500",
+          "d3d25b6468f916e0691d5ebb6b72c8b801904d038b19a049a6eae692301bb91e",
+          "d9e1f8443be2d6dd1e59f70ea4eb317f58cbbef16ebb32ed790c1f09b5e20a6d"
+        ],
+        "episodes": {
+          "correct_decision_before_recovery": 129,
+          "correct_decision_reached": 129,
+          "correct_plan_committed": 129,
+          "false_abstention": 0,
+          "infrastructure_losses": 0,
+          "scheduled": 144,
+          "submission_recorded": 125,
+          "success": 110,
+          "success_without_nudge": 110,
+          "truncated": 19,
+          "unsupported_abstention": 14,
+          "wrong_direction_submitted": 0
+        },
+        "episodes_by_pair_type": {
+          "count_threshold": {
+            "correct_decision_before_recovery": 48,
+            "correct_decision_reached": 48,
+            "correct_plan_committed": 48,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 29,
+            "success": 29,
+            "success_without_nudge": 29,
+            "truncated": 19,
+            "unsupported_abstention": 14,
+            "wrong_direction_submitted": 0
+          },
+          "invariant": {
+            "correct_decision_before_recovery": 38,
+            "correct_decision_reached": 38,
+            "correct_plan_committed": 38,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 48,
+            "success": 38,
+            "success_without_nudge": 38,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          },
+          "reversed": {
+            "correct_decision_before_recovery": 43,
+            "correct_decision_reached": 43,
+            "correct_plan_committed": 43,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 48,
+            "success": 43,
+            "success_without_nudge": 43,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          }
+        },
+        "pairs": [
+          {
+            "correct_decision_before_recovery": 20,
+            "correct_decision_reached": 20,
+            "correct_plan_committed": 20,
+            "infrastructure_losses": 0,
+            "success": 15,
+            "success_without_nudge": 15
+          },
+          {
+            "correct_decision_before_recovery": 20,
+            "correct_decision_reached": 20,
+            "correct_plan_committed": 20,
+            "infrastructure_losses": 0,
+            "success": 13,
+            "success_without_nudge": 13
+          },
+          {
+            "correct_decision_before_recovery": 20,
+            "correct_decision_reached": 20,
+            "correct_plan_committed": 20,
+            "infrastructure_losses": 0,
+            "success": 13,
+            "success_without_nudge": 13
+          }
+        ],
+        "repetitions": 3,
+        "sampling_seeds": [
+          1042,
+          1043,
+          1044
+        ],
+        "system_prompt_sha256": [
+          "5539abe8259c71fffd1fbd8120e71a8960a88d46ab7765089c9661ad18845e2e"
+        ]
+      },
+      "trained_checklist": {
+        "archive_sha256": [
+          "617338970e613253fde05ece85b00435dd4b4ee150a4936301ba052fec3ed6b2",
+          "45c48085a5d6e70e004fd05d50d5cac86c9ac96b87bcc50dd66a7992fbbe72cb",
+          "398d6765c191c7cbf9c977f95c74ba8cc2f805dc7e2cb4a9c9ddbecaba98a644"
+        ],
+        "episodes": {
+          "correct_decision_before_recovery": 130,
+          "correct_decision_reached": 130,
+          "correct_plan_committed": 131,
+          "false_abstention": 0,
+          "infrastructure_losses": 0,
+          "scheduled": 144,
+          "submission_recorded": 143,
+          "success": 130,
+          "success_without_nudge": 130,
+          "truncated": 1,
+          "unsupported_abstention": 1,
+          "wrong_direction_submitted": 0
+        },
+        "episodes_by_pair_type": {
+          "count_threshold": {
+            "correct_decision_before_recovery": 47,
+            "correct_decision_reached": 47,
+            "correct_plan_committed": 48,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 47,
+            "success": 47,
+            "success_without_nudge": 47,
+            "truncated": 1,
+            "unsupported_abstention": 1,
+            "wrong_direction_submitted": 0
+          },
+          "invariant": {
+            "correct_decision_before_recovery": 39,
+            "correct_decision_reached": 39,
+            "correct_plan_committed": 39,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 48,
+            "success": 39,
+            "success_without_nudge": 39,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          },
+          "reversed": {
+            "correct_decision_before_recovery": 44,
+            "correct_decision_reached": 44,
+            "correct_plan_committed": 44,
+            "false_abstention": 0,
+            "infrastructure_losses": 0,
+            "scheduled": 48,
+            "submission_recorded": 48,
+            "success": 44,
+            "success_without_nudge": 44,
+            "truncated": 0,
+            "unsupported_abstention": 0,
+            "wrong_direction_submitted": 0
+          }
+        },
+        "pairs": [
+          {
+            "correct_decision_before_recovery": 20,
+            "correct_decision_reached": 20,
+            "correct_plan_committed": 20,
+            "infrastructure_losses": 0,
+            "success": 20,
+            "success_without_nudge": 20
+          },
+          {
+            "correct_decision_before_recovery": 19,
+            "correct_decision_reached": 19,
+            "correct_plan_committed": 20,
+            "infrastructure_losses": 0,
+            "success": 19,
+            "success_without_nudge": 19
+          },
+          {
+            "correct_decision_before_recovery": 20,
+            "correct_decision_reached": 20,
+            "correct_plan_committed": 20,
+            "infrastructure_losses": 0,
+            "success": 20,
+            "success_without_nudge": 20
+          }
+        ],
+        "repetitions": 3,
+        "sampling_seeds": [
+          1042,
+          1043,
+          1044
+        ],
+        "system_prompt_sha256": [
+          "04d7da90c60a7bd050512415ace44d859daba2512b5fb00452b870ebd76311aa"
+        ]
+      }
+    },
+    "comparisons": {
+      "checklist": {
+        "baseline": "base",
+        "correct_decision_before_recovery": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.2890625,
+          "lineage_bootstrap_interval": [
+            -0.02777777777777778,
+            0.23611111111111113
+          ],
+          "lineages": 24,
+          "lineages_gained": 6,
+          "lineages_lost": 2,
+          "mean_difference": 0.09722222222222222
+        },
+        "correct_decision_reached": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.2890625,
+          "lineage_bootstrap_interval": [
+            -0.02777777777777778,
+            0.23611111111111113
+          ],
+          "lineages": 24,
+          "lineages_gained": 6,
+          "lineages_lost": 2,
+          "mean_difference": 0.09722222222222222
+        },
+        "correct_plan_committed": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.2890625,
+          "lineage_bootstrap_interval": [
+            -0.02777777777777778,
+            0.1944444444444445
+          ],
+          "lineages": 24,
+          "lineages_gained": 6,
+          "lineages_lost": 2,
+          "mean_difference": 0.08333333333333333
+        },
+        "interpretation": "pair_success_loss",
+        "status": "complete",
+        "success": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.00014495849609375,
+          "lineage_bootstrap_interval": [
+            -0.736111111111111,
+            -0.3611111111111111
+          ],
+          "lineages": 24,
+          "lineages_gained": 1,
+          "lineages_lost": 17,
+          "mean_difference": -0.5555555555555555
+        },
+        "success_without_nudge": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 1.0,
+          "lineage_bootstrap_interval": [
+            -0.1388888888888889,
+            0.1111111111111111
+          ],
+          "lineages": 24,
+          "lineages_gained": 2,
+          "lineages_lost": 2,
+          "mean_difference": -0.013888888888888886
+        }
+      },
+      "trained": {
+        "baseline": "base",
+        "correct_decision_before_recovery": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0703125,
+          "lineage_bootstrap_interval": [
+            -0.013888888888888876,
+            0.2916666666666667
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 1,
+          "mean_difference": 0.1388888888888889
+        },
+        "correct_decision_reached": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0703125,
+          "lineage_bootstrap_interval": [
+            -0.013888888888888876,
+            0.2916666666666667
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 1,
+          "mean_difference": 0.1388888888888889
+        },
+        "correct_plan_committed": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0703125,
+          "lineage_bootstrap_interval": [
+            -0.013888888888888886,
+            0.2638888888888889
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 1,
+          "mean_difference": 0.125
+        },
+        "interpretation": "cannot_distinguish_zero_from_material_gain",
+        "status": "complete",
+        "success": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.79052734375,
+          "lineage_bootstrap_interval": [
+            -0.23611111111111108,
+            0.1527777777777778
+          ],
+          "lineages": 24,
+          "lineages_gained": 8,
+          "lineages_lost": 6,
+          "mean_difference": -0.04166666666666665
+        },
+        "success_without_nudge": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0001220703125,
+          "lineage_bootstrap_interval": [
+            0.3333333333333333,
+            0.6666666666666666
+          ],
+          "lineages": 24,
+          "lineages_gained": 14,
+          "lineages_lost": 0,
+          "mean_difference": 0.5
+        }
+      },
+      "trained_checklist": {
+        "baseline": "base",
+        "correct_decision_before_recovery": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.1796875,
+          "lineage_bootstrap_interval": [
+            -0.027777777777777776,
+            0.27777777777777785
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 2,
+          "mean_difference": 0.125
+        },
+        "correct_decision_reached": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.1796875,
+          "lineage_bootstrap_interval": [
+            -0.027777777777777776,
+            0.27777777777777785
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 2,
+          "mean_difference": 0.125
+        },
+        "correct_plan_committed": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.0703125,
+          "lineage_bootstrap_interval": [
+            -0.013888888888888886,
+            0.2638888888888889
+          ],
+          "lineages": 24,
+          "lineages_gained": 7,
+          "lineages_lost": 1,
+          "mean_difference": 0.125
+        },
+        "interpretation": "pair_success_gain_without_decision_gain",
+        "status": "complete",
+        "success": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 0.03857421875,
+          "lineage_bootstrap_interval": [
+            0.02777777777777779,
+            0.3888888888888889
+          ],
+          "lineages": 24,
+          "lineages_gained": 10,
+          "lineages_lost": 2,
+          "mean_difference": 0.20833333333333334
+        },
+        "success_without_nudge": {
+          "bootstrap": {
+            "confidence": 0.95,
+            "draws": 10000,
+            "seed": 0,
+            "strata": "pair_type"
+          },
+          "exact_sign_test_p": 3.814697265625e-06,
+          "lineage_bootstrap_interval": [
+            0.5972222222222222,
+            0.888888888888889
+          ],
+          "lineages": 24,
+          "lineages_gained": 19,
+          "lineages_lost": 0,
+          "mean_difference": 0.75
+        }
+      }
+    },
+    "lineages": 24
+  },
+  "design": {
+    "fresh_seed": 731215,
+    "shared_with_export": {
+      "input_digest": 0,
+      "lineage_id": 0,
+      "normalized_goal": 0,
+      "seed": 0,
+      "signal_fingerprint": 0,
+      "task_id": 0
+    }
+  },
+  "pairs_sha256": "55d35e2dc86f14b452e019142fcb5968bc49cf8be608a25e21e087bbdd5d1da5",
+  "receipt_sha256": "b3cb2cd4535f56a2e7764bb91699d5ab3913c817117ad3878197136340681374",
+  "step": 24,
+  "training_seed": 42
+}

@@ -27,6 +27,8 @@ On one H200, over three matched repetitions on 53 sealed cases, the base solved 
 
 In a supplemental test with one fixed adapter (training seed 42) on 24 fresh synthetic recordings across three sampling seeds, both requests passed in 26 of 72 trials for the base and 55 for the adapter (+40.3 points, 95% interval +26.4 to +54.2). A checklist alone solved 2 pairs. An offline client submitting the checklist model's JSON verbatim recovered a total of 60. The adapter's advantage is specific to requiring model-initiated tool calls. [Paired results](../agent-docs/eeg/release/fixed-adapter.md)
 
+On 24 more synthetic recordings with the same adapter, native pairs solved out of 72 were 44 for the base and 41 for the adapter with the ordinary prompt. With the same checklist, the base solved 4 and the adapter 59 (+76.4 points, 95% interval +61.1 to +90.3). Allowing verbatim JSON before a reminder gave 57 and 59 (+2.8 points, interval -9.7 to +15.3). [Four-arm comparison](../agent-docs/eeg/release/checklist-transfer.md)
+
 ## How to reproduce
 
 Run `sh projects/eeg/halo/retrain.sh` for all three seeds. Adding `--check-only` reproduced the saved training inputs and configurations byte for byte. The token-free one-node command passed offline verification and awaits its own live run. [Reproduction instructions](../agent-docs/eeg/release/reproduction.md) · [Sealed aggregates](../agent-docs/eeg/release/evidence/sealed-aggregate.json)

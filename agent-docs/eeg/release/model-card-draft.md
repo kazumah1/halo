@@ -42,3 +42,5 @@ The fixed MMLU diagnostic was inconclusive. At 64 tokens, 77 of 100 replies in e
 The one-letter follow-up scored 71/100 for the base and 72/100 for seed 42. After rotating the options both scored 67/100. Both got 59 questions right in both orders. [Forced-choice check](evidence/forced-choice.json)
 
 With the same seed-42 adapter across three sampling seeds on 24 new recordings, 55 of 72 pairs passed against 26 for the base. A checklist prompt solved two pairs through native calls but 60 when a client submitted JSON replies verbatim. Choosing the client can change which approach works best. [Fixed-weight experiment](fixed-adapter.md) · [Study and limitations](writeup-draft.md)
+
+On 24 more synthetic recordings with the same adapter, native pairs solved out of 72 were 44 for the base and 41 for the adapter with the ordinary prompt. With the same checklist, the base solved 4 and the adapter 59 (+76.4 points, 95% interval +61.1 to +90.3). Allowing verbatim JSON before a reminder gave 57 and 59 (+2.8 points, interval -9.7 to +15.3). [Matched prompts and clients](checklist-transfer.md)
