@@ -28,21 +28,25 @@ The protocol deliberately binds three different adapters to three sampling seeds
 
 ## Run inside the Halo image
 
-This path needs no Docker socket and no Git history. The checkout's evaluator sources must match, by content, the locked evaluator or a later version whose changes leave its scoring path untouched. First stage the inputs and print the vLLM launch on a host with Docker and one GPU:
+The evaluator needs neither a Docker socket nor Git history. Use a disposable Halo container on the same Linux GPU host as the server. Mount an empty private scratch directory at the same absolute path on both sides (`-v "$SCRATCH:$SCRATCH"`) and use `--network host` for the evaluator to reach host loopback. Leave `/pilot` and `/adapter-{42,43,44}` free and writable in the evaluator. The checkout must match a reviewed evaluator digest.
+
+Inside Halo, stage the inputs, verify them and print the server command.
 
 ```bash
 python -m projects.eeg.halo.served_release_eval --model "$MODEL_REV" --evaluation "$EVAL_REV" \
   --scratch "$SCRATCH" --print-server-command
 ```
 
-Run the printed command, which starts the pinned vLLM image with the locked arguments and the three adapters, on the host network. Then score both arms for the three paired seeds from inside the Halo image with the same scratch:
+Run the printed Docker command on the host. It starts the pinned vLLM image with the locked arguments and three read-only adapters. Docker publishes port 8000 only on host loopback. Wait for `curl -fsS http://127.0.0.1:8000/health` to succeed. Then score both arms for all three seed pairs inside Halo using the same scratch directory.
 
 ```bash
 python -m projects.eeg.halo.served_release_eval --model "$MODEL_REV" --evaluation "$EVAL_REV" \
   --scratch "$SCRATCH" --server-url http://127.0.0.1:8000/v1
 ```
 
-It links the cohort at `/pilot`, the path in its frozen evaluation config, so `/pilot` must be free. Each repetition runs through `node_score` with the sealed checks and sampling seed. It writes `report.json` and `summary.json`, which hold per-seed and pooled successes with and without recovery. Use `--check-only` in place of `--server-url` to verify the inputs without inference.
+The evaluator verifies the real cohort directory before using a temporary `/pilot` link. It verifies one adapter at a time under the exact path advertised by vLLM, using a temporary copy or an existing read-only mount. It removes its temporary paths on exit. Keep scratch private because it contains trajectories as well as `report.json` and `summary.json`. Stop the server on the host with `docker stop eeg-vllm` when done.
+
+For input validation alone use `--check-only` in place of `--server-url`. This passed with locally staged files for all three seeds. Anonymous downloads and live scoring through this launcher remain unverified.
 
 ## Original low-level launcher
 
@@ -146,13 +150,13 @@ python -m projects.eeg.halo.freeze --source "$out/source" --output "$out/frozen"
 
 The example produced five held-out requests from four lineages. It creates a fresh split for separate evaluation. The sealed replay rejects substituted items by design.
 
-To score base and adapter on the fresh split, build the evaluator bundle at `/pilot` and score each paired seed against the vLLM server from the previous section. Repeat with `seed-43`/`1043` and `seed-44`/`1044`, reading each receipt digest from the [replay protocol](evidence/replay-protocol.json).
+Start a fresh Halo container with host networking and the server's adapter paths mounted read-only. Include `-v "$SCRATCH/inputs/seed-42/serving:/adapter-42:ro"` and equivalent mounts for 43 and 44. Keep the new cohort separate from sealed inputs. To score base and adapter on the fresh split, build the evaluator bundle at `/pilot` and score each paired seed against the vLLM server from the previous section. Repeat with `seed-43`/`1043` and `seed-44`/`1044`, reading each receipt digest from the [replay protocol](evidence/replay-protocol.json).
 
 ```bash
 python -m projects.eeg.halo.bundle build --source "$out/source" --frozen "$out/frozen" --output /pilot --split blind_test
 mkdir "$out/seed-42"
 python -m projects.eeg.halo.node_score --cohort /pilot --expected-freeze "$out/frozen/freeze.json" \
-  --bundle "$SCRATCH/inputs/seed-42/serving" --receipt-sha256 "$RECEIPT_42" --fresh-cohort \
+  --bundle /adapter-42 --receipt-sha256 "$RECEIPT_42" --fresh-cohort \
   score --base-url http://127.0.0.1:8000/v1 --arm pair --sampling-seed 1042 --output-dir "$out/seed-42"
 ```
 

@@ -7,9 +7,11 @@ locked evaluator, and each repetition is scored by node_score with the cohort's 
 import argparse
 import json
 import shlex
+import shutil
 import sys
 import time
 from argparse import Namespace
+from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
 
@@ -18,6 +20,7 @@ from huggingface_hub import snapshot_download
 from projects.eeg.halo.node_score import run_score, verify_inputs, verify_sealed_run
 from projects.eeg.halo.release_eval import EVIDENCE, PROTOCOL_SHA256, RELEASE_FILES, ROOT, hub_revision, summarize
 from projects.eeg.halo.repeated_comparison import compare_repeated, verify_repeated_inputs
+from projects.eeg.halo.sft_checkpoint import verify_pilot_adapter
 
 COHORT_MOUNT = Path("/pilot")
 EVALUATOR_SOURCES = (
@@ -78,11 +81,37 @@ def stage(inputs: Path, model: tuple[str, str], evaluation: tuple[str, str]) -> 
     (inputs / "protocol.json").write_bytes(protocol)
 
 
-def mount_cohort(cohort: Path) -> Path:
-    """Expose the cohort at the path its frozen evaluation config names; raises if that path holds anything else."""
-    if not (COHORT_MOUNT.is_symlink() and COHORT_MOUNT.resolve() == cohort.resolve()):
-        COHORT_MOUNT.symlink_to(cohort, target_is_directory=True)
-    return COHORT_MOUNT
+@contextmanager
+def mount_cohort(cohort: Path):
+    """Provide the native evaluator's fixed /pilot alias without changing the verified bundle path."""
+    target = cohort.resolve(strict=True)
+    if COHORT_MOUNT.is_symlink() and COHORT_MOUNT.resolve() == target:
+        yield COHORT_MOUNT
+        return
+    COHORT_MOUNT.symlink_to(target, target_is_directory=True)
+    try:
+        yield COHORT_MOUNT
+    finally:
+        if COHORT_MOUNT.is_symlink() and COHORT_MOUNT.readlink() == target:
+            COHORT_MOUNT.unlink()
+
+
+@contextmanager
+def serving_bundle(source: Path, destination: Path, receipt: str):
+    """Match the absolute path in vLLM's model card. Never modify an existing mount."""
+    try:
+        destination.mkdir(mode=0o700)
+    except FileExistsError:
+        verify_pilot_adapter(destination, receipt)
+        yield destination
+    else:
+        try:
+            # Only copy from a bundle already verified by verify_inputs. Check the copy as well.
+            shutil.copytree(source, destination, dirs_exist_ok=True, symlinks=True)
+            verify_pilot_adapter(destination, receipt)
+            yield destination
+        finally:
+            shutil.rmtree(destination)
 
 
 def server_command(plan: dict, adapters: Path) -> list[str]:
@@ -95,7 +124,7 @@ def server_command(plan: dict, adapters: Path) -> list[str]:
         for arg in ("-v", f"{(adapters / rep['bundle']).resolve()}:/adapter-{rep['training_seed']}:ro")
     ]
     return [
-        "docker", "run", "--detach", "--name", "eeg-vllm", "--network", "host", "--gpus", "1", "--ipc", "host",
+        "docker", "run", "--detach", "--name", "eeg-vllm", "--publish", "127.0.0.1:8000:8000", "--gpus", "1", "--ipc", "host",
         "-e", "HF_HUB_DISABLE_IMPLICIT_TOKEN=1", "-e", "VLLM_ALLOW_RUNTIME_LORA_UPDATING=0",
         *mounts, "--entrypoint", command[0], image, *command[1:],
     ]  # fmt: skip
@@ -107,7 +136,7 @@ def score(inputs: Path, cohort: Path, plan: dict, server_url: str | None) -> Non
     for rep in plan["repetitions"]:
         bundle = inputs / rep["bundle"]
         args = Namespace(
-            cohort=cohort,
+            cohort=COHORT_MOUNT,
             bundle=bundle,
             receipt_sha256=rep["receipt_sha256"],
             evaluator_commit=plan["candidate_commit"],
@@ -122,9 +151,11 @@ def score(inputs: Path, cohort: Path, plan: dict, server_url: str | None) -> Non
         )
         freeze, identity, receipt = verify_inputs(cohort, freeze_path, bundle, rep["receipt_sha256"])
         verify_sealed_run(args, freeze, identity, receipt)
-        if server_url is not None:
-            args.output_dir.mkdir()
-            run_score(args, freeze, identity, receipt)
+        destination = COHORT_MOUNT.parent / f"adapter-{rep['training_seed']}"
+        with serving_bundle(bundle, destination, rep["receipt_sha256"]) as args.bundle:
+            if server_url is not None:
+                args.output_dir.mkdir()
+                run_score(args, freeze, identity, receipt)
 
 
 def main() -> None:
@@ -150,12 +181,13 @@ def main() -> None:
     if protocol.read_bytes() != (EVIDENCE / "replay-protocol.json").read_bytes():
         raise ValueError("Staged protocol differs from the release protocol; use a new scratch directory")
     plan = json.loads(protocol.read_bytes())
+    cohort = inputs / "cohort"
+    verify_repeated_inputs(cohort, cohort / "trusted/freeze.json", protocol, PROTOCOL_SHA256)
     if args.print_server_command:
         sys.stdout.write(shlex.join(server_command(plan, inputs)) + "\n")
         return
-    cohort = mount_cohort(inputs / "cohort")
-    verify_repeated_inputs(cohort, cohort / "trusted/freeze.json", protocol, PROTOCOL_SHA256)
-    score(inputs, cohort, plan, args.server_url)
+    with mount_cohort(cohort):
+        score(inputs, cohort, plan, args.server_url)
     if args.check_only:
         sys.stdout.write("Input checks passed. No model inference ran.\n")
         return
