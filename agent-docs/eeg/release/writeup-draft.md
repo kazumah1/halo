@@ -10,6 +10,8 @@ A downstream program needs a recorded result tied to the right analysis plan. A 
 
 **Under a protocol locked before any model output, fine-tuning more than doubled the pairs solved.** On 72 new recordings, each with two related requests, the adapter solved both requests in 169 of 216 pair trials across three runs, against 76 for the base: +43.1 points, 95% interval +33.8 to +51.9. It reached the correct decision on both requests in 191 pairs, against 80 for the base, close to the 200 the base reached when given a written checklist. It also recorded those decisions through the tool, which the checklist prompt rarely did: that arm earned credit on only 28 pairs.
 
+**If you can change the client, try the checklist first.** In a post hoc replay, a client that submitted the checklist model's JSON verbatim solved 200 of 216 pairs without a reminder. The adapter stayed at 169. Training helped most when the model had to initiate the final tool call itself.
+
 The original 53-case sealed test gave a smaller overall gain. Without a reminder the base completed 62 of 159 episodes and the adapter 128. With one reminder the base recovered to 120, so the overall difference of +5.0 points (−7.2 to +17.0) is inconclusive. A client written for this tool's schema can also recover most of the base's missed submissions from its text replies. The adapter is for systems where the model itself has to make the tool call.
 
 [Inspect all 24 pairs from a separate fixed-checkpoint test](pair-explorer.html). Switch between tool submission and JSON recovery to see why the choice of client matters.
@@ -74,7 +76,19 @@ Averaged over the three runs, the adapter did better on 49 of the 72 pairs and w
 
 We also tested the base with a fixed checklist written by Claude Code. It reached both correct decisions on 200 of 216 pairs, compared with 191 for LoRA, yet earned credit on only 28. The checklist scored 22.2 points below base on accepted pairs (95% interval −32.4 to −12.0).
 
-A correct decision means the model reached the reference measurement or abstention on the right plan. The checklist often got that far. In 296 individual failures it then wrote the result as text and repeated it after a reminder. An independent regrade of all 1,296 episodes agreed with every grade. In a follow-up inspection, 295 of those 296 text objects would have passed if submitted. A workflow that accepts text directly could favor the checklist. LoRA's decision difference against that prompt was −4.2 points (95% interval −10.2 to +1.9). We have no evidence of superior analytical decisions over that prompt.
+A correct decision means the model reached the reference measurement or abstention on the right plan. The checklist often got that far. In 296 individual failures it then wrote the result as text and repeated it after a reminder. An independent regrade of all 1,296 episodes agreed with every grade. LoRA's decision difference against that prompt was −4.2 points (95% interval −10.2 to +1.9). We have no evidence of superior analytical decisions over that prompt.
+
+### What if the client submits the JSON?
+
+We replayed the archived tool calls up to the first text response. If it was a standalone JSON object, the client handed it to the same submission tool without filling in any fields. The tool could reject the object. Once it accepted an answer, the grader counted it even if it was wrong. The client never saw the answer key. This analysis was designed after the original study and used no new model responses.
+
+| Both requests solved, out of 216 | Base | Base + checklist | Adapter |
+| --- | ---: | ---: | ---: |
+| Native calls with one reminder allowed | 76 | 28 | 169 |
+| Native calls before any reminder | 14 | 27 | 169 |
+| Native calls or verbatim JSON before any reminder | 31 | 200 | 169 |
+
+The client recovered 295 checklist failures and lost no previous successes, bringing the checklist to 414 of 432 individual requests. On pairs, the adapter trailed the checklist with JSON submission by 14.4 percentage points (95% interval 7.4 to 21.3). That advantage required the checklist. Even when the client supplied missing schema defaults and allowed the reminder, the plain base solved only 79 pairs. The adapter led that control by 41.7 points (95% interval 32.4 to 50.5). We resampled whole recordings within each relation, keeping the three runs together. [Full holdout client replay](evidence/holdout-clients.json)
 
 The 72-recording study is available as aggregates only. The fixed-checkpoint follow-up below includes a reproducible generator and a viewer. The public replay command scores the 53 sealed requests.
 

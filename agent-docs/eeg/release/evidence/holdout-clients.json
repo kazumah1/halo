@@ -1,0 +1,301 @@
+{
+  "counts": {
+    "base": {
+      "episodes": {
+        "context_correct": 126,
+        "context_direct": 221,
+        "context_fallback": 245,
+        "context_gained": 4,
+        "context_lost": 0,
+        "context_recorded": 143,
+        "json": 167,
+        "native": 241,
+        "native_direct": 95,
+        "reminders": 319,
+        "verbatim_correct": 58,
+        "verbatim_direct": 153,
+        "verbatim_fallback": 241,
+        "verbatim_gained": 0,
+        "verbatim_lost": 0,
+        "verbatim_recorded": 64
+      },
+      "pairs": {
+        "context_direct": 66,
+        "context_fallback": 79,
+        "native": 76,
+        "native_direct": 14,
+        "verbatim_direct": 31,
+        "verbatim_fallback": 76
+      }
+    },
+    "checklist": {
+      "episodes": {
+        "context_correct": 296,
+        "context_direct": 414,
+        "context_fallback": 414,
+        "context_gained": 295,
+        "context_lost": 0,
+        "context_recorded": 302,
+        "json": 303,
+        "native": 119,
+        "native_direct": 118,
+        "reminders": 310,
+        "verbatim_correct": 296,
+        "verbatim_direct": 414,
+        "verbatim_fallback": 414,
+        "verbatim_gained": 295,
+        "verbatim_lost": 0,
+        "verbatim_recorded": 302
+      },
+      "pairs": {
+        "context_direct": 200,
+        "context_fallback": 200,
+        "native": 28,
+        "native_direct": 27,
+        "verbatim_direct": 200,
+        "verbatim_fallback": 200
+      }
+    },
+    "trained": {
+      "episodes": {
+        "context_correct": 0,
+        "context_direct": 375,
+        "context_fallback": 375,
+        "context_gained": 0,
+        "context_lost": 0,
+        "context_recorded": 0,
+        "json": 0,
+        "native": 375,
+        "native_direct": 375,
+        "reminders": 13,
+        "verbatim_correct": 0,
+        "verbatim_direct": 375,
+        "verbatim_fallback": 375,
+        "verbatim_gained": 0,
+        "verbatim_lost": 0,
+        "verbatim_recorded": 0
+      },
+      "pairs": {
+        "context_direct": 169,
+        "context_fallback": 169,
+        "native": 169,
+        "native_direct": 169,
+        "verbatim_direct": 169,
+        "verbatim_fallback": 169
+      }
+    }
+  },
+  "native_trained_minus_client_pairs": {
+    "base": {
+      "context_direct": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 3.4964767192668944e-11,
+        "lineage_bootstrap_interval": [
+          0.3842592592592593,
+          0.5601851851851851
+        ],
+        "lineages": 72,
+        "lineages_gained": 53,
+        "lineages_lost": 5,
+        "mean_difference": 0.4768518518518518
+      },
+      "context_fallback": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 3.256530156647841e-09,
+        "lineage_bootstrap_interval": [
+          0.32407407407407407,
+          0.5046296296296295
+        ],
+        "lineages": 72,
+        "lineages_gained": 48,
+        "lineages_lost": 6,
+        "mean_difference": 0.41666666666666663
+      },
+      "native": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 3.8913883226854296e-10,
+        "lineage_bootstrap_interval": [
+          0.337962962962963,
+          0.5185185185185185
+        ],
+        "lineages": 72,
+        "lineages_gained": 49,
+        "lineages_lost": 5,
+        "mean_difference": 0.4305555555555556
+      },
+      "native_direct": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 3.3881317890172014e-21,
+        "lineage_bootstrap_interval": [
+          0.6481481481481481,
+          0.7824074074074073
+        ],
+        "lineages": 72,
+        "lineages_gained": 69,
+        "lineages_lost": 0,
+        "mean_difference": 0.7175925925925927
+      },
+      "verbatim_direct": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 1.0842021724855044e-19,
+        "lineage_bootstrap_interval": [
+          0.5601851851851851,
+          0.7175925925925924
+        ],
+        "lineages": 72,
+        "lineages_gained": 64,
+        "lineages_lost": 0,
+        "mean_difference": 0.6388888888888888
+      },
+      "verbatim_fallback": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 3.8913883226854296e-10,
+        "lineage_bootstrap_interval": [
+          0.337962962962963,
+          0.5185185185185185
+        ],
+        "lineages": 72,
+        "lineages_gained": 49,
+        "lineages_lost": 5,
+        "mean_difference": 0.4305555555555556
+      }
+    },
+    "checklist": {
+      "context_direct": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 0.0016580525261815637,
+        "lineage_bootstrap_interval": [
+          -0.21296296296296294,
+          -0.07407407407407406
+        ],
+        "lineages": 72,
+        "lineages_gained": 9,
+        "lineages_lost": 29,
+        "mean_difference": -0.1435185185185185
+      },
+      "context_fallback": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 0.0016580525261815637,
+        "lineage_bootstrap_interval": [
+          -0.21296296296296294,
+          -0.07407407407407406
+        ],
+        "lineages": 72,
+        "lineages_gained": 9,
+        "lineages_lost": 29,
+        "mean_difference": -0.1435185185185185
+      },
+      "native": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 3.088620938868081e-17,
+        "lineage_bootstrap_interval": [
+          0.574074074074074,
+          0.7268518518518517
+        ],
+        "lineages": 72,
+        "lineages_gained": 65,
+        "lineages_lost": 2,
+        "mean_difference": 0.6527777777777778
+      },
+      "native_direct": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 3.088620938868081e-17,
+        "lineage_bootstrap_interval": [
+          0.5787037037037037,
+          0.7314814814814814
+        ],
+        "lineages": 72,
+        "lineages_gained": 65,
+        "lineages_lost": 2,
+        "mean_difference": 0.6574074074074073
+      },
+      "verbatim_direct": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 0.0016580525261815637,
+        "lineage_bootstrap_interval": [
+          -0.21296296296296294,
+          -0.07407407407407406
+        ],
+        "lineages": 72,
+        "lineages_gained": 9,
+        "lineages_lost": 29,
+        "mean_difference": -0.1435185185185185
+      },
+      "verbatim_fallback": {
+        "bootstrap": {
+          "confidence": 0.95,
+          "draws": 10000,
+          "seed": 0,
+          "strata": "pair_type"
+        },
+        "exact_sign_test_p": 0.0016580525261815637,
+        "lineage_bootstrap_interval": [
+          -0.21296296296296294,
+          -0.07407407407407406
+        ],
+        "lineages": 72,
+        "lineages_gained": 9,
+        "lineages_lost": 29,
+        "mean_difference": -0.1435185185185185
+      }
+    }
+  },
+  "pairs_sha256": "5d02168d79f5599096198ee9f86ab79770f11e0c43a70b5f98dca4481aba4dae",
+  "post_hoc": true,
+  "source_sha256": "0c6ef69ca2adfe8d7c00c28ca014b09753817177758ac036180629d0be8698da"
+}

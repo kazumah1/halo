@@ -132,7 +132,7 @@ A new training run produces new receipts. Keep them separate from the immutable 
 
 ## Generate fresh requests
 
-From a Git checkout inside the matching Halo image, run the following in a fresh shell. Change the master seed for new signal draws. This exercises data generation and verification. Random task IDs mean repeated builds need saved assignments for identical IDs.
+Start a fresh Halo container with host networking and the server's adapter paths mounted read-only. Include `-v "$SCRATCH/inputs/seed-42/serving:/adapter-42:ro"` and equivalent mounts for 43 and 44. Keep the new cohort separate from sealed inputs. Use a standalone Git checkout in the matching Halo image. Run both blocks in the same shell so the temporary directory remains available. Change the master seed for new signal draws. This exercises data generation and verification. Random task IDs mean repeated builds need saved assignments for identical IDs.
 
 ```bash
 set -eu
@@ -148,12 +148,15 @@ python -m projects.eeg.halo.freeze --source "$out/source" --output "$out/frozen"
 python -m projects.eeg.halo.freeze --source "$out/source" --output "$out/frozen" --split blind_test --contract-version v4 --verify
 ```
 
-The example produced five held-out requests from four lineages. It creates a fresh split for separate evaluation. The sealed replay rejects substituted items by design.
+In a clean clone this example produced five held-out requests from four lineages. The fresh bundle passed preflight for all three adapters without inference. It creates a fresh split for separate evaluation. The sealed replay rejects substituted items by design.
 
-Start a fresh Halo container with host networking and the server's adapter paths mounted read-only. Include `-v "$SCRATCH/inputs/seed-42/serving:/adapter-42:ro"` and equivalent mounts for 43 and 44. Keep the new cohort separate from sealed inputs. To score base and adapter on the fresh split, build the evaluator bundle at `/pilot` and score each paired seed against the vLLM server from the previous section. Repeat with `seed-43`/`1043` and `seed-44`/`1044`, reading each receipt digest from the [replay protocol](evidence/replay-protocol.json).
+To score base and adapter on the fresh split, build the evaluator bundle at `/pilot` and score each paired seed against the vLLM server from the previous section. Repeat with `seed-43`/`1043` and `seed-44`/`1044`, reading each receipt digest from the [replay protocol](evidence/replay-protocol.json).
 
 ```bash
 python -m projects.eeg.halo.bundle build --source "$out/source" --frozen "$out/frozen" --output /pilot --split blind_test
+RECEIPT_42=$(python -c 'import json
+plan = json.load(open("agent-docs/eeg/release/evidence/replay-protocol.json"))
+print(next(r["receipt_sha256"] for r in plan["repetitions"] if r["training_seed"] == 42))')
 mkdir "$out/seed-42"
 python -m projects.eeg.halo.node_score --cohort /pilot --expected-freeze "$out/frozen/freeze.json" \
   --bundle /adapter-42 --receipt-sha256 "$RECEIPT_42" --fresh-cohort \
@@ -181,6 +184,12 @@ python -m projects.eeg.halo.release_inventory --model "$MODEL_DIR" --training "$
 ```
 
 ## Supplemental checks
+
+The [full holdout client replay](evidence/holdout-clients.json) used the original 72-recording bundle, pair manifest and nine archived trajectory files under `rep-{42,43,44}/`. Those private inputs are required for the command below. It checks their hashes and the original native grades before applying the same client policies used in the reproducible 24-recording study.
+
+```bash
+python -m projects.eeg.halo.holdout_clients --cohort /pilot --pairs /pairs.json --archives /runs
+```
 
 - [Regenerate and score the 24 fixed-adapter pairs](fixed-adapter.md). The same recipe rebuilds the dataset from the public deterministic key.
 - To repeat the JSON client analysis on archived original results, run `python -m projects.eeg.evaluation.text_recovery --cohort "$FROZEN_COHORT" --archives "$ARCHIVES" --report agent-docs/eeg/release/evidence/sealed-aggregate.json`. This retrospective check requires the exact original native archives. The published aggregate alone cannot regenerate those transcripts.
