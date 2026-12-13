@@ -45,9 +45,29 @@ def test_client_must_solve_both_requests_in_the_same_repetition(tmp_path, monkey
     assert summary["native_trained_minus_client_pairs"]["base"]["native"]["mean_difference"] == pytest.approx(2 / 3)
     arms["trained_checklist"] = [archive("ab")] * 3
     crossed = fixed_report.client_scores(tmp_path, tasks, tasks, arms)
+    trials = crossed["pair_trials"]
+    assert [r["seed"] for r in trials] == list(fixed_adapter.SEEDS)
+    assert [r["solved"]["base"] for r in trials] == [[], [], list(fixed_report.POLICIES)]
+    assert all(r["recording"] == 1 and r["relation"] == "invariant" for r in trials)
     delta = crossed["native_trained_checklist_minus_client_pairs"]
     assert delta["checklist"]["verbatim_direct"]["mean_difference"] == pytest.approx(2 / 3)
     assert delta["trained"]["native"]["mean_difference"] == 0
+    matched = crossed["matched_client_trained_minus_base"]
+    assert matched["checklist"]["native"] == delta["checklist"]["native"]
+    # Give both arms perfect JSON recovery. Keep the native and asymmetric contrasts distinct.
+    arms["trained_checklist"] = arms["base"]
+    monkeypatch.setattr(
+        fixed_report,
+        "score",
+        lambda public, item, row: dict.fromkeys(fixed_report.POLICIES, row["ok"]) | {"verbatim_direct": True},
+    )
+    repaired = fixed_report.client_scores(tmp_path, tasks, tasks, arms)
+    controls = repaired["matched_client_trained_minus_base"]
+    assert controls["ordinary"]["verbatim_direct"]["mean_difference"] == 0
+    assert controls["ordinary"]["native"]["mean_difference"] == pytest.approx(2 / 3)
+    assert repaired["native_trained_checklist_minus_client_pairs"]["checklist"]["verbatim_direct"][
+        "mean_difference"
+    ] == pytest.approx(-2 / 3)
     arms["trained"][0] = arms["trained"][0].replace(b'"a"', b'"b"')
     with pytest.raises(ValueError, match="Incomplete"):
         fixed_report.client_scores(tmp_path, tasks, tasks, arms)

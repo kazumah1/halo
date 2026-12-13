@@ -1,4 +1,4 @@
-"""Verify nine native archives, then contrast strict submission with JSON-aware clients."""
+"""Verify native archives, then contrast strict submission with JSON-aware clients."""
 
 import argparse
 import json
@@ -44,11 +44,16 @@ def client_scores(cohort, items, tasks, arms):
         strata[task["lineage"]] = task["pair_type"]
     if any(len(ids) != 2 for ids in members.values()):
         raise ValueError("Each recording must have two requests")
+    trials = {
+        (seed, line): {"recording": i, "relation": strata[line], "seed": seed, "solved": {}}
+        for seed in SEEDS
+        for i, line in enumerate(sorted(members), 1)
+    }
     results, counts = {}, {}
     for arm, payloads in arms.items():
         totals = Counter()
         counts[arm] = {key: Counter() for key in POLICIES}
-        for payload in payloads:
+        for seed, payload in zip(SEEDS, payloads, strict=True):
             _, rows = read_archive(payload)
             if Counter(row["id"] for row in rows) != Counter(list(items)):
                 raise ValueError("Incomplete client replay")
@@ -57,13 +62,18 @@ def client_scores(cohort, items, tasks, arms):
                 totals.update(values)
             for key, pairs in counts[arm].items():
                 for lineage, ids in members.items():
-                    pairs[lineage] += int(all(scored[i][key] for i in ids))
+                    passed = all(scored[i][key] for i in ids)
+                    pairs[lineage] += int(passed)
+                    solved = trials[seed, lineage]["solved"].setdefault(arm, [])
+                    if passed:
+                        solved.append(key)
         results[arm] = {"episodes": dict(totals), "pairs": {k: sum(v.values()) for k, v in counts[arm].items()}}
 
-    def contrast(candidate, arm):
+    def contrast(candidate, arm, *, matched=False):
         comparisons = {}
         for policy in POLICIES:
-            changes = {k: (counts[candidate]["native"][k] - counts[arm][policy][k]) / len(SEEDS) for k in members}
+            selected = policy if matched else "native"
+            changes = {k: (counts[candidate][selected][k] - counts[arm][policy][k]) / len(SEEDS) for k in members}
             comparisons[policy] = lineage_difference(changes, strata)
         return comparisons
 
@@ -73,6 +83,13 @@ def client_scores(cohort, items, tasks, arms):
             report[f"native_{candidate}_minus_client_pairs"] = {
                 arm: contrast(candidate, arm) for arm in arms if arm != candidate and arm != "trained_checklist"
             }
+    if "trained_checklist" in arms:
+        report["pair_trials"] = list(trials.values())
+        # Compare weights without changing the client on either side.
+        report["matched_client_trained_minus_base"] = {
+            "ordinary": contrast("trained", "base", matched=True),
+            "checklist": contrast("trained_checklist", "checklist", matched=True),
+        }
     return report
 
 
