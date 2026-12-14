@@ -123,5 +123,45 @@ def test_wrong_adapter_fails_before_running_docker(tmp_path, calls):
     assert not calls
 
 
+def test_retrain_requires_matching_receipt_and_distinguishes_new_weights(tmp_path, calls, monkeypatch):
+    root = tmp_path / "seed-42"
+    adapter = root / "serving/adapter"
+    adapter.mkdir(parents=True)
+    (root / "state").mkdir()
+    trainer = b'{"global_step":256}'
+    (root / "state/trainer_state.json").write_bytes(trainer)
+    reference = json.loads(judge.REFERENCE.read_bytes())
+    for name, data in (("adapter_config.json", b"config"), ("adapter_model.safetensors", b"weights")):
+        (adapter / name).write_bytes(data)
+    config = sha256(b"config").hexdigest()
+    weights = sha256(b"weights").hexdigest()
+    reference["adapter"]["adapter_config.json"] = config
+    frozen = tmp_path / "frozen.json"
+    frozen.write_text(json.dumps(reference))
+    monkeypatch.setattr(judge, "REFERENCE", frozen)
+    lock = tmp_path / "lock.json"
+    lock.write_text(json.dumps({"config": config, "weights": "different"}))
+    monkeypatch.setattr(judge, "LOCK", lock)
+    monkeypatch.setattr(judge, "ROOT", tmp_path)
+    reference["trainer_state_sha256"] = sha256(trainer).hexdigest()
+    reference["adapter"]["adapter_model.safetensors"] = weights
+
+    def write(seed):
+        raw = json.dumps(reference | {"seed": seed}).encode()
+        (root / "serving/checkpoint.json").write_bytes(raw)
+        (root / "complete.json").write_text(json.dumps({"step": 256, "receipt_sha256": sha256(raw).hexdigest()}))
+
+    write(43)
+    with pytest.raises(ValueError, match="recipe"):
+        judge.main(["--retrained", str(root)])
+    write(42)
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        judge.main(["--local-adapter", str(adapter)])
+    assert not calls
+    judge.main(["--retrained", str(root)])
+    assert calls[0][-2:] == ["--retrained-sha256", weights]
+    assert json.loads((tmp_path / "retrained.json").read_text()) == reference
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))

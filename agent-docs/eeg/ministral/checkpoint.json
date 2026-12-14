@@ -1,0 +1,13 @@
+{
+  "adapter": {
+    "adapter_config.json": "8e003a451d2d30e82721c0c2290f9633a1660e4b24a24615b1138b9ff44d14cc",
+    "adapter_model.safetensors": "b6f569a8047a3bf3c2a8abeb4fbfcc7bfad2b48050449db3c43737d739db4dbc"
+  },
+  "base_model": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+  "model_revision": "ef287ce8b4b5f858eaf679e9d6402265beb8624f",
+  "preflight_sha256": "66583220177110a008974772969d658b4fe9bb3dfa461117bfaee37b1b20c9c2",
+  "seed": 42,
+  "step": 256,
+  "trainer_state_sha256": "e91fcc8effb1ba7604ceca80aa473dce7c78d45cce891c3a21c6c4c83a53bcc2",
+  "training_config_sha256": "b36c68df2afc93ed21b00c2730ad855bd7dba34e2b8a794f28ee6fb41b384b0f"
+}

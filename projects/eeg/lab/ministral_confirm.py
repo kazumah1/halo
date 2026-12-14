@@ -89,12 +89,15 @@ def audit():
     return result
 
 
-def generate(adapter, path, *, requests=None):
+def generate(adapter, path, *, requests=None, retrained_sha256=None):
     import torch  # noqa: PLC0415
     from peft import PeftModel  # noqa: PLC0415
     from transformers import AutoModelForImageTextToText, AutoTokenizer  # noqa: PLC0415
 
-    for name, digest in (("adapter_config.json", CONFIG), ("adapter_model.safetensors", WEIGHTS)):
+    for name, digest in (
+        ("adapter_config.json", CONFIG),
+        ("adapter_model.safetensors", WEIGHTS if retrained_sha256 is None else retrained_sha256),
+    ):
         with (adapter / name).open("rb") as f:
             if file_digest(f, "sha256").hexdigest() != digest:
                 raise ValueError("Different adapter")
@@ -182,11 +185,12 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=["generate", "score", "audit"])
     parser.add_argument("path", type=Path)
     parser.add_argument("--adapter", type=Path)
+    parser.add_argument("--retrained-sha256")
     args = parser.parse_args()
     if lock() != json.loads(LOCK.read_bytes()):
         raise ValueError("Panel or controls changed")
     if args.mode == "generate":
-        generate(args.adapter, args.path)
+        generate(args.adapter, args.path, retrained_sha256=args.retrained_sha256)
     else:
         sys.stdout.write(
             json.dumps(score(args.path) if args.mode == "score" else audit(), indent=2, sort_keys=True) + "\n"

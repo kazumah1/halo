@@ -1,38 +1,27 @@
-# Can Qwen3-4B follow an EEG protocol when one detail changes?
+# Can Ministral turn an EEG request into a cohort query?
 
 - Team lead: @kazumah1
-- Track: ft-hf
-- Model: Qwen/Qwen3-4B-Instruct-2507
-- Best-use tracks: modal, openrouter
-- Branch of the public fork that holds the final code: ft-hf-eeg
+- Track: ft-mistral
+- Model: mistralai/Ministral-3-3B-Instruct-2512-BF16
+- Branch of the public fork that holds the final code: ft-mistral-eeg
 
-[Interactive cases and writeup](https://huggingface.co/spaces/kazumah/halo-eeg-alpha) · [Adapter](https://huggingface.co/kazumah/halo-eeg-alpha) · [Data and model trajectories](https://huggingface.co/datasets/kazumah/halo-eeg-alpha) · [Reproduction](../agent-docs/eeg/transfer-study/JUDGE.md)
+[Interactive writeup](https://huggingface.co/spaces/kazumah/halo-eeg-ministral) · [Adapter](https://huggingface.co/kazumah/halo-eeg-ministral) · [Data and responses](https://huggingface.co/datasets/kazumah/halo-eeg-ministral) · [Reproduction](../agent-docs/eeg/ministral/README.md)
 
-A researcher may ask for clean seconds or for clean windows. Confusing the two changes whether an EEG recording supports a result. We trained a rank-64 Halo LoRA on 128 scripted examples for 64 updates. It chooses the analysis and calls tools that compute the contrast. Each pair requires two correct submissions, including supported abstentions.
+A researcher can change an electrode, a measurement, a minimum count or the direction of a comparison in a sentence. The corresponding query must change too. We trained a rank-64 language adapter with Halo on 1,024 scripted conversations for one epoch. The model sees the request, schema and available labels. Participant values stay local. SQLite handles the arithmetic.
 
-With the checklist on 24 synthetic recordings and three sampling seeds, the submitted adapter completed **69/72** pairs. Base completed **7/72** through tools and **53/72** with first-response JSON recovery. The earlier adapter completed **59/72**. Five recordings improved over the earlier adapter, one regressed and 18 tied. On a separate balanced challenge with 40 people, the submitted adapter completed 119/120 pairs against 62/120 for base with JSON recovery. Outcome selection limits generalization. The model can reverse a contrast. This is a research workflow with no clinical validation.
+After a [development run](../agent-docs/eeg/transfer-study/MINISTRAL_RESULTS.md), we kept step 256 and [locked a new test](../agent-docs/eeg/transfer-study/CONFIRM.md). Two AI writers each wrote 16 pairs without seeing prior prompts or scores. Both requests must return every required row correctly on two hidden synthetic databases. At three matched sampling seeds the adapter passed **88/96** paired trials, the base passed **0/96** and the base with an example passed **1/96**. A fixed parser passed **19/32** distinct pairs. The 96 trials reuse 32 pairs.
 
-Two [training replicas](../agent-docs/eeg/transfer-study/REPLICATION.md) completed 62/72 and 72/72 on the original recordings. We kept seed 42. On [24 different synthetic recordings with new wording](../agent-docs/eeg/transfer-study/BLIND.md), it completed **65/72**, against **55/72** for base with JSON recovery and **63/72** for the earlier adapter. The two adapters chose both correct plans equally often. A parser tailored to this grammar also recovered every requested plan, but failed to cover the primary synthetic prompts.
+The trained queries computed all 192 differences correctly. Fourteen answers used `unchanged` where the contract required `within`. We counted every such response as a miss. The adapter learned one query pattern. A structured form can handle the same calculation. We did not test general SQL or clinical interpretation.
 
-On [24 participants in MPI-LEMON](../agent-docs/eeg/transfer-study/LEMON.md), the adapter completed 72/72 pairs versus 46/72 with JSON recovery and 71/72 for the earlier adapter. [GPT-5.4](../agent-docs/eeg/transfer-study/NATIVE_COMPARE.md) matched our 69/72 on synthetic recordings with different errors and decoding settings. This supports using a small model with these tools. It leaves open how well it would handle a new analysis family.
-
-Separate query adapters tested whether a researcher could specify a group analysis in free text without sending participant values to the model. [Changing the label inventory](../agent-docs/eeg/transfer-study/VARIED_RESULTS.md) explained a large transfer failure. [New prose](../agent-docs/eeg/transfer-study/NOTES_RESULTS.md) exposed where the frozen parser broke. These are supplementary studies. The judge command evaluates the tool adapter.
-
-## Platforms used
-
-Hugging Face Jobs ran the Halo training and protected H200 inference. The Hub and Space host the checkpoints, data and interactive writeup. Modal independently replayed the earlier sealed study on one H200 and a CPU evaluator for 11 minutes 37 seconds at $0 billed. OpenRouter supplied 3,168 synthetic-only calls to GPT-5.4 and Claude Sonnet 4.6 for tool, table and SQL controls ($13.71 reported). See the [article](../agent-docs/eeg/transfer-study/README.md) for the breakdown and the distinct adapters used in the supplemental studies. The prepaid Hugging Face balance fell by about $9.34 during the additional recording, table, SQL and single-pass replication studies. This is an account change across overlapping runs.
+[Instruction following](../agent-docs/eeg/transfer-study/CONFIRM_RESULTS.md) fell from 18/36 to 12/36. On a separate follow-up it changed from 90/144 to 88/144, with losses on filtering and ordering. Use this adapter selectively for the documented task.
 
 ## Reproduction
 
-```bash
-python -m projects.eeg.transfer_study.judge --output-parent /tmp
-```
+From this checkout on one Linux H200 Docker host, run `python -m projects.eeg.lab.ministral_judge` for the paired comparison. Run `python -m projects.eeg.lab.ministral_retrain` to repeat the [recipe](../examples/sft/ministral3/ministral-3b-eeg.yaml) at seed 42. The host wrappers use the public Halo image. We measured inference and offline grading separately and verified the saved-answer replay.
 
-Run from this submission checkout on one H200 Docker host. From inside the public Halo image, first start the pinned vLLM server as described in the [image instructions](../agent-docs/eeg/transfer-study/JUDGE.md) and add `--inside`. We measured with an H200 server and separate local Halo scoring. Exact single-node runtime remains unmeasured. The [study](../agent-docs/eeg/transfer-study/README.md) separates this development work from the earlier sealed experiment, which Modal replayed. The initial study used about $5.34 in prepaid credits and follow-up runs used about $3.34 more.
+## Platforms used
 
-Built on [Halo](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524) · [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) · [Qwen3-30B teacher for the earlier adapter](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe) · [MMLU](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe) · [PhysioNet EEGMMIDB](https://physionet.org/content/eegmmidb/1.0.0/) · [MNE](https://mne.tools/) · [NumPy](https://numpy.org/) · [SciPy](https://scipy.org/) · [vLLM](https://github.com/vllm-project/vllm).
-
-Additional sources include [MPI-LEMON](https://doi.org/10.15387/fcp_indi.mpi_lemon), [OpenNeuro](https://doi.org/10.18112/openneuro.ds006018.v1.2.2) and [Ministral](../agent-docs/eeg/transfer-study/MINISTRAL.md). [Research files and commands](../agent-docs/eeg/transfer-study/RESEARCH.md).
+Hugging Face Jobs supplied one prepaid H200 per training or inference job. Training took 229.8 seconds in the trainer. The two confirmation and follow-up jobs together reduced the prepaid balance by about $0.50. The Hub hosts the data and weights. Spaces hosts the interactive replay. We reused the scripted query generator from our Qwen experiments, Mistral weights and tokenizer, Halo SFT, Transformers, PEFT and SQLite.
 
 ## Acknowledgment
 

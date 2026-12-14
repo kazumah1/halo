@@ -6,7 +6,7 @@ import os
 import shutil
 import subprocess
 import sys
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory, mkdtemp
 from urllib.request import urlopen
@@ -20,9 +20,32 @@ SOURCE = "https://huggingface.co/kazumah/halo-eeg-ministral/resolve/main"
 WORKER = ("--entrypoint", "python", IMAGE, "-m", "projects.eeg.lab.ministral_confirm")
 
 
-def _stage(adapter: Path, local: Path | None) -> None:
+REFERENCE = ROOT / "agent-docs/eeg/ministral/checkpoint.json"
+
+
+def _retrained(root: Path) -> str:
+    """Check consistency of a locally produced fit, without expecting deterministic training bytes."""
+    raw = (root / "serving/checkpoint.json").read_bytes()
+    if json.loads((root / "complete.json").read_bytes()) != {"step": 256, "receipt_sha256": sha256(raw).hexdigest()}:
+        raise ValueError("Incomplete training receipt")
+    receipt = json.loads(raw)
+    expected = json.loads(REFERENCE.read_bytes())
+    trainer = (root / "state/trainer_state.json").read_bytes()
+    if json.loads(trainer)["global_step"] != 256:
+        raise ValueError("Wrong trainer step")
+    expected["trainer_state_sha256"] = sha256(trainer).hexdigest()
+    weights = receipt["adapter"]["adapter_model.safetensors"]
+    expected["adapter"]["adapter_model.safetensors"] = weights
+    if receipt != expected:
+        raise ValueError("Retrain does not match the frozen recipe")
+    return weights
+
+
+def _stage(adapter: Path, local: Path | None, retrained: str | None = None) -> None:
     # The in-image worker checks these lock entries against its own constants before loading the adapter.
     lock = json.loads(LOCK.read_bytes())
+    if retrained is not None:
+        lock["weights"] = retrained
     for name, key in (("adapter_config.json", "config"), ("adapter_model.safetensors", "weights")):
         path = adapter / name
         with (
@@ -35,10 +58,14 @@ def _stage(adapter: Path, local: Path | None) -> None:
                 raise ValueError(f"SHA-256 mismatch for {name}. Use the frozen step-256 adapter.")
 
 
-def _generate(common: list[str], output: Path, local: Path | None) -> Path:
+def _generate(common: list[str], output: Path, local: Path | None, fit: Path | None) -> Path:
     with TemporaryDirectory() as tmp:
         adapter = Path(tmp)
-        _stage(adapter, local)
+        digest = _retrained(fit) if fit else None
+        _stage(adapter, fit / "serving/adapter" if fit else local, digest)
+        if fit:
+            shutil.copyfile(fit / "serving/checkpoint.json", output / "retrained.json")
+            sys.stdout.write(f"Retraining comparison, weights SHA-256 {digest}\n")
         docker_run(
             *common,
             "--gpus",
@@ -58,6 +85,7 @@ def _generate(common: list[str], output: Path, local: Path | None) -> Path:
             "/out/answers.jsonl",
             "--adapter",
             "/adapter",
+            *(["--retrained-sha256", digest] if fit else []),
         )
     return output / "answers.jsonl"
 
@@ -105,6 +133,7 @@ def _score(common: list[str], answers: Path) -> str:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group()
+    source.add_argument("--retrained", type=Path, help="Compare a trusted local seed-42 output from ministral_retrain")
     source.add_argument("--local-adapter", type=Path, help="Verify local adapter files and download the public base")
     source.add_argument(
         "--answers", type=Path, help="Regrade JSONL without a GPU or models. Cache the image for offline use."
@@ -120,6 +149,10 @@ def main(argv=None):
         "-e",
         "HOME=/tmp",
         "-e",
+        "USER=halo",
+        "-e",
+        "TORCHINDUCTOR_CACHE_DIR=/tmp/inductor",
+        "-e",
         "PYTHONDONTWRITEBYTECODE=1",
         "-e",
         "PYTHONPATH=/work",
@@ -131,7 +164,7 @@ def main(argv=None):
     output = Path(mkdtemp(prefix="ministral-", dir="/tmp"))
     sys.stdout.write(f"Results directory: {output}\n")
     sys.stdout.flush()
-    answers = args.answers or _generate(common, output, args.local_adapter)
+    answers = args.answers or _generate(common, output, args.local_adapter, args.retrained)
     raw = _score(common, answers)
     report = json.loads(raw)
     path = output / "report.json"

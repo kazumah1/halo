@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One word can break a correct EEG calculation</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="cases.js"></script><script defer src="display.js"></script>
+</head>
+<body>
+<nav><div class="brand">EEG query lab</div><div class="links"><a href="#viewer">Replay</a><a href="#test">Method</a><a href="#resources">Reproduce</a></div></nav>
+<main>
+<header><div><div class="kicker">White Circle Halo Competition &nbsp; / &nbsp; ft-mistral</div><h1>One word can break a correct calculation.</h1></div>
+<div><p>A researcher wants a difference for each participant, but only if every selected electrode has enough usable trials. Can a small model turn the request into a query without seeing anyone’s measurements?</p>
+<p>Halo-tuned Ministral 3B passed <strong>88 of 96</strong> paired trials. Untuned, it passed zero. The trained queries got every numerical difference right. All 14 failed responses returned the wrong word for a tie.</p><p class="small">Team lead <strong>@kazumah1</strong> · 32 synthetic pairs · three sampling seeds</p></div></header>
+<section id="viewer" aria-label="Replay an archived request">
+<div class="controls">
+<label>Pair and edit<select id="pair"></select></label>
+<label>Request<select id="question"><option value="0">A · Original</option><option value="1">B · Edited</option></select></label>
+<label>Sampling seed<select id="seed"><option value="1">1042</option><option value="2">1043</option><option value="3">1044</option></select></label>
+<div><button id="jump" type="button">Show a missed label</button></div>
+</div>
+<div class="pad">
+<p id="prompt-text"></p><p class="small" id="labels"></p>
+<div class="observations" id="arms" aria-label="Select a response"></div>
+<div aria-live="polite"><p class="small" id="caption"></p><pre id="sql"></pre></div>
+<details><summary>Reference query</summary><pre id="reference"></pre></details>
+<p class="small">Choose a method to read its archived answer. A pass requires the right rows, values and labels for every subject in both hidden tables. Both A and B must pass for a pair to count. The parser runs once. This page displays text and never executes SQL.</p>
+</div>
+</section>
+<article id="test"><div><div class="kicker">01 / Test</div><h2>Why ask twice?</h2></div><div class="text">
+<p>In the first feedback task, the researcher wants unexpected wins minus expected wins. In the next request, those conditions trade places. Returning the same query twice can look plausible until the signed differences are checked.</p>
+<p>We changed one detail per pair. Eight pairs changed direction, eight changed the electrode set, eight the feature and eight the minimum count. Two AI agents wrote 16 pairs each from a brief. Neither saw training examples, earlier tests or model results. Both used the same underlying system. All methods saw every label in the database, including distractors. Only the evaluator saw measurements.</p>
+<p>Each query ran on two hidden synthetic tables, including cases right at the boundary of the tolerance interval, below the trial minimum or missing a value. The answer key uses decimal arithmetic. All 64 reference queries passed. Swapping A and B made every reference query fail.</p>
+<table><thead><tr><th>Method</th><th>Pairs by seed</th><th>Total</th></tr></thead><tbody>
+<tr><th>Base 3B</th><td>0 · 0 · 0</td><td>0/96</td></tr>
+<tr><th>Base + example</th><td>0 · 1 · 0</td><td>1/96</td></tr>
+<tr><th>Fixed parser</th><td>One pass</td><td>19/32</td></tr>
+<tr><th>Trained 3B</th><td>29 · 29 · 30</td><td>88/96</td></tr>
+</tbody></table>
+<p>The parser extracts the settings from text and fills a trusted query. Compared with that rule, training gained 12 pairs, lost one and tied 19 after averaging seeds. The advantage was 32.3 percentage points. The 95% paired bootstrap interval was 15.6 to 50.0 points, resampling pairs within edit type. It covers these two writing styles.</p>
+</div></article>
+<article><div><div class="kicker">02 / Training</div><h2>What did it learn?</h2></div><div class="text">
+<p>We used stock Halo supervised fine-tuning and 1,024 scripted conversations, with 64 more for validation. A rank-64 LoRA updated seven language projections per layer for 256 steps. The vision components stayed frozen. We kept the final checkpoint from training seed 42.</p>
+<p>Every demonstration used one SQL pattern. The model learned to fill in parameters from language. It does not process raw signals or discover new statistical methods. For a fixed analysis with a reliable form, we would use the form. For prose we would show the selected settings to the researcher before accepting a query.</p>
+<p>The training and validation sets contained no exact question, complete protocol or query from these 32 pairs. The shared SQL template is intentional. Earlier Qwen experiments informed the training design. We saw the same Ministral checkpoint solve 48 of 48 previously used named pairs in one greedy pass before freezing this new test. Adding a label list lowered that earlier score to 45 but raised the recorded-table result from 24 to 60 out of 60. These were development checks.</p>
+</div></article>
+<article><div><div class="kicker">03 / Failures</div><h2>Would the consumer accept it?</h2></div><div class="text">
+<p>The required labels were <code>higher</code>, <code>lower</code>, <code>within</code> and <code>insufficient</code>. Fourteen answers used <code>unchanged</code> in place of <code>within</code>. Every one matched the reference except for that word. We kept all eight affected pair trials as failures. A data pipeline that expects a fixed set of labels may reject the whole report.</p>
+<h3>Other tasks still matter</h3>
+<table><thead><tr><th>12 prompts × 3 passes</th><th>Base</th><th>Tuned</th></tr></thead><tbody>
+<tr><th>Instruction following</th><td>18/36</td><td>12/36</td></tr>
+<tr><th>General knowledge</th><td>27/36</td><td>27/36</td></tr>
+<tr><th>Arithmetic</th><td>4/36</td><td>5/36</td></tr>
+<tr><th>Tool arguments</th><td>0/36</td><td>21/36</td></tr>
+</tbody></table>
+<p>We then commissioned 48 fresh instructions from another AI agent. Over three passes the adapter scored 88/144 versus 90/144. Extraction and formatting improved. Filtering and ordering got worse. The 95% interval for the difference spans −12.5 to +10.4 points. We cannot rule out regressions. We would enable this adapter only for this query family. These are research examples without clinical validation.</p>
+</div></article>
+<article id="resources"><div><div class="kicker">04 / Materials</div><h2>Reproduce the study</h2></div><div class="text">
+<div class="links"><a href="https://github.com/kazumah1/halo/tree/ft-mistral-eeg/agent-docs/eeg/ministral">Instructions ↗</a>
+<a href="https://huggingface.co/kazumah/halo-eeg-ministral">Adapter ↗</a><a href="https://huggingface.co/datasets/kazumah/halo-eeg-ministral">Data and answers ↗</a></div>
+<p>From the submission checkout on a Linux Docker host with one H200, run</p>
+<pre>python -m projects.eeg.lab.ministral_judge</pre>
+<p>Generation uses a fixed revision of Ministral 3 3B Instruct BF16 and three seeds, 1042 through 1044. The grader runs in an offline container. Our measurements used a remote H200 and a separate local grader. We verified the archived replay. Full single-host runtime remains unmeasured.</p>
+<h3>Platforms used</h3>
+<p>Hugging Face Jobs supplied a prepaid H200 for Halo training and inference. Training took 229.8 seconds in the trainer. The three-seed run and instruction follow-up together used about $0.50 in prepaid credits. The Hub stores the weights and data. This static Hugging Face Space replays the answers. Local Docker ran the Halo evaluator. The queries ran only against disposable SQLite databases.</p>
+</div></article>
+</main>
+<footer>White Circle Halo Competition · Team lead @kazumah1 · ft-mistral</footer>
+</body></html>
