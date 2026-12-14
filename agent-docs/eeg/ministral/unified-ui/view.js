@@ -74,7 +74,7 @@ function inspect() {
     });
     el("answers").append(row);
   }
-  const [outcome, text] = outputs[arm][id];
+  const [outcome, text] = outputs[arm][id][rep];
   const ref = el("reference").checked;
   el("selected").textContent = ref ? "Reference SQL" : [names[arm], 1042 + rep, statusText[outcome]].join(" · ");
   el("sql").textContent = ref ? strings[q.target] : strings[text] || "(Empty response)";

@@ -76,3 +76,19 @@ done
 ```
 
 For newly generated answers use the same isolated CPU container settings as above, replacing the input mount with /output mounted read-only at /inputs. Replace the module and its arguments with `projects.eeg.lab.unified_panel score --root /inputs/fresh` or `projects.eeg.lab.unified_diagnostics score --root /inputs/train42`. To recreate the interactive review, use `projects.eeg.lab.unified_view /inputs/fresh` and redirect standard output to explore.html. The viewer contains prompts and answers as inert text. It makes no network requests.
+
+## Additional control runs
+
+For [the two controls](../../../projects/eeg/lab/unified_controls.py), use the generation environment above with a clean /output/controls. The shared runner validates the primary checkpoint on disk at startup. Both control arms finish generating before any adapter is attached. The final adapter arm has no prompts. The two commands run independently.
+
+```bash
+mkdir -p /output/controls
+for control in base base_demo
+do
+  python -m projects.eeg.lab.unified_controls generate --serving /models/train42/serving --root /output/controls --arm "$control"
+done
+```
+
+For replay, verify controls.tar.gz against unified-controls.sha256 and extract it in a clean directory. Mount this directory read-only at /inputs in the same isolated CPU command. Replace the module and arguments with `projects.eeg.lab.unified_controls score --root /inputs`. Use `python -m projects.eeg.lab.unified_retention full.json` on the six-arm replay to count retained and newly solved blocks. That step only reads the summary.
+
+The checked prompt lengths were 799–973 tokens for untuned and 3,710–3,884 for five-shot before the common 768-token response allowance. The image's Transformers build warned about tokenizer class and regex compatibility on the pinned local files. All arms keep the same original tokenizer settings. Changing tokenizer settings would require a new comparison.
