@@ -1,3 +1,5 @@
+import pytest
+
 from projects.eeg.lab import epoch_overlap as audit
 
 
@@ -18,3 +20,7 @@ def test_locked_questions_and_novel_combination():
     blocks = data["operations_only"]
     assert len(blocks) == 4 and {row["n"] for row in blocks.values()} == {16}
     assert blocks["power_peak"]["nearest"] == 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
