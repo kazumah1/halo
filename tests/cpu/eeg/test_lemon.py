@@ -68,3 +68,7 @@ def test_native_and_decimated_sinusoid_contrast_agree():
     native, converted = convert(np.array([[wave] * 4, [wave * 3] * 4]))
     for series, rate in ((native, RATE), (converted, 250)):
         assert contrast(series, rate, 4, 20)["db"] == pytest.approx(10 * np.log10(9))
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

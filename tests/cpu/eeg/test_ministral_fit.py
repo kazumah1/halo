@@ -70,3 +70,7 @@ def test_only_complete_language_tower_adapters_pass(tmp_path):
     save_file(tensors, path)
     with pytest.raises(ValueError, match="Incomplete"):
         fit._check_adapter(tmp_path, recipe)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

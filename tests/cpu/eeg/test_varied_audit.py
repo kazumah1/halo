@@ -64,3 +64,7 @@ def test_frozen_named_study_and_controls():
     assert result["controls"]["varied_train"]["distinct_protocols"] == 1023
     assert result["overlap"]["original_train/varied_train"]["protocol"] == 3
     assert result["overlap"]["varied_train/varied_validation"]["protocol"] == 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

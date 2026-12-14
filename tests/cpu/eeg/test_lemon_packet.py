@@ -90,3 +90,7 @@ def test_archive_settings_must_match(tmp_path, study, monkeypatch):
     with pytest.raises(ValueError, match="Inconsistent rollout settings"):
         packet.pack(*study, target)
     assert not target.exists()
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

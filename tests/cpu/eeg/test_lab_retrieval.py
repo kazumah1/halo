@@ -66,3 +66,7 @@ def test_unseen_or_abstained_rows_do_not_supply_plans():
         build_index([unused], manifest)
     with pytest.raises(ValueError, match="duplicated"):
         build_index([other, other], manifest)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

@@ -83,3 +83,7 @@ def test_canonical_hash_allows_reformatting_only(tmp_path):
     path.write_text('{"b":2,"a":3}\n')
     with pytest.raises(ValueError, match="frozen EEG panel"):
         program_external._read(path, digest)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

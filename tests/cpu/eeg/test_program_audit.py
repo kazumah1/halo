@@ -57,3 +57,7 @@ def test_recorded_controls_and_overlap_are_bound_to_lock():
             comparison = result["overlap"][f"{split}/{name}"]
             assert comparison["exact"] == comparison["normalized"] == comparison["protocol"] == 0
             assert comparison["char5"]["jaccard_ge_0.80"] == comparison["trigrams"]["jaccard_ge_0.80"] == 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

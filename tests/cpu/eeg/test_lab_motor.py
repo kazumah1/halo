@@ -88,3 +88,7 @@ def test_edf_annotation_timing_and_average_reference(tmp_path):
     np.testing.assert_array_equal(x, raw[[2, 0, 1]])
     avg, _, _ = read_run(path, average_reference=True)
     np.testing.assert_array_equal(avg, x - raw.mean(axis=0))
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

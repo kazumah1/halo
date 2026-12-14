@@ -82,3 +82,7 @@ def test_request_round_trip(seed):
         (style,) = [i for i, phrase in enumerate(phrases) if phrase in text]
         orders[style, r["conditions"].index(r["first"])] += 1
     assert orders == {(style, position): 12 for style in range(4) for position in range(2)}
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

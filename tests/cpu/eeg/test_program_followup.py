@@ -53,3 +53,7 @@ def test_greedy_replication_hashes_prompt_and_template(monkeypatch, tmp_path):
     bad.write_text(varied.task.encode(jobs[0][0] | {"mode": "dictionary"}) + "\n")
     with pytest.raises(ValueError, match="Response key mismatch"):
         next(varied.program_run.verify(bad, jobs))
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

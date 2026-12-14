@@ -27,3 +27,7 @@ def test_parser_has_no_labels_selected_by_reference():
     altered = case | {"first": "X", "second": "Y", "feature": "unused", "selected": ["irrelevant"], "minimum": 1000}
     assert study.scripted(case) == study.scripted(altered)
     assert study.scripted(case | {"question": "Can you run the usual analysis?"}) is None
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

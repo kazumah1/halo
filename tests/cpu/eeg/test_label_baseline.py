@@ -1,5 +1,7 @@
 from decimal import Decimal
 
+import pytest
+
 from projects.eeg.lab.label_baseline import predict
 
 INVENTORY = {
@@ -32,3 +34,7 @@ def test_ambiguous_and_incomplete_requests_abstain():
     start = "At A10 with 40 trials and 0.50 tolerance, compare night to day."
     for ending in ("", " Include 40-90ms and 90-150ms.", " Use 40-90ms, 32 repeats."):
         assert predict(start + ending, INVENTORY) is None
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

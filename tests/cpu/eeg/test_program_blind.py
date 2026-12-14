@@ -3,6 +3,8 @@ from collections import Counter
 from hashlib import sha256
 from itertools import batched
 
+import pytest
+
 from projects.eeg.lab import program_blind, program_grade
 
 _DIGEST = "d1157116b454c6f02af00d28743ec7ea53aebd27bccdafa44d8a1c1f9921f605"
@@ -61,3 +63,7 @@ def test_each_edit_changes_the_expected_report_on_both_databases():
             second = program_grade._reference(b, right)
             assert first.keys() == second.keys()
             assert sum(first[who] != second[who] for who in first) >= 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

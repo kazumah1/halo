@@ -76,3 +76,7 @@ def test_numeric_precision_and_schema():
     assert grade(case, text)["solve"]
     assert not grade(case, text.replace('"margin":0.1', '"margin":0.100000000000000001'))["solve"]
     assert not grade(case, text.replace('"margin":0.1', '"margin":-1'))["schema"]
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
