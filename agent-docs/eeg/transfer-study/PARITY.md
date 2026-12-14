@@ -25,3 +25,13 @@ python -m projects.eeg.transfer_study.composition /out/qpanel --seed 965132
 ```
 
 The offline checks found no shared task IDs, input digests, lineages, seeds, normalized requests or signal fingerprints between these 32 requests and the 144 demonstration rows. Parity refers to required plans, including the demonstration goals of aborted episodes.
+
+## With the checklist
+
+Both complementary fits finished 48/48 recording pairs. Across the two fits this gives 96/96 correct requests on held settings and 96/96 on familiar settings. The untuned model completed 12/96 through the native tools. Reading its first valid JSON response raised that to 92/96. The difference against JSON recovery is 4.2 percentage points with a 95% recording bootstrap interval of 0 to 11.5 points. All 16 recordings tied between familiar and held settings. With this ceiling and 16 clusters we cannot establish equivalence.
+
+These two half-data models answer a different question from the submitted full-data adapter. The strong untuned result after recovering JSON suggests that much of the observed gain concerns finishing the tool interaction reliably. [Complete counts and intervals](results/composition.json).
+
+## Post-hoc removal of the checklist
+
+After seeing the ceiling, repeat every arm once using the original brief prompt without the checklist. Use the same two adapters, three seeds, frozen recordings, tools, native grader and JSON recovery checks. The primary descriptive comparison is held versus familiar requests on this shorter prompt. Preserve all results. This is a diagnostic on the same items. It cannot replace the planned comparison or provide additional independent recordings.

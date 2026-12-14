@@ -60,7 +60,7 @@ def _count(records):
     return dict(totals)
 
 
-def assess(root, archives, even, odd):
+def assess(root, archives, even, odd, *, plain=False):
     if even == odd or not all(re.fullmatch("[0-9a-f]{64}", s) for s in (even, odd)):
         raise ValueError("Expected distinct even and odd receipt digests")
     public, identity, freeze, encoded, items, tasks, pairs = composition.prepare(root)
@@ -77,6 +77,8 @@ def assess(root, archives, even, odd):
         hashes[seed] = {}
         for model, receipt in receipts.items():
             arm = "checklist" if model == "base" else "trained_checklist"
+            if plain:
+                arm = "base" if model == "base" else "trained"
             folder = archives / str(seed) / model
             meta, rows, hashes[seed][model] = report.validate_arm(
                 folder, arm, seed, receipt, identity, freeze, encoded
@@ -136,4 +138,5 @@ if __name__ == "__main__":
     parser.add_argument("archives", type=Path)
     parser.add_argument("even")
     parser.add_argument("odd")
+    parser.add_argument("--plain", action="store_true")
     sys.stdout.write(json.dumps(assess(**vars(parser.parse_args())), indent=2) + "\n")

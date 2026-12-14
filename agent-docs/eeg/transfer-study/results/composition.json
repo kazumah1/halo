@@ -1,0 +1,704 @@
+{
+  "identity": {
+    "cases": 32,
+    "dataset_sha256": "cc9c34b6f9f5bb73ba2453963d60fb6c951887218ec7b93c9413087c6c73f800",
+    "freeze_sha256": "5a55ba02b57054a78ce4de38df9cc7c9c8b0cb743914b0d6e8261d8388c3669a",
+    "evaluation_config_sha256": "f0bdbeb9f701597f9d847b5b7d2cf7dc5974f1b1cc3dbc641d8a85cfce3980ae"
+  },
+  "receipts": {
+    "base": "ac1d6dbf26b2cea175d424fa246badf6120ec41fed9ffaf0c3be63f81791121c",
+    "even": "ac1d6dbf26b2cea175d424fa246badf6120ec41fed9ffaf0c3be63f81791121c",
+    "odd": "5579b33d6a8d106840a8ca92d89ec0553ba2fa77f6a1d667d144e43d593d44aa"
+  },
+  "episodes": {
+    "base": {
+      "native": 12,
+      "native_direct": 12,
+      "verbatim_direct": 92,
+      "verbatim_fallback": 92,
+      "reminders": 84,
+      "correct_plan_committed": 92,
+      "correct_decision_reached": 92,
+      "submission_recorded": 12,
+      "false_abstention": 3,
+      "wrong_direction_submitted": 0,
+      "truncated": 3,
+      "no_accepted_plan": 4,
+      "incorrect_plan": 0,
+      "incorrect_minimum": 0,
+      "attempt_error_contrast": 0,
+      "attempt_error_roi_profile": 0,
+      "attempt_error_apply_supplied_flags": 0,
+      "attempt_error_condition_map": 0,
+      "n": 96
+    },
+    "even": {
+      "native": 96,
+      "native_direct": 96,
+      "verbatim_direct": 96,
+      "verbatim_fallback": 96,
+      "reminders": 0,
+      "correct_plan_committed": 96,
+      "correct_decision_reached": 96,
+      "submission_recorded": 96,
+      "false_abstention": 0,
+      "wrong_direction_submitted": 0,
+      "truncated": 0,
+      "no_accepted_plan": 0,
+      "incorrect_plan": 0,
+      "incorrect_minimum": 0,
+      "attempt_error_contrast": 0,
+      "attempt_error_roi_profile": 0,
+      "attempt_error_apply_supplied_flags": 0,
+      "attempt_error_condition_map": 0,
+      "n": 96
+    },
+    "odd": {
+      "native": 96,
+      "native_direct": 96,
+      "verbatim_direct": 96,
+      "verbatim_fallback": 96,
+      "reminders": 0,
+      "correct_plan_committed": 96,
+      "correct_decision_reached": 96,
+      "submission_recorded": 96,
+      "false_abstention": 0,
+      "wrong_direction_submitted": 0,
+      "truncated": 0,
+      "no_accepted_plan": 0,
+      "incorrect_plan": 0,
+      "incorrect_minimum": 0,
+      "attempt_error_contrast": 0,
+      "attempt_error_roi_profile": 0,
+      "attempt_error_apply_supplied_flags": 0,
+      "attempt_error_condition_map": 0,
+      "n": 96
+    },
+    "familiar": {
+      "native": 96,
+      "native_direct": 96,
+      "verbatim_direct": 96,
+      "verbatim_fallback": 96,
+      "reminders": 0,
+      "correct_plan_committed": 96,
+      "correct_decision_reached": 96,
+      "submission_recorded": 96,
+      "false_abstention": 0,
+      "wrong_direction_submitted": 0,
+      "truncated": 0,
+      "no_accepted_plan": 0,
+      "incorrect_plan": 0,
+      "incorrect_minimum": 0,
+      "attempt_error_contrast": 0,
+      "attempt_error_roi_profile": 0,
+      "attempt_error_apply_supplied_flags": 0,
+      "attempt_error_condition_map": 0,
+      "n": 96
+    },
+    "held": {
+      "native": 96,
+      "native_direct": 96,
+      "verbatim_direct": 96,
+      "verbatim_fallback": 96,
+      "reminders": 0,
+      "correct_plan_committed": 96,
+      "correct_decision_reached": 96,
+      "submission_recorded": 96,
+      "false_abstention": 0,
+      "wrong_direction_submitted": 0,
+      "truncated": 0,
+      "no_accepted_plan": 0,
+      "incorrect_plan": 0,
+      "incorrect_minimum": 0,
+      "attempt_error_contrast": 0,
+      "attempt_error_roi_profile": 0,
+      "attempt_error_apply_supplied_flags": 0,
+      "attempt_error_condition_map": 0,
+      "n": 96
+    }
+  },
+  "by_model": {
+    "base": {
+      "pairs": {
+        "native": 1,
+        "verbatim_direct": 44,
+        "correct_plan_committed": 44,
+        "correct_decision_reached": 44,
+        "n": 48
+      }
+    },
+    "even": {
+      "pairs": {
+        "native": 48,
+        "verbatim_direct": 48,
+        "correct_plan_committed": 48,
+        "correct_decision_reached": 48,
+        "n": 48
+      },
+      "familiar": {
+        "native": 48,
+        "native_direct": 48,
+        "verbatim_direct": 48,
+        "verbatim_fallback": 48,
+        "reminders": 0,
+        "correct_plan_committed": 48,
+        "correct_decision_reached": 48,
+        "submission_recorded": 48,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 48
+      },
+      "held": {
+        "native": 48,
+        "native_direct": 48,
+        "verbatim_direct": 48,
+        "verbatim_fallback": 48,
+        "reminders": 0,
+        "correct_plan_committed": 48,
+        "correct_decision_reached": 48,
+        "submission_recorded": 48,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 48
+      }
+    },
+    "odd": {
+      "pairs": {
+        "native": 48,
+        "verbatim_direct": 48,
+        "correct_plan_committed": 48,
+        "correct_decision_reached": 48,
+        "n": 48
+      },
+      "familiar": {
+        "native": 48,
+        "native_direct": 48,
+        "verbatim_direct": 48,
+        "verbatim_fallback": 48,
+        "reminders": 0,
+        "correct_plan_committed": 48,
+        "correct_decision_reached": 48,
+        "submission_recorded": 48,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 48
+      },
+      "held": {
+        "native": 48,
+        "native_direct": 48,
+        "verbatim_direct": 48,
+        "verbatim_fallback": 48,
+        "reminders": 0,
+        "correct_plan_committed": 48,
+        "correct_decision_reached": 48,
+        "submission_recorded": 48,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 48
+      }
+    }
+  },
+  "by_seed": {
+    "1042": {
+      "base": {
+        "native": 3,
+        "native_direct": 3,
+        "verbatim_direct": 31,
+        "verbatim_fallback": 31,
+        "reminders": 29,
+        "correct_plan_committed": 31,
+        "correct_decision_reached": 31,
+        "submission_recorded": 3,
+        "false_abstention": 1,
+        "wrong_direction_submitted": 0,
+        "truncated": 1,
+        "no_accepted_plan": 1,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "even": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "odd": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "familiar": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "held": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      }
+    },
+    "1043": {
+      "base": {
+        "native": 4,
+        "native_direct": 4,
+        "verbatim_direct": 31,
+        "verbatim_fallback": 31,
+        "reminders": 28,
+        "correct_plan_committed": 31,
+        "correct_decision_reached": 31,
+        "submission_recorded": 4,
+        "false_abstention": 1,
+        "wrong_direction_submitted": 0,
+        "truncated": 1,
+        "no_accepted_plan": 1,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "even": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "odd": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "familiar": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "held": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      }
+    },
+    "1044": {
+      "base": {
+        "native": 5,
+        "native_direct": 5,
+        "verbatim_direct": 30,
+        "verbatim_fallback": 30,
+        "reminders": 27,
+        "correct_plan_committed": 30,
+        "correct_decision_reached": 30,
+        "submission_recorded": 5,
+        "false_abstention": 1,
+        "wrong_direction_submitted": 0,
+        "truncated": 1,
+        "no_accepted_plan": 2,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "even": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "odd": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "familiar": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      },
+      "held": {
+        "native": 32,
+        "native_direct": 32,
+        "verbatim_direct": 32,
+        "verbatim_fallback": 32,
+        "reminders": 0,
+        "correct_plan_committed": 32,
+        "correct_decision_reached": 32,
+        "submission_recorded": 32,
+        "false_abstention": 0,
+        "wrong_direction_submitted": 0,
+        "truncated": 0,
+        "no_accepted_plan": 0,
+        "incorrect_plan": 0,
+        "incorrect_minimum": 0,
+        "attempt_error_contrast": 0,
+        "attempt_error_roi_profile": 0,
+        "attempt_error_apply_supplied_flags": 0,
+        "attempt_error_condition_map": 0,
+        "n": 32
+      }
+    }
+  },
+  "contrasts": {
+    "held_minus_familiar": {
+      "lineages": 16,
+      "mean_difference": 0.0,
+      "lineage_bootstrap_interval": [
+        0.0,
+        0.0
+      ],
+      "lineages_gained": 0,
+      "lineages_lost": 0,
+      "exact_sign_test_p": 1.0,
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 0,
+        "confidence": 0.95,
+        "strata": "pair_type"
+      }
+    },
+    "held_minus_base": {
+      "lineages": 16,
+      "mean_difference": 0.875,
+      "lineage_bootstrap_interval": [
+        0.78125,
+        0.9583333333333334
+      ],
+      "lineages_gained": 16,
+      "lineages_lost": 0,
+      "exact_sign_test_p": 3.0517578125e-05,
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 0,
+        "confidence": 0.95,
+        "strata": "pair_type"
+      }
+    },
+    "held_minus_base_verbatim_direct": {
+      "lineages": 16,
+      "mean_difference": 0.041666666666666664,
+      "lineage_bootstrap_interval": [
+        0.0,
+        0.11458333333333333
+      ],
+      "lineages_gained": 2,
+      "lineages_lost": 0,
+      "exact_sign_test_p": 0.5,
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 0,
+        "confidence": 0.95,
+        "strata": "pair_type"
+      }
+    },
+    "held_minus_base_verbatim_fallback": {
+      "lineages": 16,
+      "mean_difference": 0.041666666666666664,
+      "lineage_bootstrap_interval": [
+        0.0,
+        0.11458333333333333
+      ],
+      "lineages_gained": 2,
+      "lineages_lost": 0,
+      "exact_sign_test_p": 0.5,
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 0,
+        "confidence": 0.95,
+        "strata": "pair_type"
+      }
+    },
+    "held_minus_familiar_plan": {
+      "lineages": 16,
+      "mean_difference": 0.0,
+      "lineage_bootstrap_interval": [
+        0.0,
+        0.0
+      ],
+      "lineages_gained": 0,
+      "lineages_lost": 0,
+      "exact_sign_test_p": 1.0,
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 0,
+        "confidence": 0.95,
+        "strata": "pair_type"
+      }
+    },
+    "held_minus_base_plan": {
+      "lineages": 16,
+      "mean_difference": 0.041666666666666664,
+      "lineage_bootstrap_interval": [
+        0.0,
+        0.11458333333333333
+      ],
+      "lineages_gained": 2,
+      "lineages_lost": 0,
+      "exact_sign_test_p": 0.5,
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 0,
+        "confidence": 0.95,
+        "strata": "pair_type"
+      }
+    }
+  },
+  "archives": {
+    "1042": {
+      "base": {
+        "results_sha256": "f3d5cb1c461ecefb6fc25259f13ffc3d06980b1db0052ec4fc63b9fccc7d7b83",
+        "trajectories_sha256": "64e19d499719ab41566b205fa84f4d634724f9619819f2b2f3ee1b71f2473eab"
+      },
+      "even": {
+        "results_sha256": "2bc9cc143dd1b9b4639dc3cc62a83e83518d747494d1f7dda46185503b1b478e",
+        "trajectories_sha256": "5856ec97d30ed407f18029dd225d82a895eb72896e5fed25063cc36e0130e122"
+      },
+      "odd": {
+        "results_sha256": "f37e73a48bbf5c7012fb2e49a17e4731c3764395cb6415f8fe5100c573beee4a",
+        "trajectories_sha256": "980a00db252353ed39c1fa293339a37c037a3d2ccf5153f61b513071875f251d"
+      }
+    },
+    "1043": {
+      "base": {
+        "results_sha256": "6429392ae1e9112ac4245b6e19aa4d30332bdc46aa756a74777389aa86cdaecf",
+        "trajectories_sha256": "85d8462ea8c9a87fe09c7164ce82042f96bb9313b134baadccbc107125f8162a"
+      },
+      "even": {
+        "results_sha256": "5811cbfdc1eb13ae67dba7592bd308a8cc863a214b835efe1afd9f99100f97f2",
+        "trajectories_sha256": "10f730ec1279cfc40d1b43c1b902f10936c981bac3ac2d19f3c029c7558877ac"
+      },
+      "odd": {
+        "results_sha256": "53851dab2495d13905cae37523fb9be22ff588d7576d0d81c983dc73f7646238",
+        "trajectories_sha256": "23fdda27b2fa8b944a43edf1769ef3da91ce7daa805be08e6b01a351a1d1c934"
+      }
+    },
+    "1044": {
+      "base": {
+        "results_sha256": "392cecd577c8220f6f47b30955547723e2a594be3ee5507b5e7609e348625796",
+        "trajectories_sha256": "52c16207f954aaa780ad1c066ee572df9e08893e290b0ae14913a45454e2db5e"
+      },
+      "even": {
+        "results_sha256": "6e42af34edbd8ebd4f369b38c1375af4adaf9450ab2b21b92e02dc7118d316a7",
+        "trajectories_sha256": "17f89442fae634d3f77749e2a7e3fdd848241b6f7dba4f00016051b6380e9ef8"
+      },
+      "odd": {
+        "results_sha256": "b35f23888adbc0d0f89c69044e081406507a9b7b2d73766d0b06fa44c10f5928",
+        "trajectories_sha256": "803b3fef0c902db92de9f9a6d57ab60b0c87bb18f613af9c4f7a3e74502ee1a6"
+      }
+    }
+  }
+}
