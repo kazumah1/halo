@@ -27,7 +27,7 @@ def verify_panel(root, spec):
 
 
 def panel_spec(root):
-    if root.name == "blind":
+    if root.name in ("blind", "lemon"):
         return json.loads((root / "isolation.json").read_bytes())
     return json.loads((EVIDENCE.parents[1] / "transfer-study/isolation.json").read_bytes())[root.name]
 

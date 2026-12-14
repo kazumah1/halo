@@ -30,9 +30,10 @@ def _fetch(name: str, destination: Path, expected: str, local: Path | None, *, d
             raise ValueError(f"{name} differs from the release. Check the source and use a new output directory.")
 
 
-def _unpack(kit: Path, local: Path | None, name: str) -> None:
+def _unpack(kit: Path, local: Path | None, name: str, *, expected: str | None = None) -> None:
     archive = kit / f"{name}.tar.gz"
-    expected = (STUDY / f"{name}.sha256").read_text().split()[0]
+    if expected is None:
+        expected = (STUDY / f"{name}.sha256").read_text().split()[0]
     _fetch(archive.name, archive, expected, local, dataset=True)
     with tarfile.open(archive, "r:gz") as packet:
         for item in packet:
@@ -118,7 +119,7 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path, help="New directory outside this checkout")
     parser.add_argument("--local-dir", type=Path, help="Use already downloaded Hub files")
     panel_args = parser.add_mutually_exclusive_group()
-    panel_args.add_argument("--panel", choices=(*replay.PANELS, "blind"), default="synthetic")
+    panel_args.add_argument("--panel", choices=(*replay.PANELS, "blind", "lemon"), default="synthetic")
     panel_args.add_argument("--fresh-seed", type=int, help="Generate 24 new paired recordings for checklist scoring")
     parser.add_argument("--inside", action="store_true", help="Run within Halo, without Docker")
     parser.add_argument("--seed", type=int, default=42, help="Training seed, only for --retrain")
@@ -146,6 +147,8 @@ def main() -> None:
     stage(kit, args.local_dir, retrain=args.retrain)
     if args.panel == "blind" and not args.retrain:
         _unpack(kit, args.local_dir, "wording")
+    if args.panel == "lemon" and not args.retrain:
+        _unpack(kit, args.local_dir, "lemon")
     if args.retrain:
         _train(plan["evaluator_image"], kit, output, args.seed, args.inside)
         return
