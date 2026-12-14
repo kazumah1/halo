@@ -22,6 +22,10 @@ What if the model writes the calculation once for everyone? We trained a [separa
 
 For the [follow-up](VARIED_RESULTS.md), we gave every model all valid column labels, including distractors. The first query adapter then passed all 180 previously failed pair trials. Untuned Qwen with the same labels and a worked example passed eight. On 48 new synthetic pairs **without** a label list, more varied training raised the first adapter’s 96/144 to 141/144. With the list, a [simple parser](LABEL_BASELINE.md) recovered every requested setting on those new pairs. A form or rules can be enough for a fixed workflow.
 
+To test less predictable wording we froze the parser and adapters, then gave them [48 new pairs written by three independent AI agents](NOTES_RESULTS.md). With the same inventory, the parser solved 26. The varied adapter solved 45 and the first solved 47 in each of three passes. In one failure the first adapter calculated every number correctly but applied the wrong tolerance to the answer.
+
+The [Ministral 3B replication](MINISTRAL_RESULTS.md) used the same varied training data. It solved 48/48 named pairs without the list, but only 24/60 recorded pairs. Adding labels changed those scores to 45/48 and 60/60. These are one-pass diagnostics on previously seen panels.
+
 ## What counted
 
 Each trial asks two questions about the same recording. Both must pass in the same run. On human recordings the second question reverses the comparison. For example, if the measured ratio is +3 dB for eyes closed relative to eyes open, the reverse should be −3 dB. If there is too little clean signal, both requests should return supported abstentions.

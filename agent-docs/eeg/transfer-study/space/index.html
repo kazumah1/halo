@@ -132,7 +132,18 @@
 <tr><th>Varied training</th><td>141/144</td><td>141/144</td></tr>
 </tbody></table>
 <p>With the list, a short parser recovered every requested setting on the new synthetic pairs. That same parser reversed every auditory contrast. A fixed vocabulary helps, but “subtract A from B” and “A minus B” still require opposite operations.</p>
-<p><a href="https://github.com/kazumah1/halo/blob/ft-hf-eeg/agent-docs/eeg/transfer-study/VARIED_RESULTS.md">Review the controlled comparison</a> · <a href="https://github.com/kazumah1/halo/blob/ft-hf-eeg/agent-docs/eeg/transfer-study/LABEL_BASELINE.md">Check the parser</a></p>
+<h3>Would a second model learn it?</h3>
+<p>We trained Ministral 3B on the same varied examples. In one greedy pass it solved 48/48 named pairs, versus zero for the base with or without an example. Giving it the list of labels lowered that score to 45/48 but raised its recorded score from 24/60 to 60/60. We had seen the Qwen results on these questions. <a href="https://github.com/kazumah1/halo/blob/ft-hf-eeg/agent-docs/eeg/transfer-study/MINISTRAL_RESULTS.md">See the full replication</a>.</p>
+<h3>What if the request sounds different?</h3>
+<p>Three AI agents wrote 48 fresh pairs as field notes, lab messages and methods instructions. They knew the task but had no examples from our training or earlier tests. We froze the parser, the models and the requests before scoring. All systems saw the same list of labels.</p>
+<table><thead><tr><th>New writing styles</th><th>Pairs solved per pass</th></tr></thead><tbody>
+<tr><th>Base, with or without example</th><td>0 / 48</td></tr>
+<tr><th>Fixed parser</th><td>26 / 48</td></tr>
+<tr><th>First query adapter</th><td>47 / 48</td></tr>
+<tr><th>Varied training</th><td>45 / 48</td></tr></tbody></table>
+<p>The parser ran once. Each model got the same count on all three passes. Even the strongest result hides a mistake. A request specified a tolerance of ±0.12. The first adapter wrote ±0.05 every time. A difference of +0.08 would then count as “higher” even though it falls inside the requested interval.</p>
+<p>These are simulated requests for a single kind of calculation. A form can remove the ambiguity when the workflow is fixed. For free text, show the extracted settings to the researcher before running the query.</p>
+<p><a href="https://github.com/kazumah1/halo/blob/ft-hf-eeg/agent-docs/eeg/transfer-study/NOTES_RESULTS.md">Read the wording study</a> · <a href="https://github.com/kazumah1/halo/blob/ft-hf-eeg/agent-docs/eeg/transfer-study/VARIED_RESULTS.md">Review the controlled comparison</a> · <a href="https://github.com/kazumah1/halo/blob/ft-hf-eeg/agent-docs/eeg/transfer-study/LABEL_BASELINE.md">Check the parser</a></p>
 </div></article>
 <article><div><div class="kicker">07 &nbsp; / &nbsp; Scope</div><h2>What else changed?</h2></div><div class="text"><p>On 100 general knowledge questions from MMLU, the base model returned 70 correct single letters and the new adapter returned 71. Both made 24 of 24 unrelated tool calls correctly. These checks offer limited reassurance about transfer.</p>
 <p>Strict formatting exposed a weakness. The base model completed one of 24 code rearrangements exactly, the new adapter zero. Both failed all 24 integer-only arithmetic prompts. In a separate post hoc repeat accepting the final line, scores were 24 and 23. General instruction following remains an open question.</p><p>On a follow-up screen allowing an explanation before a required final line, base and adapter both solved 32/32 arithmetic items. The adapter followed 31/32 ordering instructions, against 32/32 for base. It mistook the penultimate code for the last one. These small checks leave uncertainty about general ability.</p></div></article>

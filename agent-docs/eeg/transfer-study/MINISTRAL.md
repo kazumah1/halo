@@ -52,3 +52,5 @@ git archive HEAD projects/eeg examples/sft agent-docs/eeg | tar -xf - -C "$STAGE
 ```
 
 The first launch paired the checkout script with the installed library and stopped before training because the library did not accept the script’s `checkpoint_probe` argument. We corrected the launch environment without changing the training data or hyperparameters.
+
+[Read the measured outcomes](MINISTRAL_RESULTS.md) · [Regrade or regenerate](INDEPENDENT_REPLAY.md)

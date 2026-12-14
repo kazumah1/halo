@@ -11,3 +11,5 @@ Every arm receives the entire sorted inventory, including distractors. Compare u
 The primary comparison is varied versus the frozen parser across all 48 pairs. Report first adapter versus parser, both untuned controls, and each writing style even when models regress. Bootstrap by pair within edit type as before. The intervals condition on these three writing styles. A better engineered parser could improve on the particular rules we tested. No result in this study establishes a general preference for language models over rules.
 
 All recordings here are simulated tables. Live inference uses a protected server. The [study code](../../../projects/eeg/lab/notes_study.py) verifies the prompt, parser and generation settings. The prior test informed this design and the request authors were AI agents. Keep these results separate from the earlier developmental comparisons.
+
+[Results and failure analysis](NOTES_RESULTS.md) · [Replay the study](INDEPENDENT_REPLAY.md)
