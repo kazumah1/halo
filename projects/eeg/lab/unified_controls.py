@@ -50,7 +50,9 @@ if __name__ == "__main__":
     parser.add_argument("--arm", choices=ARMS)
     parser.add_argument("--serving", type=Path)
     args = parser.parse_args()
-    if unified_panel.freeze() != json.loads(unified_panel.LOCK.read_bytes()) or freeze() != json.loads(LOCK.read_bytes()):
+    if unified_panel.freeze() != json.loads(unified_panel.LOCK.read_bytes()) or freeze() != json.loads(
+        LOCK.read_bytes()
+    ):
         raise ValueError("Control inputs changed")
     if args.action == "generate":
         if not args.arm or not args.serving:
