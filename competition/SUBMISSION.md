@@ -35,6 +35,8 @@ Inside the pinned Linux Halo image, run `python -m projects.eeg.lab.unified_node
 
 Hugging Face Jobs ran 18 jobs on one H200 each. Primary trainer time was 720.0 seconds excluding setup and separate evaluation. The Hub holds weights and data. Spaces presents saved answers. OpenRouter provided 576 synthetic calls ($3.63 in credits) for Claude and GPT comparisons, including the output reminder. Two earlier comparisons used another 256 calls ($1.40). We reused the Ministral base and tokenizer, Halo SFT, Transformers, PEFT, SQLite and our earlier trial generator.
 
+[Public post](https://x.com/kazumahakushi/status/2132382503583588370)
+
 ## Acknowledgment
 
 - Rules read and accepted by: @kazumah1, 2026-12-02
