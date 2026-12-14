@@ -1,0 +1,29 @@
+{
+  "analyst_questions": 192,
+  "classification_only": {
+    "direction": 104,
+    "joint": 41,
+    "metric": 192,
+    "nearest_direction": 128,
+    "report": 129,
+    "summary": 116
+  },
+  "test": {
+    "distinct_analyst_questions": 32,
+    "distinct_prompts": 64,
+    "exact": 0,
+    "max_trigram_jaccard": 0.14035087719298245,
+    "mean_nearest_trigram_jaccard": 0.03507643257493848,
+    "rows": 64,
+    "same_plan": 0
+  },
+  "train": {
+    "distinct_analyst_questions": 1386,
+    "distinct_prompts": 2990,
+    "exact": 0,
+    "max_trigram_jaccard": 0.16176470588235295,
+    "mean_nearest_trigram_jaccard": 0.0570947801275587,
+    "rows": 3072,
+    "same_plan": 1
+  }
+}
