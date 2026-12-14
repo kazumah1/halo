@@ -1,0 +1,85 @@
+{
+  "positive": {
+    "counterfactual_solve": 64,
+    "solve": 64
+  },
+  "previous": {
+    "char5": {
+      "closest_ids": [
+        "lab-14-0",
+        "revision-15-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.173611
+    },
+    "comparisons": 12288,
+    "exact": 0,
+    "masked": 0,
+    "normalized": 0,
+    "protocol": 0,
+    "sql": 0,
+    "sql_shape": 4466,
+    "trigrams": {
+      "closest_ids": [
+        "field-14-0",
+        "replica-03-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.043478
+    }
+  },
+  "program": {
+    "char5": {
+      "closest_ids": [
+        "train-program-882",
+        "revision-05-1"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.065375
+    },
+    "comparisons": 69632,
+    "exact": 0,
+    "masked": 0,
+    "normalized": 0,
+    "protocol": 0,
+    "sql": 0,
+    "sql_shape": 23354,
+    "trigrams": {
+      "closest_ids": [
+        "train-program-93",
+        "replica-01-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.009901
+    }
+  },
+  "swapped": {
+    "counterfactual_solve": 0,
+    "solve": 0
+  },
+  "varied": {
+    "char5": {
+      "closest_ids": [
+        "varied-344",
+        "replica-13-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.148402
+    },
+    "comparisons": 69632,
+    "exact": 0,
+    "masked": 0,
+    "normalized": 0,
+    "protocol": 0,
+    "sql": 0,
+    "sql_shape": 23040,
+    "trigrams": {
+      "closest_ids": [
+        "varied-962",
+        "replica-13-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.037975
+    }
+  }
+}

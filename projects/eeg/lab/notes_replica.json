@@ -1,0 +1,210 @@
+[
+  {
+    "sites": ["Fz", "FCz", "Cz", "Pz"],
+    "conditions": ["Unexpected win", "Expected win"],
+    "features": ["RewP amplitude", "P3 latency", "Theta power"],
+    "a": {
+      "question": "For the learning task export, give me RewP amplitude for Unexpected win minus Expected win. Average FCz and Cz equally within each condition. Withhold the contrast if either site has fewer than 16 trials in either condition. Call differences within +/-0.35 of zero unchanged.",
+      "first": "Unexpected win", "second": "Expected win", "feature": "RewP amplitude", "selected": ["FCz", "Cz"], "minimum": 16, "margin": "0.35"
+    },
+    "b": {
+      "question": "For the learning task export, give me RewP amplitude for Expected win minus Unexpected win. Average FCz and Cz equally within each condition. Withhold the contrast if either site has fewer than 16 trials in either condition. Call differences within +/-0.35 of zero unchanged.",
+      "first": "Expected win", "second": "Unexpected win", "feature": "RewP amplitude", "selected": ["FCz", "Cz"], "minimum": 16, "margin": "0.35"
+    }
+  },
+  {
+    "sites": ["FC1", "FC2", "C1", "C2"],
+    "conditions": ["Failed stop", "Successful stop"],
+    "features": ["N2 mean voltage", "P3 peak voltage", "Beta rebound"],
+    "a": {
+      "question": "Please add Failed stop minus Successful stop to the inhibition report for N2 mean voltage. Use the unweighted mean of FC1 and FC2 for each condition. Require 20 trials or more per selected electrode per condition or withhold the result. Treat an absolute difference of 0.28 or less as unchanged.",
+      "first": "Failed stop", "second": "Successful stop", "feature": "N2 mean voltage", "selected": ["FC1", "FC2"], "minimum": 20, "margin": "0.28"
+    },
+    "b": {
+      "question": "Please add Failed stop minus Successful stop to the inhibition report for N2 mean voltage. Use the unweighted mean of C1 and C2 for each condition. Require 20 trials or more per selected electrode per condition or withhold the result. Treat an absolute difference of 0.28 or less as unchanged.",
+      "first": "Failed stop", "second": "Successful stop", "feature": "N2 mean voltage", "selected": ["C1", "C2"], "minimum": 20, "margin": "0.28"
+    }
+  },
+  {
+    "sites": ["Fz", "FCz", "Cz", "CPz"],
+    "conditions": ["Choice error", "Correct choice"],
+    "features": ["Early mean amplitude", "Late mean amplitude", "Phase consistency"],
+    "a": {
+      "question": "In the response-locked file, pull Early mean amplitude. Take the simple average over Fz, FCz and Cz separately for each condition, then calculate Choice error minus Correct choice. Withhold if any of those sites falls below 12 trials in either condition. Mark the range from -0.45 to +0.45 as unchanged.",
+      "first": "Choice error", "second": "Correct choice", "feature": "Early mean amplitude", "selected": ["Fz", "FCz", "Cz"], "minimum": 12, "margin": "0.45"
+    },
+    "b": {
+      "question": "In the response-locked file, pull Late mean amplitude. Take the simple average over Fz, FCz and Cz separately for each condition, then calculate Choice error minus Correct choice. Withhold if any of those sites falls below 12 trials in either condition. Mark the range from -0.45 to +0.45 as unchanged.",
+      "first": "Choice error", "second": "Correct choice", "feature": "Late mean amplitude", "selected": ["Fz", "FCz", "Cz"], "minimum": 12, "margin": "0.45"
+    }
+  },
+  {
+    "sites": ["Cz", "CPz", "Pz", "POz"],
+    "conditions": ["Large gain", "Small gain"],
+    "features": ["Delta power", "Feedback P3", "Alpha suppression"],
+    "a": {
+      "question": "For the payout summary I need Large gain minus Small gain on Feedback P3. Use Pz alone for each condition and withhold the estimate unless Pz has at least 24 trials in each condition. Count values no farther than 0.60 from zero as unchanged.",
+      "first": "Large gain", "second": "Small gain", "feature": "Feedback P3", "selected": ["Pz"], "minimum": 24, "margin": "0.60"
+    },
+    "b": {
+      "question": "For the payout summary I need Large gain minus Small gain on Feedback P3. Use Pz alone for each condition and withhold the estimate unless Pz has at least 16 trials in each condition. Count values no farther than 0.60 from zero as unchanged.",
+      "first": "Large gain", "second": "Small gain", "feature": "Feedback P3", "selected": ["Pz"], "minimum": 16, "margin": "0.60"
+    }
+  },
+  {
+    "sites": ["F3", "F4", "FC3", "FC4"],
+    "conditions": ["NoGo correct", "Go correct"],
+    "features": ["Frontal theta", "N2 latency", "P3 amplitude"],
+    "a": {
+      "question": "Can you export the Frontal theta contrast, NoGo correct minus Go correct? Give F4 and FC4 equal weight in each condition mean. If either condition has under 24 trials at either selected site, withhold the contrast. Use an unchanged band of -0.18 to +0.18.",
+      "first": "NoGo correct", "second": "Go correct", "feature": "Frontal theta", "selected": ["F4", "FC4"], "minimum": 24, "margin": "0.18"
+    },
+    "b": {
+      "question": "Can you export the Frontal theta contrast, Go correct minus NoGo correct? Give F4 and FC4 equal weight in each condition mean. If either condition has under 24 trials at either selected site, withhold the contrast. Use an unchanged band of -0.18 to +0.18.",
+      "first": "Go correct", "second": "NoGo correct", "feature": "Frontal theta", "selected": ["F4", "FC4"], "minimum": 24, "margin": "0.18"
+    }
+  },
+  {
+    "sites": ["Fz", "FCz", "Cz", "CPz"],
+    "conditions": ["Noticed error", "Missed error"],
+    "features": ["Pe amplitude", "ERN amplitude", "Theta burst rate"],
+    "a": {
+      "question": "For the error awareness table, use only Cz in each condition. Report Pe amplitude as Noticed error minus Missed error. Withhold if the selected site has fewer than 8 trials for either condition. A difference within 0.72 of zero in either direction counts as unchanged.",
+      "first": "Noticed error", "second": "Missed error", "feature": "Pe amplitude", "selected": ["Cz"], "minimum": 8, "margin": "0.72"
+    },
+    "b": {
+      "question": "For the error awareness table, use only CPz in each condition. Report Pe amplitude as Noticed error minus Missed error. Withhold if the selected site has fewer than 8 trials for either condition. A difference within 0.72 of zero in either direction counts as unchanged.",
+      "first": "Noticed error", "second": "Missed error", "feature": "Pe amplitude", "selected": ["CPz"], "minimum": 8, "margin": "0.72"
+    }
+  },
+  {
+    "sites": ["FCz", "Cz", "CPz", "Pz"],
+    "conditions": ["Reward delivered", "Reward omitted"],
+    "features": ["Delta change", "Theta change", "Beta change"],
+    "a": {
+      "question": "Please summarize Delta change for Reward delivered minus Reward omitted. Within each condition average Cz and CPz with equal weights. Withhold the summary unless both electrodes have at least 20 trials each in both conditions. Label absolute differences up to and including 0.21 unchanged.",
+      "first": "Reward delivered", "second": "Reward omitted", "feature": "Delta change", "selected": ["Cz", "CPz"], "minimum": 20, "margin": "0.21"
+    },
+    "b": {
+      "question": "Please summarize Theta change for Reward delivered minus Reward omitted. Within each condition average Cz and CPz with equal weights. Withhold the summary unless both electrodes have at least 20 trials each in both conditions. Label absolute differences up to and including 0.21 unchanged.",
+      "first": "Reward delivered", "second": "Reward omitted", "feature": "Theta change", "selected": ["Cz", "CPz"], "minimum": 20, "margin": "0.21"
+    }
+  },
+  {
+    "sites": ["C3", "Cz", "C4", "FCz"],
+    "conditions": ["Stop cue", "Ignore cue"],
+    "features": ["Motor beta power", "Mu power", "Cue P3"],
+    "a": {
+      "question": "For the stop task, check the trial counts before reporting Motor beta power. Withhold if any selected electrode has fewer than 12 trials in either condition. Compute Stop cue minus Ignore cue using the arithmetic mean of C3, Cz and C4 within each condition. Use +/-0.32 around zero for unchanged.",
+      "first": "Stop cue", "second": "Ignore cue", "feature": "Motor beta power", "selected": ["C3", "Cz", "C4"], "minimum": 12, "margin": "0.32"
+    },
+    "b": {
+      "question": "For the stop task, check the trial counts before reporting Motor beta power. Withhold if any selected electrode has fewer than 20 trials in either condition. Compute Stop cue minus Ignore cue using the arithmetic mean of C3, Cz and C4 within each condition. Use +/-0.32 around zero for unchanged.",
+      "first": "Stop cue", "second": "Ignore cue", "feature": "Motor beta power", "selected": ["C3", "Cz", "C4"], "minimum": 20, "margin": "0.32"
+    }
+  },
+  {
+    "sites": ["Fz", "FCz", "FC1", "FC2"],
+    "conditions": ["Penalty", "No penalty"],
+    "features": ["FRN mean amplitude", "P2 peak latency", "Theta synchrony"],
+    "a": {
+      "question": "For the loss block, pull FRN mean amplitude at FCz only for each condition. Calculate Penalty minus No penalty. If FCz has fewer than 16 trials in either condition, withhold the result. Classify differences from -0.50 through +0.50 as unchanged.",
+      "first": "Penalty", "second": "No penalty", "feature": "FRN mean amplitude", "selected": ["FCz"], "minimum": 16, "margin": "0.50"
+    },
+    "b": {
+      "question": "For the loss block, pull FRN mean amplitude at FCz only for each condition. Calculate No penalty minus Penalty. If FCz has fewer than 16 trials in either condition, withhold the result. Classify differences from -0.50 through +0.50 as unchanged.",
+      "first": "No penalty", "second": "Penalty", "feature": "FRN mean amplitude", "selected": ["FCz"], "minimum": 16, "margin": "0.50"
+    }
+  },
+  {
+    "sites": ["FC1", "FCz", "FC2", "Cz"],
+    "conditions": ["After reversal", "Before reversal"],
+    "features": ["Feedback negativity", "Theta power", "P300 peak"],
+    "a": {
+      "question": "I need the After reversal minus Before reversal difference in Feedback negativity. Take an equal-weight average of FC1, FCz and FC2 for each condition. Withhold the difference if any included site has under 12 trials in either condition. Treat a distance of 0.40 or less from zero as unchanged.",
+      "first": "After reversal", "second": "Before reversal", "feature": "Feedback negativity", "selected": ["FC1", "FCz", "FC2"], "minimum": 12, "margin": "0.40"
+    },
+    "b": {
+      "question": "I need the After reversal minus Before reversal difference in Feedback negativity. Take an equal-weight average of FC1, Cz and FC2 for each condition. Withhold the difference if any included site has under 12 trials in either condition. Treat a distance of 0.40 or less from zero as unchanged.",
+      "first": "After reversal", "second": "Before reversal", "feature": "Feedback negativity", "selected": ["FC1", "Cz", "FC2"], "minimum": 12, "margin": "0.40"
+    }
+  },
+  {
+    "sites": ["F4", "FC4", "C4", "CP4"],
+    "conditions": ["Short delay", "Long delay"],
+    "features": ["N2 peak amplitude", "P3 peak amplitude", "Beta power"],
+    "a": {
+      "question": "In the stop signal worksheet, calculate Short delay minus Long delay for N2 peak amplitude using FC4 alone in both conditions. Withhold this entry if either condition has fewer than 16 trials at FC4. Code the interval [-0.55, +0.55] as unchanged.",
+      "first": "Short delay", "second": "Long delay", "feature": "N2 peak amplitude", "selected": ["FC4"], "minimum": 16, "margin": "0.55"
+    },
+    "b": {
+      "question": "In the stop signal worksheet, calculate Short delay minus Long delay for P3 peak amplitude using FC4 alone in both conditions. Withhold this entry if either condition has fewer than 16 trials at FC4. Code the interval [-0.55, +0.55] as unchanged.",
+      "first": "Short delay", "second": "Long delay", "feature": "P3 peak amplitude", "selected": ["FC4"], "minimum": 16, "margin": "0.55"
+    }
+  },
+  {
+    "sites": ["CP1", "CP2", "P3", "P4"],
+    "conditions": ["Rare win", "Frequent win"],
+    "features": ["Parietal positivity", "Low alpha power", "Delta phase locking"],
+    "a": {
+      "question": "Can you give me Rare win minus Frequent win for Parietal positivity? Average CP1 and CP2 equally per condition. Only report if each of these sites has at least 8 trials in each condition. Otherwise withhold the result. Treat the difference as unchanged if its magnitude is at most 0.68.",
+      "first": "Rare win", "second": "Frequent win", "feature": "Parietal positivity", "selected": ["CP1", "CP2"], "minimum": 8, "margin": "0.68"
+    },
+    "b": {
+      "question": "Can you give me Rare win minus Frequent win for Parietal positivity? Average CP1 and CP2 equally per condition. Only report if each of these sites has at least 12 trials in each condition. Otherwise withhold the result. Treat the difference as unchanged if its magnitude is at most 0.68.",
+      "first": "Rare win", "second": "Frequent win", "feature": "Parietal positivity", "selected": ["CP1", "CP2"], "minimum": 12, "margin": "0.68"
+    }
+  },
+  {
+    "sites": ["Fz", "FCz", "Cz", "Pz"],
+    "conditions": ["Post error", "Post correct"],
+    "features": ["Preparatory negativity", "Alpha power", "Stimulus N2"],
+    "a": {
+      "question": "For the trials following a response, compare Preparatory negativity as Post error minus Post correct. Give Fz, FCz and Cz one third of the weight each per condition. Withhold the comparison if any selected site has fewer than 8 trials in either condition. Use -0.80 through +0.80 as the unchanged range.",
+      "first": "Post error", "second": "Post correct", "feature": "Preparatory negativity", "selected": ["Fz", "FCz", "Cz"], "minimum": 8, "margin": "0.80"
+    },
+    "b": {
+      "question": "For the trials following a response, compare Preparatory negativity as Post correct minus Post error. Give Fz, FCz and Cz one third of the weight each per condition. Withhold the comparison if any selected site has fewer than 8 trials in either condition. Use -0.80 through +0.80 as the unchanged range.",
+      "first": "Post correct", "second": "Post error", "feature": "Preparatory negativity", "selected": ["Fz", "FCz", "Cz"], "minimum": 8, "margin": "0.80"
+    }
+  },
+  {
+    "sites": ["F3", "F4", "FC3", "FC4"],
+    "conditions": ["High stop probability", "Low stop probability"],
+    "features": ["Cue theta power", "Cue N1", "Slow wave voltage"],
+    "a": {
+      "question": "For the inhibition cues, report Cue theta power for High stop probability minus Low stop probability. Use the simple mean across F3 and FC3 within each condition. Each selected site needs at least 24 trials per condition or we withhold the contrast. Differences within 0.15 of zero on either side are unchanged.",
+      "first": "High stop probability", "second": "Low stop probability", "feature": "Cue theta power", "selected": ["F3", "FC3"], "minimum": 24, "margin": "0.15"
+    },
+    "b": {
+      "question": "For the inhibition cues, report Cue theta power for High stop probability minus Low stop probability. Use the simple mean across F4 and FC4 within each condition. Each selected site needs at least 24 trials per condition or we withhold the contrast. Differences within 0.15 of zero on either side are unchanged.",
+      "first": "High stop probability", "second": "Low stop probability", "feature": "Cue theta power", "selected": ["F4", "FC4"], "minimum": 24, "margin": "0.15"
+    }
+  },
+  {
+    "sites": ["Cz", "CPz", "Pz", "POz"],
+    "conditions": ["Immediate feedback", "Delayed feedback"],
+    "features": ["P2 amplitude", "P3 amplitude", "Late positive potential"],
+    "a": {
+      "question": "For the timing analysis, take the unweighted average of Cz, CPz and Pz in each condition for P3 amplitude. Export Immediate feedback minus Delayed feedback. Withhold this value unless every included site has 20 or more trials per condition. Mark any difference of at most 0.47 in absolute value as unchanged.",
+      "first": "Immediate feedback", "second": "Delayed feedback", "feature": "P3 amplitude", "selected": ["Cz", "CPz", "Pz"], "minimum": 20, "margin": "0.47"
+    },
+    "b": {
+      "question": "For the timing analysis, take the unweighted average of Cz, CPz and Pz in each condition for Late positive potential. Export Immediate feedback minus Delayed feedback. Withhold this value unless every included site has 20 or more trials per condition. Mark any difference of at most 0.47 in absolute value as unchanged.",
+      "first": "Immediate feedback", "second": "Delayed feedback", "feature": "Late positive potential", "selected": ["Cz", "CPz", "Pz"], "minimum": 20, "margin": "0.47"
+    }
+  },
+  {
+    "sites": ["Fz", "FC1", "FCz", "FC2"],
+    "conditions": ["Commission error", "Correct rejection"],
+    "features": ["Midline theta", "N2 area", "P3 onset"],
+    "a": {
+      "question": "Please add the Midline theta estimate for Commission error minus Correct rejection. For each condition use an equal split between Fz and FCz. Withhold the estimate if either electrode has fewer than 16 trials in either condition. Treat -0.25 to +0.25 inclusive as unchanged.",
+      "first": "Commission error", "second": "Correct rejection", "feature": "Midline theta", "selected": ["Fz", "FCz"], "minimum": 16, "margin": "0.25"
+    },
+    "b": {
+      "question": "Please add the Midline theta estimate for Commission error minus Correct rejection. For each condition use an equal split between Fz and FCz. Withhold the estimate if either electrode has fewer than 8 trials in either condition. Treat -0.25 to +0.25 inclusive as unchanged.",
+      "first": "Commission error", "second": "Correct rejection", "feature": "Midline theta", "selected": ["Fz", "FCz"], "minimum": 8, "margin": "0.25"
+    }
+  }
+]

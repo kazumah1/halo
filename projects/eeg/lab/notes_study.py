@@ -23,9 +23,9 @@ LOCK = varied.LOCK.with_name("notes-lock.json")
 ARMS = ("base", "base_demo", "program", "varied")
 
 
-def load():
+def load(files=FILES):
     result = {}
-    for author in FILES:
+    for author in files:
         pairs = {}
         source = Path(__file__).with_name(f"notes_{author}.json")
         for i, item in enumerate(json.loads(source.read_bytes(), object_pairs_hook=task.unique_object)):

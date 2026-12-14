@@ -1,0 +1,210 @@
+[
+  {
+    "sites": ["P3", "Pz", "P4", "CPz"],
+    "conditions": ["Remembered", "Forgotten"],
+    "features": ["Late positive amplitude", "Alpha power", "Theta coherence"],
+    "a": {
+      "question": "For our word list pilot, can you give me Remembered minus Forgotten for Late positive amplitude? Average P3 and P4 with equal weight within each condition. Withhold the comparison if either site has n below 16 in either condition. Count a difference from -0.35 to +0.35 inclusive as unchanged.",
+      "first": "Remembered", "second": "Forgotten", "feature": "Late positive amplitude", "selected": ["P3", "P4"], "minimum": 16, "margin": "0.35"
+    },
+    "b": {
+      "question": "For our word list pilot, can you give me Forgotten minus Remembered for Late positive amplitude? Average P3 and P4 with equal weight within each condition. Withhold the comparison if either site has n below 16 in either condition. Count a difference from -0.35 to +0.35 inclusive as unchanged.",
+      "first": "Forgotten", "second": "Remembered", "feature": "Late positive amplitude", "selected": ["P3", "P4"], "minimum": 16, "margin": "0.35"
+    }
+  },
+  {
+    "sites": ["Cz", "CP1", "CP2", "Pz"],
+    "conditions": ["Expected ending", "Unexpected ending"],
+    "features": ["N400 mean voltage", "P600 mean voltage", "Beta power"],
+    "a": {
+      "question": "I'm checking the sentence task. For N400 mean voltage take the equal-weight average across CP1, Cz and CP2 separately for each condition, then report Unexpected ending minus Expected ending. I need at least 24 observations at every selected electrode in each condition or we should withhold the result. Treat absolute differences of 0.50 or less as unchanged.",
+      "first": "Unexpected ending", "second": "Expected ending", "feature": "N400 mean voltage", "selected": ["CP1", "Cz", "CP2"], "minimum": 24, "margin": "0.50"
+    },
+    "b": {
+      "question": "I'm checking the sentence task. For N400 mean voltage take the equal-weight average across CP1, Cz and CP2 separately for each condition, then report Expected ending minus Unexpected ending. I need at least 24 observations at every selected electrode in each condition or we should withhold the result. Treat absolute differences of 0.50 or less as unchanged.",
+      "first": "Expected ending", "second": "Unexpected ending", "feature": "N400 mean voltage", "selected": ["CP1", "Cz", "CP2"], "minimum": 24, "margin": "0.50"
+    }
+  },
+  {
+    "sites": ["Fz", "FCz", "Cz", "AFz"],
+    "conditions": ["Low load", "High load"],
+    "features": ["Delay theta power", "Delay alpha power", "Probe P3 amplitude"],
+    "a": {
+      "question": "Could you pull Delay theta power for the spatial memory figure? Use Fz alone as the site average in each condition and calculate High load minus Low load. If n at Fz is under 12 for either condition, withhold the estimate. Mark anything within 0.18 of zero, including the endpoints, as unchanged.",
+      "first": "High load", "second": "Low load", "feature": "Delay theta power", "selected": ["Fz"], "minimum": 12, "margin": "0.18"
+    },
+    "b": {
+      "question": "Could you pull Delay theta power for the spatial memory figure? Use Fz alone as the site average in each condition and calculate Low load minus High load. If n at Fz is under 12 for either condition, withhold the estimate. Mark anything within 0.18 of zero, including the endpoints, as unchanged.",
+      "first": "Low load", "second": "High load", "feature": "Delay theta power", "selected": ["Fz"], "minimum": 12, "margin": "0.18"
+    }
+  },
+  {
+    "sites": ["T7", "T8", "TP7", "TP8"],
+    "conditions": ["Native vowel", "Novel vowel"],
+    "features": ["N1 peak latency", "P2 amplitude", "Evoked gamma power"],
+    "a": {
+      "question": "For the vowel recordings, please hold back the result unless T7 and T8 each have n of at least 20 in both conditions. If the counts pass, average N1 peak latency equally across those two sites for each condition. What's Native vowel minus Novel vowel? Call the difference unchanged if it falls in the closed interval [-0.90, +0.90].",
+      "first": "Native vowel", "second": "Novel vowel", "feature": "N1 peak latency", "selected": ["T7", "T8"], "minimum": 20, "margin": "0.90"
+    },
+    "b": {
+      "question": "For the vowel recordings, please hold back the result unless T7 and T8 each have n of at least 20 in both conditions. If the counts pass, average N1 peak latency equally across those two sites for each condition. What's Novel vowel minus Native vowel? Call the difference unchanged if it falls in the closed interval [-0.90, +0.90].",
+      "first": "Novel vowel", "second": "Native vowel", "feature": "N1 peak latency", "selected": ["T7", "T8"], "minimum": 20, "margin": "0.90"
+    }
+  },
+  {
+    "sites": ["PO7", "PO8", "P7", "P8"],
+    "conditions": ["Familiar face", "New face"],
+    "features": ["N170 peak voltage", "N250 mean voltage", "Theta power"],
+    "a": {
+      "question": "For the face recognition slide I'd like Familiar face minus New face on N170 peak voltage. Use the simple mean of PO7 and P7 for each condition, weighting each site equally. Withhold it if n is below 8 at any included site in either condition. Score the result as unchanged when its magnitude is at most 0.42.",
+      "first": "Familiar face", "second": "New face", "feature": "N170 peak voltage", "selected": ["PO7", "P7"], "minimum": 8, "margin": "0.42"
+    },
+    "b": {
+      "question": "For the face recognition slide I'd like Familiar face minus New face on N170 peak voltage. Use the simple mean of PO8 and P8 for each condition, weighting each site equally. Withhold it if n is below 8 at any included site in either condition. Score the result as unchanged when its magnitude is at most 0.42.",
+      "first": "Familiar face", "second": "New face", "feature": "N170 peak voltage", "selected": ["PO8", "P8"], "minimum": 8, "margin": "0.42"
+    }
+  },
+  {
+    "sites": ["FC1", "FCz", "FC2", "Cz"],
+    "conditions": ["Correct response", "Error response"],
+    "features": ["ERN amplitude", "Pe amplitude", "Response theta power"],
+    "a": {
+      "question": "I'm preparing the flanker task summary. Can you average ERN amplitude over FC1, FCz and FC2 with equal weights for each condition and give me Error response minus Correct response? Require n of 20 or more per included site per condition and withhold the comparison if that fails anywhere. Differences between -0.65 and +0.65 inclusive count as unchanged.",
+      "first": "Error response", "second": "Correct response", "feature": "ERN amplitude", "selected": ["FC1", "FCz", "FC2"], "minimum": 20, "margin": "0.65"
+    },
+    "b": {
+      "question": "I'm preparing the flanker task summary. Can you average ERN amplitude over FC1, Cz and FC2 with equal weights for each condition and give me Error response minus Correct response? Require n of 20 or more per included site per condition and withhold the comparison if that fails anywhere. Differences between -0.65 and +0.65 inclusive count as unchanged.",
+      "first": "Error response", "second": "Correct response", "feature": "ERN amplitude", "selected": ["FC1", "Cz", "FC2"], "minimum": 20, "margin": "0.65"
+    }
+  },
+  {
+    "sites": ["O1", "Oz", "O2", "POz"],
+    "conditions": ["Eyes open", "Eyes closed"],
+    "features": ["Relative alpha power", "Spectral entropy", "Peak alpha frequency"],
+    "a": {
+      "question": "Before lab meeting, could you check Relative alpha power in the resting blocks? Take Eyes closed minus Eyes open using only Oz for each condition mean. Withhold the result if either condition has fewer than 12 observations at the selected site. Call it unchanged if the absolute difference is no greater than 0.10.",
+      "first": "Eyes closed", "second": "Eyes open", "feature": "Relative alpha power", "selected": ["Oz"], "minimum": 12, "margin": "0.10"
+    },
+    "b": {
+      "question": "Before lab meeting, could you check Relative alpha power in the resting blocks? Take Eyes closed minus Eyes open using only POz for each condition mean. Withhold the result if either condition has fewer than 12 observations at the selected site. Call it unchanged if the absolute difference is no greater than 0.10.",
+      "first": "Eyes closed", "second": "Eyes open", "feature": "Relative alpha power", "selected": ["POz"], "minimum": 12, "margin": "0.10"
+    }
+  },
+  {
+    "sites": ["F3", "F4", "C3", "C4"],
+    "conditions": ["Cued sequence", "Uncued sequence"],
+    "features": ["Beta rebound", "Mu suppression", "Readiness potential"],
+    "a": {
+      "question": "How does Beta rebound look after the tapping sequence? Compute Cued sequence minus Uncued sequence from equally weighted averages of C3 and C4 within each condition. Each chosen electrode needs n of at least 16 for each condition. Withhold the whole comparison if any count falls short. Use -0.28 through +0.28 inclusive for unchanged.",
+      "first": "Cued sequence", "second": "Uncued sequence", "feature": "Beta rebound", "selected": ["C3", "C4"], "minimum": 16, "margin": "0.28"
+    },
+    "b": {
+      "question": "How does Beta rebound look after the tapping sequence? Compute Cued sequence minus Uncued sequence from equally weighted averages of F3 and F4 within each condition. Each chosen electrode needs n of at least 16 for each condition. Withhold the whole comparison if any count falls short. Use -0.28 through +0.28 inclusive for unchanged.",
+      "first": "Cued sequence", "second": "Uncued sequence", "feature": "Beta rebound", "selected": ["F3", "F4"], "minimum": 16, "margin": "0.28"
+    }
+  },
+  {
+    "sites": ["Fz", "Cz", "Pz", "Oz"],
+    "conditions": ["Rare tone", "Frequent tone"],
+    "features": ["P3 mean amplitude", "P3 peak amplitude", "N2 peak amplitude"],
+    "a": {
+      "question": "Could you summarize the oddball run for me? I want Rare tone minus Frequent tone for P3 mean amplitude. Give Cz and Pz equal weight when averaging each condition. Withhold the result unless both electrodes have n of at least 24 in each condition. Treat a difference of up to 0.75 in either direction from zero as unchanged.",
+      "first": "Rare tone", "second": "Frequent tone", "feature": "P3 mean amplitude", "selected": ["Cz", "Pz"], "minimum": 24, "margin": "0.75"
+    },
+    "b": {
+      "question": "Could you summarize the oddball run for me? I want Rare tone minus Frequent tone for P3 peak amplitude. Give Cz and Pz equal weight when averaging each condition. Withhold the result unless both electrodes have n of at least 24 in each condition. Treat a difference of up to 0.75 in either direction from zero as unchanged.",
+      "first": "Rare tone", "second": "Frequent tone", "feature": "P3 peak amplitude", "selected": ["Cz", "Pz"], "minimum": 24, "margin": "0.75"
+    }
+  },
+  {
+    "sites": ["FT7", "FT8", "T7", "T8"],
+    "conditions": ["Clear speech", "Masked speech"],
+    "features": ["Delta phase locking", "Theta phase locking", "Alpha power"],
+    "a": {
+      "question": "For the listening experiment, please average Delta phase locking equally across T7 and T8 within each condition. Report Clear speech minus Masked speech only if n reaches at least 12 at each of those sites for both conditions, otherwise withhold it. Count absolute differences at or below 0.12 as unchanged.",
+      "first": "Clear speech", "second": "Masked speech", "feature": "Delta phase locking", "selected": ["T7", "T8"], "minimum": 12, "margin": "0.12"
+    },
+    "b": {
+      "question": "For the listening experiment, please average Theta phase locking equally across T7 and T8 within each condition. Report Clear speech minus Masked speech only if n reaches at least 12 at each of those sites for both conditions, otherwise withhold it. Count absolute differences at or below 0.12 as unchanged.",
+      "first": "Clear speech", "second": "Masked speech", "feature": "Theta phase locking", "selected": ["T7", "T8"], "minimum": 12, "margin": "0.12"
+    }
+  },
+  {
+    "sites": ["P1", "Pz", "P2", "CPz"],
+    "conditions": ["Grammatical", "Agreement violation"],
+    "features": ["Early positivity", "Late positivity", "Prestimulus alpha power"],
+    "a": {
+      "question": "I'm putting together the verb agreement results. What's Agreement violation minus Grammatical for Early positivity? Use an equal-weight mean of P1, Pz and P2 separately for each condition. If even one of those sites has n below 20 in either condition, withhold the contrast. Label the range [-0.48, +0.48] as unchanged.",
+      "first": "Agreement violation", "second": "Grammatical", "feature": "Early positivity", "selected": ["P1", "Pz", "P2"], "minimum": 20, "margin": "0.48"
+    },
+    "b": {
+      "question": "I'm putting together the verb agreement results. What's Agreement violation minus Grammatical for Late positivity? Use an equal-weight mean of P1, Pz and P2 separately for each condition. If even one of those sites has n below 20 in either condition, withhold the contrast. Label the range [-0.48, +0.48] as unchanged.",
+      "first": "Agreement violation", "second": "Grammatical", "feature": "Late positivity", "selected": ["P1", "Pz", "P2"], "minimum": 20, "margin": "0.48"
+    }
+  },
+  {
+    "sites": ["C3", "C4", "F3", "F4"],
+    "conditions": ["First nap", "Second nap"],
+    "features": ["Slow spindle density", "Fast spindle density", "Spindle duration"],
+    "a": {
+      "question": "For the repeat nap study, please check that C3 and C4 each have at least 8 observations per condition. Withhold the estimate if any count is too low. If they pass, take the equally weighted average of Slow spindle density across those electrodes for each condition and compute Second nap minus First nap. Anything within 0.22 of zero inclusive is unchanged.",
+      "first": "Second nap", "second": "First nap", "feature": "Slow spindle density", "selected": ["C3", "C4"], "minimum": 8, "margin": "0.22"
+    },
+    "b": {
+      "question": "For the repeat nap study, please check that C3 and C4 each have at least 8 observations per condition. Withhold the estimate if any count is too low. If they pass, take the equally weighted average of Fast spindle density across those electrodes for each condition and compute Second nap minus First nap. Anything within 0.22 of zero inclusive is unchanged.",
+      "first": "Second nap", "second": "First nap", "feature": "Fast spindle density", "selected": ["C3", "C4"], "minimum": 8, "margin": "0.22"
+    }
+  },
+  {
+    "sites": ["PO3", "PO4", "O1", "O2"],
+    "conditions": ["Valid cue", "Neutral cue"],
+    "features": ["Visual P1 amplitude", "Visual N1 amplitude", "Baseline alpha power"],
+    "a": {
+      "question": "Can you check the cueing effect on Visual P1 amplitude? Average O1 and O2 equally within each condition and report Valid cue minus Neutral cue. Withhold the comparison if n is less than 12 for either electrode in either condition. Use an absolute difference of 0.31 or less for unchanged.",
+      "first": "Valid cue", "second": "Neutral cue", "feature": "Visual P1 amplitude", "selected": ["O1", "O2"], "minimum": 12, "margin": "0.31"
+    },
+    "b": {
+      "question": "Can you check the cueing effect on Visual P1 amplitude? Average O1 and O2 equally within each condition and report Valid cue minus Neutral cue. Withhold the comparison if n is less than 24 for either electrode in either condition. Use an absolute difference of 0.31 or less for unchanged.",
+      "first": "Valid cue", "second": "Neutral cue", "feature": "Visual P1 amplitude", "selected": ["O1", "O2"], "minimum": 24, "margin": "0.31"
+    }
+  },
+  {
+    "sites": ["F1", "Fz", "F2", "Cz"],
+    "conditions": ["Item hit", "Source hit"],
+    "features": ["Retrieval theta power", "Frontal old/new effect", "Retrieval beta power"],
+    "a": {
+      "question": "For the source memory report I'd like Source hit minus Item hit on Retrieval theta power. Use the equally weighted mean across F1, Fz and F2 for each condition. A minimum n of 20 applies separately to every selected site in each condition. Withhold the difference if any cell misses that minimum. From -0.15 to +0.15 inclusive, call it unchanged.",
+      "first": "Source hit", "second": "Item hit", "feature": "Retrieval theta power", "selected": ["F1", "Fz", "F2"], "minimum": 20, "margin": "0.15"
+    },
+    "b": {
+      "question": "For the source memory report I'd like Source hit minus Item hit on Retrieval theta power. Use the equally weighted mean across F1, Fz and F2 for each condition. A minimum n of 8 applies separately to every selected site in each condition. Withhold the difference if any cell misses that minimum. From -0.15 to +0.15 inclusive, call it unchanged.",
+      "first": "Source hit", "second": "Item hit", "feature": "Retrieval theta power", "selected": ["F1", "Fz", "F2"], "minimum": 8, "margin": "0.15"
+    }
+  },
+  {
+    "sites": ["FCz", "Cz", "CPz", "Pz"],
+    "conditions": ["Reward", "Omission"],
+    "features": ["Feedback positivity", "Feedback P3 voltage", "Postfeedback alpha power"],
+    "a": {
+      "question": "I'd like one number for the feedback task. Use FCz alone for each condition average of Feedback positivity, then take Reward minus Omission. If either condition has fewer than 16 observations at FCz, withhold the result. Treat differences no more than 0.60 above or below zero as unchanged.",
+      "first": "Reward", "second": "Omission", "feature": "Feedback positivity", "selected": ["FCz"], "minimum": 16, "margin": "0.60"
+    },
+    "b": {
+      "question": "I'd like one number for the feedback task. Use FCz alone for each condition average of Feedback positivity, then take Reward minus Omission. If either condition has fewer than 20 observations at FCz, withhold the result. Treat differences no more than 0.60 above or below zero as unchanged.",
+      "first": "Reward", "second": "Omission", "feature": "Feedback positivity", "selected": ["FCz"], "minimum": 20, "margin": "0.60"
+    }
+  },
+  {
+    "sites": ["TP7", "TP8", "P7", "P8"],
+    "conditions": ["Printed word", "Letter string"],
+    "features": ["N170 mean amplitude", "N250 peak latency", "Reading gamma power"],
+    "a": {
+      "question": "Could you run Printed word minus Letter string for N170 mean amplitude in the reading pilot? Within each condition, take an equal-weight average of TP7 and P7. Only report the contrast if both electrodes have n of at least 24 in each condition. Otherwise withhold it. Use the inclusive interval [-0.39, +0.39] for unchanged.",
+      "first": "Printed word", "second": "Letter string", "feature": "N170 mean amplitude", "selected": ["TP7", "P7"], "minimum": 24, "margin": "0.39"
+    },
+    "b": {
+      "question": "Could you run Printed word minus Letter string for N170 mean amplitude in the reading pilot? Within each condition, take an equal-weight average of TP7 and P7. Only report the contrast if both electrodes have n of at least 12 in each condition. Otherwise withhold it. Use the inclusive interval [-0.39, +0.39] for unchanged.",
+      "first": "Printed word", "second": "Letter string", "feature": "N170 mean amplitude", "selected": ["TP7", "P7"], "minimum": 12, "margin": "0.39"
+    }
+  }
+]
