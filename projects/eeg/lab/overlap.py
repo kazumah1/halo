@@ -61,11 +61,11 @@ def compare(cases, reference):
     return {"exact": exact, "jaccard": near}
 
 
-def audit(root):
+def audit(root, *, source=examples):
     manifest = json.loads((root / "panels.json").read_bytes())
     splits = {"train": [], "validation": []}
     exports = {name: [] for name in splits}
-    for name, case, chat in examples():
+    for name, case, chat in source():
         splits[name].append(_keys(case))
         exports[name].append({"id": case["id"], "messages": chat, "tools": []})
 

@@ -91,11 +91,11 @@ def examples():
         yield "train" if i < 1024 else "validation", case, chat
 
 
-def export(root):
+def export(root, *, source=examples):
     root.mkdir(parents=True)
     for split in ("train", "validation"):
         with (root / f"{split}.jsonl").open("x") as stream:
-            for part, case, chat in examples():
+            for part, case, chat in source():
                 if part == split:
                     stream.write(encode({"id": case["id"], "messages": chat, "tools": []}) + "\n")
 

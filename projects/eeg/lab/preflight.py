@@ -16,11 +16,12 @@ from halo.data.pipeline.text_rows import build_chat_row_processor
 from halo.data.turn_markers import resolve_eos_token_ids
 from halo.kernels.logprobs import LABEL_IGNORE_INDEX
 from projects.eeg.halo.sft_preflight import RECIPE, load_training_dataset, training_split_sha256
-from projects.eeg.lab.synthesis import examples
+from projects.eeg.lab import ablation, synthesis
 from projects.eeg.lab.task import CHECK, SYSTEM, encode, fingerprint, grade
 
 
-def bake(root, tokenizer_dir, output):
+def bake(root, tokenizer_dir, output, control=False):
+    examples = ablation.examples if control else synthesis.examples
     if output.exists():
         raise FileExistsError(output)
     config = yaml.safe_load(RECIPE.read_bytes())
@@ -92,4 +93,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for name in ("root", "tokenizer_dir", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--control", action="store_true")
     bake(**vars(parser.parse_args()))
