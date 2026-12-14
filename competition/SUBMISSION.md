@@ -3,7 +3,7 @@
 - Team lead: @kazumah1
 - Track: ft-hf
 - Model: Qwen/Qwen3-4B-Instruct-2507
-- Best-use tracks: modal
+- Best-use tracks: modal, openrouter
 - Branch of the public fork that holds the final code: ft-hf-eeg
 
 [Interactive cases and writeup](https://huggingface.co/spaces/kazumah/halo-eeg-alpha) · [Adapter](https://huggingface.co/kazumah/halo-eeg-alpha) · [Data and model trajectories](https://huggingface.co/datasets/kazumah/halo-eeg-alpha) · [Reproduction](../agent-docs/eeg/transfer-study/JUDGE.md)
@@ -14,13 +14,19 @@ With the checklist on 24 synthetic recordings and three sampling seeds, the subm
 
 Two [training replicas](../agent-docs/eeg/transfer-study/REPLICATION.md) completed 62/72 and 72/72 on the original recordings. We kept seed 42. On [24 different synthetic recordings with new wording](../agent-docs/eeg/transfer-study/BLIND.md), it completed **65/72**, against **55/72** for base with JSON recovery and **63/72** for the earlier adapter. The two adapters chose both correct plans equally often. A parser tailored to this grammar also recovered every requested plan, but failed to cover the primary synthetic prompts.
 
+On [24 participants in MPI-LEMON](../agent-docs/eeg/transfer-study/LEMON.md), the adapter completed 72/72 pairs versus 46/72 with JSON recovery and 71/72 for the earlier adapter. [GPT-5.4](../agent-docs/eeg/transfer-study/NATIVE_COMPARE.md) matched our 69/72 on synthetic recordings with different errors and decoding settings. This supports using a small model with these tools. It leaves open how well it would handle a new analysis family.
+
+## Platforms used
+
+Hugging Face Jobs ran the Halo training and protected H200 inference. The Hub and Space host the checkpoints, data and interactive writeup. Modal independently replayed the earlier sealed study on one H200 and a CPU evaluator for 11 minutes 37 seconds at $0 billed. OpenRouter supplied 3,168 synthetic-only calls to GPT-5.4 and Claude Sonnet 4.6 for tool, table and SQL controls ($13.71 reported). See the [article](../agent-docs/eeg/transfer-study/README.md) for the breakdown and the distinct adapters used in the supplemental studies.
+
 ## Reproduction
 
 ```bash
-python -m projects.eeg.transfer_study.judge --output /tmp/eeg-result
+python -m projects.eeg.transfer_study.judge --output-parent /tmp
 ```
 
-Use one H200 Docker host. We measured with an H200 server and separate local Halo scoring. Exact single-node runtime remains unmeasured. The [study](../agent-docs/eeg/transfer-study/README.md) separates this development work from the earlier sealed experiment, which Modal replayed. The initial study used about $5.34 in prepaid credits and follow-up runs used about $3.34 more.
+Run from this submission checkout on one H200 Docker host. From inside the public Halo image, first start the pinned vLLM server as described in the [image instructions](../agent-docs/eeg/transfer-study/JUDGE.md) and add `--inside`. We measured with an H200 server and separate local Halo scoring. Exact single-node runtime remains unmeasured. The [study](../agent-docs/eeg/transfer-study/README.md) separates this development work from the earlier sealed experiment, which Modal replayed. The initial study used about $5.34 in prepaid credits and follow-up runs used about $3.34 more.
 
 Built on [Halo](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524) · [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) · [Qwen3-30B teacher for the earlier adapter](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe) · [MMLU](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe) · [PhysioNet EEGMMIDB](https://physionet.org/content/eegmmidb/1.0.0/) · [MNE](https://mne.tools/) · [NumPy](https://numpy.org/) · [SciPy](https://scipy.org/) · [vLLM](https://github.com/vllm-project/vllm).
 
