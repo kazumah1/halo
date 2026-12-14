@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import uuid
@@ -13,6 +14,22 @@ from projects.eeg.halo.replay_sealed_on_node import bind, docker_run, wait_for_s
 from projects.eeg.transfer_study.receipts import CANDIDATE, ORIGINAL
 
 PANELS = ("synthetic", "real", "filtered", "balanced")
+
+
+def worker_args() -> list[str]:
+    # Fresh cohorts and checkpoints use 0700. Keep their owner consistent across the host and workers.
+    return [
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "-e",
+        "HOME=/tmp",
+        "-e",
+        "USER=halo",
+        "-e",
+        "HF_HOME=/tmp/hf",
+        "-e",
+        "TORCHINDUCTOR_CACHE_DIR=/tmp/inductor",
+    ]
 
 
 def verify_panel(root, spec):
@@ -73,6 +90,7 @@ def run(kit, mode, output, panels=PANELS, *, candidate=CANDIDATE):
         "--rm",
         "--platform",
         "linux/amd64",
+        *worker_args(),
         *bind(ROOT, "/work"),
         "-w",
         "/work",

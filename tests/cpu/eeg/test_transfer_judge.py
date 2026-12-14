@@ -9,8 +9,42 @@ from pathlib import Path
 
 import pytest
 
-from projects.eeg.transfer_study import blind, judge, judge_fresh
+from projects.eeg.transfer_study import blind, judge, judge_fresh, measure, replay
 from projects.eeg.transfer_study.receipts import CANDIDATE, ORIGINAL
+
+
+def test_fresh_and_training_workers_preserve_host_permissions(tmp_path, monkeypatch):
+    commands = []
+    monkeypatch.setattr(replay.os, "getuid", lambda: 1067)
+    monkeypatch.setattr(replay.os, "getgid", lambda: 1082)
+    monkeypatch.setattr(judge, "stage", lambda *args, **kwargs: None)
+    monkeypatch.setattr(judge, "docker_run", lambda *args: commands.append(args))
+    monkeypatch.setattr(replay, "docker_run", lambda *args: commands.append(args))
+    monkeypatch.setattr(replay, "verify_panel", lambda *args: None)
+    monkeypatch.setattr(replay, "panel_spec", lambda root: {})
+    for flags in (["--fresh-seed", "1342", "--check-only"], ["--retrain"]):
+        monkeypatch.setattr(sys, "argv", ["judge", "--output-parent", str(tmp_path), *flags])
+        judge.main()
+
+    fresh, check, train = commands
+    assert "projects.eeg.transfer_study.judge_fresh" in fresh
+    assert "projects.eeg.transfer_study.measure" in check
+    assert "projects.eeg.halo.sft_worker" in train
+    for target in ("/pilot", "/locked/original/serving", "/locked/candidate/serving"):
+        assert any(arg.endswith(f":{target}:ro") for arg in check)
+    for command in commands:
+        assert command[command.index("--user") + 1] == "1067:1082"
+        assert {"HOME=/tmp", "USER=halo", "HF_HOME=/tmp/hf", "TORCHINDUCTOR_CACHE_DIR=/tmp/inductor"} <= set(command)
+
+
+def test_preflight_without_results_mount_is_read_only(tmp_path, monkeypatch):
+    def verify(root, freeze, bundle, receipt):
+        return {"split": "development"}, {}, {"seed": 42, "step": 24 if receipt == ORIGINAL else 64}
+
+    monkeypatch.setattr(measure, "verify_inputs", verify)
+    output = tmp_path / "missing-parent/results"
+    measure.run("synthetic", output, None, ORIGINAL, CANDIDATE, pilot=tmp_path)
+    assert not output.exists()
 
 
 def test_receipts_and_command(tmp_path):

@@ -22,7 +22,6 @@ def run(
     replica=None,
 ):
     root = pilot
-    output.mkdir(exist_ok=True)
     info = {}
     for name, receipt in (("original", original), ("candidate", candidate)):
         bundle = locked / name / "serving"
@@ -36,6 +35,7 @@ def run(
         info[name] = (bundle, receipt, record)
     if not url:
         return
+    output.mkdir(exist_ok=True)
     for offset, seed in enumerate((1042, 1043, 1044)):
         if only_seed is not None and seed != only_seed:
             continue
