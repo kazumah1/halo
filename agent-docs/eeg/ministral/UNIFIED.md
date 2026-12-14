@@ -35,3 +35,73 @@ The [retention check](../../../projects/eeg/lab/unified_retention.py) uses exact
 ## Wording follow-up after reviewing the primary scores
 
 The original schedule assigned each wording pair a fixed metric, summary, electrode and group statistic. Errors on a wording might reflect those assignments. To examine this, take scenarios 1–16 in order, keep everything except the subtraction clause and cross each scenario with all 16 pairs of phrases. This gives 256 twelve-query blocks. Run [the diagnostic](../../../projects/eeg/lab/unified_cross.py) once on the unmodified primary fit with sampling seed 1042. Each phrase occupies six batches of 32. Sampling draws advance across batches. The diagonal repeats the original questions and some individual clauses recur. Treat these results as a descriptive check within the same dataset. No retraining, model choice, primary score or interval depends on it.
+
+## What one adapter retained
+
+A research assistant might request “subtract Farune from Melbor kite” while a database lists Farune first. At issue is whether the sign follows the question when the database changes order. The program must filter trials, enforce a minimum separately for both conditions, form within-person differences and report the requested result. The assistant receives the method and a schema. It writes SQL that the evaluator runs separately.
+
+On the new panel the primary fit passed **111/144 blocks (77.1%)** against **80/144 (55.6%)** for balanced. The paired difference was **+21.5 percentage points** with a 95% percentile interval of **+3.5 to +41.7** across 16 wording clusters. It led on seven wording pairs, tied on eight and lost on one. The replication passed 105/144 blocks (72.9%). Two training runs leave substantial uncertainty about variability across fits.
+
+| Training | All 12 /144 | Listed 8 /144 | Unlisted 4 /144 | Per person 6 /144 | Group 6 /144 | All 12 by seed /48 | Exclude #39 /141 | Correct /1,728 | Reversed /1,728 |
+|---|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| No lists | 25 | 35 | 41 | 27 | 41 | 8, 8, 9 | 22 | 1,021 | 210 |
+| Balanced | 80 | 93 | 80 | 90 | 83 | 27, 27, 26 | 77 | 1,407 | 236 |
+| Language | 58 | 68 | 67 | 79 | 62 | 19, 18, 21 | 56 | 1,145 | 110 |
+| Mixed | 74 | 85 | 76 | 78 | 88 | 25, 25, 24 | 74 | 1,289 | 105 |
+| Unified 42 | 111 | 123 | 111 | 119 | 111 | 37, 37, 37 | 108 | 1,580 | 112 |
+| Unified 73 | 105 | 114 | 105 | 105 | 105 | 35, 35, 35 | 102 | 1,514 | 180 |
+
+Across the 576 paired list swaps, unified 42 stayed correct in 540 and reversed in 36. Unified 73 stayed correct in 516 and reversed in 60. Neither changed grade on any swap. This is stable behavior even when the sign is wrong. Across unlisted requests unified 42 had 500 correct, 40 reversed and 36 other misses. Mixed had slightly fewer reversals overall than unified 42 and many more other misses (334). We cannot declare the sign problem solved.
+
+A block counts only when the same model answers all twelve correctly at one decoding seed. The primary fit kept 75/80 balanced successes, 25/25 no-list successes, 52/58 language successes and 71/74 mixed successes. These sets overlap. Of the 99 distinct blocks solved by at least one earlier model, it kept 91. It also solved 20 of the 45 missed by every earlier model. The replication kept 91 and added 14. These comparisons are descriptive.
+
+| Complete group blocks /36 | Variance | Standard error | Approximate interval | Positive fraction |
+|---|---:|---:|---:|---:|
+| No lists | 9 | 9 | 15 | 8 |
+| Balanced | 21 | 24 | 23 | 15 |
+| Language | 16 | 15 | 22 | 9 |
+| Mixed | 26 | 18 | 26 | 18 |
+| Unified 42 | 30 | 30 | 24 | 27 |
+| Unified 73 | 30 | 30 | 24 | 21 |
+
+These columns also differ in wording and calculation settings. Mixed leads on intervals here. We did not separately randomize the choices of statistic, signal type or channel, and the unified training set is three times the size of a single earlier fit. We cannot isolate the benefit of individual recipe changes or claim an advantage at equal training cost.
+
+## Repeated development checks
+
+These protocols informed training design. They show whether the new fit carried forward earlier skills. They cannot serve as fresh estimates. The comparator is the highest reported result among the four preceding adapters evaluated on each particular check. We did not run all four on every historical panel.
+
+| Task | Earlier best | Unified 42 | Unified 73 |
+|---|---:|---:|---:|
+| Original, both list orders /64 | 64 mixed | 64 | 63 |
+| Original, no list /64 | 61 language | 59 | 52 |
+| Fixed mention order, eight variants /32 | 31 balanced | 32 | 32 |
+| Initial per-person contrasts /96 | 84 balanced | 96 | 83 |
+| Initial paired reports /384 | 333 balanced | 384 | 305 |
+| Of these, withheld combinations /120 | 108 balanced | 120 | 93 |
+| Direction wording /192 | 135 language | 186 | 154 |
+| Background context /96 | 96 language | 95 | 93 |
+| Joint, all eight /96 | 69 balanced | 90 | 86 |
+| Imagined hand movements /120 | 120 no lists and mixed | 120 | 120 |
+| Visual oddball /60 | 60 no lists and balanced | 60 | 60 |
+| Auditory oddball /60 | 60 no lists, balanced and mixed | 60 | 60 |
+
+The initial reports include variance, standard error, normal intervals and positive fractions. The 120 withheld blocks are 40 combinations at three sampling seeds. They test peak percent power change or intervals of peak contrasts. Both fits did well on the joint task but seed 73 lost ground on the initial checks. We cannot assume every retrain keeps the gains.
+
+Both fits returned identical answer files for imagery and the two oddball paradigms, despite distinct weights. Each of the 240 blocks includes four queries. They reuse three groups of 24 participants, with as few as three complete pairs available at some thresholds. This tests implementation of specified formulas on tables derived from recordings. It supplies no evidence of classification accuracy, choice of estimator or reliability of scientific conclusions in small cohorts.
+
+| General probe /36 | Untuned | Mixed | Unified 42 | Unified 73 |
+|---|---:|---:|---:|---:|
+| Follow instructions | 18 | 26 | 19 | 16 |
+| Knowledge | 27 | 28 | 30 | 27 |
+| Arithmetic | 4 | 7 | 4 | 11 |
+| Tool arguments | 0 | 36 | 33 | 34 |
+
+Each probe reuses twelve short items at three sampling seeds. For seed 42, tool arguments are substantially better than untuned, but mixed retained more of this skill and followed more instructions. Arithmetic is weak. These tiny checks cannot establish broad capability preservation.
+
+Earlier protocols and numbers are in the [initial study](PAIRED.md), [recordings](PAIRED_TRANSFER.md), [direction test](PAIRED_SYNTAX.md), [context and general probes](PAIRED_CONTEXT.md) and [joint study](PAIRED_JOINT.md).
+
+## Verification
+
+Both fits reached update 768 with the same 3,072 training and 64 validation inputs. The training logs reported 720.0 and 726.8 seconds of trainer runtime respectively. Those figures exclude model startup, preflight, separate text generation and CPU scoring. The model and data hashes, split counts and trainer receipts were checked separately. Regrading all 21,536 stored responses in the six-arm study and repeated checks from the compressed archive reproduced the component reports exactly in the offline Halo image. This verifies stored inference. It does not measure whether a fresh GPU run produces identical answers.
+
+[Full scores](unified-summary.json) · [Overlap of successes](unified-retention.json) · [Archive fingerprints](unified.sha256) · [Reproduction instructions](UNIFIED_REPLAY.md)

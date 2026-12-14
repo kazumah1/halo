@@ -92,3 +92,13 @@ done
 For replay, verify controls.tar.gz against unified-controls.sha256 and extract it in a clean directory. Mount this directory read-only at /inputs in the same isolated CPU command. Replace the module and arguments with `projects.eeg.lab.unified_controls score --root /inputs`. Use `python -m projects.eeg.lab.unified_retention full.json` on the six-arm replay to count retained and newly solved blocks. That step only reads the summary.
 
 The checked prompt lengths were 799–973 tokens for untuned and 3,710–3,884 for five-shot before the common 768-token response allowance. The image's Transformers build warned about tokenizer class and regex compatibility on the pinned local files. All arms keep the same original tokenizer settings. Changing tokenizer settings would require a new comparison.
+
+## Wording diagnostic
+
+Use the verified seed-42 checkpoint and a fresh output directory in the generation environment. The command checks the primary weight digest.
+
+```bash
+python -m projects.eeg.lab.unified_cross generate /output/crossed.jsonl --serving /models/train42/serving
+```
+
+To recheck the stored results, verify crossed.tar.gz against unified-cross.sha256 and extract it separately. Use its directory as the read-only /inputs mount in the offline CPU command and replace the module and arguments with `projects.eeg.lab.unified_cross score /inputs/crossed.jsonl`. Matrix rows index the 16 phrases, columns the first 16 scenarios, both starting at zero.
