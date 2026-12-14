@@ -56,3 +56,23 @@ def test_exact_boundary():
         row["value"] = 0.3 if row["condition"] == case["first"] else 0.1
     result = solve(case["rows"], case | {"margin": 0.2})
     assert result["decision"] == "within" and result["difference"] == 0.2
+
+
+def test_no_surviving_windows():
+    _, case, _ = next(examples())
+    for row in case["rows"]:
+        row.update(n=0, value=None)
+    assert solve(case["rows"], case)["decision"] == "insufficient"
+    for row in case["rows"]:
+        row["n"] = case["minimum"]
+    with pytest.raises(ValueError, match="finite"):
+        solve(case["rows"], case)
+
+
+def test_numeric_precision_and_schema():
+    _, case, _ = next(examples())
+    case["margin"] = 0.1
+    text = encode(solve(case["rows"], case))
+    assert grade(case, text)["solve"]
+    assert not grade(case, text.replace('"margin":0.1', '"margin":0.100000000000000001'))["solve"]
+    assert not grade(case, text.replace('"margin":0.1', '"margin":-1'))["schema"]

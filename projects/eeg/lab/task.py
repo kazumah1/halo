@@ -1,7 +1,7 @@
 """Direct analysis of tabulated EEG summaries. The model receives no reference values or tools."""
 
 import json
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 
 PLAN = ("first", "second", "sites", "feature", "minimum", "margin")
@@ -40,7 +40,7 @@ def messages(case, layout="table", checklist=False):
 
 
 def number(x):
-    if type(x) not in (int, float) or not Decimal(str(x)).is_finite():
+    if type(x) not in (int, float, Decimal) or not Decimal(str(x)).is_finite():
         raise ValueError("Expected a finite number")
     return Decimal(str(x))
 
@@ -76,6 +76,8 @@ def solve(rows, plan):
                 raise ValueError("Invalid usable count")
             if row["n"] < m:
                 failed.append(i)
+                if row["n"] == 0 and row["value"] is None:
+                    continue
             total += sign * number(row["value"])
     diff = total / len(sites)
     decision = "higher" if diff > margin else "lower" if diff < -margin else "within"
@@ -97,7 +99,7 @@ def grade(case, text):
     target = solve(case["rows"], case)
     metrics = dict.fromkeys(("schema", "plan", "qc", "difference", "decision", "solve"), False)
     try:
-        out = json.loads(text, object_pairs_hook=unique_object)
+        out = json.loads(text, object_pairs_hook=unique_object, parse_float=Decimal)
         if not isinstance(out, dict) or set(out) != set(FIELDS):
             return metrics
         if not isinstance(out["failed"], list) or any(type(i) is not int for i in out["failed"]):
@@ -108,7 +110,19 @@ def grade(case, text):
             type(out[k]) is not str for k in ("first", "second", "feature", "decision")
         ):
             return metrics
-        number(out["margin"])
+        if (
+            number(out["margin"]) < 0
+            or out["minimum"] < 1
+            or out["decision"] not in ("higher", "lower", "within", "insufficient")
+            or not out["sites"]
+            or len(set(out["sites"])) != len(out["sites"])
+            or len(set(out["failed"])) != len(out["failed"])
+            or any(i < 1 or i > len(case["rows"]) for i in out["failed"])
+        ):
+            return metrics
+        target["margin"] = number(target["margin"])
+        if target["difference"] is not None:
+            target["difference"] = number(target["difference"])
         if out["difference"] is not None:
             number(out["difference"])
         metrics["schema"] = True
@@ -119,6 +133,6 @@ def grade(case, text):
         metrics["difference"] = out["difference"] == target["difference"]
         metrics["decision"] = out["decision"] == target["decision"]
         metrics["solve"] = all(metrics[k] for k in ("plan", "qc", "difference", "decision"))
-    except (ValueError, TypeError, RecursionError):
+    except (ValueError, TypeError, RecursionError, InvalidOperation):
         pass
     return metrics
