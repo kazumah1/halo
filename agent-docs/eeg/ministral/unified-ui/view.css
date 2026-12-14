@@ -57,3 +57,4 @@ th,button{font-size:12px;overflow-wrap:anywhere}
 table{border-spacing:1px}
 #sql{padding:1rem;font-size:12px}
 }
+#interval label{display:inline-flex;margin:0 1rem 1rem 0}

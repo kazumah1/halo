@@ -6,7 +6,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from projects.eeg.lab import paired_replay, paired_tasks, program_run, program_score, unified_panel
+from projects.eeg.lab import paired_replay, paired_tasks, program_run, program_score, unified_panel, unified_retention
 
 UI = paired_replay.DOC / "unified-ui"
 
@@ -52,6 +52,7 @@ def build(folder):
             raise ValueError("Viewer does not match saved results")
         outputs[arm] = answers
     data = {"cases": cases, "outputs": outputs, "scores": scores, "strings": list(strings)}
+    data["retention"] = unified_retention.compare(scores)
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
     return (
         (UI / "template.html")

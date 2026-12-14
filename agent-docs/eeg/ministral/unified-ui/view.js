@@ -1,6 +1,6 @@
 "use strict";
 const el = id => document.getElementById(id);
-const {cases, outputs, scores, strings} = JSON.parse(el("data").textContent);
+const {cases, outputs, scores, strings, retention} = JSON.parse(el("data").textContent);
 const names = {
   train42: "Unified · 42", train73: "Unified · 73", balanced: "Balanced",
   bare: "No lists", syntax: "Language", context: "Mixed"
@@ -81,3 +81,35 @@ function inspect() {
 }
 for (const field of ["scenario","report","dir","order","reference"]) el(field).onchange = inspect;
 inspect();
+const overlap = retention.train42;
+const prior = overlap.comparison.any_prior;
+const lead = node("p", "Across the " + (prior.retained + prior.lost) +
+  " blocks solved by at least one earlier model, unified 42 retains " + prior.retained +
+  " and loses " + prior.lost + ". It solves " + prior.gained + " additional blocks that all four missed.");
+el("interval").append(lead);
+for (const [title, blocks] of [["New successes", overlap.new_blocks], ["Lost blocks", overlap.lost_blocks]]) {
+  if (!blocks.length) continue;
+  const label = node("label", title);
+  const select = node("select");
+  select.add(new Option("Inspect a block…", ""));
+  blocks.forEach(([index, seed], j) => select.add(new Option("Scenario " + (index+1) + " · " + seed, j)));
+  select.onchange = () => {
+    if (select.value === "") return;
+    const [index, seed] = blocks[select.value];
+    arm = "train42";
+    rep = seed - 1042;
+    el("scenario").value = index;
+    el("reference").checked = false;
+    const failed = Object.keys(cases[index].questions).find(id => outputs[arm][id][rep][0] !== "ok" ||
+      ["balanced","bare","syntax","context"].every(k => outputs[k][id][rep][0] !== "ok"));
+    const [,report,d,o] = (failed || Object.keys(cases[index].questions)[0]).split("-");
+    el("report").value = report === "person" ? "person" : "cohort";
+    el("dir").value = d;
+    el("order").value = o;
+    inspect();
+    select.value = "";
+    el("inspect").scrollIntoView();
+  };
+  label.append(select);
+  el("interval").append(label);
+}
