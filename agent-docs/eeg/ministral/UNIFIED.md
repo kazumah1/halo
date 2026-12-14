@@ -121,3 +121,7 @@ The strongest practical use is drafting a familiar analysis for inspection. Writ
 ## Provenance
 
 The 13 single-GPU jobs used the public Halo image on Hugging Face Jobs. Source revisions were 8a25983b for both fits and their recording and general checks, ed191eec for earlier models on the new panel, 3724dc68 for unified generation on the new and earlier panels, e30ee023 for the two untuned controls and c029050d for the wording diagnostic. The primary comparison, both optional controls and the later wording diagnostic have separate records. This research branch leaves the original competition checkpoint and scoring command unchanged.
+
+## Additional hosted comparison fixed after local evaluation
+
+To see how much a hosted model can do with the same instructions alone, take one full scenario from each wording group, always the first in file order. These are scenarios 1–16, including all four group reports and each signal and summary combination four times. Run all twelve variants once on Claude Sonnet 4.6 and GPT-5.4 with no examples. Compare with seed 1042 on those exact messages from the original local runs. Require the same execution results and count truncated answers as failures. Use OpenRouter with data collection denied and zero retention requested. Only synthetic prompts are sent. Hosted sampling differs from local decoding. This secondary comparison cannot support a model ranking.
