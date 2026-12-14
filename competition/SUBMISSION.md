@@ -20,7 +20,7 @@ Two [training replicas](../agent-docs/eeg/transfer-study/REPLICATION.md) complet
 python -m projects.eeg.transfer_study.judge --output /tmp/eeg-result
 ```
 
-Use one H200 Docker host. We measured with an H200 server and separate local Halo scoring. Exact single-node runtime remains unmeasured. The [study](../agent-docs/eeg/transfer-study/README.md) separates this development work from the earlier sealed experiment, which Modal replayed. The training and follow-up experiments used prepaid credits.
+Use one H200 Docker host. We measured with an H200 server and separate local Halo scoring. Exact single-node runtime remains unmeasured. The [study](../agent-docs/eeg/transfer-study/README.md) separates this development work from the earlier sealed experiment, which Modal replayed. The initial study used about $5.34 in prepaid credits and follow-up runs used about $3.34 more.
 
 Built on [Halo](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524) · [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) · [Qwen3-30B teacher for the earlier adapter](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe) · [MMLU](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe) · [PhysioNet EEGMMIDB](https://physionet.org/content/eegmmidb/1.0.0/) · [MNE](https://mne.tools/) · [NumPy](https://numpy.org/) · [SciPy](https://scipy.org/) · [vLLM](https://github.com/vllm-project/vllm).
 

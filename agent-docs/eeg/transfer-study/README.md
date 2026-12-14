@@ -100,7 +100,7 @@ The first four rows use [strict scoring](unforced.json). The last row is [a post
 
 ## Platforms used
 
-Hugging Face Jobs supplied the H200 for Halo SFT and protected vLLM inference. The private training bucket held synthetic training inputs and weights. Training took 102.3 seconds inside the trainer. The initial transfer study used about $5.34 in prepaid credits. Replication, wording and follow-up diagnostics used about $3.26 more. Local Docker ran the evaluator and regraded the archives. CPU preprocessing used MNE, NumPy and SciPy. See the [execution log summary, data credit and commands](REPRODUCE.md). The fixed seed-42 adapter is the submission candidate. The previously reported sealed outcomes belong only to the original adapters.
+Hugging Face Jobs supplied the H200 for Halo SFT and protected vLLM inference. The private training bucket held synthetic training inputs and weights. Training took 102.3 seconds inside the trainer. The initial transfer study used about $5.34 in prepaid credits. Replication, wording and follow-up diagnostics used about $3.34 more. Local Docker ran the evaluator and regraded the archives. CPU preprocessing used MNE, NumPy and SciPy. See the [execution log summary, data credit and commands](REPRODUCE.md). The fixed seed-42 adapter is the submission candidate. The previously reported sealed outcomes belong only to the original adapters.
 
 ## Replication and wording
 
