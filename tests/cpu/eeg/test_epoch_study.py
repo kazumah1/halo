@@ -50,3 +50,7 @@ def test_score_counts_both_sides_and_detects_truncation(tmp_path):
     path.write_text("\n".join(lines[:-1]))
     with pytest.raises(ValueError):
         study.score(path)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

@@ -175,8 +175,10 @@ def grade(mode, case, sql):
     return {k: all(item[k] for item in checks) for k in checks[0]}
 
 
-def score(mode, path):
+def score(mode, path, *, with_example=None):
     pairs, jobs = _locked(mode)
+    if with_example is not None:
+        jobs = with_example
     records = {arm: {} for arm in ARMS}
     for row in program_run.verify(path, jobs):
         records[row["arm"]][row["id"]] = row
@@ -195,7 +197,7 @@ def score(mode, path):
             total.update(trial)
             by_edit[edit].update(trial)
         results[arm] = dict(total, by_edit=dict(by_edit))
-    return {"mode": mode, "arms": results}
+    return {"mode": mode if with_example is None else mode + "_example", "arms": results}
 
 
 def reference(mode, case):
