@@ -16,9 +16,11 @@ Two [training replicas](../agent-docs/eeg/transfer-study/REPLICATION.md) complet
 
 On [24 participants in MPI-LEMON](../agent-docs/eeg/transfer-study/LEMON.md), the adapter completed 72/72 pairs versus 46/72 with JSON recovery and 71/72 for the earlier adapter. [GPT-5.4](../agent-docs/eeg/transfer-study/NATIVE_COMPARE.md) matched our 69/72 on synthetic recordings with different errors and decoding settings. This supports using a small model with these tools. It leaves open how well it would handle a new analysis family.
 
+Separate query adapters tested whether a researcher could specify a group analysis in free text without sending participant values to the model. [Changing the label inventory](../agent-docs/eeg/transfer-study/VARIED_RESULTS.md) explained a large transfer failure. [New prose](../agent-docs/eeg/transfer-study/NOTES_RESULTS.md) exposed where the frozen parser broke. These are supplementary studies. The judge command evaluates the tool adapter.
+
 ## Platforms used
 
-Hugging Face Jobs ran the Halo training and protected H200 inference. The Hub and Space host the checkpoints, data and interactive writeup. Modal independently replayed the earlier sealed study on one H200 and a CPU evaluator for 11 minutes 37 seconds at $0 billed. OpenRouter supplied 3,168 synthetic-only calls to GPT-5.4 and Claude Sonnet 4.6 for tool, table and SQL controls ($13.71 reported). See the [article](../agent-docs/eeg/transfer-study/README.md) for the breakdown and the distinct adapters used in the supplemental studies.
+Hugging Face Jobs ran the Halo training and protected H200 inference. The Hub and Space host the checkpoints, data and interactive writeup. Modal independently replayed the earlier sealed study on one H200 and a CPU evaluator for 11 minutes 37 seconds at $0 billed. OpenRouter supplied 3,168 synthetic-only calls to GPT-5.4 and Claude Sonnet 4.6 for tool, table and SQL controls ($13.71 reported). See the [article](../agent-docs/eeg/transfer-study/README.md) for the breakdown and the distinct adapters used in the supplemental studies. The prepaid Hugging Face balance fell by about $9.34 during the additional recording, table, SQL and single-pass replication studies. This is an account change across overlapping runs.
 
 ## Reproduction
 
@@ -29,6 +31,8 @@ python -m projects.eeg.transfer_study.judge --output-parent /tmp
 Run from this submission checkout on one H200 Docker host. From inside the public Halo image, first start the pinned vLLM server as described in the [image instructions](../agent-docs/eeg/transfer-study/JUDGE.md) and add `--inside`. We measured with an H200 server and separate local Halo scoring. Exact single-node runtime remains unmeasured. The [study](../agent-docs/eeg/transfer-study/README.md) separates this development work from the earlier sealed experiment, which Modal replayed. The initial study used about $5.34 in prepaid credits and follow-up runs used about $3.34 more.
 
 Built on [Halo](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524) · [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) · [Qwen3-30B teacher for the earlier adapter](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe) · [MMLU](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe) · [PhysioNet EEGMMIDB](https://physionet.org/content/eegmmidb/1.0.0/) · [MNE](https://mne.tools/) · [NumPy](https://numpy.org/) · [SciPy](https://scipy.org/) · [vLLM](https://github.com/vllm-project/vllm).
+
+Additional sources include [MPI-LEMON](https://doi.org/10.15387/fcp_indi.mpi_lemon), [OpenNeuro](https://doi.org/10.18112/openneuro.ds006018.v1.2.2) and [Ministral](../agent-docs/eeg/transfer-study/MINISTRAL.md). [Research files and commands](../agent-docs/eeg/transfer-study/RESEARCH.md).
 
 ## Acknowledgment
 

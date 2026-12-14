@@ -122,7 +122,7 @@ OpenRouter routed 3,168 synthetic-only calls to GPT-5.4 and Claude Sonnet 4.6. R
 
 Modal ran the earlier sealed replay on one H200 with a separate CPU evaluator for 11 minutes 37 seconds at $0 billed. The submitted transfer run used Hugging Face Jobs.
 
-Hugging Face Jobs supplied the H200 for Halo SFT and protected vLLM inference. The private training bucket held synthetic training inputs and weights. Training took 102.3 seconds inside the trainer. The initial transfer study used about $5.34 in prepaid credits. Replication, wording and follow-up diagnostics used about $3.34 more. Local Docker ran the evaluator and regraded the archives. CPU preprocessing used MNE, NumPy and SciPy. See the [execution log summary, data credit and commands](REPRODUCE.md). The fixed seed-42 adapter is the submission candidate. The previously reported sealed outcomes belong only to the original adapters.
+The prepaid Hugging Face balance fell by about $9.34 during the additional recording, table, SQL and single-pass replication studies. This is an account change across overlapping runs. Hugging Face Jobs supplied the H200 for Halo SFT and protected vLLM inference. The private training bucket held synthetic training inputs and weights. Training took 102.3 seconds inside the trainer. The initial transfer study used about $5.34 in prepaid credits. Replication, wording and follow-up diagnostics used about $3.34 more. Local Docker ran the evaluator and regraded the archives. CPU preprocessing used MNE, NumPy and SciPy. See the [execution log summary, data credit and commands](REPRODUCE.md). The fixed seed-42 adapter is the submission candidate. The previously reported sealed outcomes belong only to the original adapters.
 
 ## Replication and wording
 
