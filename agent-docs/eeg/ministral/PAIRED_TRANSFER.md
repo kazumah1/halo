@@ -1,0 +1,11 @@
+# Transfer checks for paired reports
+
+## Protocol fixed before reviewing the new outputs
+
+The [paired study](PAIRED.md) is the primary experiment. These extra checks ask whether the change repairs the original symptom, whether programs work on real measurements, and whether other abilities survive. We will report all three models, even if the list-free control wins. [Prompt fingerprints](../../../projects/eeg/lab/paired_transfer_lock.json) cover every request.
+
+1. Replay all 64 original trial requests, plain and with each of two list orders. Reuse the earlier trial adapter's verified responses. Match seed 1042, batch size 32 and reset sampling for each condition. Count both correct execution and literal switches from the reference SQL to the opposite query. These are known development examples.
+2. Use the same 24-person [hand imagery dataset and attribution](../transfer-study/MOTOR.md) as earlier exploratory work. Across C3, C4 and Cz, cross minimum retained counts of 10 and 16, peak-to-peak artifact limits of 100 and 150 µV and mean or peak percentage power change. For each of 24 settings and each of five outputs, cross both directions with both list orders at seed 1042. A block passes only if all four queries work. Check the reference and reversed programs first. No recording values, participant IDs or answers go to the GPU service. The model gets the schema, definitions, condition names and a templated question. Only generated programs run on the real table, offline.
+3. Repeat the existing 48 short instruction, knowledge, arithmetic and simulated tool probes at three decoding seeds. These probes can reveal regressions but cannot establish broad preservation.
+
+The recordings and eligibility counts were available during design. For each cue with two valid 2-second windows, one ending at onset and one beginning 0.5 seconds later, integrate Hamming periodogram power in [8, 13) Hz after a 1–40 Hz zero-phase filter. Require a positive baseline and at least 0.5 µV peak-to-peak in both windows. Use the larger window range for the subsequent artifact cutoff. Preserve the recording reference. The rate of correct computations on this reused table is descriptive. These correlated settings give no independent replication of a biological effect. We make no claim about which statistical analysis to choose or what the motor response means.
