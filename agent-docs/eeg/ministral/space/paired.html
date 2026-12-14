@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which condition comes first? · EEG query lab</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="paired.css">
+<script defer src="paired-data.js"></script>
+<script defer src="paired.js"></script>
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html">← EEG query lab</a>
+  <div class="links"><a href="trials.html">Trial study</a><a href="#viewer">Explore</a><a href="#results">Scores</a></div>
+</nav>
+<main>
+<header>
+  <div>
+    <div class="kicker">Paired comparisons</div>
+    <h1>Which condition comes first?</h1>
+  </div>
+  <div>
+    <p>Ask for A minus B, then list B first. Does Ministral 3B still subtract in the right direction? Try changing the list, then reverse the question and watch what happens to the group statistics.</p>
+    <p class="small">Offline replay · Synthetic data only · <span id="count"></span></p>
+  </div>
+</header>
+<noscript>This replay needs JavaScript. You can use it offline.</noscript>
+<p id="unavailable" class="note" hidden>Couldn’t load the study. Keep paired-data.js in the same folder as this page.</p>
+<section id="viewer" aria-label="Explore a paired comparison" hidden>
+  <div class="controls">
+    <label>Scenario<select id="scenario"></select></label>
+    <label>Direction<select id="direction"><option value="0">Original</option><option value="1">Reverse</option></select></label>
+    <label>Label order<select id="order">
+      <option value="aligned">Same order</option>
+      <option value="opposed">Opposite</option>
+      <option value="bare" id="omit">No list</option>
+    </select></label>
+    <label>Report<select id="report">
+      <option value="person">Per person</option>
+      <option value="variance">Sample variance</option>
+      <option value="se">Standard error</option>
+      <option value="interval">95% interval</option>
+      <option value="positive">Positive fraction</option>
+    </select></label>
+  </div>
+  <div class="pad" id="request">
+    <div class="row"><p class="micro" id="operation"></p><button class="inline" id="swap" type="button">Swap list order</button></div>
+    <p id="prompt-text"></p>
+    <p class="small" id="list"></p>
+  </div>
+  <div class="split">
+    <section class="pad" id="reference" aria-labelledby="ref-title">
+      <div class="micro">Reference · One table</div>
+      <h2 id="ref-title"></h2>
+      <p class="small" id="rule"></p>
+      <table aria-label="Reference differences by person">
+        <thead><tr><th scope="col">Person</th><th scope="col" class="axis">− &nbsp; 0 &nbsp; +</th><th scope="col">Difference</th></tr></thead>
+        <tbody id="people"></tbody>
+      </table>
+      <div id="calculation" role="status"><strong id="answer"></strong><span id="explanation"></span></div>
+      <p class="small">NULL means at least one condition had too few retained trials. Display values are rounded after calculation.</p>
+    </section>
+    <section class="pad" id="responses" aria-labelledby="response-title">
+      <div class="micro">Archived results · All four tables</div>
+      <h2 id="response-title">Did the query pass?</h2>
+      <p class="small">Each column is a sampling seed. A pass requires the entire answer to match on every table.</p>
+      <table aria-label="Outcomes for the selected request" id="outcomes" aria-live="polite"></table>
+      <p class="small">Reversed means the query passed for the opposite subtraction. Truncated responses count as misses. A dash marks an unused seed.</p>
+      <details id="sample">
+        <summary>Inspect SQL from seed 1042</summary>
+        <label>Model <select id="model"></select></label>
+        <p class="small" id="verdict"></p>
+        <pre id="sql" tabindex="0"></pre>
+        <p class="small">This page displays the saved response as text. It never runs the SQL.</p>
+      </details>
+    </section>
+  </div>
+</section>
+<article id="results">
+  <div><div class="kicker">Across scenarios</div><h2>Did it pass all four variations?</h2></div>
+  <div class="text">
+    <p>For each scenario and sampling seed, we tested both subtraction directions with both label orders. A model earns one pass only when all four queries succeed. We scored the per-person requests without lists separately.</p>
+    <table id="scores" hidden><caption>Passes / complete sets of four</caption></table>
+    <p class="small">The untuned model ran at seed 1042 only. The three adapters ran at all three seeds. These totals include repeated attempts on the same scenarios.</p>
+    <h3>What changed in training?</h3>
+    <p>The previous adapter learned per-person queries. We added cohort reports for the two new adapters. Both used supervised fine-tuning on identical SQL targets in the same order. Balanced training included condition lists on seven of every eight examples, with both orders represented. The bare control omitted every list.</p>
+    <p>Both new adapters practiced means and peaks. We held back peak percentage changes for every report and all intervals involving peaks. Each adapter was trained once, so differences can also reflect training variability.</p>
+    <h3>What did the grader check?</h3>
+    <p>The model saw the schema, rules and request. A separate Python calculation supplied the expected values on four synthetic tables, including tables with just one complete pair and with none. The grader required exact NULLs and allowed a numeric difference of at most 0.00001.</p>
+    <p>Cohort queries return the complete pair count, the mean difference and the requested statistic in that order. With no pairs the count is zero and all other fields are NULL. With one pair the mean and positive fraction are defined, but the sample variance, standard error and interval are NULL.</p>
+    <p class="small">The task specifies the calculation, including the normal approximation for the interval. It tests SQL generation. It cannot establish clinical validity or show whether the interval has 95% coverage in a small sample.</p>
+  </div>
+</article>
+</main>
+<footer><a href="trials.html">← Earlier trial study</a> · Team lead @kazumah1 · ft-mistral</footer>
+</body>
+</html>

@@ -71,6 +71,15 @@
 <p>After excluding the shared rules, none of the 64 questions or complete analysis plans matched training or validation exactly. In a follow-up, two simple word classifiers predicted the metric and aggregation together on 47/48 familiar requests but 0/16 withheld ones. That check measures operation choice alone. The model also had to write executable SQL.</p>
 <h3>One harmless-looking change can flip the answer</h3>
 <p>In a follow-up we listed the two condition names, then swapped their order without changing the question. On 42 of 64 requests, the trial adapter generated exactly the right SQL when the names appeared in the requested order and exactly the reverse subtraction when they did not. A query can run and still give a researcher the wrong sign.</p>
+<h3>Can training fix the sign?</h3>
+<p>We trained two new trial adapters on identical answers. One saw both label orders during training. The other saw no lists. For each of 32 new scenarios, we asked for A minus B and B minus A, each with both lists. A set passes only when all four programs work on four hidden tables. Three decoding seeds give 96 sets.</p>
+<table><thead><tr><th>Training</th><th>Per person</th><th>Group report</th></tr></thead><tbody>
+<tr><th>Earlier trial model</th><td>9/96</td><td>0/384</td></tr>
+<tr><th>New, no lists</th><td>66/96</td><td>285/384</td></tr>
+<tr><th>New, both orders</th><td>84/96</td><td>333/384</td></tr>
+</tbody></table>
+<p>Changing the list flipped a correct answer to its opposite 163 times in 192 per-person comparisons with the earlier trial model and zero times with the balanced model. Without a list, correct answers fell from 173 to 168. Each new model learned four group calculations the earlier model never saw. The difference between the two new fits on group reports is uncertain.</p>
+<p><a href="paired.html">Try the comparison and inspect the generated programs</a>. In scenario 06, the balanced model consistently got “take A away from B” backwards. Swapping the list no longer changed the answer, but the answer was still wrong.</p>
 <h3>How far does the original model travel?</h3>
 <p>Renaming the fields cost the original adapter one pair on the first pass, from 31/32 to 30/32. Asking for a grouped summary instead cost it all 32. Giving one worked example left it at zero. On a separate set of 32 new pairs over three seeds, preference training reduced completion from 93/96 to 66/96. We kept the original model. <a href="https://github.com/kazumah1/halo/blob/ft-mistral-eeg/agent-docs/eeg/ministral/SENSITIVITY.md">Regrade these controls and the three retrains</a>.</p>
 </div></article>
