@@ -1,0 +1,23 @@
+{
+  "arms": [
+    "base",
+    "base_demo",
+    "program",
+    "varied"
+  ],
+  "parser": "719512ee1f07f7a3570677e2db1d71e541bf92dafefee05dc0186145c77e069d",
+  "prompts": "19167d94797c68d6ff892cc194ff262a7fa528ac33a1bcbd610c898c80c2a4bf",
+  "questions": "b50f1e3728acf113df2309d13f0d2e3203c68d2a20653aebfe1a27a91e041885",
+  "sampling": {
+    "max_tokens": 768,
+    "repetition_penalty": 1.0,
+    "temperature": 0.2,
+    "top_k": -1,
+    "top_p": 1.0
+  },
+  "seeds": [
+    1042,
+    1043,
+    1044
+  ]
+}

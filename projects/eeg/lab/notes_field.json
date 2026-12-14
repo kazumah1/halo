@@ -1,0 +1,668 @@
+[
+  {
+    "conditions": [
+      "eyes open",
+      "eyes closed"
+    ],
+    "sites": [
+      "O1",
+      "O2",
+      "P3",
+      "P4"
+    ],
+    "features": [
+      "alpha power",
+      "peak frequency",
+      "theta power"
+    ],
+    "a": {
+      "question": "For the first pass at the outdoor rest recordings, can you give me the change in alpha power for each participant? Use eyes closed minus eyes open. Take a simple average of O1 and O2 in each block, provided both leads have at least 12 usable epochs apiece in each block. Use a tolerance of ±0.35.",
+      "first": "eyes closed",
+      "second": "eyes open",
+      "selected": [
+        "O1",
+        "O2"
+      ],
+      "feature": "alpha power",
+      "minimum": 12,
+      "margin": "0.35"
+    },
+    "b": {
+      "question": "For the first pass at the outdoor rest recordings, can you give me the change in alpha power for each participant? Use eyes open minus eyes closed. Take a simple average of O1 and O2 in each block, provided both leads have at least 12 usable epochs apiece in each block. Use a tolerance of ±0.35.",
+      "first": "eyes open",
+      "second": "eyes closed",
+      "selected": [
+        "O1",
+        "O2"
+      ],
+      "feature": "alpha power",
+      "minimum": 12,
+      "margin": "0.35"
+    }
+  },
+  {
+    "conditions": [
+      "home night",
+      "lab night"
+    ],
+    "sites": [
+      "F3",
+      "F4",
+      "C3",
+      "C4"
+    ],
+    "features": [
+      "spindle density",
+      "spindle duration",
+      "sigma power"
+    ],
+    "a": {
+      "question": "I am putting together the sleep diary follow-up. Please subtract the lab night value from the home night value for spindle density. Give F3 and F4 equal weight in the mean for each night. We need 20 or more usable segments at each of those sites on both nights. Count differences from -0.25 through +0.25 as within tolerance.",
+      "first": "home night",
+      "second": "lab night",
+      "selected": [
+        "F3",
+        "F4"
+      ],
+      "feature": "spindle density",
+      "minimum": 20,
+      "margin": "0.25"
+    },
+    "b": {
+      "question": "I am putting together the sleep diary follow-up. Please subtract the lab night value from the home night value for spindle density. Give C3 and C4 equal weight in the mean for each night. We need 20 or more usable segments at each of those sites on both nights. Count differences from -0.25 through +0.25 as within tolerance.",
+      "first": "home night",
+      "second": "lab night",
+      "selected": [
+        "C3",
+        "C4"
+      ],
+      "feature": "spindle density",
+      "minimum": 20,
+      "margin": "0.25"
+    }
+  },
+  {
+    "conditions": [
+      "trailhead",
+      "summit"
+    ],
+    "sites": [
+      "Fz",
+      "Cz",
+      "Pz",
+      "Oz"
+    ],
+    "features": [
+      "theta fraction",
+      "alpha fraction",
+      "spectral entropy"
+    ],
+    "a": {
+      "question": "For the altitude check, use spectral entropy from the quiet rest runs. The field sheets still say 8, but the revised minimum is 16 clean windows per electrode per run. Average Fz, Cz and Pz equally for each run and subtract the trailhead mean from the summit mean. The tolerance is 0.15 in either direction.",
+      "first": "summit",
+      "second": "trailhead",
+      "selected": [
+        "Fz",
+        "Cz",
+        "Pz"
+      ],
+      "feature": "spectral entropy",
+      "minimum": 16,
+      "margin": "0.15"
+    },
+    "b": {
+      "question": "For the altitude check, use spectral entropy from the quiet rest runs. The field sheets still say 8, but the revised minimum is 24 clean windows per electrode per run. Average Fz, Cz and Pz equally for each run and subtract the trailhead mean from the summit mean. The tolerance is 0.15 in either direction.",
+      "first": "summit",
+      "second": "trailhead",
+      "selected": [
+        "Fz",
+        "Cz",
+        "Pz"
+      ],
+      "feature": "spectral entropy",
+      "minimum": 24,
+      "margin": "0.15"
+    }
+  },
+  {
+    "conditions": [
+      "early N2",
+      "late N2"
+    ],
+    "sites": [
+      "Fz",
+      "FCz",
+      "Cz",
+      "Pz"
+    ],
+    "features": [
+      "slow spindle rate",
+      "fast spindle rate",
+      "delta power"
+    ],
+    "a": {
+      "question": "Could you pull the slow spindle rate for the overnight report? For each sleeper I need late N2 minus early N2, using the unweighted mean across FCz and Cz for each period. Require at least 24 valid epochs for every lead in the mean in each period. Flag changes only beyond ±0.40. We can come back to delta power once the staging review is done.",
+      "first": "late N2",
+      "second": "early N2",
+      "selected": [
+        "FCz",
+        "Cz"
+      ],
+      "feature": "slow spindle rate",
+      "minimum": 24,
+      "margin": "0.40"
+    },
+    "b": {
+      "question": "Could you pull the fast spindle rate for the overnight report? For each sleeper I need late N2 minus early N2, using the unweighted mean across FCz and Cz for each period. Require at least 24 valid epochs for every lead in the mean in each period. Flag changes only beyond ±0.40. We can come back to delta power once the staging review is done.",
+      "first": "late N2",
+      "second": "early N2",
+      "selected": [
+        "FCz",
+        "Cz"
+      ],
+      "feature": "fast spindle rate",
+      "minimum": 24,
+      "margin": "0.40"
+    }
+  },
+  {
+    "conditions": [
+      "before practice",
+      "after practice"
+    ],
+    "sites": [
+      "C3",
+      "C4",
+      "CP3",
+      "CP4"
+    ],
+    "features": [
+      "mu power",
+      "beta power",
+      "peak amplitude"
+    ],
+    "a": {
+      "question": "The athletes sat still for a short recording on either side of practice. I need mu power only, after practice minus before practice. Take the mean of C3 and C4 with equal weights. Each must contribute at least 8 usable stretches in each recording. Allow 0.55 above or below zero.",
+      "first": "after practice",
+      "second": "before practice",
+      "selected": [
+        "C3",
+        "C4"
+      ],
+      "feature": "mu power",
+      "minimum": 8,
+      "margin": "0.55"
+    },
+    "b": {
+      "question": "The athletes sat still for a short recording on either side of practice. I need beta power only, after practice minus before practice. Take the mean of C3 and C4 with equal weights. Each must contribute at least 8 usable stretches in each recording. Allow 0.55 above or below zero.",
+      "first": "after practice",
+      "second": "before practice",
+      "selected": [
+        "C3",
+        "C4"
+      ],
+      "feature": "beta power",
+      "minimum": 8,
+      "margin": "0.55"
+    }
+  },
+  {
+    "conditions": [
+      "afternoon nap",
+      "night sleep"
+    ],
+    "sites": [
+      "F3",
+      "F4",
+      "Cz",
+      "Pz"
+    ],
+    "features": [
+      "delta power",
+      "sigma power",
+      "alpha power"
+    ],
+    "a": {
+      "question": "Please set up the comparison of delta power the way we discussed for the shift workers. Start with the afternoon nap and subtract night sleep. Use a straight average of F3 and F4 within each sleep period and check that each of the two channels has 16 or more good epochs in each period. Use ±0.60 as the tolerance.",
+      "first": "afternoon nap",
+      "second": "night sleep",
+      "selected": [
+        "F3",
+        "F4"
+      ],
+      "feature": "delta power",
+      "minimum": 16,
+      "margin": "0.60"
+    },
+    "b": {
+      "question": "Please set up the comparison of delta power the way we discussed for the shift workers. Start with night sleep and subtract the afternoon nap. Use a straight average of F3 and F4 within each sleep period and check that each of the two channels has 16 or more good epochs in each period. Use ±0.60 as the tolerance.",
+      "first": "night sleep",
+      "second": "afternoon nap",
+      "selected": [
+        "F3",
+        "F4"
+      ],
+      "feature": "delta power",
+      "minimum": 16,
+      "margin": "0.60"
+    }
+  },
+  {
+    "conditions": [
+      "quiet room",
+      "station platform"
+    ],
+    "sites": [
+      "T7",
+      "T8",
+      "P7",
+      "P8"
+    ],
+    "features": [
+      "alpha suppression",
+      "theta power",
+      "beta power"
+    ],
+    "a": {
+      "question": "For the portable headset check, please compare theta power at rest. The score is station platform minus quiet room, with a symmetric margin of 0.30. For each location average T7 and T8, weighting the two equally. The minimum usable count is 12 for each included site at each location.",
+      "first": "station platform",
+      "second": "quiet room",
+      "selected": [
+        "T7",
+        "T8"
+      ],
+      "feature": "theta power",
+      "minimum": 12,
+      "margin": "0.30"
+    },
+    "b": {
+      "question": "For the portable headset check, please compare theta power at rest. The score is station platform minus quiet room, with a symmetric margin of 0.30. For each location average P7 and P8, weighting the two equally. The minimum usable count is 12 for each included site at each location.",
+      "first": "station platform",
+      "second": "quiet room",
+      "selected": [
+        "P7",
+        "P8"
+      ],
+      "feature": "theta power",
+      "minimum": 12,
+      "margin": "0.30"
+    }
+  },
+  {
+    "conditions": [
+      "first cycle",
+      "last cycle"
+    ],
+    "sites": [
+      "Fp1",
+      "Fp2",
+      "Fz",
+      "Cz"
+    ],
+    "features": [
+      "slow wave slope",
+      "slow wave amplitude",
+      "spindle density"
+    ],
+    "a": {
+      "question": "For the sleep camp summary, use the first cycle as the baseline. Subtract it from the last cycle for slow wave slope. I want a simple mean over Fp1, Fp2 and Fz for each cycle, with no extra weight for channels that picked up more waves. Each of those channels needs at least 20 usable waves in each cycle. Keep the tolerance at ±0.45.",
+      "first": "last cycle",
+      "second": "first cycle",
+      "selected": [
+        "Fp1",
+        "Fp2",
+        "Fz"
+      ],
+      "feature": "slow wave slope",
+      "minimum": 20,
+      "margin": "0.45"
+    },
+    "b": {
+      "question": "For the sleep camp summary, use the first cycle as the baseline. Subtract it from the last cycle for slow wave slope. I want a simple mean over Fp1, Fp2 and Fz for each cycle, with no extra weight for channels that picked up more waves. Each of those channels needs at least 12 usable waves in each cycle. Keep the tolerance at ±0.45.",
+      "first": "last cycle",
+      "second": "first cycle",
+      "selected": [
+        "Fp1",
+        "Fp2",
+        "Fz"
+      ],
+      "feature": "slow wave slope",
+      "minimum": 12,
+      "margin": "0.45"
+    }
+  },
+  {
+    "conditions": [
+      "seated",
+      "supine"
+    ],
+    "sites": [
+      "P3",
+      "P4",
+      "Pz",
+      "Oz"
+    ],
+    "features": [
+      "alpha peak frequency",
+      "alpha bandwidth",
+      "aperiodic slope"
+    ],
+    "a": {
+      "question": "Could you check whether posture shifts the alpha peak frequency? Calculate supine minus seated for each person. For both postures use the equally weighted average of P3, Pz and P4. At least 16 clean epochs are needed per selected electrode in each posture. Treat anything within 0.20 of zero, including the endpoints, as within tolerance.",
+      "first": "supine",
+      "second": "seated",
+      "selected": [
+        "P3",
+        "Pz",
+        "P4"
+      ],
+      "feature": "alpha peak frequency",
+      "minimum": 16,
+      "margin": "0.20"
+    },
+    "b": {
+      "question": "Could you check whether posture shifts the alpha peak frequency? Calculate supine minus seated for each person. For both postures use the equally weighted average of P3, Oz and P4. At least 16 clean epochs are needed per selected electrode in each posture. Treat anything within 0.20 of zero, including the endpoints, as within tolerance.",
+      "first": "supine",
+      "second": "seated",
+      "selected": [
+        "P3",
+        "Oz",
+        "P4"
+      ],
+      "feature": "alpha peak frequency",
+      "minimum": 16,
+      "margin": "0.20"
+    }
+  },
+  {
+    "conditions": [
+      "morning",
+      "evening"
+    ],
+    "sites": [
+      "FC1",
+      "FC2",
+      "CP1",
+      "CP2"
+    ],
+    "features": [
+      "theta beta ratio",
+      "alpha power",
+      "beta fraction"
+    ],
+    "a": {
+      "question": "Here is what I need for the daily rhythm plots. From the morning mean subtract the evening mean of the theta beta ratio. For each session use FC1 and FC2 in a 50/50 average. Check for at least 24 usable windows on each of these channels separately in both sessions. The band for no clear change runs from -0.12 to +0.12.",
+      "first": "morning",
+      "second": "evening",
+      "selected": [
+        "FC1",
+        "FC2"
+      ],
+      "feature": "theta beta ratio",
+      "minimum": 24,
+      "margin": "0.12"
+    },
+    "b": {
+      "question": "Here is what I need for the daily rhythm plots. From the evening mean subtract the morning mean of the theta beta ratio. For each session use FC1 and FC2 in a 50/50 average. Check for at least 24 usable windows on each of these channels separately in both sessions. The band for no clear change runs from -0.12 to +0.12.",
+      "first": "evening",
+      "second": "morning",
+      "selected": [
+        "FC1",
+        "FC2"
+      ],
+      "feature": "theta beta ratio",
+      "minimum": 24,
+      "margin": "0.12"
+    }
+  },
+  {
+    "conditions": [
+      "screen night",
+      "paper night"
+    ],
+    "sites": [
+      "O1",
+      "O2",
+      "Oz",
+      "Pz"
+    ],
+    "features": [
+      "alpha power",
+      "delta power",
+      "spectral edge frequency"
+    ],
+    "a": {
+      "question": "Please run the bedtime reading comparison for spectral edge frequency. Take the unweighted average over O1, Oz and O2 on each night. I need screen night minus paper night with a tolerance of 0.75 on either side of zero. Only score someone if all three sites have at least 12 good epochs each on each night. The reading logs will be matched later.",
+      "first": "screen night",
+      "second": "paper night",
+      "selected": [
+        "O1",
+        "Oz",
+        "O2"
+      ],
+      "feature": "spectral edge frequency",
+      "minimum": 12,
+      "margin": "0.75"
+    },
+    "b": {
+      "question": "Please run the bedtime reading comparison for spectral edge frequency. Take the unweighted average over O1, Oz and O2 on each night. I need screen night minus paper night with a tolerance of 0.75 on either side of zero. Only score someone if all three sites have at least 20 good epochs each on each night. The reading logs will be matched later.",
+      "first": "screen night",
+      "second": "paper night",
+      "selected": [
+        "O1",
+        "Oz",
+        "O2"
+      ],
+      "feature": "spectral edge frequency",
+      "minimum": 20,
+      "margin": "0.75"
+    }
+  },
+  {
+    "conditions": [
+      "N2",
+      "N3"
+    ],
+    "sites": [
+      "C3",
+      "Cz",
+      "C4",
+      "Pz"
+    ],
+    "features": [
+      "sigma power",
+      "delta power",
+      "spindle rate"
+    ],
+    "a": {
+      "question": "For the two stages in the tent recordings, report N3 minus N2 in sigma power. Use the mean across C3, Cz and C4 for each stage, giving each channel one third of the weight. The minimum is 20 accepted epochs per channel in the mean per stage. Use the same 0.50 margin for increases and decreases.",
+      "first": "N3",
+      "second": "N2",
+      "selected": [
+        "C3",
+        "Cz",
+        "C4"
+      ],
+      "feature": "sigma power",
+      "minimum": 20,
+      "margin": "0.50"
+    },
+    "b": {
+      "question": "For the two stages in the tent recordings, report N3 minus N2 in delta power. Use the mean across C3, Cz and C4 for each stage, giving each channel one third of the weight. The minimum is 20 accepted epochs per channel in the mean per stage. Use the same 0.50 margin for increases and decreases.",
+      "first": "N3",
+      "second": "N2",
+      "selected": [
+        "C3",
+        "Cz",
+        "C4"
+      ],
+      "feature": "delta power",
+      "minimum": 20,
+      "margin": "0.50"
+    }
+  },
+  {
+    "conditions": [
+      "before commute",
+      "after commute"
+    ],
+    "sites": [
+      "F3",
+      "F4",
+      "P3",
+      "P4"
+    ],
+    "features": [
+      "theta power",
+      "alpha power",
+      "spectral entropy"
+    ],
+    "a": {
+      "question": "The short rest runs are back from the commuter study. Use a cutoff of 8 valid segments per site in each run, replacing the original 20. For alpha power, take after commute minus before commute. Within a run, average P3 and P4 equally. Please allow ±0.28 before calling a change.",
+      "first": "after commute",
+      "second": "before commute",
+      "selected": [
+        "P3",
+        "P4"
+      ],
+      "feature": "alpha power",
+      "minimum": 8,
+      "margin": "0.28"
+    },
+    "b": {
+      "question": "The short rest runs are back from the commuter study. Use a cutoff of 16 valid segments per site in each run, replacing the original 20. For alpha power, take after commute minus before commute. Within a run, average P3 and P4 equally. Please allow ±0.28 before calling a change.",
+      "first": "after commute",
+      "second": "before commute",
+      "selected": [
+        "P3",
+        "P4"
+      ],
+      "feature": "alpha power",
+      "minimum": 16,
+      "margin": "0.28"
+    }
+  },
+  {
+    "conditions": [
+      "day off",
+      "workday"
+    ],
+    "sites": [
+      "Fz",
+      "Cz",
+      "Pz",
+      "Oz"
+    ],
+    "features": [
+      "aperiodic exponent",
+      "aperiodic offset",
+      "alpha peak height"
+    ],
+    "a": {
+      "question": "I need one resting spectrum result per volunteer for the rota meeting. Use aperiodic exponent, workday minus day off. For each day take the simple average of Cz and Pz, giving them equal weight even if the counts differ. Each needs a minimum of 16 usable windows on each day. Use a symmetric tolerance of 0.18. Save alpha peak height for the follow-up.",
+      "first": "workday",
+      "second": "day off",
+      "selected": [
+        "Cz",
+        "Pz"
+      ],
+      "feature": "aperiodic exponent",
+      "minimum": 16,
+      "margin": "0.18"
+    },
+    "b": {
+      "question": "I need one resting spectrum result per volunteer for the rota meeting. Use aperiodic offset, workday minus day off. For each day take the simple average of Cz and Pz, giving them equal weight even if the counts differ. Each needs a minimum of 16 usable windows on each day. Use a symmetric tolerance of 0.18. Save alpha peak height for the follow-up.",
+      "first": "workday",
+      "second": "day off",
+      "selected": [
+        "Cz",
+        "Pz"
+      ],
+      "feature": "aperiodic offset",
+      "minimum": 16,
+      "margin": "0.18"
+    }
+  },
+  {
+    "conditions": [
+      "foam plugs",
+      "bare ears"
+    ],
+    "sites": [
+      "F3",
+      "F4",
+      "C3",
+      "C4"
+    ],
+    "features": [
+      "arousal rate",
+      "sigma power",
+      "delta power"
+    ],
+    "a": {
+      "question": "Please make the overnight noise comparison with sigma power. Use the condition labeled foam plugs minus the one labeled bare ears. In each condition take the arithmetic mean of F3 and C3 with equal weights. Require at least 24 usable epochs at each of the two sites for each condition and use ±0.65 as the tolerance.",
+      "first": "foam plugs",
+      "second": "bare ears",
+      "selected": [
+        "F3",
+        "C3"
+      ],
+      "feature": "sigma power",
+      "minimum": 24,
+      "margin": "0.65"
+    },
+    "b": {
+      "question": "Please make the overnight noise comparison with sigma power. Use the condition labeled foam plugs minus the one labeled bare ears. In each condition take the arithmetic mean of F4 and C4 with equal weights. Require at least 24 usable epochs at each of the two sites for each condition and use ±0.65 as the tolerance.",
+      "first": "foam plugs",
+      "second": "bare ears",
+      "selected": [
+        "F4",
+        "C4"
+      ],
+      "feature": "sigma power",
+      "minimum": 24,
+      "margin": "0.65"
+    }
+  },
+  {
+    "conditions": [
+      "arrival",
+      "departure"
+    ],
+    "sites": [
+      "PO3",
+      "PO4",
+      "O1",
+      "O2"
+    ],
+    "features": [
+      "alpha power",
+      "alpha bandwidth",
+      "theta power"
+    ],
+    "a": {
+      "question": "For the retreat report we agreed on a tolerance of ±0.32 for alpha bandwidth. Could you subtract the arrival score from the departure score for each guest? The score at each visit is the equally weighted mean of PO3 and PO4. Both need at least 12 clean segments each at each visit. Leave theta power for the appendix.",
+      "first": "departure",
+      "second": "arrival",
+      "selected": [
+        "PO3",
+        "PO4"
+      ],
+      "feature": "alpha bandwidth",
+      "minimum": 12,
+      "margin": "0.32"
+    },
+    "b": {
+      "question": "For the retreat report we agreed on a tolerance of ±0.32 for alpha bandwidth. Could you subtract the departure score from the arrival score for each guest? The score at each visit is the equally weighted mean of PO3 and PO4. Both need at least 12 clean segments each at each visit. Leave theta power for the appendix.",
+      "first": "arrival",
+      "second": "departure",
+      "selected": [
+        "PO3",
+        "PO4"
+      ],
+      "feature": "alpha bandwidth",
+      "minimum": 12,
+      "margin": "0.32"
+    }
+  }
+]

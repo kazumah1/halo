@@ -1,0 +1,60 @@
+{
+  "positive": {
+    "counterfactual_solve": 96,
+    "solve": 96
+  },
+  "projects.eeg.lab.program_train": {
+    "char5": {
+      "closest_ids": [
+        "train-program-380",
+        "methods-02-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.163366
+    },
+    "comparisons": 104448,
+    "exact": 0,
+    "masked": 0,
+    "normalized": 0,
+    "protocol": 0,
+    "sql": 0,
+    "sql_shape": 35106,
+    "trigrams": {
+      "closest_ids": [
+        "train-program-937",
+        "methods-02-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.027027
+    }
+  },
+  "projects.eeg.lab.program_varied": {
+    "char5": {
+      "closest_ids": [
+        "train-program-637",
+        "methods-02-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.163366
+    },
+    "comparisons": 104448,
+    "exact": 0,
+    "masked": 0,
+    "normalized": 0,
+    "protocol": 0,
+    "sql": 0,
+    "sql_shape": 34509,
+    "trigrams": {
+      "closest_ids": [
+        "varied-483",
+        "lab-04-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.034884
+    }
+  },
+  "swapped": {
+    "counterfactual_solve": 0,
+    "solve": 0
+  }
+}

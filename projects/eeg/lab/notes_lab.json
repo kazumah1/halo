@@ -1,0 +1,654 @@
+[
+  {
+    "conditions": [
+      "hit",
+      "correct rejection"
+    ],
+    "sites": [
+      "Cz",
+      "P3",
+      "Pz",
+      "P4"
+    ],
+    "features": [
+      "LPC",
+      "FN400",
+      "N2"
+    ],
+    "a": {
+      "question": "Could you pull the recognition effect for each subject? For LPC, average P3 and P4 evenly within condition and give me hit minus correct rejection. Need at least 16 usable trials at each site in each condition. Treat differences within ±0.35 as a tie.",
+      "first": "hit",
+      "second": "correct rejection",
+      "selected": [
+        "P3",
+        "P4"
+      ],
+      "feature": "LPC",
+      "minimum": 16,
+      "margin": "0.35"
+    },
+    "b": {
+      "question": "Could you pull the recognition effect for each subject? For LPC, average P3 and P4 evenly within condition and give me correct rejection minus hit. Need at least 16 usable trials at each site in each condition. Treat differences within ±0.35 as a tie.",
+      "first": "correct rejection",
+      "second": "hit",
+      "selected": [
+        "P3",
+        "P4"
+      ],
+      "feature": "LPC",
+      "minimum": 16,
+      "margin": "0.35"
+    }
+  },
+  {
+    "conditions": [
+      "valid",
+      "invalid"
+    ],
+    "sites": [
+      "O1",
+      "O2",
+      "PO7",
+      "PO8"
+    ],
+    "features": [
+      "P1",
+      "N1",
+      "P2"
+    ],
+    "a": {
+      "question": "Cueing task for lab meeting — please use a tolerance of 0.20 either side of zero. I need invalid minus valid on N1, simple average of O1 and O2. Can we require 20 or more good trials for each cue type at each of those electrodes?",
+      "first": "invalid",
+      "second": "valid",
+      "selected": [
+        "O1",
+        "O2"
+      ],
+      "feature": "N1",
+      "minimum": 20,
+      "margin": "0.20"
+    },
+    "b": {
+      "question": "Cueing task for lab meeting — please use a tolerance of 0.20 either side of zero. I need invalid minus valid on N1, simple average of PO7 and PO8. Can we require 20 or more good trials for each cue type at each of those electrodes?",
+      "first": "invalid",
+      "second": "valid",
+      "selected": [
+        "PO7",
+        "PO8"
+      ],
+      "feature": "N1",
+      "minimum": 20,
+      "margin": "0.20"
+    }
+  },
+  {
+    "conditions": [
+      "congruent",
+      "incongruent"
+    ],
+    "sites": [
+      "Fz",
+      "FCz",
+      "Cz",
+      "CPz"
+    ],
+    "features": [
+      "N200",
+      "P300",
+      "slow wave"
+    ],
+    "a": {
+      "question": "For the flanker sheet, 12 clean epochs minimum per condition per lead, please. Use FCz alone. Subtract congruent from incongruent for N200 and flag anything outside −0.45 to +0.45 by direction.",
+      "first": "incongruent",
+      "second": "congruent",
+      "selected": [
+        "FCz"
+      ],
+      "feature": "N200",
+      "minimum": 12,
+      "margin": "0.45"
+    },
+    "b": {
+      "question": "For the flanker sheet, 12 clean epochs minimum per condition per lead, please. Use FCz alone. Subtract congruent from incongruent for P300 and flag anything outside −0.45 to +0.45 by direction.",
+      "first": "incongruent",
+      "second": "congruent",
+      "selected": [
+        "FCz"
+      ],
+      "feature": "P300",
+      "minimum": 12,
+      "margin": "0.45"
+    }
+  },
+  {
+    "conditions": [
+      "target",
+      "standard"
+    ],
+    "sites": [
+      "CPz",
+      "P3",
+      "Pz",
+      "P4"
+    ],
+    "features": [
+      "P3b",
+      "P3a",
+      "N2b"
+    ],
+    "a": {
+      "question": "Quick oddball request. The plot says CPz but we settled on the equal mean of P3, Pz and P4 instead. P3b, target minus standard, with a ±0.50 band around zero. For both trial types each of the three channels needs at least 24 usable trials.",
+      "first": "target",
+      "second": "standard",
+      "selected": [
+        "P3",
+        "Pz",
+        "P4"
+      ],
+      "feature": "P3b",
+      "minimum": 24,
+      "margin": "0.50"
+    },
+    "b": {
+      "question": "Quick oddball request. The plot says CPz but we settled on the equal mean of P3, Pz and P4 instead. P3b, target minus standard, with a ±0.50 band around zero. For both trial types each of the three channels needs at least 16 usable trials.",
+      "first": "target",
+      "second": "standard",
+      "selected": [
+        "P3",
+        "Pz",
+        "P4"
+      ],
+      "feature": "P3b",
+      "minimum": 16,
+      "margin": "0.50"
+    }
+  },
+  {
+    "conditions": [
+      "remember",
+      "know"
+    ],
+    "sites": [
+      "F3",
+      "F4",
+      "FC1",
+      "FC2"
+    ],
+    "features": [
+      "FN400",
+      "LPC",
+      "P2"
+    ],
+    "a": {
+      "question": "Can you do remember minus know for FN400? Use the mean across F3 and F4, same weight for each. For this one the minimum is 8 accepted epochs per site for remember and 8 per site for know. Allow 0.25 in either direction from zero.",
+      "first": "remember",
+      "second": "know",
+      "selected": [
+        "F3",
+        "F4"
+      ],
+      "feature": "FN400",
+      "minimum": 8,
+      "margin": "0.25"
+    },
+    "b": {
+      "question": "Can you do remember minus know for FN400? Use the mean across F3 and F4, same weight for each. For this one the minimum is 12 accepted epochs per site for remember and 12 per site for know. Allow 0.25 in either direction from zero.",
+      "first": "remember",
+      "second": "know",
+      "selected": [
+        "F3",
+        "F4"
+      ],
+      "feature": "FN400",
+      "minimum": 12,
+      "margin": "0.25"
+    }
+  },
+  {
+    "conditions": [
+      "expected",
+      "unexpected"
+    ],
+    "sites": [
+      "Cz",
+      "CP1",
+      "CP2",
+      "Pz"
+    ],
+    "features": [
+      "N400",
+      "P600",
+      "N1"
+    ],
+    "a": {
+      "question": "In the sentence data, could I get N400 at Cz, CP1 and CP2? Take the arithmetic mean of the three for each ending type, then subtract expected from unexpected. Keep ±0.60 as the neutral range. Minimum 20 usable endings of each type at every included site.",
+      "first": "unexpected",
+      "second": "expected",
+      "selected": [
+        "Cz",
+        "CP1",
+        "CP2"
+      ],
+      "feature": "N400",
+      "minimum": 20,
+      "margin": "0.60"
+    },
+    "b": {
+      "question": "In the sentence data, could I get N400 at Cz, CP1 and CP2? Take the arithmetic mean of the three for each ending type, then subtract unexpected from expected. Keep ±0.60 as the neutral range. Minimum 20 usable endings of each type at every included site.",
+      "first": "expected",
+      "second": "unexpected",
+      "selected": [
+        "Cz",
+        "CP1",
+        "CP2"
+      ],
+      "feature": "N400",
+      "minimum": 20,
+      "margin": "0.60"
+    }
+  },
+  {
+    "conditions": [
+      "go",
+      "nogo"
+    ],
+    "sites": [
+      "Fz",
+      "FCz",
+      "Cz",
+      "Pz"
+    ],
+    "features": [
+      "N2",
+      "P3",
+      "CNV"
+    ],
+    "a": {
+      "question": "Inhibition run: just Fz this time, at least 16 clean trials each for go and nogo there. Looking for the N2 difference (nogo − go) per person. Use −0.30 and +0.30 as the limits for within.",
+      "first": "nogo",
+      "second": "go",
+      "selected": [
+        "Fz"
+      ],
+      "feature": "N2",
+      "minimum": 16,
+      "margin": "0.30"
+    },
+    "b": {
+      "question": "Inhibition run: just Cz this time, at least 16 clean trials each for go and nogo there. Looking for the N2 difference (nogo − go) per person. Use −0.30 and +0.30 as the limits for within.",
+      "first": "nogo",
+      "second": "go",
+      "selected": [
+        "Cz"
+      ],
+      "feature": "N2",
+      "minimum": 16,
+      "margin": "0.30"
+    }
+  },
+  {
+    "conditions": [
+      "attended",
+      "ignored"
+    ],
+    "sites": [
+      "FC1",
+      "FC2",
+      "C3",
+      "C4"
+    ],
+    "features": [
+      "N1",
+      "P2",
+      "Nd"
+    ],
+    "a": {
+      "question": "For the listening task call it within if the absolute difference is at most 0.18. Go with attended minus ignored. Please give FC1 and FC2 half the weight each and use N1. Both streams must have at least 24 good epochs apiece on each channel we use.",
+      "first": "attended",
+      "second": "ignored",
+      "selected": [
+        "FC1",
+        "FC2"
+      ],
+      "feature": "N1",
+      "minimum": 24,
+      "margin": "0.18"
+    },
+    "b": {
+      "question": "For the listening task call it within if the absolute difference is at most 0.18. Go with attended minus ignored. Please give FC1 and FC2 half the weight each and use Nd. Both streams must have at least 24 good epochs apiece on each channel we use.",
+      "first": "attended",
+      "second": "ignored",
+      "selected": [
+        "FC1",
+        "FC2"
+      ],
+      "feature": "Nd",
+      "minimum": 24,
+      "margin": "0.18"
+    }
+  },
+  {
+    "conditions": [
+      "new face",
+      "repeated face"
+    ],
+    "sites": [
+      "P7",
+      "P8",
+      "PO7",
+      "PO8"
+    ],
+    "features": [
+      "N170",
+      "N250",
+      "P100"
+    ],
+    "a": {
+      "question": "Need a repetition check from the face session. Use N170 for this pass. At P7 and P8 compute new face minus repeated face and take the unweighted average of those two differences. Require 12 or more usable trials in every selected site/condition cell. Tolerance ±0.40.",
+      "first": "new face",
+      "second": "repeated face",
+      "selected": [
+        "P7",
+        "P8"
+      ],
+      "feature": "N170",
+      "minimum": 12,
+      "margin": "0.40"
+    },
+    "b": {
+      "question": "Need a repetition check from the face session. Use N250 for this pass. At P7 and P8 compute new face minus repeated face and take the unweighted average of those two differences. Require 12 or more usable trials in every selected site/condition cell. Tolerance ±0.40.",
+      "first": "new face",
+      "second": "repeated face",
+      "selected": [
+        "P7",
+        "P8"
+      ],
+      "feature": "N250",
+      "minimum": 12,
+      "margin": "0.40"
+    }
+  },
+  {
+    "conditions": [
+      "switch",
+      "repeat"
+    ],
+    "sites": [
+      "Fz",
+      "FCz",
+      "Cz",
+      "Pz"
+    ],
+    "features": [
+      "cue P3",
+      "target P3",
+      "N2"
+    ],
+    "a": {
+      "question": "For task switching, take repeat as the baseline and subtract it from switch. I only need cue P3. Use Pz alone, with 20 usable trials minimum for each condition at that site. Differences up to 0.55 either way count as within.",
+      "first": "switch",
+      "second": "repeat",
+      "selected": [
+        "Pz"
+      ],
+      "feature": "cue P3",
+      "minimum": 20,
+      "margin": "0.55"
+    },
+    "b": {
+      "question": "For task switching, take repeat as the baseline and subtract it from switch. I only need cue P3. Use Cz alone, with 20 usable trials minimum for each condition at that site. Differences up to 0.55 either way count as within.",
+      "first": "switch",
+      "second": "repeat",
+      "selected": [
+        "Cz"
+      ],
+      "feature": "cue P3",
+      "minimum": 20,
+      "margin": "0.55"
+    }
+  },
+  {
+    "conditions": [
+      "error",
+      "correct"
+    ],
+    "sites": [
+      "FCz",
+      "Cz",
+      "CPz",
+      "Pz"
+    ],
+    "features": [
+      "ERN",
+      "Pe",
+      "N2"
+    ],
+    "a": {
+      "question": "Response locked ERN please, error minus correct at FCz only. We agreed on a wider band here, ±0.75 around zero. Mark the subject insufficient if either response type has fewer than 8 usable trials at FCz.",
+      "first": "error",
+      "second": "correct",
+      "selected": [
+        "FCz"
+      ],
+      "feature": "ERN",
+      "minimum": 8,
+      "margin": "0.75"
+    },
+    "b": {
+      "question": "Response locked ERN please, error minus correct at FCz only. We agreed on a wider band here, ±0.75 around zero. Mark the subject insufficient if either response type has fewer than 16 usable trials at FCz.",
+      "first": "error",
+      "second": "correct",
+      "selected": [
+        "FCz"
+      ],
+      "feature": "ERN",
+      "minimum": 16,
+      "margin": "0.75"
+    }
+  },
+  {
+    "conditions": [
+      "low load",
+      "high load"
+    ],
+    "sites": [
+      "CP3",
+      "CP4",
+      "P3",
+      "P4"
+    ],
+    "features": [
+      "P300",
+      "N2",
+      "late positivity"
+    ],
+    "a": {
+      "question": "Can you run the load contrast for our working memory notes? Average late positivity across CP3 and CP4 equally. Start with low load and subtract high load. Use a margin of ±0.28 and a floor of 24 usable epochs for each load at each of the two sites.",
+      "first": "low load",
+      "second": "high load",
+      "selected": [
+        "CP3",
+        "CP4"
+      ],
+      "feature": "late positivity",
+      "minimum": 24,
+      "margin": "0.28"
+    },
+    "b": {
+      "question": "Can you run the load contrast for our working memory notes? Average late positivity across CP3 and CP4 equally. Start with high load and subtract low load. Use a margin of ±0.28 and a floor of 24 usable epochs for each load at each of the two sites.",
+      "first": "high load",
+      "second": "low load",
+      "selected": [
+        "CP3",
+        "CP4"
+      ],
+      "feature": "late positivity",
+      "minimum": 24,
+      "margin": "0.28"
+    }
+  },
+  {
+    "conditions": [
+      "related",
+      "unrelated"
+    ],
+    "sites": [
+      "Fz",
+      "Cz",
+      "CPz",
+      "Pz"
+    ],
+    "features": [
+      "P2",
+      "N400",
+      "LPC"
+    ],
+    "a": {
+      "question": "Re the word pairs, please replace the single channel estimate with a straight average of Cz, CPz and Pz. Use unrelated minus related for N400. For each subject I need at least 12 accepted epochs of each kind on every chosen electrode, with a ±0.65 tolerance on the final difference.",
+      "first": "unrelated",
+      "second": "related",
+      "selected": [
+        "Cz",
+        "CPz",
+        "Pz"
+      ],
+      "feature": "N400",
+      "minimum": 12,
+      "margin": "0.65"
+    },
+    "b": {
+      "question": "Re the word pairs, please replace the single channel estimate with a straight average of Fz, Cz and CPz. Use unrelated minus related for N400. For each subject I need at least 12 accepted epochs of each kind on every chosen electrode, with a ±0.65 tolerance on the final difference.",
+      "first": "unrelated",
+      "second": "related",
+      "selected": [
+        "Fz",
+        "Cz",
+        "CPz"
+      ],
+      "feature": "N400",
+      "minimum": 12,
+      "margin": "0.65"
+    }
+  },
+  {
+    "conditions": [
+      "frequent",
+      "rare"
+    ],
+    "sites": [
+      "F3",
+      "Fz",
+      "F4",
+      "Cz"
+    ],
+    "features": [
+      "MMN",
+      "P3a",
+      "N1"
+    ],
+    "a": {
+      "question": "Tone pilot. Use MMN and allow ±0.15. At Fz only, what is the frequent average minus the rare average for each listener? Need a minimum of 20 clean epochs of each tone type there.",
+      "first": "frequent",
+      "second": "rare",
+      "selected": [
+        "Fz"
+      ],
+      "feature": "MMN",
+      "minimum": 20,
+      "margin": "0.15"
+    },
+    "b": {
+      "question": "Tone pilot. Use MMN and allow ±0.15. At Fz only, what is the frequent average minus the rare average for each listener? Need a minimum of 24 clean epochs of each tone type there.",
+      "first": "frequent",
+      "second": "rare",
+      "selected": [
+        "Fz"
+      ],
+      "feature": "MMN",
+      "minimum": 24,
+      "margin": "0.15"
+    }
+  },
+  {
+    "conditions": [
+      "recalled",
+      "forgotten"
+    ],
+    "sites": [
+      "Fp1",
+      "Fp2",
+      "F3",
+      "F4"
+    ],
+    "features": [
+      "P200",
+      "frontal slow wave",
+      "N400"
+    ],
+    "a": {
+      "question": "For the encoding summary, check for at least 8 usable items in each memory condition at each of F3 and F4. Weight the two sites equally. The contrast I want is recalled minus forgotten on frontal slow wave. Please use the interval [−0.80, +0.80] for within.",
+      "first": "recalled",
+      "second": "forgotten",
+      "selected": [
+        "F3",
+        "F4"
+      ],
+      "feature": "frontal slow wave",
+      "minimum": 8,
+      "margin": "0.80"
+    },
+    "b": {
+      "question": "For the encoding summary, check for at least 8 usable items in each memory condition at each of F3 and F4. Weight the two sites equally. The contrast I want is forgotten minus recalled on frontal slow wave. Please use the interval [−0.80, +0.80] for within.",
+      "first": "forgotten",
+      "second": "recalled",
+      "selected": [
+        "F3",
+        "F4"
+      ],
+      "feature": "frontal slow wave",
+      "minimum": 8,
+      "margin": "0.80"
+    }
+  },
+  {
+    "conditions": [
+      "gain",
+      "loss"
+    ],
+    "sites": [
+      "Fz",
+      "FCz",
+      "Cz",
+      "CPz"
+    ],
+    "features": [
+      "RewP",
+      "feedback P3",
+      "P2"
+    ],
+    "a": {
+      "question": "One more for the feedback table — loss is the condition to subtract from gain. Could you use RewP, averaged evenly over FCz and Cz? Set the neutral band to ±0.32. Both electrodes need 16 or more usable gain trials and 16 or more usable loss trials each.",
+      "first": "gain",
+      "second": "loss",
+      "selected": [
+        "FCz",
+        "Cz"
+      ],
+      "feature": "RewP",
+      "minimum": 16,
+      "margin": "0.32"
+    },
+    "b": {
+      "question": "One more for the feedback table — loss is the condition to subtract from gain. Could you use feedback P3, averaged evenly over FCz and Cz? Set the neutral band to ±0.32. Both electrodes need 16 or more usable gain trials and 16 or more usable loss trials each.",
+      "first": "gain",
+      "second": "loss",
+      "selected": [
+        "FCz",
+        "Cz"
+      ],
+      "feature": "feedback P3",
+      "minimum": 16,
+      "margin": "0.32"
+    }
+  }
+]

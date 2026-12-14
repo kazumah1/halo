@@ -1,0 +1,653 @@
+[
+  {
+    "conditions": [
+      "tap_L",
+      "tap_R"
+    ],
+    "sites": [
+      "C3",
+      "C4",
+      "CP3",
+      "CP4"
+    ],
+    "features": [
+      "mu_power",
+      "beta_power",
+      "beta_peak"
+    ],
+    "a": {
+      "question": "For the paced finger task, take the equal-weight mean of mu_power at C3 and C4 in each block. Report tap_R minus tap_L. Require 16 or more usable taps at each electrode in each block. Use a tolerance of ±0.25.",
+      "first": "tap_R",
+      "second": "tap_L",
+      "selected": [
+        "C3",
+        "C4"
+      ],
+      "feature": "mu_power",
+      "minimum": 16,
+      "margin": "0.25"
+    },
+    "b": {
+      "question": "For the paced finger task, take the equal-weight mean of mu_power at C3 and C4 in each block. Report tap_L minus tap_R. Require 16 or more usable taps at each electrode in each block. Use a tolerance of ±0.25.",
+      "first": "tap_L",
+      "second": "tap_R",
+      "selected": [
+        "C3",
+        "C4"
+      ],
+      "feature": "mu_power",
+      "minimum": 16,
+      "margin": "0.25"
+    }
+  },
+  {
+    "conditions": [
+      "flicker",
+      "static"
+    ],
+    "sites": [
+      "O1",
+      "Oz",
+      "O2",
+      "POz"
+    ],
+    "features": [
+      "snr_12Hz",
+      "snr_24Hz",
+      "phase_locking"
+    ],
+    "a": {
+      "question": "Use the 2 s epochs from the checkerboard run. Estimate snr_12Hz for flicker relative to static (subtract static from flicker), averaging O1, Oz and O2 equally. Each of these channels needs at least 12 usable epochs per condition. Treat differences from -0.40 through +0.40 as within tolerance.",
+      "first": "flicker",
+      "second": "static",
+      "selected": [
+        "O1",
+        "Oz",
+        "O2"
+      ],
+      "feature": "snr_12Hz",
+      "minimum": 12,
+      "margin": "0.40"
+    },
+    "b": {
+      "question": "Use the 2 s epochs from the checkerboard run. Estimate snr_24Hz for flicker relative to static (subtract static from flicker), averaging O1, Oz and O2 equally. Each of these channels needs at least 12 usable epochs per condition. Treat differences from -0.40 through +0.40 as within tolerance.",
+      "first": "flicker",
+      "second": "static",
+      "selected": [
+        "O1",
+        "Oz",
+        "O2"
+      ],
+      "feature": "snr_24Hz",
+      "minimum": 12,
+      "margin": "0.40"
+    }
+  },
+  {
+    "conditions": [
+      "valid",
+      "invalid"
+    ],
+    "sites": [
+      "PO7",
+      "PO8",
+      "P7",
+      "P8"
+    ],
+    "features": [
+      "P1_amp",
+      "N1_amp",
+      "N1_latency"
+    ],
+    "a": {
+      "question": "Cueing analysis, target locked. Contrast for N1_amp = invalid − valid. Use PO7 alone. Minimum usable trial count per condition at that site = 20. Symmetric margin = 0.35.",
+      "first": "invalid",
+      "second": "valid",
+      "selected": [
+        "PO7"
+      ],
+      "feature": "N1_amp",
+      "minimum": 20,
+      "margin": "0.35"
+    },
+    "b": {
+      "question": "Cueing analysis, target locked. Contrast for N1_amp = invalid − valid. Use PO8 alone. Minimum usable trial count per condition at that site = 20. Symmetric margin = 0.35.",
+      "first": "invalid",
+      "second": "valid",
+      "selected": [
+        "PO8"
+      ],
+      "feature": "N1_amp",
+      "minimum": 20,
+      "margin": "0.35"
+    }
+  },
+  {
+    "conditions": [
+      "grip",
+      "release"
+    ],
+    "sites": [
+      "FC1",
+      "C1",
+      "C3",
+      "CP1"
+    ],
+    "features": [
+      "beta_rebound",
+      "mu_erd",
+      "mrp_amp"
+    ],
+    "a": {
+      "question": "For each participant, subtract the grip value of beta_rebound from the release value after giving C1 and C3 equal weight within each condition. Set the bounds at ±0.18. Both electrodes must contribute at least 8 usable trials apiece in each condition.",
+      "first": "release",
+      "second": "grip",
+      "selected": [
+        "C1",
+        "C3"
+      ],
+      "feature": "beta_rebound",
+      "minimum": 8,
+      "margin": "0.18"
+    },
+    "b": {
+      "question": "For each participant, subtract the grip value of beta_rebound from the release value after giving C1 and C3 equal weight within each condition. Set the bounds at ±0.18. Both electrodes must contribute at least 24 usable trials apiece in each condition.",
+      "first": "release",
+      "second": "grip",
+      "selected": [
+        "C1",
+        "C3"
+      ],
+      "feature": "beta_rebound",
+      "minimum": 24,
+      "margin": "0.18"
+    }
+  },
+  {
+    "conditions": [
+      "attend",
+      "ignore"
+    ],
+    "sites": [
+      "O1",
+      "O2",
+      "PO3",
+      "PO4"
+    ],
+    "features": [
+      "ssvep_amp",
+      "ssvep_phase",
+      "alpha_power"
+    ],
+    "a": {
+      "question": "In the 15 Hz tagging experiment, how much does ssvep_amp change from ignore to attend (attend minus ignore)? Take the simple mean across PO3 and PO4, with the same weight for each. Check for n ≥ 16 separately at each site under both instructions. Allow 0.30 on either side of zero.",
+      "first": "attend",
+      "second": "ignore",
+      "selected": [
+        "PO3",
+        "PO4"
+      ],
+      "feature": "ssvep_amp",
+      "minimum": 16,
+      "margin": "0.30"
+    },
+    "b": {
+      "question": "In the 15 Hz tagging experiment, how much does ssvep_amp change from ignore to attend (attend minus ignore)? Take the simple mean across O1 and O2, with the same weight for each. Check for n ≥ 16 separately at each site under both instructions. Allow 0.30 on either side of zero.",
+      "first": "attend",
+      "second": "ignore",
+      "selected": [
+        "O1",
+        "O2"
+      ],
+      "feature": "ssvep_amp",
+      "minimum": 16,
+      "margin": "0.30"
+    }
+  },
+  {
+    "conditions": [
+      "near",
+      "far"
+    ],
+    "sites": [
+      "P3",
+      "Pz",
+      "P4",
+      "POz"
+    ],
+    "features": [
+      "P3b_latency",
+      "P3b_amp",
+      "theta_power"
+    ],
+    "a": {
+      "question": "For the depth judgment task, use P3b_amp at Pz only. The contrast subtracts far from near. Require a minimum of 24 accepted trials for each condition at Pz and classify using a symmetric tolerance of 0.75.",
+      "first": "near",
+      "second": "far",
+      "selected": [
+        "Pz"
+      ],
+      "feature": "P3b_amp",
+      "minimum": 24,
+      "margin": "0.75"
+    },
+    "b": {
+      "question": "For the depth judgment task, use P3b_amp at Pz only. The contrast subtracts near from far. Require a minimum of 24 accepted trials for each condition at Pz and classify using a symmetric tolerance of 0.75.",
+      "first": "far",
+      "second": "near",
+      "selected": [
+        "Pz"
+      ],
+      "feature": "P3b_amp",
+      "minimum": 24,
+      "margin": "0.75"
+    }
+  },
+  {
+    "conditions": [
+      "imagery",
+      "execution"
+    ],
+    "sites": [
+      "C3",
+      "Cz",
+      "C4",
+      "FCz"
+    ],
+    "features": [
+      "mu_erd",
+      "beta_erd",
+      "mrp_amp"
+    ],
+    "a": {
+      "question": "Hand closure protocol (500 Hz sampling). Compute imagery minus execution for beta_erd using an unweighted average over C3, Cz and C4. Apply the cutoff of 20 usable epochs or more to every electrode × condition combination in this average. Tolerance ±0.50.",
+      "first": "imagery",
+      "second": "execution",
+      "selected": [
+        "C3",
+        "Cz",
+        "C4"
+      ],
+      "feature": "beta_erd",
+      "minimum": 20,
+      "margin": "0.50"
+    },
+    "b": {
+      "question": "Hand closure protocol (500 Hz sampling). Compute imagery minus execution for beta_erd using an unweighted average over C3, Cz and C4. Apply the cutoff of 12 usable epochs or more to every electrode × condition combination in this average. Tolerance ±0.50.",
+      "first": "imagery",
+      "second": "execution",
+      "selected": [
+        "C3",
+        "Cz",
+        "C4"
+      ],
+      "feature": "beta_erd",
+      "minimum": 12,
+      "margin": "0.50"
+    }
+  },
+  {
+    "conditions": [
+      "binaural",
+      "monaural"
+    ],
+    "sites": [
+      "Fz",
+      "FCz",
+      "Cz",
+      "CPz"
+    ],
+    "features": [
+      "ASSR_power",
+      "ASSR_snr",
+      "ITPC"
+    ],
+    "a": {
+      "question": "The auditory run used a 40 Hz modulation rate. At FCz alone, report the difference in ITPC, taking monaural as the value to subtract from binaural. Each condition needs n ≥ 8 at this electrode. The interval around zero is [-0.12, +0.12].",
+      "first": "binaural",
+      "second": "monaural",
+      "selected": [
+        "FCz"
+      ],
+      "feature": "ITPC",
+      "minimum": 8,
+      "margin": "0.12"
+    },
+    "b": {
+      "question": "The auditory run used a 40 Hz modulation rate. At FCz alone, report the difference in ASSR_snr, taking monaural as the value to subtract from binaural. Each condition needs n ≥ 8 at this electrode. The interval around zero is [-0.12, +0.12].",
+      "first": "binaural",
+      "second": "monaural",
+      "selected": [
+        "FCz"
+      ],
+      "feature": "ASSR_snr",
+      "minimum": 8,
+      "margin": "0.12"
+    }
+  },
+  {
+    "conditions": [
+      "rotate",
+      "match"
+    ],
+    "sites": [
+      "P1",
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "features": [
+      "alpha_ers",
+      "theta_ers",
+      "slow_wave_amp"
+    ],
+    "a": {
+      "question": "During mental rotation, use the following rule for slow_wave_amp. Average P1 and P2 in equal proportions within each task, then subtract match from rotate. Flag the subject as insufficient if any of those sites has fewer than 16 usable trials in either task. The tolerance band extends 0.60 in each direction from zero.",
+      "first": "rotate",
+      "second": "match",
+      "selected": [
+        "P1",
+        "P2"
+      ],
+      "feature": "slow_wave_amp",
+      "minimum": 16,
+      "margin": "0.60"
+    },
+    "b": {
+      "question": "During mental rotation, use the following rule for slow_wave_amp. Average P1 and P2 in equal proportions within each task, then subtract match from rotate. Flag the subject as insufficient if any of those sites has fewer than 20 usable trials in either task. The tolerance band extends 0.60 in each direction from zero.",
+      "first": "rotate",
+      "second": "match",
+      "selected": [
+        "P1",
+        "P2"
+      ],
+      "feature": "slow_wave_amp",
+      "minimum": 20,
+      "margin": "0.60"
+    }
+  },
+  {
+    "conditions": [
+      "self_paced",
+      "cued"
+    ],
+    "sites": [
+      "FCz",
+      "Cz",
+      "CPz",
+      "C2"
+    ],
+    "features": [
+      "early_BP",
+      "late_BP",
+      "motor_potential"
+    ],
+    "a": {
+      "question": "Movement onset is time zero for the ankle task. For early_BP use self_paced minus cued, with half the weight on FCz and half on Cz. Set a floor of 12 accepted movements per site per condition and a margin of ±0.45.",
+      "first": "self_paced",
+      "second": "cued",
+      "selected": [
+        "FCz",
+        "Cz"
+      ],
+      "feature": "early_BP",
+      "minimum": 12,
+      "margin": "0.45"
+    },
+    "b": {
+      "question": "Movement onset is time zero for the ankle task. For late_BP use self_paced minus cued, with half the weight on FCz and half on Cz. Set a floor of 12 accepted movements per site per condition and a margin of ±0.45.",
+      "first": "self_paced",
+      "second": "cued",
+      "selected": [
+        "FCz",
+        "Cz"
+      ],
+      "feature": "late_BP",
+      "minimum": 12,
+      "margin": "0.45"
+    }
+  },
+  {
+    "conditions": [
+      "low_contrast",
+      "high_contrast"
+    ],
+    "sites": [
+      "Iz",
+      "Oz",
+      "O1",
+      "O2"
+    ],
+    "features": [
+      "fundamental",
+      "harmonic_2",
+      "noise_floor"
+    ],
+    "a": {
+      "question": "Pattern reversal series, 8 reversals per second. Use the fundamental at Oz. Calculate high_contrast − low_contrast for each subject, with ±0.22 as the tolerance and a minimum of 8 usable segments at Oz for each contrast level.",
+      "first": "high_contrast",
+      "second": "low_contrast",
+      "selected": [
+        "Oz"
+      ],
+      "feature": "fundamental",
+      "minimum": 8,
+      "margin": "0.22"
+    },
+    "b": {
+      "question": "Pattern reversal series, 8 reversals per second. Use the fundamental at Oz. Calculate low_contrast − high_contrast for each subject, with ±0.22 as the tolerance and a minimum of 8 usable segments at Oz for each contrast level.",
+      "first": "low_contrast",
+      "second": "high_contrast",
+      "selected": [
+        "Oz"
+      ],
+      "feature": "fundamental",
+      "minimum": 8,
+      "margin": "0.22"
+    }
+  },
+  {
+    "conditions": [
+      "left_field",
+      "right_field"
+    ],
+    "sites": [
+      "PO7",
+      "PO8",
+      "O1",
+      "O2"
+    ],
+    "features": [
+      "alpha_logpower",
+      "N2_amp",
+      "P1_latency"
+    ],
+    "a": {
+      "question": "For the covert attention analysis, define the region as PO7 and O1. Compute the equal-site average of alpha_logpower separately for each hemifield and report left_field minus right_field. Require ≥24 trials in each hemifield at every regional electrode. Use a symmetric 0.15 margin around zero.",
+      "first": "left_field",
+      "second": "right_field",
+      "selected": [
+        "PO7",
+        "O1"
+      ],
+      "feature": "alpha_logpower",
+      "minimum": 24,
+      "margin": "0.15"
+    },
+    "b": {
+      "question": "For the covert attention analysis, define the region as PO8 and O2. Compute the equal-site average of alpha_logpower separately for each hemifield and report left_field minus right_field. Require ≥24 trials in each hemifield at every regional electrode. Use a symmetric 0.15 margin around zero.",
+      "first": "left_field",
+      "second": "right_field",
+      "selected": [
+        "PO8",
+        "O2"
+      ],
+      "feature": "alpha_logpower",
+      "minimum": 24,
+      "margin": "0.15"
+    }
+  },
+  {
+    "conditions": [
+      "go",
+      "stop"
+    ],
+    "sites": [
+      "Fz",
+      "FCz",
+      "Cz",
+      "CPz"
+    ],
+    "features": [
+      "N2_mean",
+      "P3_mean",
+      "theta_burst_rate"
+    ],
+    "a": {
+      "question": "Stop signal study. Use N2_mean, with the same weight for every site in the set {Fz, FCz}. Take the stop average and subtract the go average. For each site in the set, require 20 or more usable trials of each type. Use ±0.80 as the decision limits.",
+      "first": "stop",
+      "second": "go",
+      "selected": [
+        "Fz",
+        "FCz"
+      ],
+      "feature": "N2_mean",
+      "minimum": 20,
+      "margin": "0.80"
+    },
+    "b": {
+      "question": "Stop signal study. Use N2_mean, with the same weight for every site in the set {Fz, FCz, Cz}. Take the stop average and subtract the go average. For each site in the set, require 20 or more usable trials of each type. Use ±0.80 as the decision limits.",
+      "first": "stop",
+      "second": "go",
+      "selected": [
+        "Fz",
+        "FCz",
+        "Cz"
+      ],
+      "feature": "N2_mean",
+      "minimum": 20,
+      "margin": "0.80"
+    }
+  },
+  {
+    "conditions": [
+      "set2",
+      "set6"
+    ],
+    "sites": [
+      "P3",
+      "P4",
+      "PO3",
+      "PO4"
+    ],
+    "features": [
+      "delay_alpha",
+      "delay_theta",
+      "probe_P3"
+    ],
+    "a": {
+      "question": "Each memory array was followed by a 900 ms blank. Compare delay_alpha between array sizes at PO4 only, using set2 as the reference to subtract from set6. Keep a tolerance of ±0.28 and require at least 16 usable arrays per size at PO4.",
+      "first": "set6",
+      "second": "set2",
+      "selected": [
+        "PO4"
+      ],
+      "feature": "delay_alpha",
+      "minimum": 16,
+      "margin": "0.28"
+    },
+    "b": {
+      "question": "Each memory array was followed by a 900 ms blank. Compare delay_theta between array sizes at PO4 only, using set2 as the reference to subtract from set6. Keep a tolerance of ±0.28 and require at least 16 usable arrays per size at PO4.",
+      "first": "set6",
+      "second": "set2",
+      "selected": [
+        "PO4"
+      ],
+      "feature": "delay_theta",
+      "minimum": 16,
+      "margin": "0.28"
+    }
+  },
+  {
+    "conditions": [
+      "precision",
+      "power"
+    ],
+    "sites": [
+      "C3",
+      "C4",
+      "CP3",
+      "CP4"
+    ],
+    "features": [
+      "beta_rms",
+      "mu_rms",
+      "movement_erp"
+    ],
+    "a": {
+      "question": "Grip force was matched between grasp types. For beta_rms, give C3 and CP3 equal weights and report the mean for precision minus the mean for power. At both sites, n must reach at least 12 for each grasp type. Score values within ±0.32 of zero as within tolerance.",
+      "first": "precision",
+      "second": "power",
+      "selected": [
+        "C3",
+        "CP3"
+      ],
+      "feature": "beta_rms",
+      "minimum": 12,
+      "margin": "0.32"
+    },
+    "b": {
+      "question": "Grip force was matched between grasp types. For beta_rms, give C3 and CP3 equal weights and report the mean for power minus the mean for precision. At both sites, n must reach at least 12 for each grasp type. Score values within ±0.32 of zero as within tolerance.",
+      "first": "power",
+      "second": "precision",
+      "selected": [
+        "C3",
+        "CP3"
+      ],
+      "feature": "beta_rms",
+      "minimum": 12,
+      "margin": "0.32"
+    }
+  },
+  {
+    "conditions": [
+      "sync",
+      "jitter"
+    ],
+    "sites": [
+      "C3",
+      "C4",
+      "CP3",
+      "CP4"
+    ],
+    "features": [
+      "amp_20Hz",
+      "snr_20Hz",
+      "broadband_rms"
+    ],
+    "a": {
+      "question": "Tactile steady-state endpoint. The stimulus train was delivered to the left index finger. Use amp_20Hz, averaged 50/50 over C4 and CP4. Form the difference sync minus jitter. Accept n of 24 or greater in each of the four site-by-condition cells. Set the lower and upper tolerance limits to -0.20 and +0.20.",
+      "first": "sync",
+      "second": "jitter",
+      "selected": [
+        "C4",
+        "CP4"
+      ],
+      "feature": "amp_20Hz",
+      "minimum": 24,
+      "margin": "0.20"
+    },
+    "b": {
+      "question": "Tactile steady-state endpoint. The stimulus train was delivered to the left index finger. Use amp_20Hz, averaged 50/50 over C4 and CP4. Form the difference sync minus jitter. Accept n of 8 or greater in each of the four site-by-condition cells. Set the lower and upper tolerance limits to -0.20 and +0.20.",
+      "first": "sync",
+      "second": "jitter",
+      "selected": [
+        "C4",
+        "CP4"
+      ],
+      "feature": "amp_20Hz",
+      "minimum": 8,
+      "margin": "0.20"
+    }
+  }
+]
