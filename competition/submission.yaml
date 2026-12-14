@@ -31,10 +31,10 @@ track: "ft-mistral"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Can Ministral turn an EEG request into a cohort query?"
+title: "Can one EEG query model keep the sign when the labels move?"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "A small language adapter translates a request and a label inventory into SQLite for a fixed research protocol. We test both sides of a one-detail change against two hidden synthetic databases, including every row, exclusion and output label."
+description: "We trained one Ministral adapter to translate trial-level EEG analysis requests into SQLite. It must follow the requested subtraction even when condition names appear in the opposite order or no inventory is available. The model sees the schema and formulas. Measurements stay local."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,8 +55,8 @@ base_commit: "3a2f14edf675a35eb8330a781918df6909521524"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python -m projects.eeg.lab.ministral_judge"
-  config: "examples/sft/ministral3/ministral-3b-eeg.yaml"
+  command: "python -m projects.eeg.lab.unified_node"
+  config: "examples/sft/ministral3/ministral-3b-eeg-unified-42.yaml"
   gpus: 1
   hardware: "H200"
   minutes: null
@@ -69,104 +69,203 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: "Complete request pairs on both hidden tables"
+  metric: "All 12 EEG queries correct on all four synthetic tables per scenario and decoding seed"
   unit: "fraction"
   baseline: 0.0
-  value: 0.9166666666666666
+  value: 0.7708333333333334
   repeats: 3
   seed: 42
-  conditions: "Seed 42 for training, fixed step 256. Two AI writers supplied 32 new pairs. Same full inventory, batch 32, temperature 0.2, top_p 1, top_k 0 and seeds 1042, 1043, 1044 for each model in one H200 job. Limit 768 generated tokens for SQL and 128 for general questions. Offline SQLite grading. Points compare the named control to the tuned model. Prior greedy development and follow-up use separate panels."
+  conditions: "Halo SFT, rank 64, 3,072 scripted training conversations, step 768, seed 42 chosen in advance. 48 new scenarios with 16 wording pairs, both subtraction directions, two list orders or no list, per-person and group outputs. Batch 32, temperature 0.2, top_p 1, top_k 0, 768 new tokens, decoding seeds 1042, 1043 and 1044. The same job ran both models on identical final questions. Earlier development runs were separate. Offline SQLite grading. Primary model passed 111/144 blocks vs untuned 0/144. Five examples gave 0/144 blocks and 63/1,728 correct queries. The prespecified comparison with the balanced fit was 111/144 vs 80/144. Seed 73 replication passed 105/144. Development points reuse earlier tests."
   points:
-    - {"label": "untuned pairs (n=96)", "baseline": 0.0, "value": 0.9166666666666666}
-    - {"label": "untuned requests (n=192)", "baseline": 0.0, "value": 0.9270833333333334}
-    - {"label": "untuned seed 1042 pairs (n=32)", "baseline": 0.0, "value": 0.90625}
-    - {"label": "untuned seed 1042 requests (n=64)", "baseline": 0.0, "value": 0.921875}
-    - {"label": "untuned seed 1043 pairs (n=32)", "baseline": 0.0, "value": 0.90625}
-    - {"label": "untuned seed 1043 requests (n=64)", "baseline": 0.0, "value": 0.921875}
-    - {"label": "untuned seed 1044 pairs (n=32)", "baseline": 0.0, "value": 0.9375}
-    - {"label": "untuned seed 1044 requests (n=64)", "baseline": 0.0, "value": 0.9375}
-    - {"label": "untuned count pairs (n=24)", "baseline": 0.0, "value": 0.875}
-    - {"label": "untuned count requests (n=48)", "baseline": 0.0, "value": 0.875}
-    - {"label": "untuned direction pairs (n=24)", "baseline": 0.0, "value": 1.0}
-    - {"label": "untuned direction requests (n=48)", "baseline": 0.0, "value": 1.0}
-    - {"label": "untuned measure pairs (n=24)", "baseline": 0.0, "value": 0.9166666666666666}
-    - {"label": "untuned measure requests (n=48)", "baseline": 0.0, "value": 0.9583333333333334}
-    - {"label": "untuned site pairs (n=24)", "baseline": 0.0, "value": 0.875}
-    - {"label": "untuned site requests (n=48)", "baseline": 0.0, "value": 0.875}
-    - {"label": "untuned with example pairs (n=96)", "baseline": 0.010416666666666666, "value": 0.9166666666666666}
-    - {"label": "untuned with example requests (n=192)", "baseline": 0.020833333333333332, "value": 0.9270833333333334}
-    - {"label": "untuned with example seed 1042 pairs (n=32)", "baseline": 0.0, "value": 0.90625}
-    - {"label": "untuned with example seed 1042 requests (n=64)", "baseline": 0.015625, "value": 0.921875}
-    - {"label": "untuned with example seed 1043 pairs (n=32)", "baseline": 0.03125, "value": 0.90625}
-    - {"label": "untuned with example seed 1043 requests (n=64)", "baseline": 0.03125, "value": 0.921875}
-    - {"label": "untuned with example seed 1044 pairs (n=32)", "baseline": 0.0, "value": 0.9375}
-    - {"label": "untuned with example seed 1044 requests (n=64)", "baseline": 0.015625, "value": 0.9375}
-    - {"label": "untuned with example count pairs (n=24)", "baseline": 0.041666666666666664, "value": 0.875}
-    - {"label": "untuned with example count requests (n=48)", "baseline": 0.08333333333333333, "value": 0.875}
-    - {"label": "untuned with example direction pairs (n=24)", "baseline": 0.0, "value": 1.0}
-    - {"label": "untuned with example direction requests (n=48)", "baseline": 0.0, "value": 1.0}
-    - {"label": "untuned with example measure pairs (n=24)", "baseline": 0.0, "value": 0.9166666666666666}
-    - {"label": "untuned with example measure requests (n=48)", "baseline": 0.0, "value": 0.9583333333333334}
-    - {"label": "untuned with example site pairs (n=24)", "baseline": 0.0, "value": 0.875}
-    - {"label": "untuned with example site requests (n=48)", "baseline": 0.0, "value": 0.875}
-    - {"label": "parser (32 unique pairs repeated for alignment) pairs (n=96)", "baseline": 0.59375, "value": 0.9166666666666666}
-    - {"label": "parser (32 unique pairs repeated for alignment) requests (n=192)", "baseline": 0.59375, "value": 0.9270833333333334}
-    - {"label": "screen general_knowledge (n=36)", "baseline": 0.75, "value": 0.75}
-    - {"label": "screen instruction_following (n=36)", "baseline": 0.5, "value": 0.3333333333333333}
-    - {"label": "screen math (n=36)", "baseline": 0.1111111111111111, "value": 0.1388888888888889}
-    - {"label": "screen tool_arguments (n=36)", "baseline": 0.0, "value": 0.5833333333333334}
-    - {"label": "follow-up overall (n=144)", "baseline": 0.625, "value": 0.6111111111111112}
-    - {"label": "follow-up extract (n=36)", "baseline": 0.8333333333333334, "value": 1.0}
-    - {"label": "follow-up filter (n=36)", "baseline": 0.5, "value": 0.3333333333333333}
-    - {"label": "follow-up format (n=36)", "baseline": 0.75, "value": 0.8333333333333334}
-    - {"label": "follow-up order (n=36)", "baseline": 0.4166666666666667, "value": 0.2777777777777778}
-    - {"label": "prior greedy development dictionary base auditory pairs (n=24)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development dictionary base auditory requests (n=48)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development dictionary base motor pairs (n=12)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development dictionary base motor requests (n=24)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development dictionary base synthetic pairs (n=48)", "baseline": 0.0, "value": 0.9375}
-    - {"label": "prior greedy development dictionary base synthetic requests (n=96)", "baseline": 0.0, "value": 0.9583333333333334}
-    - {"label": "prior greedy development dictionary base visual pairs (n=24)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development dictionary base visual requests (n=48)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development dictionary base_demo auditory pairs (n=24)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development dictionary base_demo auditory requests (n=48)", "baseline": 0.4375, "value": 1.0}
-    - {"label": "prior greedy development dictionary base_demo motor pairs (n=12)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development dictionary base_demo motor requests (n=24)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development dictionary base_demo synthetic pairs (n=48)", "baseline": 0.0, "value": 0.9375}
-    - {"label": "prior greedy development dictionary base_demo synthetic requests (n=96)", "baseline": 0.09375, "value": 0.9583333333333334}
-    - {"label": "prior greedy development dictionary base_demo visual pairs (n=24)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development dictionary base_demo visual requests (n=48)", "baseline": 0.020833333333333332, "value": 1.0}
-    - {"label": "prior greedy development plain base auditory pairs (n=24)", "baseline": 0.0, "value": 0.0}
-    - {"label": "prior greedy development plain base auditory requests (n=48)", "baseline": 0.0, "value": 0.0}
-    - {"label": "prior greedy development plain base motor pairs (n=12)", "baseline": 0.0, "value": 0.0}
-    - {"label": "prior greedy development plain base motor requests (n=24)", "baseline": 0.0, "value": 0.0}
-    - {"label": "prior greedy development plain base synthetic pairs (n=48)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development plain base synthetic requests (n=96)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development plain base visual pairs (n=24)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development plain base visual requests (n=48)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development plain base_demo auditory pairs (n=24)", "baseline": 0.0, "value": 0.0}
-    - {"label": "prior greedy development plain base_demo auditory requests (n=48)", "baseline": 0.0, "value": 0.0}
-    - {"label": "prior greedy development plain base_demo motor pairs (n=12)", "baseline": 0.0, "value": 0.0}
-    - {"label": "prior greedy development plain base_demo motor requests (n=24)", "baseline": 0.0, "value": 0.0}
-    - {"label": "prior greedy development plain base_demo synthetic pairs (n=48)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development plain base_demo synthetic requests (n=96)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development plain base_demo visual pairs (n=24)", "baseline": 0.0, "value": 1.0}
-    - {"label": "prior greedy development plain base_demo visual requests (n=48)", "baseline": 0.0, "value": 1.0}
-    - {"label": "Follow-up anthropic/claude-sonnet-4.6 primary vs local seed 1042 complete (n=32)", "baseline": 0.90625, "value": 0.90625}
-    - {"label": "Follow-up anthropic/claude-sonnet-4.6 primary vs local seed 1042 solve (n=64)", "baseline": 0.9375, "value": 0.921875}
-    - {"label": "Follow-up anthropic/claude-sonnet-4.6 raw vs local seed 1042 complete (n=32)", "baseline": 0.65625, "value": 0.90625}
-    - {"label": "Follow-up anthropic/claude-sonnet-4.6 raw vs local seed 1042 solve (n=64)", "baseline": 0.734375, "value": 0.921875}
-    - {"label": "Follow-up openai/gpt-5.4 primary vs local seed 1042 complete (n=32)", "baseline": 0.9375, "value": 0.90625}
-    - {"label": "Follow-up openai/gpt-5.4 primary vs local seed 1042 solve (n=64)", "baseline": 0.96875, "value": 0.921875}
-    - {"label": "Follow-up openai/gpt-5.4 raw vs local seed 1042 complete (n=32)", "baseline": 0.9375, "value": 0.90625}
-    - {"label": "Follow-up openai/gpt-5.4 raw vs local seed 1042 solve (n=64)", "baseline": 0.96875, "value": 0.921875}
-    - {"label": "Base vs same-seed retrain 1 paired completion (n=96)", "baseline": 0.0, "value": 0.7604166666666666}
-    - {"label": "Base vs same-seed retrain 2 paired completion (n=96)", "baseline": 0.0, "value": 0.9375}
-    - {"label": "Base vs same-seed retrain 3 paired completion (n=96)", "baseline": 0.0, "value": 0.9791666666666666}
-    - {"label": "Untuned vs tuned, renamed schema, pairs (n=32)", "baseline": 0.0, "value": 0.9375}
-    - {"label": "Untuned vs tuned, grouped report, pairs (n=32)", "baseline": 0.0, "value": 0.0}
-    - {"label": "Original SFT vs DPO on fresh paired trials (n=96)", "baseline": 0.96875, "value": 0.6875}
-    - {"label": "Three-example base vs separate trial adapter, held combination (n=16)", "baseline": 0.125, "value": 0.75}
+    - {"label": "Untuned vs seed 42, all complete blocks (n=144)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Untuned vs seed 42, all correct queries (n=1728)", "baseline": 0.0, "value": 0.9143518518518519}
+    - {"label": "Untuned vs seed 42, listed complete blocks (n=144)", "baseline": 0.0, "value": 0.8541666666666666}
+    - {"label": "Untuned vs seed 42, no_list complete blocks (n=144)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Untuned vs seed 42, person complete blocks (n=144)", "baseline": 0.0, "value": 0.8263888888888888}
+    - {"label": "Untuned vs seed 42, cohort complete blocks (n=144)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Untuned vs seed 42, variance complete blocks (n=36)", "baseline": 0.0, "value": 0.8333333333333334}
+    - {"label": "Untuned vs seed 42, se complete blocks (n=36)", "baseline": 0.0, "value": 0.8333333333333334}
+    - {"label": "Untuned vs seed 42, interval complete blocks (n=36)", "baseline": 0.0, "value": 0.6666666666666666}
+    - {"label": "Untuned vs seed 42, positive complete blocks (n=36)", "baseline": 0.0, "value": 0.75}
+    - {"label": "Untuned vs seed 42, 1042 complete blocks (n=48)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Untuned vs seed 42, 1042 correct queries (n=576)", "baseline": 0.0, "value": 0.9149305555555556}
+    - {"label": "Untuned vs seed 42, 1043 complete blocks (n=48)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Untuned vs seed 42, 1043 correct queries (n=576)", "baseline": 0.0, "value": 0.9149305555555556}
+    - {"label": "Untuned vs seed 42, 1044 complete blocks (n=48)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Untuned vs seed 42, 1044 correct queries (n=576)", "baseline": 0.0, "value": 0.9131944444444444}
+    - {"label": "Untuned vs seed 42, reversed queries (lower is better) (n=1728)", "baseline": 0.0005787037037037037, "value": 0.06481481481481481}
+    - {"label": "Untuned vs seed 42, complete without scenario 39 (n=141)", "baseline": 0.0, "value": 0.7659574468085106}
+    - {"label": "Untuned vs seed 42, correct in both list orders (n=576)", "baseline": 0.0, "value": 0.9375}
+    - {"label": "Untuned vs seed 42, reversed in both list orders (lower is better) (n=576)", "baseline": 0.0, "value": 0.0625}
+    - {"label": "Five examples vs seed 42, all complete blocks (n=144)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Five examples vs seed 42, all correct queries (n=1728)", "baseline": 0.036458333333333336, "value": 0.9143518518518519}
+    - {"label": "Five examples vs seed 42, listed complete blocks (n=144)", "baseline": 0.0, "value": 0.8541666666666666}
+    - {"label": "Five examples vs seed 42, no_list complete blocks (n=144)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Five examples vs seed 42, person complete blocks (n=144)", "baseline": 0.0, "value": 0.8263888888888888}
+    - {"label": "Five examples vs seed 42, cohort complete blocks (n=144)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Five examples vs seed 42, variance complete blocks (n=36)", "baseline": 0.0, "value": 0.8333333333333334}
+    - {"label": "Five examples vs seed 42, se complete blocks (n=36)", "baseline": 0.0, "value": 0.8333333333333334}
+    - {"label": "Five examples vs seed 42, interval complete blocks (n=36)", "baseline": 0.0, "value": 0.6666666666666666}
+    - {"label": "Five examples vs seed 42, positive complete blocks (n=36)", "baseline": 0.0, "value": 0.75}
+    - {"label": "Five examples vs seed 42, 1042 complete blocks (n=48)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Five examples vs seed 42, 1042 correct queries (n=576)", "baseline": 0.03819444444444445, "value": 0.9149305555555556}
+    - {"label": "Five examples vs seed 42, 1043 complete blocks (n=48)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Five examples vs seed 42, 1043 correct queries (n=576)", "baseline": 0.03819444444444445, "value": 0.9149305555555556}
+    - {"label": "Five examples vs seed 42, 1044 complete blocks (n=48)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Five examples vs seed 42, 1044 correct queries (n=576)", "baseline": 0.03298611111111111, "value": 0.9131944444444444}
+    - {"label": "Five examples vs seed 42, reversed queries (lower is better) (n=1728)", "baseline": 0.01678240740740741, "value": 0.06481481481481481}
+    - {"label": "Five examples vs seed 42, complete without scenario 39 (n=141)", "baseline": 0.0, "value": 0.7659574468085106}
+    - {"label": "Five examples vs seed 42, correct in both list orders (n=576)", "baseline": 0.005208333333333333, "value": 0.9375}
+    - {"label": "Five examples vs seed 42, reversed in both list orders (lower is better) (n=576)", "baseline": 0.003472222222222222, "value": 0.0625}
+    - {"label": "Balanced vs seed 42, all complete blocks (n=144)", "baseline": 0.5555555555555556, "value": 0.7708333333333334}
+    - {"label": "Balanced vs seed 42, all correct queries (n=1728)", "baseline": 0.8142361111111112, "value": 0.9143518518518519}
+    - {"label": "Balanced vs seed 42, listed complete blocks (n=144)", "baseline": 0.6458333333333334, "value": 0.8541666666666666}
+    - {"label": "Balanced vs seed 42, no_list complete blocks (n=144)", "baseline": 0.5555555555555556, "value": 0.7708333333333334}
+    - {"label": "Balanced vs seed 42, person complete blocks (n=144)", "baseline": 0.625, "value": 0.8263888888888888}
+    - {"label": "Balanced vs seed 42, cohort complete blocks (n=144)", "baseline": 0.5763888888888888, "value": 0.7708333333333334}
+    - {"label": "Balanced vs seed 42, variance complete blocks (n=36)", "baseline": 0.5833333333333334, "value": 0.8333333333333334}
+    - {"label": "Balanced vs seed 42, se complete blocks (n=36)", "baseline": 0.6666666666666666, "value": 0.8333333333333334}
+    - {"label": "Balanced vs seed 42, interval complete blocks (n=36)", "baseline": 0.6388888888888888, "value": 0.6666666666666666}
+    - {"label": "Balanced vs seed 42, positive complete blocks (n=36)", "baseline": 0.4166666666666667, "value": 0.75}
+    - {"label": "Balanced vs seed 42, 1042 complete blocks (n=48)", "baseline": 0.5625, "value": 0.7708333333333334}
+    - {"label": "Balanced vs seed 42, 1042 correct queries (n=576)", "baseline": 0.8125, "value": 0.9149305555555556}
+    - {"label": "Balanced vs seed 42, 1043 complete blocks (n=48)", "baseline": 0.5625, "value": 0.7708333333333334}
+    - {"label": "Balanced vs seed 42, 1043 correct queries (n=576)", "baseline": 0.8177083333333334, "value": 0.9149305555555556}
+    - {"label": "Balanced vs seed 42, 1044 complete blocks (n=48)", "baseline": 0.5416666666666666, "value": 0.7708333333333334}
+    - {"label": "Balanced vs seed 42, 1044 correct queries (n=576)", "baseline": 0.8125, "value": 0.9131944444444444}
+    - {"label": "Balanced vs seed 42, reversed queries (lower is better) (n=1728)", "baseline": 0.13657407407407407, "value": 0.06481481481481481}
+    - {"label": "Balanced vs seed 42, complete without scenario 39 (n=141)", "baseline": 0.5460992907801419, "value": 0.7659574468085106}
+    - {"label": "Balanced vs seed 42, correct in both list orders (n=576)", "baseline": 0.8177083333333334, "value": 0.9375}
+    - {"label": "Balanced vs seed 42, reversed in both list orders (lower is better) (n=576)", "baseline": 0.11458333333333333, "value": 0.0625}
+    - {"label": "No lists vs seed 42, all complete blocks (n=144)", "baseline": 0.1736111111111111, "value": 0.7708333333333334}
+    - {"label": "No lists vs seed 42, all correct queries (n=1728)", "baseline": 0.5908564814814815, "value": 0.9143518518518519}
+    - {"label": "No lists vs seed 42, listed complete blocks (n=144)", "baseline": 0.24305555555555555, "value": 0.8541666666666666}
+    - {"label": "No lists vs seed 42, no_list complete blocks (n=144)", "baseline": 0.2847222222222222, "value": 0.7708333333333334}
+    - {"label": "No lists vs seed 42, person complete blocks (n=144)", "baseline": 0.1875, "value": 0.8263888888888888}
+    - {"label": "No lists vs seed 42, cohort complete blocks (n=144)", "baseline": 0.2847222222222222, "value": 0.7708333333333334}
+    - {"label": "No lists vs seed 42, variance complete blocks (n=36)", "baseline": 0.25, "value": 0.8333333333333334}
+    - {"label": "No lists vs seed 42, se complete blocks (n=36)", "baseline": 0.25, "value": 0.8333333333333334}
+    - {"label": "No lists vs seed 42, interval complete blocks (n=36)", "baseline": 0.4166666666666667, "value": 0.6666666666666666}
+    - {"label": "No lists vs seed 42, positive complete blocks (n=36)", "baseline": 0.2222222222222222, "value": 0.75}
+    - {"label": "No lists vs seed 42, 1042 complete blocks (n=48)", "baseline": 0.16666666666666666, "value": 0.7708333333333334}
+    - {"label": "No lists vs seed 42, 1042 correct queries (n=576)", "baseline": 0.5798611111111112, "value": 0.9149305555555556}
+    - {"label": "No lists vs seed 42, 1043 complete blocks (n=48)", "baseline": 0.16666666666666666, "value": 0.7708333333333334}
+    - {"label": "No lists vs seed 42, 1043 correct queries (n=576)", "baseline": 0.59375, "value": 0.9149305555555556}
+    - {"label": "No lists vs seed 42, 1044 complete blocks (n=48)", "baseline": 0.1875, "value": 0.7708333333333334}
+    - {"label": "No lists vs seed 42, 1044 correct queries (n=576)", "baseline": 0.5989583333333334, "value": 0.9131944444444444}
+    - {"label": "No lists vs seed 42, reversed queries (lower is better) (n=1728)", "baseline": 0.12152777777777778, "value": 0.06481481481481481}
+    - {"label": "No lists vs seed 42, complete without scenario 39 (n=141)", "baseline": 0.15602836879432624, "value": 0.7659574468085106}
+    - {"label": "No lists vs seed 42, correct in both list orders (n=576)", "baseline": 0.4913194444444444, "value": 0.9375}
+    - {"label": "No lists vs seed 42, reversed in both list orders (lower is better) (n=576)", "baseline": 0.015625, "value": 0.0625}
+    - {"label": "Language vs seed 42, all complete blocks (n=144)", "baseline": 0.4027777777777778, "value": 0.7708333333333334}
+    - {"label": "Language vs seed 42, all correct queries (n=1728)", "baseline": 0.6626157407407407, "value": 0.9143518518518519}
+    - {"label": "Language vs seed 42, listed complete blocks (n=144)", "baseline": 0.4722222222222222, "value": 0.8541666666666666}
+    - {"label": "Language vs seed 42, no_list complete blocks (n=144)", "baseline": 0.4652777777777778, "value": 0.7708333333333334}
+    - {"label": "Language vs seed 42, person complete blocks (n=144)", "baseline": 0.5486111111111112, "value": 0.8263888888888888}
+    - {"label": "Language vs seed 42, cohort complete blocks (n=144)", "baseline": 0.4305555555555556, "value": 0.7708333333333334}
+    - {"label": "Language vs seed 42, variance complete blocks (n=36)", "baseline": 0.4444444444444444, "value": 0.8333333333333334}
+    - {"label": "Language vs seed 42, se complete blocks (n=36)", "baseline": 0.4166666666666667, "value": 0.8333333333333334}
+    - {"label": "Language vs seed 42, interval complete blocks (n=36)", "baseline": 0.6111111111111112, "value": 0.6666666666666666}
+    - {"label": "Language vs seed 42, positive complete blocks (n=36)", "baseline": 0.25, "value": 0.75}
+    - {"label": "Language vs seed 42, 1042 complete blocks (n=48)", "baseline": 0.3958333333333333, "value": 0.7708333333333334}
+    - {"label": "Language vs seed 42, 1042 correct queries (n=576)", "baseline": 0.6545138888888888, "value": 0.9149305555555556}
+    - {"label": "Language vs seed 42, 1043 complete blocks (n=48)", "baseline": 0.375, "value": 0.7708333333333334}
+    - {"label": "Language vs seed 42, 1043 correct queries (n=576)", "baseline": 0.6666666666666666, "value": 0.9149305555555556}
+    - {"label": "Language vs seed 42, 1044 complete blocks (n=48)", "baseline": 0.4375, "value": 0.7708333333333334}
+    - {"label": "Language vs seed 42, 1044 correct queries (n=576)", "baseline": 0.6666666666666666, "value": 0.9131944444444444}
+    - {"label": "Language vs seed 42, reversed queries (lower is better) (n=1728)", "baseline": 0.06365740740740741, "value": 0.06481481481481481}
+    - {"label": "Language vs seed 42, complete without scenario 39 (n=141)", "baseline": 0.3971631205673759, "value": 0.7659574468085106}
+    - {"label": "Language vs seed 42, correct in both list orders (n=576)", "baseline": 0.6163194444444444, "value": 0.9375}
+    - {"label": "Language vs seed 42, reversed in both list orders (lower is better) (n=576)", "baseline": 0.04513888888888889, "value": 0.0625}
+    - {"label": "Mixed vs seed 42, all complete blocks (n=144)", "baseline": 0.5138888888888888, "value": 0.7708333333333334}
+    - {"label": "Mixed vs seed 42, all correct queries (n=1728)", "baseline": 0.7459490740740741, "value": 0.9143518518518519}
+    - {"label": "Mixed vs seed 42, listed complete blocks (n=144)", "baseline": 0.5902777777777778, "value": 0.8541666666666666}
+    - {"label": "Mixed vs seed 42, no_list complete blocks (n=144)", "baseline": 0.5277777777777778, "value": 0.7708333333333334}
+    - {"label": "Mixed vs seed 42, person complete blocks (n=144)", "baseline": 0.5416666666666666, "value": 0.8263888888888888}
+    - {"label": "Mixed vs seed 42, cohort complete blocks (n=144)", "baseline": 0.6111111111111112, "value": 0.7708333333333334}
+    - {"label": "Mixed vs seed 42, variance complete blocks (n=36)", "baseline": 0.7222222222222222, "value": 0.8333333333333334}
+    - {"label": "Mixed vs seed 42, se complete blocks (n=36)", "baseline": 0.5, "value": 0.8333333333333334}
+    - {"label": "Mixed vs seed 42, interval complete blocks (n=36)", "baseline": 0.7222222222222222, "value": 0.6666666666666666}
+    - {"label": "Mixed vs seed 42, positive complete blocks (n=36)", "baseline": 0.5, "value": 0.75}
+    - {"label": "Mixed vs seed 42, 1042 complete blocks (n=48)", "baseline": 0.5208333333333334, "value": 0.7708333333333334}
+    - {"label": "Mixed vs seed 42, 1042 correct queries (n=576)", "baseline": 0.7482638888888888, "value": 0.9149305555555556}
+    - {"label": "Mixed vs seed 42, 1043 complete blocks (n=48)", "baseline": 0.5208333333333334, "value": 0.7708333333333334}
+    - {"label": "Mixed vs seed 42, 1043 correct queries (n=576)", "baseline": 0.7482638888888888, "value": 0.9149305555555556}
+    - {"label": "Mixed vs seed 42, 1044 complete blocks (n=48)", "baseline": 0.5, "value": 0.7708333333333334}
+    - {"label": "Mixed vs seed 42, 1044 correct queries (n=576)", "baseline": 0.7413194444444444, "value": 0.9131944444444444}
+    - {"label": "Mixed vs seed 42, reversed queries (lower is better) (n=1728)", "baseline": 0.06076388888888889, "value": 0.06481481481481481}
+    - {"label": "Mixed vs seed 42, complete without scenario 39 (n=141)", "baseline": 0.524822695035461, "value": 0.7659574468085106}
+    - {"label": "Mixed vs seed 42, correct in both list orders (n=576)", "baseline": 0.7534722222222222, "value": 0.9375}
+    - {"label": "Mixed vs seed 42, reversed in both list orders (lower is better) (n=576)", "baseline": 0.057291666666666664, "value": 0.0625}
+    - {"label": "Replication seed 73 vs seed 42, all complete blocks (n=144)", "baseline": 0.7291666666666666, "value": 0.7708333333333334}
+    - {"label": "Replication seed 73 vs seed 42, all correct queries (n=1728)", "baseline": 0.8761574074074074, "value": 0.9143518518518519}
+    - {"label": "Replication seed 73 vs seed 42, listed complete blocks (n=144)", "baseline": 0.7916666666666666, "value": 0.8541666666666666}
+    - {"label": "Replication seed 73 vs seed 42, no_list complete blocks (n=144)", "baseline": 0.7291666666666666, "value": 0.7708333333333334}
+    - {"label": "Replication seed 73 vs seed 42, person complete blocks (n=144)", "baseline": 0.7291666666666666, "value": 0.8263888888888888}
+    - {"label": "Replication seed 73 vs seed 42, cohort complete blocks (n=144)", "baseline": 0.7291666666666666, "value": 0.7708333333333334}
+    - {"label": "Replication seed 73 vs seed 42, variance complete blocks (n=36)", "baseline": 0.8333333333333334, "value": 0.8333333333333334}
+    - {"label": "Replication seed 73 vs seed 42, se complete blocks (n=36)", "baseline": 0.8333333333333334, "value": 0.8333333333333334}
+    - {"label": "Replication seed 73 vs seed 42, interval complete blocks (n=36)", "baseline": 0.6666666666666666, "value": 0.6666666666666666}
+    - {"label": "Replication seed 73 vs seed 42, positive complete blocks (n=36)", "baseline": 0.5833333333333334, "value": 0.75}
+    - {"label": "Replication seed 73 vs seed 42, 1042 complete blocks (n=48)", "baseline": 0.7291666666666666, "value": 0.7708333333333334}
+    - {"label": "Replication seed 73 vs seed 42, 1042 correct queries (n=576)", "baseline": 0.875, "value": 0.9149305555555556}
+    - {"label": "Replication seed 73 vs seed 42, 1043 complete blocks (n=48)", "baseline": 0.7291666666666666, "value": 0.7708333333333334}
+    - {"label": "Replication seed 73 vs seed 42, 1043 correct queries (n=576)", "baseline": 0.8767361111111112, "value": 0.9149305555555556}
+    - {"label": "Replication seed 73 vs seed 42, 1044 complete blocks (n=48)", "baseline": 0.7291666666666666, "value": 0.7708333333333334}
+    - {"label": "Replication seed 73 vs seed 42, 1044 correct queries (n=576)", "baseline": 0.8767361111111112, "value": 0.9131944444444444}
+    - {"label": "Replication seed 73 vs seed 42, reversed queries (lower is better) (n=1728)", "baseline": 0.10416666666666667, "value": 0.06481481481481481}
+    - {"label": "Replication seed 73 vs seed 42, complete without scenario 39 (n=141)", "baseline": 0.723404255319149, "value": 0.7659574468085106}
+    - {"label": "Replication seed 73 vs seed 42, correct in both list orders (n=576)", "baseline": 0.8958333333333334, "value": 0.9375}
+    - {"label": "Replication seed 73 vs seed 42, reversed in both list orders (lower is better) (n=576)", "baseline": 0.10416666666666667, "value": 0.0625}
+    - {"label": "Development Untuned vs seed 42, instruction_following (n=36)", "baseline": 0.5, "value": 0.5277777777777778}
+    - {"label": "Development Untuned vs seed 42, general_knowledge (n=36)", "baseline": 0.75, "value": 0.8333333333333334}
+    - {"label": "Development Untuned vs seed 42, math (n=36)", "baseline": 0.1111111111111111, "value": 0.1111111111111111}
+    - {"label": "Development Untuned vs seed 42, tool_arguments (n=36)", "baseline": 0.0, "value": 0.9166666666666666}
+    - {"label": "Development Mixed vs seed 42, instruction_following (n=36)", "baseline": 0.7222222222222222, "value": 0.5277777777777778}
+    - {"label": "Development Mixed vs seed 42, general_knowledge (n=36)", "baseline": 0.7777777777777778, "value": 0.8333333333333334}
+    - {"label": "Development Mixed vs seed 42, math (n=36)", "baseline": 0.19444444444444445, "value": 0.1111111111111111}
+    - {"label": "Development Mixed vs seed 42, tool_arguments (n=36)", "baseline": 1.0, "value": 0.9166666666666666}
+    - {"label": "Development Replication vs seed 42, instruction_following (n=36)", "baseline": 0.4444444444444444, "value": 0.5277777777777778}
+    - {"label": "Development Replication vs seed 42, general_knowledge (n=36)", "baseline": 0.75, "value": 0.8333333333333334}
+    - {"label": "Development Replication vs seed 42, math (n=36)", "baseline": 0.3055555555555556, "value": 0.1111111111111111}
+    - {"label": "Development Replication vs seed 42, tool_arguments (n=36)", "baseline": 0.9444444444444444, "value": 0.9166666666666666}
+    - {"label": "Development Mixed vs seed 42, original both list orders (n=64)", "baseline": 1.0, "value": 1.0}
+    - {"label": "Development Mixed vs seed 42, imagery (n=120)", "baseline": 1.0, "value": 1.0}
+    - {"label": "Development Mixed vs seed 42, visual oddball (n=60)", "baseline": 0.23333333333333334, "value": 1.0}
+    - {"label": "Development Mixed vs seed 42, auditory oddball (n=60)", "baseline": 1.0, "value": 1.0}
+    - {"label": "Development Replication vs seed 42, original both list orders (n=64)", "baseline": 0.984375, "value": 1.0}
+    - {"label": "Development Replication vs seed 42, imagery (n=120)", "baseline": 1.0, "value": 1.0}
+    - {"label": "Development Replication vs seed 42, visual oddball (n=60)", "baseline": 1.0, "value": 1.0}
+    - {"label": "Development Replication vs seed 42, auditory oddball (n=60)", "baseline": 1.0, "value": 1.0}
+    - {"label": "Development Language vs seed 42, original no list (n=64)", "baseline": 0.953125, "value": 0.921875}
+    - {"label": "Development Balanced vs seed 42, mention order (n=32)", "baseline": 0.96875, "value": 1.0}
+    - {"label": "Development Balanced vs seed 42, initial person (n=96)", "baseline": 0.875, "value": 1.0}
+    - {"label": "Development Balanced vs seed 42, initial cohort (n=384)", "baseline": 0.8671875, "value": 1.0}
+    - {"label": "Development Balanced vs seed 42, initial cohort_new (n=120)", "baseline": 0.9, "value": 1.0}
+    - {"label": "Development Language vs seed 42, wording (n=192)", "baseline": 0.703125, "value": 0.96875}
+    - {"label": "Development Language vs seed 42, context (n=96)", "baseline": 1.0, "value": 0.9895833333333334}
+    - {"label": "Development Balanced vs seed 42, joint (n=96)", "baseline": 0.71875, "value": 0.9375}
+    - {"label": "Reassigned names and wording, untuned vs unified, all complete blocks (n=144)", "baseline": 0.0, "value": 0.75}
+    - {"label": "Reassigned names and wording, untuned vs unified, listed complete blocks (n=144)", "baseline": 0.0, "value": 0.8194444444444444}
+    - {"label": "Reassigned names and wording, untuned vs unified, no_list complete blocks (n=144)", "baseline": 0.0, "value": 0.7777777777777778}
+    - {"label": "Reassigned names and wording, untuned vs unified, person complete blocks (n=144)", "baseline": 0.0, "value": 0.8333333333333334}
+    - {"label": "Reassigned names and wording, untuned vs unified, cohort complete blocks (n=144)", "baseline": 0.0, "value": 0.7708333333333334}
+    - {"label": "Reassigned names and wording, untuned vs unified, 1042 complete blocks (n=48)", "baseline": 0.0, "value": 0.75}
+    - {"label": "Reassigned names and wording, untuned vs unified, 1043 complete blocks (n=48)", "baseline": 0.0, "value": 0.75}
+    - {"label": "Reassigned names and wording, untuned vs unified, 1044 complete blocks (n=48)", "baseline": 0.0, "value": 0.75}
+    - {"label": "Reassigned names and wording, untuned vs unified, positive complete blocks (n=36)", "baseline": 0.0, "value": 0.6666666666666666}
+    - {"label": "Reassigned names and wording, untuned vs unified, variance complete blocks (n=36)", "baseline": 0.0, "value": 0.8333333333333334}
+    - {"label": "Reassigned names and wording, untuned vs unified, se complete blocks (n=36)", "baseline": 0.0, "value": 0.75}
+    - {"label": "Reassigned names and wording, untuned vs unified, interval complete blocks (n=36)", "baseline": 0.0, "value": 0.8333333333333334}
+    - {"label": "Reassigned names and wording, untuned vs unified, correct queries (n=1728)", "baseline": 0.0005787037037037037, "value": 0.9270833333333334}
+    - {"label": "base original vs reminder, complete blocks, one pass (n=16)", "baseline": 0.0, "value": 0.0}
+    - {"label": "base original vs reminder, correct queries, one pass (n=192)", "baseline": 0.0, "value": 0.0}
+    - {"label": "Unified 42 original vs reminder, complete blocks, one pass (n=16)", "baseline": 0.75, "value": 0.75}
+    - {"label": "Unified 42 original vs reminder, correct queries, one pass (n=192)", "baseline": 0.9270833333333334, "value": 0.9270833333333334}
+    - {"label": "anthropic/claude-sonnet-4.6 original vs reminder, complete blocks, one pass (n=16)", "baseline": 0.0625, "value": 0.3125}
+    - {"label": "anthropic/claude-sonnet-4.6 original vs reminder, correct queries, one pass (n=192)", "baseline": 0.734375, "value": 0.8645833333333334}
+    - {"label": "openai/gpt-5.4 original vs reminder, complete blocks, one pass (n=16)", "baseline": 0.125, "value": 0.625}
+    - {"label": "openai/gpt-5.4 original vs reminder, correct queries, one pass (n=192)", "baseline": 0.6822916666666666, "value": 0.90625}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -182,14 +281,14 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "https://huggingface.co/kazumah/halo-eeg-ministral"
-  recipe: "examples/sft/ministral3/ministral-3b-eeg.yaml"
-  command: "python -m projects.eeg.lab.ministral_retrain"
-  dataset: "https://huggingface.co/datasets/kazumah/halo-eeg-ministral"
-  dataset_code: "projects/eeg/lab/program_varied.py"
+  checkpoint: "https://huggingface.co/kazumah/halo-eeg-unified"
+  recipe: "examples/sft/ministral3/ministral-3b-eeg-unified-42.yaml"
+  command: "python -m projects.eeg.lab.unified_judge --retrain"
+  dataset: "https://huggingface.co/datasets/kazumah/halo-eeg-unified"
+  dataset_code: "projects/eeg/lab/unified_fit.py"
   generated_with: []
-  eval_command: "python -m projects.eeg.lab.ministral_judge"
-  eval_data: "https://huggingface.co/datasets/kazumah/halo-eeg-ministral"
+  eval_command: "python -m projects.eeg.lab.unified_node"
+  eval_data: "https://huggingface.co/datasets/kazumah/halo-eeg-unified"
   post: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -198,8 +297,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "OpenRouter supplied 256 synthetic-only calls ($1.40) across two Claude and GPT controls. Hugging Face Jobs ran training and inference on one H200 per job. Nine additional prepaid H200 jobs covered three retrains, preference training, two interface checks, trial training and two label-order controls. The retrain trainers took 240.4, 248.9 and 216.3 seconds. The trial trainer took 207.4 seconds. These times exclude setup and scoring. Primary trainer time was 229.8 seconds. Prepaid balance fell by about $0.50 across confirmation and follow-up. The Hub hosts data and weights and Spaces hosts the interactive article."
-  url: "https://huggingface.co/spaces/kazumah/halo-eeg-ministral"
+  used: "Hugging Face Jobs supplied one H200 per job. The unified study used 18 jobs covering two fits, comparison runs, wording diagnostics, prompt sensitivity and grading checks. OpenRouter provided 576 synthetic calls ($3.63 in credits) for Claude and GPT comparisons, including the output reminder. Two earlier comparisons used another 256 calls ($1.40). Trainer runtimes were 720.0 seconds for the seed-42 fit and 726.8 seconds for seed 73, excluding setup and separate evaluation. The Hub holds model and data artifacts. A static Space presents saved answers. No best-use entry."
+  url: "https://huggingface.co/spaces/kazumah/halo-eeg-unified"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -227,15 +326,25 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524", "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554", "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe", "https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe", "https://physionet.org/content/eegmmidb/1.0.0/", "https://mne.tools/", "https://numpy.org/", "https://scipy.org/", "https://github.com/vllm-project/vllm", "https://doi.org/10.15387/fcp_indi.mpi_lemon", "https://doi.org/10.18112/openneuro.ds006018.v1.2.2", "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16/tree/ef287ce8b4b5f858eaf679e9d6402265beb8624f", "https://github.com/huggingface/transformers", "https://github.com/huggingface/peft", "https://www.sqlite.org/"]
-writeup: "https://huggingface.co/spaces/kazumah/halo-eeg-ministral"
-artifacts: ["agent-docs/eeg/ministral", "agent-docs/eeg/transfer-study/results"]
+builds_on: ["https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524", "https://physionet.org/content/eegmmidb/1.0.0/", "https://mne.tools/", "https://numpy.org/", "https://scipy.org/", "https://doi.org/10.18112/openneuro.ds006018.v1.2.2", "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16/tree/ef287ce8b4b5f858eaf679e9d6402265beb8624f", "https://github.com/huggingface/transformers", "https://github.com/huggingface/peft", "https://www.sqlite.org/"]
+writeup: "https://huggingface.co/spaces/kazumah/halo-eeg-unified"
+artifacts: ["agent-docs/eeg/ministral/unified-cross.json", "agent-docs/eeg/ministral/unified-cross.sha256", "agent-docs/eeg/ministral/unified-hosted.json", "agent-docs/eeg/ministral/unified-clarity.json", "agent-docs/eeg/ministral/unified-matched.json", "agent-docs/eeg/ministral/unified-remix.json", "agent-docs/eeg/ministral/unified-dataset.sha256", "agent-docs/eeg/ministral/unified-summary.json", "agent-docs/eeg/ministral/unified-controls.json", "agent-docs/eeg/ministral/unified-errors.json", "agent-docs/eeg/ministral/unified-retention.json", "agent-docs/eeg/ministral/unified-overlap.json", "agent-docs/eeg/ministral/unified.sha256", "agent-docs/eeg/ministral/unified-controls.sha256", "agent-docs/eeg/ministral/paired-context-summary.json", "agent-docs/eeg/ministral/paired-context-transfer.json", "agent-docs/eeg/ministral/paired-summary.json", "agent-docs/eeg/ministral/paired-language-summary.json", "agent-docs/eeg/ministral/paired-syntax-summary.json", "agent-docs/eeg/ministral/paired-joint-summary.json"]
 agents: [{"name": "Codex", "model": "GPT-6"}, {"name": "Claude Code", "model": "Claude Opus 5.5"}, {"name": "Devin", "model": ""}]
-notes: "Team lead @kazumah1. Training used a deterministic Python generator. Model responses including failures are in the dataset. Coding sessions are excluded. This branch shares research code with the Qwen study. Only the Ministral adapter is entered here. The evaluation runs both models from the submitted checkout on a Linux Docker host. The unchanged upstream checkout lacks our task. The host command wraps the original Halo training worker. See agent-docs/eeg/ministral/README.md."
-limitations: "The primary model uses one SQL template with known labels. Retrains ranged from 73 to 94 of 96. It failed grouped reports. The separate trial model is sensitive to name order. Simulated tasks and tables in the confirmation. No raw signal interpretation. Instruction following fell from 18/36 to 12/36 and from 90/144 to 88/144 on a follow-up. Screening cannot exclude other regressions. Generation and offline grading were measured separately. Combined single-host runtime is unknown."
+notes: "Team lead @kazumah1. The single entered adapter uses seed 42. It solved the same 37/48 scenarios at all three decoding seeds. Peak power change fell to 27/36 blocks from 30/36 for balanced. None of the 192 distinct analyst questions matched a training or validation question after masking names. Seed 73 is a separate replication. A Python generator created all training examples. A separate AI writer supplied evaluation wording. Coding sessions are excluded. Run from the submitted checkout. The upstream base predates this task. The research protocol compared the unified fit with the earlier balanced adapter. Untuned and five-example controls used the same panel and were added before grading it. Scenario 39 shared one parameter combination with training. Excluding it gave 108/141 vs 77/141 for balanced. The gain was 21.5 percentage points. The 95% paired bootstrap interval for the full gain over balanced was +3.5 to +41.7 percentage points across 16 wording clusters. No participant values were sent to the model."
+limitations: "Fixed schema and formulas. All 1,580 correct queries matched reference SQL exactly. Across 576 inventory swaps, 540 were correct both ways and 36 reversed both ways. The 112 sign errors and 36 label errors count as failures. The unified fit used three times as many training rows as the balanced fit. Reused checks included 240 four-query blocks on tables from recordings. No claim of waveform interpretation or clinical validity. Instruction following was 19/36 vs 26/36 for the mixed fit. We generated both arms together in a single H200 job, then graded offline in Docker. An independent native H200 worker also reproduced the Docker report exactly from saved text. We have not verified the entire command with anonymous downloads."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
 extra:
   model: "mistralai/Ministral-3-3B-Instruct-2512-BF16"
-  protocol: "agent-docs/eeg/transfer-study/CONFIRM.md"
+  protocol: "agent-docs/eeg/ministral/UNIFIED.md"
+  replay: "agent-docs/eeg/ministral/UNIFIED_REPLAY.md"
+  model_revision: "ef287ce8b4b5f858eaf679e9d6402265beb8624f"
+  adapter_sha256: "bbfc97cd29ee6b5527f56dadaac1a3d68ee49ae7c3bda116f7e994b28227b9c6"
+  training_config_sha256: "fa173de7fbc549d1e6e6addcd43f6b18c8845eab3638406afebcbfe98f518e87"
+  preflight_sha256: "203a655d5e3e1471729a8fd265e842969bbef21ff67509dff3217fd2b5a4e672"
+  training_rows: "train.jsonl"
+  validation_rows: "validation.jsonl"
+  evaluation_files: "fresh_instructions.json, requests.jsonl, answers.jsonl, remix.jsonl, hosted.jsonl, clarified.jsonl"
+  wording_diagnostic: "198 of 256 complete blocks after crossing 16 phrase pairs and 16 settings. One seed, one adapter."
+  archives: "unified-data.tar.gz, controls.tar.gz, crossed.tar.gz"

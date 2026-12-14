@@ -1,39 +1,39 @@
-# Can Ministral turn an EEG request into a cohort query?
+# Can one EEG query model keep the sign when the labels move?
 
 - Team lead: @kazumah1
 - Track: ft-mistral
 - Model: mistralai/Ministral-3-3B-Instruct-2512-BF16
 - Branch of the public fork that holds the final code: ft-mistral-eeg
 
-[Interactive writeup](https://huggingface.co/spaces/kazumah/halo-eeg-ministral) · [Adapter](https://huggingface.co/kazumah/halo-eeg-ministral) · [Data and responses](https://huggingface.co/datasets/kazumah/halo-eeg-ministral) · [Reproduction](../agent-docs/eeg/ministral/README.md)
+[Interactive writeup](https://huggingface.co/spaces/kazumah/halo-eeg-unified) · [Adapter](https://huggingface.co/kazumah/halo-eeg-unified) · [Data and answers](https://huggingface.co/datasets/kazumah/halo-eeg-unified) · [Study](../agent-docs/eeg/ministral/UNIFIED.md)
 
-A researcher can change an electrode, a measurement, a minimum count or the direction of a comparison in a sentence. The corresponding query must change too. We trained a rank-64 language adapter with Halo on 1,024 scripted conversations for one epoch. The model sees the request, schema and available labels. Participant values stay local. SQLite handles the arithmetic.
+“Subtract A from B” asks for B minus A. A query can run perfectly and still reverse that comparison. We trained one rank-64 Ministral adapter with Halo on 3,072 scripted conversations. We varied label order, phrasing and study context. The model sees a schema and formulas. It writes SQLite to filter EEG trials, check both conditions and compute per-person differences or paired statistics. The measurements stay local.
 
-After a [development run](../agent-docs/eeg/transfer-study/MINISTRAL_RESULTS.md), we kept step 256 and [locked a new test](../agent-docs/eeg/transfer-study/CONFIRM.md). Two AI writers each wrote 16 pairs without seeing prior prompts or scores. Both requests must return every required row correctly on two hidden synthetic databases. At three matched sampling seeds the adapter passed **88/96** paired trials, the base passed **0/96** and the base with an example passed **1/96**. A fixed parser passed **19/32** distinct pairs. The 96 trials reuse 32 pairs.
+We fixed seed 42 and step 768 before scoring. An independent AI writer supplied wording for 48 scenarios. Each block requires all 12 variants to work on four synthetic tables. We change subtraction direction, list order or presence, and output type. Decoding seeds 1042, 1043 and 1044 repeat the same scenarios.
 
-On the same 32 pairs, [Claude Sonnet 4.6 and GPT-5.4](../agent-docs/eeg/ministral/HOSTED.md) passed 29 and 30 respectively in a later single pass. Ministral passed 29 on its first pass. The models used different decoding settings. We cannot infer equivalence.
+| Model | Complete blocks |
+|---|---:|
+| Untuned Ministral | 0/144 |
+| Untuned with five examples | 0/144 |
+| Earlier balanced adapter | 80/144 |
+| Unified adapter | **111/144** |
+| Separate training replication, seed 73 | 105/144 |
 
-The trained queries computed all 192 differences correctly. Fourteen answers used `unchanged` where the contract required `within`. We counted every such response as a miss. The adapter learned one query pattern. A structured form can handle the same calculation. We did not test general SQL or clinical interpretation.
+The adapter solved the same 37 of 48 scenarios across seeds. Against the planned comparator, balanced, it gained 21.5 percentage points overall but lost on peak power change (27/36 vs 30/36). It had three times as much training data. Removing scenario 39, which shared one parameter combination with training, gave 108/141 versus 77/141 for balanced.
 
-[Instruction following](../agent-docs/eeg/transfer-study/CONFIRM_RESULTS.md) fell from 18/36 to 12/36. On a separate follow-up it changed from 90/144 to 88/144, with losses on filtering and ordering. Use this adapter selectively for the documented task.
+Across 576 list swaps, 540 answers stayed correct and 36 stayed reversed. All 1,580 correct queries matched reference SQL exactly. This supports drafting a familiar analysis for human review. Check the sign and labels. We did not test clinical interpretation. On a small instruction check the unified fit scored 19/36 against 26/36 for the earlier mixed fit.
 
-## What transferred
+A second run with both models together reproduced the block scores. We reassigned the same subtraction phrases and replaced the 96 condition names with numbered cues. The unified model passed 108/144 blocks (1,602/1,728 queries) and untuned passed 0/144 (1/1,728). Of 576 list swaps, nine turned correct answers into reversals and three produced other misses. The calculations and table values stayed fixed.
 
-Three [same-seed retrains](../agent-docs/eeg/ministral/REPEATS.md) completed 73, 90 and 94 pairs out of 96. We retained the original model. On the first pass it completed 30/32 pairs after field renaming and 0/32 on a grouped report. On a new set of 32 pairs across three seeds, adding preference training cut completion from 93/96 to 66/96. [Regrade all controls](../agent-docs/eeg/ministral/SENSITIVITY.md).
-
-A [separate trial-level adapter](../agent-docs/eeg/ministral/EPOCHS.md) learned to combine artifact exclusion, minimum counts, per-trial changes and aggregation. It solved 12/16 questions about a combination withheld from training and validation, compared with 2/16 for untuned Ministral given three examples and 16/16 for each hosted model. On a follow-up, reversing the order of a reference list flipped correct subtraction to the reverse query on 42/64 requests. We would check contrast direction before using the results.
+On the first 16 scenarios, repeating the required output columns improved GPT-5.4 from 2 to 10 full scenarios and Claude Sonnet 4.6 from 1 to 5. The unified model stayed at 12. This was a one-pass diagnostic with different sampling settings. We chose the reminder after reading the hosted errors.
 
 ## Reproduction
 
-From this checkout on one Linux H200 Docker host, run `python -m projects.eeg.lab.ministral_judge` for the paired comparison. Run `python -m projects.eeg.lab.ministral_retrain` to repeat the [recipe](../examples/sft/ministral3/ministral-3b-eeg.yaml) at seed 42. The host wrappers use the public Halo image. We measured inference and offline grading separately and verified the saved-answer replay.
+Inside the pinned Linux Halo image, run `python -m projects.eeg.lab.unified_node` from the submitted checkout. On a Linux Docker host, run `python -m projects.eeg.lab.unified_judge --retrain` to repeat training and evaluation. [Replay details](../agent-docs/eeg/ministral/UNIFIED_REPLAY.md) cover the saved responses. We generated both arms together in a single H200 job, then graded offline in Docker. An independent native H200 worker also reproduced the Docker report exactly from saved text. We have not verified the entire command with anonymous downloads.
 
 ## Platforms used
 
-OpenRouter supplied 256 synthetic-only calls ($1.40) across two hosted comparisons. This submission enters only ft-mistral.
-
-Hugging Face Jobs supplied one prepaid H200 per training or inference job. Training took 229.8 seconds in the trainer. The two confirmation and follow-up jobs together reduced the prepaid balance by about $0.50. The Hub hosts the data and weights. Spaces hosts the interactive replay. We reused the scripted query generator from our Qwen experiments, Mistral weights and tokenizer, Halo SFT, Transformers, PEFT and SQLite.
-
-Nine additional prepaid H200 jobs covered three retrains, preference training, two interface checks, trial training and two label-order controls. The retrain trainers took 240.4, 248.9 and 216.3 seconds. The trial trainer took 207.4 seconds. These times exclude setup and scoring.
+Hugging Face Jobs ran 18 jobs on one H200 each. Primary trainer time was 720.0 seconds excluding setup and separate evaluation. The Hub holds weights and data. Spaces presents saved answers. OpenRouter provided 576 synthetic calls ($3.63 in credits) for Claude and GPT comparisons, including the output reminder. Two earlier comparisons used another 256 calls ($1.40). We reused the Ministral base and tokenizer, Halo SFT, Transformers, PEFT, SQLite and our earlier trial generator.
 
 ## Acknowledgment
 

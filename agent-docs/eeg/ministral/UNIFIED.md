@@ -120,7 +120,7 @@ The strongest practical use is drafting a familiar analysis for inspection. Writ
 
 ## Provenance
 
-The 13 single-GPU jobs used the public Halo image on Hugging Face Jobs. Source revisions were 8a25983b for both fits and their recording and general checks, ed191eec for earlier models on the new panel, 3724dc68 for unified generation on the new and earlier panels, e30ee023 for the two untuned controls and c029050d for the wording diagnostic. The primary comparison, both optional controls and the later wording diagnostic have separate records. This candidate uses its own checkpoint and evaluation command. The previous adapter and its test form a separate study.
+The first 13 single-GPU jobs used the public Halo image on Hugging Face Jobs. Source revisions were 8a25983b for both fits and their recording and general checks, ed191eec for earlier models on the new panel, 3724dc68 for unified generation on the new and earlier panels, e30ee023 for the two untuned controls and c029050d for the wording diagnostic. The primary comparison, both optional controls and the later wording diagnostic have separate records. This candidate uses its own checkpoint and evaluation command. The previous adapter and its test form a separate study.
 
 ## Additional hosted comparison fixed after local evaluation
 
@@ -144,3 +144,11 @@ After reading these failures, we [fixed a reminder](../../../projects/eeg/lab/un
 ### Changing the words while keeping the calculation fixed
 
 After seeing sign errors we [crossed](unified-cross.json) all 16 wording pairs with the same first 16 scenarios using training seed 42 and decoding seed 1042. Every cell had the original twelve variants. Twelve pairs passed all 16 scenarios. The phrases using “lower than” and “smaller than” passed 1 and 5, while “falls below” and the possessive “estimate” pair passed none. The total was 198/256 blocks. The three comparison phrases produced 58, 41 and 96 backward sign errors respectively. The possessive pair produced 64 misses. In this stress test, swapping the list changed the grade on three comparisons. The perfect list stability in the primary panel has a boundary.
+
+## Paired rerun and reassigned labels
+
+[The same-job run](unified-matched.json) used a single H200 for the unmodified base followed by the preselected adapter on the same inputs. The same-job comparison reproduced all 144 block outcomes for both models. Both response files were byte-identical to the original separate runs. We generated both arms together in a single H200 job, then graded offline in Docker. An independent native H200 worker also reproduced the Docker report exactly from saved text. We have not verified the entire command with anonymous downloads.
+
+[Label test](unified-remix.json) with seed 20261213. We reassigned the same subtraction phrases and replaced the 96 condition names with numbered cues. The unified model passed 108/144 blocks (1,602/1,728 queries) and untuned passed 0/144 (1/1,728). Of 576 list swaps, nine turned correct answers into reversals and three produced other misses. The calculations and table values stayed fixed. The unified fit made 102 opposite-sign errors, 24 other misses and 0 truncated responses. The original three decoding seeds still repeat the same 48 scenarios. This post-result sensitivity test did not change the checkpoint or primary comparison.
+
+The five further single-H200 jobs covered two paired runs (original and relabeled), the reporting reminder, a native in-image comparison and an independent check of the in-image grader. The paired runs used generation from 0a8cece5 and offline grading from df843aff. The reminder used the same generation snapshot with the hosted and reminder modules from b64bda93 and 07df8ab6 and the native runs used c042ba57. The hosted inputs were fixed at b64bda93 and 07df8ab6.
