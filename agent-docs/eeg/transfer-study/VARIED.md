@@ -1,0 +1,12 @@
+# When a query runs but selects the wrong feature
+
+The initial [program study](PROGRAM_RESULTS.md) exposed a severe transfer failure. In all 360 attempts with real study terminology, the trained model filtered on a feature absent from the table. The new question is whether the model can learn to use literal names or needs the schema spelled out.
+
+Before inference we fixed two interventions and the [new cases](PROGRAM_BLIND.md). The training author knew the earlier failure. A separate author generated 48 new synthetic pairs without seeing the new training generator. Both authors knew the task and earlier results. Keep the 60 previous external pairs as a diagnostic only. They informed this design.
+
+1. Refit Qwen3-4B from scratch with the same Halo recipe, training seed 42, 1,024 training and 64 development examples, and step 256. Keep the single SQL template. Mix the original generator with more varied wording, numeric time windows, literal measurements, distractor context and occasional lists of available measures. Require unique training and development questions and queries. The new training set is synthetic. No human measurements enter the fit.
+2. Independently vary the prompt. Ask each question as written or append a sorted inventory of **all** stored condition, channel and feature names including distractors. Every pair has the same inventory on both sides. Never send rows, chosen slots, query results or subject IDs. The inventory is a practical alternative to changing model weights.
+
+Evaluate base, base plus one worked example, the first SQL model and the varied model on both prompts, using three local seeds and the same scoring rules as before. Primary comparison is varied versus base with example on plain named pairs, both requests exactly correct for every hidden subject. Also report base alone, the first SQL model, inventory effects and all external panels. Stratify paired bootstrap draws by edit, grouping all three repetitions of a pair. Use one unseeded synthetic plain pass from each hosted control for context. No hosted comparisons on external panels.
+
+The study tests one class of cohort queries with a fixed schema and fixed statistics. Template completion may explain a large part of any gain. A program with the right slots is a simpler solution when slots are already available. Results do not measure EEG acquisition, clinical interpretation or learning from raw waves.

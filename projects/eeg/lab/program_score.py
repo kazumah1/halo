@@ -50,7 +50,7 @@ def _design(cases):
     return pairs
 
 
-def _index(cases, records):
+def _index(cases, records, local=LOCAL):
     ids = {c["id"] for c in cases}
     synthetic = {c["id"] for c in cases if "rows" not in c}
     by_arm = defaultdict(lambda: defaultdict(dict))
@@ -67,11 +67,11 @@ def _index(cases, records):
         ):
             raise ValueError("Invalid or duplicate response")
         by_arm[arm][rep][key] = row
-    if not set(LOCAL).issubset(by_arm):
+    if not set(local).issubset(by_arm):
         raise ValueError("Missing local arm")
     for arm, runs in by_arm.items():
-        required = ids if arm in LOCAL else synthetic
-        count = 3 if arm in LOCAL else len(runs)
+        required = ids if arm in local else synthetic
+        count = 3 if arm in local else len(runs)
         if set(runs) != set(range(1, count + 1)) or any(rows.keys() != required for rows in runs.values()):
             raise ValueError(f"Incomplete or unexpected coverage for {arm}")
     return by_arm
@@ -120,7 +120,7 @@ def _arm(pairs, runs, fence, cache):
     return dict(totals, by_edit=dict(edits), by_repetition=dict(repetitions)), scores
 
 
-def _comparisons(pairs, scores):
+def _comparisons(pairs, scores, target="program"):
     groups = defaultdict(list)
     keys = sorted(pairs)
     for i, k in enumerate(keys):
@@ -138,15 +138,12 @@ def _comparisons(pairs, scores):
         }
 
     effects = {}
-    for baseline in ("base", "base_demo"):
-        name = "program_minus_" + baseline
+    for baseline in ("base", "base_demo") if target == "program" else ("base", "base_demo", "program"):
+        name = target + "_minus_" + baseline
         effects[name] = {}
         for metric, denom in (("complete", "pairs"), ("solve", "requests")):
             delta = np.array(
-                [
-                    (scores["program"][k][metric] - scores[baseline][k][metric]) / scores[baseline][k][denom]
-                    for k in keys
-                ]
+                [(scores[target][k][metric] - scores[baseline][k][metric]) / scores[baseline][k][denom] for k in keys]
             )
             result = contrast(delta, delta[np.column_stack(list(draws.values()))])
             result["by_edit"] = {edit: contrast(delta[groups[edit]], delta[sample]) for edit, sample in draws.items()}
@@ -154,11 +151,11 @@ def _comparisons(pairs, scores):
     return effects
 
 
-def summarize(cases, records):
+def summarize(cases, records, *, local=LOCAL, target="program"):
     """Aggregate complete verified archives. Keep all paired edits and repetitions in their original panels."""
     cases = list(cases)
     pairs = _design(cases)
-    runs = _index(cases, records)
+    runs = _index(cases, records, local)
     cache = {}
     result = {"bootstrap": {"draws": DRAWS, "seed": 0, "strata": "edit", "unit": "synthetic pair"}}
     for mode in ("strict", "fence"):
@@ -166,10 +163,10 @@ def summarize(cases, records):
         for name, group in pairs.items():
             arms, scores = {}, {}
             for arm in sorted(runs):
-                if name == "synthetic" or arm in LOCAL:
+                if name == "synthetic" or arm in local:
                     arms[arm], scores[arm] = _arm(group, runs[arm], mode == "fence", cache)
             panel = {"units": len(group), "arms": arms}
             if name == "synthetic":
-                panel["comparisons"] = _comparisons(group, scores)
+                panel["comparisons"] = _comparisons(group, scores, target)
             result[mode][name] = panel
     return result

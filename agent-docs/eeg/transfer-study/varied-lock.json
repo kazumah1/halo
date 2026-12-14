@@ -1,0 +1,25 @@
+{
+  "arms": [
+    "base",
+    "base_demo",
+    "program",
+    "varied"
+  ],
+  "cases": "19abc8f35184c7b3d5d5eff49ab7fed589cb189190bc63bc9636525c3ca60e6b",
+  "hosted": "69b3d52ff328569bc3411bc7d2c6f5bbc5c3dd92f9a8f00076d1325417883d58",
+  "messages": "93e9439b655cd17b345991644cfb593fc147b06ef903e5b9b059231804a3d460",
+  "sampling": {
+    "max_tokens": 768,
+    "repetition_penalty": 1.0,
+    "temperature": 0.2,
+    "top_k": -1,
+    "top_p": 1.0
+  },
+  "seed": 485316,
+  "seeds": [
+    1042,
+    1043,
+    1044
+  ],
+  "training": "66a1d2446ff6f49d94dd8c2e8ce2fe697d40e958f2e74048aa2975cbc8ade34c"
+}
