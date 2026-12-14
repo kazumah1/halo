@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 from contextlib import contextmanager
@@ -108,8 +109,21 @@ def _generate(output, folder, retrained, seed):
                 (base if row["arm"] == "base" else tuned).write(task.encode(row) + "\n")
 
 
+def _offline():
+    # Docker can expose inactive tunnel devices even with --network none.
+    return (
+        Path("/.dockerenv").exists()
+        and bool(os.statvfs("/").f_flag & os.ST_RDONLY)
+        and not any(
+            int(Path("/sys/class/net", name, "flags").read_text(), 0) & 1
+            for _, name in socket.if_nameindex()
+            if name != "lo"
+        )
+    )
+
+
 def _score(seed):
-    if not Path("/.dockerenv").exists() or set(os.listdir("/sys/class/net")) - {"lo"}:
+    if not _offline():
         raise RuntimeError("Scoring requires the network-disabled Docker worker")
     with _panel(seed) as (panel, controls):
         arms = {
