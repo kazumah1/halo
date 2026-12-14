@@ -1,0 +1,16 @@
+# Can the model ignore label order and compute paired statistics?
+
+## Protocol before generation
+
+This experiment uses new synthetic inputs after finding a sign error on the earlier trial study. No checkpoint from this experiment replaces the original submission. Two separate AI writers supplied [32 directions and their reversals](../../../projects/eeg/lab/paired_voice.json) and [32 cohort requests](../../../projects/eeg/lab/paired_reports.json) without access to scores, model outputs or training examples. The investigator supplied the schema, statistical definitions and task distribution. The same 32 underlying scenarios recur across analyses and seeds. They are the unit for uncertainty.
+
+Compare the earlier trial adapter with two new Halo SFT fits from the pinned untuned Ministral 3B. Both use seed 42, 256 updates and the same 1,024 targets in the same order. Each training block pairs both subtraction directions with both orders of an irrelevant list of condition names. The **balanced** fit sees those lists on seven out of eight rows, with some lists omitted to preserve the plain interface. The **bare** control sees no lists and hence has duplicate inputs. Both learn per-person answers and complete-pair statistics. Both withhold peak percentage change in every report and all peak confidence intervals in training and validation. This isolates exposure to the lists within the new recipe, subject to training variability. Comparison with the earlier adapter also changes the training mix.
+
+Generate once at each of seeds 1042, 1043 and 1044, with the earlier decoding settings. Include the untuned model as a one-seed floor. For each scenario evaluate the question and its reverse without a list and with both orders. For cohort reports cross both directions and both orders with sample variance, standard error, normal interval and positive fraction. The list contains both names without any signal values. Each query must execute correctly on four hidden synthetic tables, including zero and one complete pair. A separate Python implementation computes expected results. A failed or truncated response counts as a miss.
+
+- Primary order endpoint is the proportion of per-person blocks passing both directions and both lists. Also report reversed subtraction, performance without a list and the cost of an opposing list.
+- Primary cohort endpoint is the proportion of reports passing all four direction and list variations. Report all statistics separately and split results by unseen combinations. No best-seed selection.
+- Use paired resampling of 32 scenarios, carrying all variants and seeds together. This measures uncertainty over these scenarios, excluding variation from retraining.
+- After a failed reference self-check on a tied peak, we switched all synthetic signal units to eighths before model inference. This avoids a tiny binary subtraction error changing the sign of zero. Keep exact ties. [Locked digests](../../../projects/eeg/lab/paired_lock.json).
+
+This checks SQL generation for specified calculations. It cannot establish clinical validity, valid small-sample coverage, recognition of an appropriate statistical test or interpretation of raw recordings. The interval is the specified normal approximation.

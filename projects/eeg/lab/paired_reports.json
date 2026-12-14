@@ -1,0 +1,42 @@
+{
+  "variance": [
+    "Using only complete pairs, report the sample variance of the individual contrasts.",
+    "What's the sample variance across participants' contrasts if we leave out incomplete pairs?",
+    "For people with complete pairs, how much do their contrasts vary? Give the sample variance.",
+    "Keep just the complete pairs and calculate the sample variance of the resulting contrasts across people.",
+    "I'd like the between-person sample variance of the contrasts, restricted to participants with complete pairs.",
+    "Exclude anyone missing part of the pair. What's the sample variance of the remaining participants' contrasts?",
+    "Can you summarize the spread of the per-person contrasts with the sample variance, using complete pairs only?",
+    "Among participants with both measurements available, find the sample variance of their paired contrasts."
+  ],
+  "se": [
+    "How precise is the mean paired contrast? Report its standard error using complete pairs only.",
+    "Drop incomplete pairs before calculating the standard error of the average contrast.",
+    "For participants with both measurements, what's the standard error of the mean paired contrast?",
+    "Please give me the standard error on the group mean contrast, counting only people with complete pairs.",
+    "Limit the analysis to complete pairs and estimate the standard error of the mean of the individual contrasts.",
+    "I'd like a standard error for the average paired contrast across people with complete data for the pair.",
+    "What standard error do you get for the mean contrast when you exclude anyone with an incomplete pair?",
+    "Use only the fully observed pairs to work out the standard error of the cohort's mean paired contrast."
+  ],
+  "interval": [
+    "For complete pairs only, give the lower and upper limits of the approximate 95% normal confidence interval for the mean contrast.",
+    "What are the endpoints of the 95% confidence interval for the mean paired contrast using a normal approximation and only complete pairs?",
+    "Exclude incomplete pairs, then use the normal approximation to find both 95% confidence limits for the average contrast.",
+    "I'd like the lower and upper 95% confidence limits for the mean contrast among people with both measurements. Use the normal approximation.",
+    "Using only participants with complete pairs, can you give both ends of the 95% confidence interval for the mean contrast under the normal approximation?",
+    "Apply the normal approximation to the complete pairs alone and report the lower and upper 95% confidence bounds for the mean paired contrast.",
+    "Where does the 95% confidence interval for the average paired contrast start and end? Use a normal approximation and omit incomplete pairs.",
+    "Keep people with complete pairs only. Estimate both 95% confidence limits for their mean contrast with the normal approximation."
+  ],
+  "positive": [
+    "What fraction of participants with complete pairs have a strictly positive contrast?",
+    "Using only complete pairs, report the proportion of people whose individual contrast is positive.",
+    "Leave out anyone with an incomplete pair. What share of the remaining participants have strictly positive contrasts?",
+    "Among people with both measurements available, how common are strictly positive contrasts? Give the fraction.",
+    "I'd like the proportion with a strictly positive paired contrast, using all participants with complete pairs as the denominator.",
+    "Restrict the group to people with complete pairs and tell me what fraction of them have a positive contrast.",
+    "Can you express the number of strictly positive contrasts as a fraction of all complete pairs?",
+    "Of those who supplied both measurements, what proportion had a strictly positive contrast?"
+  ]
+}
