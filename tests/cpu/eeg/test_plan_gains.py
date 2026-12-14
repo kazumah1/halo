@@ -31,3 +31,7 @@ def test_gains(panel, gains, changed, losses):
     results["base_checklist"]["trials"].pop()
     with pytest.raises(ValueError, match="Unmatched"):
         paired_counts(results)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

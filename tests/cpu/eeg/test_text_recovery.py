@@ -10,8 +10,6 @@ from projects.eeg.environment.episode import SpectralEpisode
 from projects.eeg.evaluation.text_recovery import first_response, score, submit_text
 from projects.eeg.halo.smoke_inputs import build_smoke_inputs
 
-pytestmark = pytest.mark.cpu
-
 
 @pytest.fixture
 def trace(tmp_path):

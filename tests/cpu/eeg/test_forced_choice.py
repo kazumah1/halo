@@ -27,3 +27,7 @@ def test_both_orders_require_the_same_question():
     assert totals["consistent_choice"] == {"base": 0, "trained": 2}
     with pytest.raises(ValueError):
         summarize(rows, [[0, 0, 0, 0]])
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

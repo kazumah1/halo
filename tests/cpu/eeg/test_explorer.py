@@ -69,3 +69,7 @@ def test_published_viewer_matches_every_arm_and_replication():
                 ("decision", "correct_decision_reached"),
             ):
                 assert sum(all(t["runs"][i][key] for t in pair["tasks"]) for pair in data) == rep[metric]
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

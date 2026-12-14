@@ -45,3 +45,7 @@ def test_isolated_training_changes(tmp_path, change):
         path.write_text(json.dumps(record))
     with pytest.raises(ValueError):
         study.check_training(tmp_path, 44)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

@@ -32,3 +32,7 @@ def test_client_replay_retains_native_results_and_paired_denominators():
                 diff = counts["trained"]["pairs"]["native"] - results["pairs"][policy]
                 assert comparison["mean_difference"] == pytest.approx(diff / 216)
     assert [counts[a]["pairs"]["verbatim_direct"] for a in ("base", "checklist", "trained")] == [31, 200, 169]
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

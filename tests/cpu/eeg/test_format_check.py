@@ -1,5 +1,7 @@
 """Checks for final-line diagnostic scoring."""
 
+import pytest
+
 from projects.eeg.transfer_study.format_check import grade, questions
 
 
@@ -20,3 +22,7 @@ def test_codes_use_requested_positions():
         if kind == "instructions":
             codes = prompt.split()[-6:]
             assert expected == "/".join([codes[-1], codes[2], codes[0]])
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

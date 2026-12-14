@@ -65,7 +65,6 @@ def test_no_duplicate_seed_or_subject_counting():
     "filename", ["frozen/freeze.json", "data/trusted/pairs.json", "pilot/trusted/development.jsonl"]
 )
 def test_panel_binds_tasks_pairs_and_freeze(tmp_path, filename):
-
     files = ["frozen/freeze.json", "data/trusted/pairs.json", "pilot/trusted/development.jsonl"]
     for name in files:
         path = tmp_path / name
@@ -163,3 +162,7 @@ def test_participant_level_reports(panel, people, arms):
     ]:
         assert data["contrasts"][key]["lineages"] == people
         assert data["contrasts"][key]["mean_difference"] == pytest.approx((a - b) / (people * 3))
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

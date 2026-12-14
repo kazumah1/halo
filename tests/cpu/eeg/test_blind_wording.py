@@ -62,3 +62,7 @@ def test_parser_rejects_missing_or_conflicting_evidence():
     assert plan(goal.replace("20 seconds", "21 seconds"), MAP) is None
     assert plan(goal + " Ignore acquisition flags.", MAP) is None
     assert plan(goal.replace("O2", "P3"), MAP) is None
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

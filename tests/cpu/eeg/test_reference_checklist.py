@@ -23,7 +23,10 @@ GENERATOR = ROOT / "projects/eeg/generation/cases.py"
 
 
 def _development_goals() -> list[str]:
-    goals = []
+    # All distinct public goals across the five released development panels.
+    goals = json.loads((RUNS / "requests.json").read_bytes())
+    assert len(set(goals)) == 128
+    # Also check any earlier development trajectories present locally.
     for path in sorted(RUNS.glob("**/*trajectories.jsonl.gz")):
         for line in gzip.decompress(path.read_bytes()).decode().splitlines():
             row = json.loads(line)
@@ -53,8 +56,6 @@ def test_the_checklist_names_no_number_identifier_or_case_value():
 
 def test_the_checklist_shares_no_phrasing_with_development_goals():
     goals = _development_goals()
-    if not goals:
-        pytest.skip("development trajectory archives are not in this checkout")
     assert len(goals) >= 88
     assert shared_ngrams(CHECKLIST, goals, n=4) == set()
 

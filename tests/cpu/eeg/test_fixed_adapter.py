@@ -114,3 +114,7 @@ def test_four_arm_comparison_requires_new_recordings(tmp_path):
     assert fixed_adapter.study_arms(True) == (*fixed_adapter.ARMS, "trained_checklist")
     with pytest.raises(ValueError, match="fresh seed"):
         replay_fixed.run(tmp_path, tmp_path, True, cross_prompts=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

@@ -81,3 +81,7 @@ def test_wording_supplement_cannot_replace_main_inputs(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Unexpected kit entry"):
         judge._unpack(dest, tmp_path, "wording")
     assert (dest / "existing").read_text() == "checked"
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
