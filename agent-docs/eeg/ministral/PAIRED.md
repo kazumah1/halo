@@ -14,3 +14,9 @@ Generate once at each of seeds 1042, 1043 and 1044, with the earlier decoding se
 - After a failed reference self-check on a tied peak, we switched all synthetic signal units to eighths before model inference. This avoids a tiny binary subtraction error changing the sign of zero. Keep exact ties. [Locked digests](../../../projects/eeg/lab/paired_lock.json).
 
 This checks SQL generation for specified calculations. It cannot establish clinical validity, valid small-sample coverage, recognition of an appropriate statistical test or interpretation of raw recordings. The interval is the specified normal approximation.
+
+## Could the questions have leaked?
+
+After removing the instructions and inventory, the 1,024 training rows have 512 distinct analyst questions. Validation has 32. Across 320 test requests before adding inventories (32 scenarios × 2 directions × 5 outputs), no question or complete parameter specification repeats one in either split. Replace the two names by their order of mention. The largest Jaccard similarity between the sets of consecutive three-word sequences of a test question and a training question is 0.097. The mean nearest match is 0.039. All splits share the schema, mathematical definitions and SQL templates. This audit cannot exclude pretraining exposure or generalization by filling template slots.
+
+As a diagnostic, give a simple word-count classifier the spans of both condition names and hide their identities. Four independent naive Bayes classifiers trained on the training questions get all four choices right on 116/320 test questions. Individually they get direction right on 236, metric on 254, mean versus peak on 236 and output type on 254. This easier classification task skips channel and threshold extraction and never generates SQL. These are post-design checks. [Results](paired-overlap.json) · [Recompute](../../../projects/eeg/lab/paired_overlap.py).

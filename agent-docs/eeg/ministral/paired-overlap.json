@@ -1,0 +1,24 @@
+{
+  "classification_only": {
+    "direction": 236,
+    "joint": 116,
+    "metric": 254,
+    "n": 320,
+    "report": 254,
+    "summary": 236
+  },
+  "test": {
+    "exact": 0,
+    "max_masked_trigram_jaccard": 0.07317073170731707,
+    "mean_nearest_masked_trigram_jaccard": 0.027936058389403624,
+    "same_plan": 0,
+    "unique_analyst_questions": 32
+  },
+  "train": {
+    "exact": 0,
+    "max_masked_trigram_jaccard": 0.0967741935483871,
+    "mean_nearest_masked_trigram_jaccard": 0.03946627500201624,
+    "same_plan": 0,
+    "unique_analyst_questions": 512
+  }
+}

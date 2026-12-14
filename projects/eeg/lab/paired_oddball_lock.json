@@ -1,0 +1,35 @@
+{
+  "batch": 32,
+  "requests": "4624bb5cc0478abb4a709914ed3b9d51f2309b2b1039cfc89f70aa63bef88619",
+  "sources": {
+    "auditory": "9063d9ded68fdeec868c2451a9c8e83aceb11a1862facc797192e312167468b5",
+    "visual": "a00ba4cd5eab2233f266ed45ff8318d26c5bcb6b22b6f40f26b8e5eaac8cea32"
+  },
+  "tasks": "3c67a89f9fdde19f6e70faf6bee245ee067f3a8e8a82ef7c62287dca31ec9620",
+  "windows": {
+    "auditory": [
+      [
+        "125-225ms",
+        163,
+        213
+      ],
+      [
+        "250-350ms",
+        225,
+        275
+      ]
+    ],
+    "visual": [
+      [
+        "100-200ms",
+        150,
+        200
+      ],
+      [
+        "300-600ms",
+        250,
+        400
+      ]
+    ]
+  }
+}
