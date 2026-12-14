@@ -29,7 +29,7 @@ On the first 16 scenarios, repeating the required output columns improved GPT-5.
 
 ## Reproduction
 
-Inside the pinned Linux Halo image, run `python -m projects.eeg.lab.unified_node` from the submitted checkout. On a Linux Docker host, run `python -m projects.eeg.lab.unified_judge --retrain` to repeat training and evaluation. [Replay details](../agent-docs/eeg/ministral/UNIFIED_REPLAY.md) cover the saved responses. We generated both arms together in a single H200 job, then graded offline in Docker. An independent native H200 worker also reproduced the Docker report exactly from saved text. We have not verified the entire command with anonymous downloads.
+Inside the pinned Linux Halo image, run `python -m projects.eeg.lab.unified_node` from the submitted checkout. On a Linux Docker host, run `python -m projects.eeg.lab.unified_judge --retrain` to repeat training and evaluation. [Replay details](../agent-docs/eeg/ministral/UNIFIED_REPLAY.md) cover the saved responses. The full in-image run reproduced both response files and the offline scoring report on one H200. It took 23 min 53 s including base model download, inference and grading, with a mounted copy of the adapter. The 24-minute estimate excludes provisioning and fetching the adapter.
 
 ## Platforms used
 
