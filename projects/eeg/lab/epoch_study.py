@@ -132,8 +132,10 @@ def audit():
     return dict(counts)
 
 
-def score(path):
+def score(path, *, hosted_requests=None):
     pairs, _, requests = locked()
+    if hosted_requests is not None:
+        requests = hosted_requests
     report = {}
     for row in program_run.verify(path, requests):
         i, j = map(int, row["id"].split("-"))

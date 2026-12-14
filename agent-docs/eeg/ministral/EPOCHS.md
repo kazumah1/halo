@@ -13,3 +13,7 @@ Train on **mean difference, maximum difference and mean percentage change**. Res
 - Compare untuned, untuned with one demonstration per trained combination and the separate adapter. One pass at seed 1042 per arm, temperature 0.2, top p 1, top k 0, batch 32 and a cap of 768 new tokens. No repair. Keep truncations as misses.
 - Primary comparison is correct requests on the held-out operation combination against the three-example base. Also report the other combinations and complete pairs. A complete query must work for every person on two hidden tables, one generated for each side and both used on each side. Require exact keys and nulls with numeric error at most 0.00001. Allow one complete code fence. Grade only inside the offline container.
 - The [audit](epoch-audit.json) checks all training and validation targets against a separate decimal calculation. All 64 correct queries passed. All 64 failed after swapping paired answers. [Frozen hashes](../transfer-study/epoch-lock.json) cover the full training data, requests and test tables. Shared SQL structure is intentional.
+
+## Hosted context
+
+As a separate follow-up, use Claude Sonnet 4.6 and GPT-5.4 on the same 64 synthetic questions with no demonstrations. Send no recordings, tables or answers. Use the [same provider settings](HOSTED.md) and maximum 768 output tokens. Keep the first completion from each provider, including failures to finish. Use the identical grading rule. This descriptive comparison uses different decoding settings. It cannot decide which model is better overall.
