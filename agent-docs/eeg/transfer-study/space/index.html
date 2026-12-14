@@ -64,9 +64,13 @@
 <table aria-label="Public EEG pairs passed with checklist"><thead><tr><th>Panel</th><th>Base + JSON</th><th>First</th><th>New</th></tr></thead><tbody>
 <tr><th>First 24 people</th><td>42/72</td><td>46/72</td><td>72/72</td></tr>
 <tr><th>Same 24, filtered</th><td>47/72</td><td>53/72</td><td>70/72</td></tr>
+<tr><th>MPI-LEMON, 24</th><td>46/72</td><td>71/72</td><td>72/72</td></tr>
 <tr><th>Balanced 40</th><td>62/120</td><td>85/120</td><td>119/120</td></tr>
 </tbody></table>
 <p>The new model committed the correct plan on all 240 balanced requests. It submitted 119 of 120 measurements correctly and all 120 justified abstentions. One measurement failed on its unit field. Even the base client with defaults and fallback solved only 64 of 120 pairs.</p>
+<h3>What if the recording comes from another lab?</h3>
+<p>We tested the same three models on 24 people from MPI-LEMON in Leipzig. Each person contributed two requests in opposite directions. The new adapter passed all 72 paired trials and the first adapter missed only one. Both transferred well. Base with JSON recovery passed 46. Compared with recovered base, the new adapter improved on nine people and regressed on none.</p>
+<p class="small">The 36.1 percentage point difference had a participant bootstrap interval of 16.7 to 55.6 points. The public recordings could have appeared in pretraining. The model sees tool replies, never the raw samples.</p>
 <h3>Who passed both directions on every seed?</h3>
 <table aria-label="Exploratory balanced analysis by participant"><thead><tr><th>All six requests correct</th><th>Measure</th><th>Abstain</th><th>Total</th></tr></thead><tbody>
 <tr><th>Base + JSON</th><td>13/20</td><td>3/20</td><td>16/40</td></tr><tr><th>First adapter</th><td>14/20</td><td>8/20</td><td>22/40</td></tr><tr><th>New adapter</th><td>19/20</td><td>20/20</td><td>39/40</td></tr>
@@ -86,21 +90,54 @@
 <p>On these 24 new recordings, the submitted adapter gained ten paired successes over the base with JSON recovery. Five recordings improved and 19 tied. The difference was +13.9 percentage points, with a 95% recording-level bootstrap interval of +2.8 to +26.4. Only five recordings separated the two methods (two-sided sign test p = 0.0625).</p>
 <p>Both adapters chose both plans correctly on 66/72 trials. The newer one completed two more pairs, with a difference of +2.8 points and an interval of −2.8 to +9.7. It still submitted six answers in the wrong direction outside the reversal pairs. These trials suggest an advantage over the base with JSON recovery. They leave the difference between training recipes uncertain.</p>
 <p>A parser written by the same author after freezing the prompts recovered all 48 plans from this narrow grammar. It also handled both versions of the first public EEG panel, but recognized none of the primary synthetic or balanced requests. It did not run the signal analysis. For a lab that uses a fixed form, a deterministic parser may be sufficient.</p>
+<h3>Could a larger model do this without training?</h3>
+<p>Yes. With the same tools and checklist, GPT-5.4 and our 4B model both finished 69 of 72 synthetic pairs. The 4B model reversed the same contrast in all three runs. GPT chose the wrong electrode profile. On the separately written questions, GPT finished 22 of 24 pairs in one pass and our model finished 21. GPT missed all three requests phrased as a change “from X to Y”.</p>
+<p>These are small samples. The hosted runs used provider decoding without a fixed seed. The result shows what a small model can do on this workflow. It cannot establish parity with GPT in general. <a href="https://github.com/kazumah1/halo/blob/ft-hf-eeg/agent-docs/eeg/transfer-study/NATIVE_COMPARE.md">Inspect the comparison</a>.</p>
 </div></article>
-<article><div><div class="kicker">05 &nbsp; / &nbsp; Scope</div><h2>What else changed?</h2></div><div class="text"><p>On 100 general knowledge questions from MMLU, the base model returned 70 correct single letters and the new adapter returned 71. Both made 24 of 24 unrelated tool calls correctly. These checks offer limited reassurance about transfer.</p>
+<article id="direct"><div><div class="kicker">05 &nbsp; / &nbsp; Without tools</div><h2>Would you trust the model to do the math?</h2></div>
+<div class="text"><p>We tried taking the tools away. Given a shuffled table, the model had to choose the right rows, check their sample counts and calculate a difference. A separate 4B adapter trained on 1,024 examples got both questions right in just 9 of 216 trials. The original base got zero. All nine wins came from three tables.</p>
+<p>Removing low-count examples from training erased the gain. On 108 requests where the model should withhold a number, the direct adapter identified the exact failing rows 85 times. The control did so zero times. Both got the difference right on only 3 of 324 requests where a number was due.</p>
+<p><a href="tables.html"><strong>Inspect all 72 tables and model responses ↗</strong></a></p>
+<h3>How did larger models do?</h3>
+<table aria-label="Both questions correct on each synthetic table"><thead><tr><th>Model</th><th>Strict JSON</th><th>Final JSON accepted</th></tr></thead>
+<tbody><tr><th>Base 4B</th><td>0/216</td><td>0/216</td></tr>
+<tr><th>Direct 4B</th><td>9/216</td><td>9/216</td></tr>
+<tr><th>Qwen 30B</th><td>3/216</td><td>3/216</td></tr>
+<tr><th>GPT-5.4</th><td>86/216</td><td>86/216</td></tr>
+<tr><th>Claude Sonnet 4.6</th><td>0/216</td><td>160/216</td></tr></tbody></table>
+<p>Claude often showed its work first. We kept the original strict score and added a check for every model that accepts one JSON object at the end of a response. This changed the ranking. Each hosted model ran three passes with its own provider settings. The passes reuse the same 72 tables.</p>
+<h3>What changed on real measurements?</h3>
+<p>The direct adapter completed 48 of 72 visual and 36 of 72 auditory oddball pairs, 34 of 72 hand imagery pairs and just 3 of 72 resting pairs. Two thirds of the individual visual requests required withholding a number. Of the 48 that did require one, it fully solved 24. It solved none of the 138 eligible resting requests.</p>
+<p class="small">Signal processing supplied the measurements. Variants of the same task recur across participants. This is a test of following a protocol on extracted measurements, with no clinical interpretation.</p>
+</div></article>
+<article id="queries"><div><div class="kicker">06 &nbsp; / &nbsp; Cohort analysis</div><h2>Can it write the calculation instead?</h2></div>
+<div class="text">
+<p>We gave a new adapter one job. Write a SQLite query for a whole cohort, given the table schema and a researcher's request. The model never sees a participant's values. The evaluator runs the query on two hidden tables. Every participant's result must be right, including every abstention, on both requests in a pair.</p>
+<p><a href="queries.html">Try changing a quality threshold in one recorded model response →</a></p>
+<table><thead><tr><th>One fixed query family</th><th>Paired trials passed</th></tr></thead>
+<tbody><tr><th>Base 4B</th><td>0/144</td></tr><tr><th>Base with one example</th><td>11/144</td></tr>
+<tr><th>Claude Sonnet 4.6</th><td>118/144</td></tr><tr><th>GPT-5.4</th><td>133/144</td></tr>
+<tr><th>Query adapter</th><td>141/144</td></tr><tr><th>Query adapter with one example</th><td>130/144</td></tr></tbody></table>
+<p>These are three passes on the same 48 synthetic pairs. Training used a single query template. The model has to identify the slots. Once they are known, an ordinary script solves every case.</p>
+<h3>The query ran and returned no one</h3>
+<p>We then switched to the names used in visual, auditory and motor tasks. The query adapter passed <strong>0 of 180</strong> pair trials. Every query ran. All 360 selected a feature that did not exist. For instance, the model read “letter task” and searched for a feature called “letter” instead of the requested “300-600ms” window.</p>
+<p><a href="https://github.com/kazumah1/halo/blob/ft-hf-eeg/agent-docs/eeg/transfer-study/PROGRAM_RESULTS.md">Results and failure analysis</a> · <a href="https://github.com/kazumah1/halo/blob/ft-hf-eeg/agent-docs/eeg/transfer-study/PROGRAM_REPRODUCE.md">Regrade the saved queries</a></p>
+</div></article>
+<article><div><div class="kicker">07 &nbsp; / &nbsp; Scope</div><h2>What else changed?</h2></div><div class="text"><p>On 100 general knowledge questions from MMLU, the base model returned 70 correct single letters and the new adapter returned 71. Both made 24 of 24 unrelated tool calls correctly. These checks offer limited reassurance about transfer.</p>
 <p>Strict formatting exposed a weakness. The base model completed one of 24 code rearrangements exactly, the new adapter zero. Both failed all 24 integer-only arithmetic prompts. In a separate post hoc repeat accepting the final line, scores were 24 and 23. General instruction following remains an open question.</p><p>On a follow-up screen allowing an explanation before a required final line, base and adapter both solved 32/32 arithmetic items. The adapter followed 31/32 ordering instructions, against 32/32 for base. It mistook the penultimate code for the last one. These small checks leave uncertainty about general ability.</p></div></article>
-<article id="reproduce"><div><div class="kicker">06 &nbsp; / &nbsp; Materials</div><h2>Reproduce the comparison</h2></div>
+<article id="reproduce"><div><div class="kicker">08 &nbsp; / &nbsp; Materials</div><h2>Reproduce the comparison</h2></div>
 <div class="text"><div class="links"><a href="https://github.com/kazumah1/halo/tree/ft-hf-eeg">Source ↗</a><a href="https://huggingface.co/kazumah/halo-eeg-alpha">Adapter ↗</a><a href="https://huggingface.co/datasets/kazumah/halo-eeg-alpha">Dataset ↗</a><a href="https://github.com/kazumah1/halo/tree/ft-hf-eeg/agent-docs/eeg/transfer-study">Study reports ↗</a></div>
 <p>From the <strong>ft-hf-eeg</strong> checkout, use the documented GPU environment and a new output directory.</p>
 <pre>python -m projects.eeg.transfer_study.judge --output /tmp/eeg-result</pre>
 <p>These results come from the transfer study. Earlier sealed test results belong to the first adapters. We kept those experiments separate.</p>
-<h3>Platforms used</h3><p>The additional H200 runs for replication, new wording and general checks used about $3.34 in prepaid Hugging Face credits. The two trainers ran for 99.17 and 83.4 seconds. All times exclude provisioning and evaluation.</p>
+<h3>Platforms used</h3><p>OpenRouter routed 3,168 synthetic-only calls to GPT-5.4 and Claude Sonnet 4.6. Reported usage was $13.71 across direct answers and plans (1,440 calls), tool conversations (960) and query generation (768). Hosted controls test how much a larger model can do with the same information. No human EEG or derived participant tables went to OpenRouter.</p><p>The additional H200 runs for replication, new wording and general checks used about $3.34 in prepaid Hugging Face credits. The two trainers ran for 99.17 and 83.4 seconds. All times exclude provisioning and evaluation.</p>
 <p>Halo supplied the training loop and evaluator. Hugging Face Jobs ran training and protected vLLM inference on an H200. The seed-42 transfer run spent 102.3 seconds in the trainer. The initial transfer study, including serving, diagnostics and failed starts, used about $5.34 in prepaid credits. Local Docker containers ran the pinned Halo evaluator. MNE, NumPy and SciPy handled signal preparation. Hugging Face hosts the adapter, dataset and this static replay.</p>
 <p>Earlier work used Hugging Face Jobs for teacher generation, training and comparisons. Recorded prepaid amounts for the pilot and initial runs, paired development, holdout, fixed adapter, timed-out comparison and restart were about $4.09, $0.50, $2.42, $2.09, $3.01 and $1.92 respectively. Modal provided a second-provider replay of the first sealed evaluation on one H200 with a CPU evaluator for 11 minutes 37 seconds, with $0 billed. These are partial experiment costs.</p>
 </div></article>
 </main>
 <footer><p><strong>Team lead: @kazumah1</strong> &nbsp; · &nbsp; White Circle Halo Competition &nbsp; / &nbsp; ft-hf</p>
 <p>Built on <a href="https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a781918df6909521524">Halo</a> and <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554">Qwen3-4B-Instruct-2507</a>. The first adapter used <a href="https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe">Qwen3-30B-A3B-Instruct-2507</a> teacher episodes. The new adapter used scripted demonstrations. General knowledge items came from <a href="https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe">MMLU</a>. Codex, Claude Code and Devin contributed code and audits.</p>
+<p>Additional measurements derive from <a href="https://doi.org/10.15387/fcp_indi.mpi_lemon">MPI-LEMON</a> (Babayan et al.) and <a href="https://doi.org/10.18112/openneuro.ds006018.v1.2.2">OpenNeuro ds006018</a> (Isbell et al.).</p>
 <p>Derived public EEG results use Gerwin Schalk (2009), <a href="https://doi.org/10.13026/C28G6P">EEG Motor Movement/Imagery Dataset v1.0.0</a>, via <a href="https://physionet.org/content/eegmmidb/1.0.0/">PhysioNet</a>, under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. We segmented, resampled and, where indicated, filtered baselines R01 and R02. Schalk et al. (2004), BCI2000, IEEE Transactions on Biomedical Engineering 51(6), 1034–1043. Pollard et al. (2026), <a href="https://doi.org/10.1038/s44360-026-00096-z">PhysioNet</a>. All waveforms shown above are synthetic.</p>
 </footer>
 <script src="cases.js"></script><script src="replay.js"></script>

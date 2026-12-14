@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One table, two questions · EEG protocol test</title>
+<meta name="description" content="Compare archived Qwen3 answers on 72 synthetic EEG tables. Follow the reference calculation, inspect failed rows and read each model's original response.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tables.css">
+<script defer src="tables-data.js"></script>
+<script defer src="tables.js"></script>
+</head>
+<body>
+<nav aria-label="Study">
+<a href="index.html" class="brand"><svg viewBox="0 0 42 24" aria-hidden="true"><path d="M0 12h7l3-6 4 14 4-18 4 21 5-17 4 10 3-4h8"/></svg>EEG protocol test</a>
+<div class="links"><a href="#answers">Model answers</a><a href="#all">All tables</a><a href="index.html">Full study ↗</a></div>
+</nav>
+<main>
+<header>
+<div><div class="kicker">Experiment 02 &nbsp; / &nbsp; Direct answers</div><h1>One table, two questions</h1></div>
+<div><p>One row has 30 usable trials. Is that enough? Switch from request A to B on the first table and watch what happens to the answer.</p>
+<p class="small">72 synthetic EEG tables · Three sampling seeds · One response per request, without tools or a checklist</p></div>
+</header>
+<noscript>This offline explorer needs JavaScript. The <a href="index.html">full study</a> includes static results.</noscript>
+<p id="unavailable" role="alert" hidden>The answer archive could not be loaded. <a href="index.html">Return to the study</a>.</p>
+<div id="study" hidden>
+<section id="example" aria-label="Explore the evidence">
+<div class="pad head">
+<div class="chooser">
+<label for="pair">Synthetic table</label>
+<div class="switch"><button id="prev" aria-label="Previous table">←</button><select id="pair"></select><button id="next" aria-label="Next table">→</button></div>
+</div>
+<div><span class="micro" id="changed"></span>
+<div class="switch" role="group" aria-label="Analyst request"><button data-request="0">Request A</button><button data-request="1">Request B</button></div></div>
+</div>
+<div class="scope"><q id="question"></q></div>
+<div class="evidence">
+<figure class="source">
+<figcaption><h3 id="measure"></h3><p class="small" id="legend"></p></figcaption>
+<table aria-describedby="legend" aria-label="Source measurements in their original order">
+<thead><tr><th scope="col">ID</th><th scope="col">Code</th><th scope="col">Site</th><th scope="col" id="feature"></th><th scope="col">n</th><th scope="col" id="unit"></th><th scope="col">Check</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</figure>
+<div class="reference">
+<div class="micro">Reference answer</div>
+<h2 id="expected"></h2>
+<p id="plan"></p>
+<div id="steps"></div>
+<p id="reason"></p>
+<div class="other"><p class="small" id="contrast"></p><button class="inline" id="swap"></button></div>
+</div>
+</div>
+</section>
+
+<section id="answers" aria-labelledby="answer-title">
+<div class="row">
+<div><div class="kicker" id="selection"></div><h2 id="answer-title">What the models said</h2></div>
+<div class="head">
+<div class="switch" role="group" aria-label="Request to score"><button data-request="0">Request A</button><button data-request="1">Request B</button></div>
+<label>Sampling seed<select id="seed"></select></label>
+</div>
+</div>
+<p class="small" id="result-guide">Each check compares one field with the reference. A pair passes when the model solves both requests on the same seed. Select a model to read its response.</p>
+<table class="scores" aria-label="Scores for the selected request and seed" aria-describedby="result-guide">
+<thead><tr><th scope="col">Model</th><th scope="col">Plan</th><th scope="col">Failed rows</th><th scope="col">Difference</th><th scope="col">Decision</th><th scope="col" id="single"></th><th scope="col">A &amp; B</th></tr></thead>
+<tbody id="models"></tbody>
+</table>
+<div class="archive">
+<h3 id="raw-title"></h3>
+<p class="small" id="raw-meta"></p>
+<pre id="raw" tabindex="0" aria-labelledby="raw-title"></pre>
+</div>
+<details class="small">
+<summary>How to read the scores</summary>
+<p>A correct plan has the requested condition order, sites, band or interval, minimum and tolerance. The failed-row list must include every required row below the minimum and no others. If a required row fails, the difference must be null and the decision must be insufficient. Otherwise each site carries equal weight.</p>
+<p>✓ means an exact match. × means a mismatch. Invalid JSON or a malformed response fails the schema check and earns no field credit. The verifier compares decimals without rounding. The order of sites and failed row IDs does not affect the grade.</p>
+<p id="model-guide"></p>
+</details>
+<details class="small">
+<summary>Exact input and archive identifiers</summary>
+<p>The models received a system instruction and one user message. Row highlights and reference answers appear only in this replay.</p>
+<pre id="instruction"></pre><pre id="user-message"></pre><pre id="identity"></pre>
+</details>
+</section>
+
+<section id="all" aria-labelledby="all-title">
+<div class="row"><h2 id="all-title">All 72 tables</h2>
+<div class="head"><label>Model<select id="arm"></select></label></div></div>
+<p id="aggregate" aria-live="polite"></p>
+<p class="small" id="map-guide">Each square shows how many of the three seeds solved both requests. Select a square to open that table. The table order is fixed across models.</p>
+<div id="map"></div>
+</section>
+<p id="update" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</div>
+</main>
+<footer>
+<p>These synthetic measurements test how a model follows an analysis request and uses a table. They do not show that the model can interpret raw EEG or make clinical decisions. The replay runs locally using saved answers.</p>
+<p><a href="index.html">← Back to the full study</a></p>
+</footer>
+</body>
+</html>

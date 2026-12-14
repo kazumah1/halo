@@ -1,0 +1,100 @@
+.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#example{border:1px solid #b1c0b4;border-radius:10px;overflow:hidden;background:var(--bg)}
+#example .head{align-items:start}
+#example .micro{display:block;line-height:1.5}
+#pair{margin-top:0}
+#prev,#next{font-size:20px;padding:8px 12px}
+#question{display:block;font-size:clamp(20px,2.1vw,25px);line-height:1.38;letter-spacing:-.01em}
+.evidence{display:grid;grid-template-columns:55% 1fr}
+.source,.reference{padding:22px 26px}
+.source{border-right:1px solid var(--line)}
+.source figcaption{margin-bottom:10px}
+.source table{font:14px/1.3 var(--mono)}
+.source th,.source td{padding:6px 5px;text-align:center;white-space:nowrap}
+.source th:first-child,.source td:nth-last-child(2),.source td:nth-last-child(3){text-align:right}
+.source th:first-child{padding-left:6px}
+.source th:last-child,.source td:last-child{padding-right:6px}
+.source thead{font-family:system-ui,sans-serif}
+.source tbody{color:var(--soft)}
+.source .used{color:#104c38;background:#e0efdf}
+.source .short{color:#8d2f17;background:#fbe4da}
+.source :is(.used,.short) td:nth-last-child(3),.source td:last-child{font-weight:700}
+.reference{align-self:center}
+.reference h2{font-size:clamp(31px,3.8vw,43px);margin:10px 0 14px}
+#steps{margin:17px 0;padding:7px 0;border-block:1px solid var(--line)}
+#steps .row{font-size:15px;padding:5px 0;gap:4px 12px}
+#steps strong{font:600 15px/1.4 var(--mono)}
+.other{margin-top:20px}
+.other button{margin-top:5px;font-size:15px}
+#answers,#all{padding:36px 0}
+#all{border-top:1px solid var(--line)}
+#answers .kicker{margin-bottom:8px;text-transform:none}
+#result-guide,#aggregate,#map,#answers details{margin-top:15px}
+#answers .row,#all .row{align-items:end}
+.scores{margin-top:14px;font-size:16px}
+.scores td{max-width:22ch;overflow-wrap:anywhere}
+.scores td:nth-last-child(-n+2){font-weight:650}
+.scores button[aria-pressed=true]{color:var(--ink);background:transparent;text-decoration-thickness:3px;text-decoration-color:var(--green)}
+.scores tr:has([aria-pressed=true]){background:#e7e9e1}
+.scores th:first-child{padding-left:10px}
+.archive{margin-top:18px}
+#answers pre{margin:10px 0 0;border-radius:4px}
+#raw{max-height:18rem;overflow:auto}
+.family{display:grid;gap:12px;grid-template-columns:135px 1fr;align-items:center;padding:7px 0}
+.family h3{font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:5px}
+.tiles button{padding:8px 0;font:600 14px/1 var(--mono);border:0;border-radius:3px}
+.tiles .wins-0{background:#f3d7c8;color:#852a14}
+.tiles .wins-1{background:#ece7d3}
+.tiles .wins-2{background:#c0e5cf}
+.tiles .wins-3{background:var(--green);color:white}
+.tiles button:is(:hover,[aria-current]){outline:2px solid var(--ink);outline-offset:1px}
+.tiles button:focus-visible{outline:3px solid #d8932b;outline-offset:2px}
+@media(max-width:920px){
+.source,.reference{padding:18px}
+.family{grid-template-columns:1fr;gap:6px}
+.tiles{grid-template-columns:repeat(12,minmax(0,1fr))}
+}
+@media(max-width:820px){
+.evidence{grid-template-columns:1fr}
+.source{border-right:none;border-bottom:1px solid var(--line)}
+#answers .row{gap:20px}
+#answers .head{justify-content:flex-start}
+.scores{font-size:14px}
+.scores td,.scores th{padding:9px 5px}
+}
+@media(max-width:680px){
+.chooser{width:100%}
+.chooser .switch{flex-wrap:nowrap}
+#pair{flex:1;min-width:0}
+#example .head{gap:14px}
+#example .head [role=group]{margin-top:6px}
+.scores,.scores tbody{display:block}
+.scores thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.scores tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;border-top:1px solid var(--line);padding:14px 10px}
+.scores th:first-child{grid-column:1/-1;padding:0;font-size:16px}
+.scores td{padding:0;max-width:none;border:none}
+.scores td:before{content:attr(data-label);display:block;color:var(--soft);font:13px/1.5 system-ui}
+.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}
+.tiles button{padding:11px 0}
+}
+@media(max-width:500px){
+.source{padding:15px 8px}
+.source figcaption{padding:0 5px}
+.source table{font-size:12px}
+.source th,.source td{padding:8px 2px}
+.source th:first-child{padding-left:2px}
+.source th:last-child,.source td:last-child{padding-right:2px}
+.source thead th{font-size:12px}
+#answers,#all{padding:28px 0}
+#answers .head{gap:12px}
+#answers .head .switch{gap:4px}
+#prev,#next{padding:7px 10px}
+#pair{height:41px;padding-left:5px}
+}
+@media(max-width:365px){
+.source table,.source thead th{font-size:11px}
+#example .chooser .switch{gap:4px}
+#pair{font-size:12px}
+.reference{padding:16px 13px}
+}

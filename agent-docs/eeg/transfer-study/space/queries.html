@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When 19 windows are enough · EEG protocol test</title>
+<meta name="description" content="Trace two archived SQL answers from a Qwen3 EEG experiment. See how changing the minimum count affects two synthetic participant reports.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="queries.css">
+<script defer src="queries.js"></script>
+</head>
+<body>
+<nav aria-label="Study">
+<a class="brand" href="index.html"><svg viewBox="0 0 42 24" aria-hidden="true"><path d="M0 12h7l3-6 4 14 4-18 4 21 5-17 4 10 3-4h8"/></svg>EEG protocol test</a>
+<div class="links"><a href="#query">Model output</a><a href="index.html#queries">Back to results ↗</a></div>
+</nav>
+<main>
+<header>
+<div><div class="kicker">Writing SQL &nbsp; / &nbsp; First SQL adapter</div><h1>When are 19 windows enough?</h1></div>
+<div><p>A researcher asks how the response to a checkerboard changes with contrast. The model writes one query for the whole cohort. Change one number in the request and two people lose their numerical result.</p>
+<p class="small">Archived Qwen3-4B answers · Synthetic measurements · No code runs against a database here</p></div>
+</header>
+<section class="walk" aria-labelledby="trial">
+<div class="pad head">
+<div><div class="micro">Second harmonic amplitude</div><h3 id="trial">How many windows must each electrode keep?</h3></div>
+<div class="switch" role="group" aria-label="Choose minimum count" hidden>
+<button type="button" aria-pressed="true" data-choice="16">A · 16 windows</button>
+<button type="button" aria-pressed="false" data-choice="20">B · 20 windows</button>
+</div>
+</div>
+<div class="scope">
+<q>Flag the subject if any requested site in either condition has fewer than <mark data-limit>16</mark> accepted windows for this measure.</q>
+<details><summary>Read the complete request</summary>
+<p id="question">For each subject, use second harmonic amplitude at Oz and POz only. Use high contrast as the test condition and low contrast as the baseline. Take test minus baseline. Our checkerboard steady-state export uses K81 for low contrast and K94 for high contrast. The cap log lists E43 for POz, E72 for Oz, E23 for O1 and E80 for O2. The feature codes are M57 for third harmonic amplitude, M83 for second harmonic amplitude and M23 for fundamental amplitude. Set the margin to 0.25. Flag the subject if any requested site in either condition has fewer than <mark data-limit>16</mark> accepted windows for this measure.</p>
+</details>
+</div>
+<div class="split">
+<figure class="pad">
+<figcaption><h3>One person in the hidden table</h3><p class="small">S684613 · Feature M83 · Four selected rows</p></figcaption>
+<table aria-label="Measurements and accepted windows for S684613">
+<thead><tr><th scope="col">Contrast</th><th scope="col">Site</th><th scope="col">Value</th><th scope="col">Windows</th></tr></thead>
+<tbody>
+<tr><th scope="row">High</th><td>Oz</td><td>4.63</td><td>66</td></tr>
+<tr><th scope="row">High</th><td>POz</td><td>6.65</td><td>30</td></tr>
+<tr class="limit"><th scope="row">Low</th><td>Oz</td><td>4.99</td><td>19</td></tr>
+<tr class="limit"><th scope="row">Low</th><td>POz</td><td>0.32</td><td>19</td></tr>
+</tbody>
+</table>
+<p class="small">The two low-contrast rows set the minimum. The extra windows at high contrast cannot make up for a shortfall.</p>
+</figure>
+<div class="pad result" aria-live="polite" aria-atomic="true">
+<div class="micro">Reference report · S684613</div>
+<div data-panel="16">
+<h2>+2.9850 · Higher</h2>
+<p>All four counts meet the minimum of 16. Give each electrode equal weight.</p>
+<div class="math">High &nbsp;(4.63 + 6.65) / 2 = 5.640<br>Low &nbsp; (4.99 + 0.32) / 2 = 2.655</div>
+<p>The difference is 5.640 − 2.655 = 2.985. It clears the upper margin of +0.25.</p>
+</div>
+<div data-panel="20" hidden>
+<h2>Insufficient</h2>
+<p>Both low-contrast counts fall one window short of 20. Keep the person in the report and return a missing difference.</p>
+<div class="math">S684613 &nbsp; NULL &nbsp; insufficient</div>
+<p>Returning zero would imply that high and low contrast produced the same response.</p>
+</div>
+</div>
+</div>
+<div class="pad summary-row">
+<h3>Across all 24 synthetic people</h3>
+<div role="status"><strong data-panel="16">16 receive a number · 8 insufficient</strong><strong data-panel="20" hidden>14 receive a number · 10 insufficient</strong></div>
+</div>
+<noscript><p class="pad">Request B raises the minimum to 20. S684613 now has insufficient data and only 14 of the 24 people receive a number.</p></noscript>
+</section>
+<article id="query">
+<div><div class="kicker">Archived answer</div><h2>One change, two checks</h2></div>
+<div class="text">
+<p>Look for the two highlighted values. The first check controls whether a difference appears. The second supplies the reason when it is missing. These are the only edits between the trained model’s two responses.</p>
+<pre aria-label="Trained model SQL" tabindex="0"><code id="sql">WITH scores AS (
+ SELECT subject, MIN(n) AS count_min,
+ ROUND(AVG(CASE WHEN condition = 'K94' THEN value END)
+     - AVG(CASE WHEN condition = 'K81' THEN value END), 4) AS diff
+ FROM eeg
+ WHERE feature = 'M83' AND site IN ('E72', 'E43')
+ GROUP BY subject
+)
+SELECT subject, CASE WHEN count_min &gt;= <mark data-limit>16</mark> THEN diff END,
+ CASE WHEN count_min &lt; <mark data-limit>16</mark> THEN 'insufficient'
+      WHEN diff &gt; 0.25 THEN 'higher'
+      WHEN diff &lt; -0.25 THEN 'lower'
+      ELSE 'within' END
+FROM scores</code></pre>
+<p class="small">Pair <code>prog-312729-15</code> · Seed 1042 · No worked example at inference · Second hidden database shown. The model receives the request, schema and analysis rules. The grader runs its query on hidden tables.</p>
+<p><a href="#trial">Switch requests ↑</a></p>
+</div>
+</article>
+<article>
+<div><div class="kicker">Where it broke</div><h2>A label can erase the cohort</h2></div>
+<div class="text">
+<p>We chose a passing pair to show how the query works. This adapter completed 141 of 144 synthetic pair trials with a codebook. On requests using recorded measurements without that codebook, it completed <strong>0 of 180</strong>.</p>
+<p>All 360 queries in that second test ran, but every one filtered on a feature name absent from the table. For instance, the model wrote <code>8-13Hz log power</code> where the database stored <code>8-13Hz</code>. The prose did not clearly mark where the label ended. The query returned no people.</p>
+<p>All measurements on this page are generated to test the calculation. They carry no physiological meaning.</p>
+</div>
+</article>
+</main>
+<footer><a href="index.html#queries">← Return to the full study</a></footer>
+</body>
+</html>

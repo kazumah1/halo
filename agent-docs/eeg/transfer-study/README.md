@@ -10,6 +10,14 @@ Our [previous comparison](../release/checklist-transfer.md) left the value of tr
 
 We trained a second Qwen3-4B adapter on scripted demonstrations that vary the direction, channels, signal quality and units of the request. **On 24 new synthetic recordings, the new adapter completed 69 of 72 paired trials through the tools. The original completed 59 and the checklist model with JSON recovery completed 53.** On a separate challenge with 40 previously unused people, the counts were 119, 85 and 62 out of 120. The model chooses how to use the tools. The tools process the signal.
 
+## How far does that claim travel?
+
+On [24 people recorded in Leipzig](LEMON.md), the submitted model completed 72/72 pairs, compared with 46/72 for base with JSON recovery and 71/72 for the first adapter. In [three passes with the same tools](NATIVE_COMPARE.md), GPT-5.4 and the submitted model both completed 69/72 synthetic pairs. They missed different items. On separately written requests, GPT completed 22/24 against 21/24 in one matched panel pass. Hosted decoding differed. This small comparison offers context, not statistical equivalence.
+
+Taking the tools away exposed a problem. In the [table experiment](DIRECT_RESULTS.md), a separately trained model learned to flag missing evidence but rarely got the arithmetic right. [Explore the 72 paired tables](space/tables.html) or [regrade the answers](DIRECT_REPRODUCE.md).
+
+What if the model writes the calculation once for everyone? We trained a [separate query adapter](PROGRAM_RESULTS.md) to write SQL and tested its answers against hidden records. It passed 141/144 synthetic pair trials, then failed all 180 recorded pair trials. A query could run and silently return no rows because the feature label was wrong. [Walk through one pair](space/queries.html), [reproduce the experiment](PROGRAM_REPRODUCE.md) or read the [follow-up design](VARIED.md) and [overlap audit](VARIED_AUDIT.md). These studies use different adapters. The judge command scores the tool model.
+
 ## What counted
 
 Each trial asks two questions about the same recording. Both must pass in the same run. On human recordings the second question reverses the comparison. For example, if the measured ratio is +3 dB for eyes closed relative to eyes open, the reverse should be −3 dB. If there is too little clean signal, both requests should return supported abstentions.
@@ -21,6 +29,7 @@ We held the checklist, tool contract, base revision, inference settings and samp
 | [Fresh synthetic](results/synthetic.json) | 7/72 | 53/72 | 53/72 | 59/72 | **69/72** | 23, 23, 23 |
 | [Public EEG](results/real.json) | 1/72 | 42/72 | 43/72 | 46/72 | **72/72** | 24, 24, 24 |
 | [Same people, filtered](results/filtered.json) | 3/72 | 47/72 | 48/72 | 53/72 | **70/72** | 22, 24, 24 |
+| [MPI-LEMON](results/lemon.json) | 12/72 | 46/72 | 46/72 | 71/72 | **72/72** | 24, 24, 24 |
 | [Balanced EEG](results/balanced.json) | 5/120 | 62/120 | 64/120 | 85/120 | **119/120** | 40, 39, 40 |
 
 | Paired difference in percentage points, with 95% interval | New minus original | New minus base with first JSON |
@@ -28,6 +37,7 @@ We held the checklist, tool contract, base revision, inference settings and samp
 | Fresh synthetic | +13.9 [2.8, 25.0] | +22.2 [8.3, 36.1] |
 | Public EEG | +36.1 [19.4, 52.8] | +41.7 [26.4, 56.9] |
 | Same people, filtered | +23.6 [8.3, 40.3] | +31.9 [13.9, 51.4] |
+| MPI-LEMON | +1.4 [0.0, 4.2] | +36.1 [16.7, 55.6] |
 | Balanced EEG | +28.3 [16.7, 40.8] | +47.5 [34.2, 61.7] |
 
 Each recording contributes the mean of three matched differences. We resampled recordings or people 10,000 times, within synthetic relation or balanced outcome group where applicable. These percentile intervals describe variation across recordings for fixed weights. They exclude training-seed uncertainty and have no multiple-comparison correction. On the primary synthetic comparison, only five recordings improved over the original, one got worse and 18 tied. The independent sample is small.
@@ -99,6 +109,10 @@ The [design](PROTOCOL.md) fixed one candidate before scoring. The new rank-64 ad
 The first four rows use [strict scoring](unforced.json). The last row is [a post hoc diagnostic](arithmetic.json) on a [separate repeat](repeat.json). All models tended to explain instead of returning only an integer. The code-rearrangement task exposed poor instruction following across models. The limited screen cannot rule out general regressions. Separately, [constrained one-letter generation](forced-choice.json) gave 63/100 correct in both choice orders for the candidate and 59/100 for base, using the same MMLU questions.
 
 ## Platforms used
+
+OpenRouter routed 3,168 synthetic-only calls to GPT-5.4 and Claude Sonnet 4.6. Reported usage was $13.71 across direct answers and plans (1,440 calls), tool conversations (960) and query generation (768). Hosted controls test how much a larger model can do with the same information. No human EEG or derived participant tables went to OpenRouter.
+
+Modal ran the earlier sealed replay on one H200 with a separate CPU evaluator for 11 minutes 37 seconds at $0 billed. The submitted transfer run used Hugging Face Jobs.
 
 Hugging Face Jobs supplied the H200 for Halo SFT and protected vLLM inference. The private training bucket held synthetic training inputs and weights. Training took 102.3 seconds inside the trainer. The initial transfer study used about $5.34 in prepaid credits. Replication, wording and follow-up diagnostics used about $3.34 more. Local Docker ran the evaluator and regraded the archives. CPU preprocessing used MNE, NumPy and SciPy. See the [execution log summary, data credit and commands](REPRODUCE.md). The fixed seed-42 adapter is the submission candidate. The previously reported sealed outcomes belong only to the original adapters.
 
