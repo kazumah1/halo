@@ -16,17 +16,17 @@ from halo.data.pipeline.text_rows import build_chat_row_processor
 from halo.data.turn_markers import resolve_eos_token_ids
 from halo.kernels.logprobs import LABEL_IGNORE_INDEX
 from projects.eeg.halo.sft_preflight import RECIPE, load_training_dataset, training_split_sha256
-from projects.eeg.lab import ablation, program_grade, program_train, synthesis
+from projects.eeg.lab import ablation, program_grade, program_train, program_varied, synthesis
 from projects.eeg.lab.task import CHECK, SYSTEM, encode, fingerprint, grade
 
 
-def bake(root, tokenizer_dir, output, control=False, program=False):
+def bake(root, tokenizer_dir, output, control=False, program=False, varied=False):
     examples = ablation.examples if control else synthesis.examples
     contract = [SYSTEM, CHECK]
     evaluate = grade
-    if program:
+    if program or varied:
         contract = [program_train.SYSTEM]
-        examples = program_train.examples
+        examples = program_varied.examples if varied else program_train.examples
         evaluate = program_grade.grade
     if output.exists():
         raise FileExistsError(output)
@@ -102,4 +102,5 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--control", action="store_true")
     mode.add_argument("--program", action="store_true")
+    mode.add_argument("--varied", action="store_true")
     bake(**vars(parser.parse_args()))
