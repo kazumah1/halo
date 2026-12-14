@@ -1,0 +1,163 @@
+{
+  "balanced": {
+    "scores": {
+      "1": {
+        "blocks": 32,
+        "complete": 31
+      },
+      "2": {
+        "blocks": 32,
+        "complete": 31
+      },
+      "3": {
+        "blocks": 32,
+        "complete": 31
+      },
+      "all": {
+        "blocks": 96,
+        "complete": 93
+      },
+      "cohort": {
+        "blocks": 48,
+        "complete": 45
+      },
+      "person": {
+        "blocks": 48,
+        "complete": 48
+      },
+      "transitions": {
+        "miss->miss": 5,
+        "miss->ok": 1,
+        "ok->ok": 186
+      },
+      "with": {
+        "miss": 5,
+        "ok": 187
+      },
+      "without": {
+        "miss": 6,
+        "ok": 186
+      }
+    },
+    "sha256": "119ec0ea53a8421db99f797b91fa1b30256cc466d802011c4427740d23095287"
+  },
+  "base_regression": {
+    "general_knowledge": {
+      "correct": 27,
+      "total": 36
+    },
+    "instruction_following": {
+      "correct": 18,
+      "total": 36
+    },
+    "math": {
+      "correct": 4,
+      "total": 36
+    },
+    "tool_arguments": {
+      "correct": 0,
+      "total": 36
+    }
+  },
+  "context": {
+    "scores": {
+      "1": {
+        "blocks": 32,
+        "complete": 30
+      },
+      "2": {
+        "blocks": 32,
+        "complete": 30
+      },
+      "3": {
+        "blocks": 32,
+        "complete": 30
+      },
+      "all": {
+        "blocks": 96,
+        "complete": 90
+      },
+      "cohort": {
+        "blocks": 48,
+        "complete": 42
+      },
+      "person": {
+        "blocks": 48,
+        "complete": 48
+      },
+      "transitions": {
+        "miss->miss": 12,
+        "ok->ok": 180
+      },
+      "with": {
+        "miss": 12,
+        "ok": 180
+      },
+      "without": {
+        "miss": 12,
+        "ok": 180
+      }
+    },
+    "sha256": "00101743659b124af25387a74ac8f83b4f558aad25dbfc3ed4e0c3c21c7f8ab7"
+  },
+  "context_minus": {
+    "balanced": {
+      "better": 1,
+      "difference": -0.03125,
+      "interval": [
+        -0.125,
+        0.0625
+      ],
+      "tied": 29,
+      "worse": 2
+    },
+    "syntax": {
+      "better": 0,
+      "difference": -0.0625,
+      "interval": [
+        -0.15625,
+        0.0
+      ],
+      "tied": 30,
+      "worse": 2
+    }
+  },
+  "syntax": {
+    "scores": {
+      "1": {
+        "blocks": 32,
+        "complete": 32
+      },
+      "2": {
+        "blocks": 32,
+        "complete": 32
+      },
+      "3": {
+        "blocks": 32,
+        "complete": 32
+      },
+      "all": {
+        "blocks": 96,
+        "complete": 96
+      },
+      "cohort": {
+        "blocks": 48,
+        "complete": 48
+      },
+      "person": {
+        "blocks": 48,
+        "complete": 48
+      },
+      "transitions": {
+        "ok->ok": 192
+      },
+      "with": {
+        "ok": 192
+      },
+      "without": {
+        "ok": 192
+      }
+    },
+    "sha256": "9d568b145eb6ea516d78844a94e2d28ef50913986b340488824e815d0f1dd5e6"
+  }
+}

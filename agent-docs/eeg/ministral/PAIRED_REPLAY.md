@@ -87,3 +87,13 @@ done
 ```
 
 The CPU command above runs the grader on all archived responses. To inspect only the joint test with newly generated files, mount the output directory read-only at /inputs in that same isolated container and run `python -m projects.eeg.lab.paired_joint score --root /inputs` there. The joint summary records which seeds passed each scenario for the offline viewer.
+
+## Check the delivered adapters against their training messages
+
+Place the two archives and contents.json from the private review folder together. From this branch in the Halo image, use the following command with that folder mounted read-only at /review.
+
+```bash
+python -m projects.eeg.lab.paired_inventory /review
+```
+
+This checks the pinned archive hashes, membership and file digests, then links each step-256 adapter and its recipe to the saved receipt. It reconstructs the exact serialized conversations in order for both splits from each archived dataset and compares them to Halo's preflight hashes. This verifies integrity and matching inputs. Testing retraining variance requires additional fits.
