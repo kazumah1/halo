@@ -1,0 +1,325 @@
+{
+  "balanced": {
+    "aligned": {
+      "miss": 2,
+      "ok": 62
+    },
+    "ascending": {
+      "miss": 2,
+      "ok": 62
+    },
+    "descending": {
+      "miss": 2,
+      "ok": 62
+    },
+    "eligible": {
+      "0": 3,
+      "1": 3,
+      "10": 6,
+      "11": 6,
+      "12": 3,
+      "13": 3,
+      "14": 5,
+      "15": 5,
+      "16": 3,
+      "17": 3,
+      "18": 5,
+      "19": 5,
+      "2": 7,
+      "20": 3,
+      "21": 3,
+      "22": 4,
+      "23": 4,
+      "3": 7,
+      "4": 3,
+      "5": 3,
+      "6": 4,
+      "7": 4,
+      "8": 4,
+      "9": 4
+    },
+    "general_knowledge": {
+      "correct": 24,
+      "total": 36
+    },
+    "hashes": {
+      "ascending.jsonl": "6bc7c4b4a3af48e00dbb30b8543831532c8be61e1b6ec4fff35f3731d97791fb",
+      "descending.jsonl": "c5e0bb269d7168ec0d1bea8b2e5a5a6dcf606270c2a13b1bb45f8a7fb4a1b7e6",
+      "general.jsonl": "5b2b1ba7d6cd1443ad62f6d6cbe44595b2514969a11e874dd547386748e09fe6",
+      "language.jsonl": "1ff7031f6ff41a5e5396706799e3a7c6ef47df2ab7e1363b451ee1cdb750acc2",
+      "motor.jsonl": "8f87a390a254909e12f56a9fd7d1a11627678ce9b556ab869a3c5722219fc46a",
+      "oddball.jsonl": "c06d1f059cf029342aa66a3d30d5abfbfcc20ff4ea611b0d6986cf9ff22d64d1",
+      "plain.jsonl": "20202723a63dd7bfea37ea60ca5f8a51e33e9c382e5434ea35092b4679f4e849"
+    },
+    "instruction_following": {
+      "correct": 15,
+      "total": 36
+    },
+    "literal_transitions": {
+      "exact->exact": 62,
+      "other->other": 2
+    },
+    "math": {
+      "correct": 6,
+      "total": 36
+    },
+    "motor_interval": {
+      "complete": 0,
+      "length": 1,
+      "miss": 47,
+      "ok": 48
+    },
+    "motor_person": {
+      "complete": 0,
+      "length": 1,
+      "miss": 47,
+      "ok": 48
+    },
+    "motor_positive": {
+      "complete": 3,
+      "miss": 38,
+      "ok": 58
+    },
+    "motor_se": {
+      "complete": 0,
+      "length": 1,
+      "miss": 42,
+      "ok": 53
+    },
+    "motor_variance": {
+      "complete": 0,
+      "length": 1,
+      "miss": 44,
+      "ok": 51
+    },
+    "opposed": {
+      "miss": 2,
+      "ok": 62
+    },
+    "plain": {
+      "miss": 6,
+      "ok": 58
+    },
+    "tool_arguments": {
+      "correct": 3,
+      "total": 36
+    },
+    "transitions": {
+      "miss->miss": 2,
+      "ok->ok": 62
+    }
+  },
+  "bare": {
+    "aligned": {
+      "miss": 2,
+      "ok": 62
+    },
+    "ascending": {
+      "miss": 2,
+      "ok": 60,
+      "reverse": 2
+    },
+    "descending": {
+      "miss": 2,
+      "ok": 61,
+      "reverse": 1
+    },
+    "eligible": {
+      "0": 3,
+      "1": 3,
+      "10": 6,
+      "11": 6,
+      "12": 3,
+      "13": 3,
+      "14": 5,
+      "15": 5,
+      "16": 3,
+      "17": 3,
+      "18": 5,
+      "19": 5,
+      "2": 7,
+      "20": 3,
+      "21": 3,
+      "22": 4,
+      "23": 4,
+      "3": 7,
+      "4": 3,
+      "5": 3,
+      "6": 4,
+      "7": 4,
+      "8": 4,
+      "9": 4
+    },
+    "general_knowledge": {
+      "correct": 30,
+      "total": 36
+    },
+    "hashes": {
+      "ascending.jsonl": "3adb01b4987ef4d90929228f1de7936c4409d412380a09afb51524102ff4858a",
+      "descending.jsonl": "16d91c69bc4179860660df43f563957d0771c8fc7a94f8634e9fb0b81a8c93bc",
+      "general.jsonl": "3848737ab548c451d07073d359c169a30003916d4e72a168f8ec60fab3705c2c",
+      "language.jsonl": "11d4beebb279a6f72e3ce32eb40d02a9aedb27b885dc3d9046bfb7598226e4f3",
+      "motor.jsonl": "89e4cf45cc3ce56684f910701de60242dc681fda6717a5d8aff5e13337896680",
+      "oddball.jsonl": "c06d1f059cf029342aa66a3d30d5abfbfcc20ff4ea611b0d6986cf9ff22d64d1",
+      "plain.jsonl": "b43985f11b50e9b941ed485107a89b11a7ed6f3bc06fbc5032f32f4fd5a483da"
+    },
+    "instruction_following": {
+      "correct": 9,
+      "total": 36
+    },
+    "literal_transitions": {
+      "exact->exact": 58,
+      "exact->reversed": 2,
+      "other->other": 4
+    },
+    "math": {
+      "correct": 3,
+      "total": 36
+    },
+    "motor_interval": {
+      "complete": 24,
+      "ok": 96
+    },
+    "motor_person": {
+      "complete": 24,
+      "ok": 96
+    },
+    "motor_positive": {
+      "complete": 24,
+      "ok": 96
+    },
+    "motor_se": {
+      "complete": 24,
+      "ok": 96
+    },
+    "motor_variance": {
+      "complete": 24,
+      "ok": 96
+    },
+    "opposed": {
+      "miss": 2,
+      "ok": 59,
+      "reverse": 3
+    },
+    "plain": {
+      "miss": 12,
+      "ok": 52
+    },
+    "tool_arguments": {
+      "correct": 0,
+      "total": 36
+    },
+    "transitions": {
+      "miss->miss": 2,
+      "ok->ok": 59,
+      "ok->reverse": 3
+    }
+  },
+  "previous": {
+    "aligned": {
+      "miss": 2,
+      "ok": 62
+    },
+    "ascending": {
+      "miss": 2,
+      "ok": 43,
+      "reverse": 19
+    },
+    "descending": {
+      "miss": 2,
+      "ok": 37,
+      "reverse": 25
+    },
+    "eligible": {
+      "0": 3,
+      "1": 3,
+      "10": 6,
+      "11": 6,
+      "12": 3,
+      "13": 3,
+      "14": 5,
+      "15": 5,
+      "16": 3,
+      "17": 3,
+      "18": 5,
+      "19": 5,
+      "2": 7,
+      "20": 3,
+      "21": 3,
+      "22": 4,
+      "23": 4,
+      "3": 7,
+      "4": 3,
+      "5": 3,
+      "6": 4,
+      "7": 4,
+      "8": 4,
+      "9": 4
+    },
+    "general_knowledge": {
+      "correct": 24,
+      "total": 36
+    },
+    "hashes": {
+      "ascending.jsonl": "72dd6659f452ec152f7811a7fd50ac0dc05299fc1c6b2ed71323bac2cdb159c3",
+      "descending.jsonl": "b9549d95ee8515e27afc1c74f63b993b51921b704923163781e3b9e5b68ea255",
+      "general.jsonl": "8db99d00a5b3debc1298d21266d85cf2c16455ab59cb5621058ce8a545405a3e",
+      "language.jsonl": "9caf18189fe9085f3aa46f8f8f45aeaf40dadccc62fdbd8de1ccd85de2f96ba3",
+      "motor.jsonl": "6af20979068fd698480c3a530de521bf07df114b54fe5c0ceb7ff758c56e41ff",
+      "oddball.jsonl": "65cbceb84a8c8bd796f29dfb62eb2d5f26ea583c6045c5b36f2ee592a1815979",
+      "plain.jsonl": "664c6815a35b7ca95b9dfde08fd4b676e3115b2d0a84063ef8ceeee0ef1841a4"
+    },
+    "instruction_following": {
+      "correct": 14,
+      "total": 36
+    },
+    "literal_transitions": {
+      "exact->exact": 18,
+      "exact->reversed": 42,
+      "other->other": 4
+    },
+    "math": {
+      "correct": 3,
+      "total": 36
+    },
+    "motor_interval": {
+      "complete": 0,
+      "miss": 96
+    },
+    "motor_person": {
+      "complete": 0,
+      "ok": 72,
+      "reverse": 24
+    },
+    "motor_positive": {
+      "complete": 0,
+      "miss": 96
+    },
+    "motor_se": {
+      "complete": 0,
+      "miss": 96
+    },
+    "motor_variance": {
+      "complete": 0,
+      "miss": 96
+    },
+    "opposed": {
+      "miss": 2,
+      "ok": 18,
+      "reverse": 44
+    },
+    "plain": {
+      "miss": 7,
+      "ok": 57
+    },
+    "tool_arguments": {
+      "correct": 28,
+      "total": 36
+    },
+    "transitions": {
+      "miss->miss": 2,
+      "ok->ok": 18,
+      "ok->reverse": 44
+    }
+  }
+}

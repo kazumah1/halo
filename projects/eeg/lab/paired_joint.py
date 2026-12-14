@@ -129,12 +129,15 @@ def score(root):
             )
     scores = defaultdict(lambda: defaultdict(Counter))
     by_case = defaultdict(lambda: [0] * 32)
+    seeds_passed = {arm: [[] for _ in range(32)] for arm in ("base", *ARMS)}
     for (arm, i, rep), group in blocks.items():
         if len(group) != 8:
             raise ValueError("Incomplete block")
         details = scores[arm]
         success = int(all(s == "ok" for s in group.values()))
         by_case[arm][i] += success
+        if success:
+            seeds_passed[arm][i].append(1041 + rep)
         for key in ("all", str(1041 + rep)):
             details[key].update(complete=success, blocks=1)
             details[key].update(group.values())
@@ -150,6 +153,7 @@ def score(root):
         "scores": scores,
         "hashes": hashes,
         "per_scenario": by_case,
+        "seeds_passed": seeds_passed,
         "context_minus": {
             k: paired_score.paired_difference(rates["context"], rates[k])
             for k in ("balanced", "syntax", "bare", "previous")

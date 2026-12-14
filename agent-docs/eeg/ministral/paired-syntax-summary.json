@@ -1,0 +1,351 @@
+{
+  "balanced": {
+    "1": {
+      "blocks": 64,
+      "complete": 19,
+      "miss": 3,
+      "ok": 173,
+      "reverse": 80
+    },
+    "2": {
+      "blocks": 64,
+      "complete": 19,
+      "miss": 4,
+      "ok": 172,
+      "reverse": 80
+    },
+    "3": {
+      "blocks": 64,
+      "complete": 19,
+      "miss": 4,
+      "ok": 172,
+      "reverse": 80
+    },
+    "aligned": {
+      "miss": 1,
+      "ok": 251,
+      "reverse": 132
+    },
+    "all": {
+      "blocks": 192,
+      "complete": 57,
+      "miss": 11,
+      "ok": 517,
+      "reverse": 240
+    },
+    "backward": {
+      "miss": 10,
+      "ok": 134,
+      "reverse": 240
+    },
+    "cohort": {
+      "blocks": 96,
+      "complete": 27,
+      "miss": 8,
+      "ok": 256,
+      "reverse": 120
+    },
+    "forward": {
+      "miss": 1,
+      "ok": 383
+    },
+    "interval": {
+      "blocks": 24,
+      "complete": 9,
+      "miss": 1,
+      "ok": 68,
+      "reverse": 27
+    },
+    "opposed": {
+      "miss": 10,
+      "ok": 266,
+      "reverse": 108
+    },
+    "person": {
+      "blocks": 96,
+      "complete": 30,
+      "miss": 3,
+      "ok": 261,
+      "reverse": 120
+    },
+    "positive": {
+      "blocks": 24,
+      "complete": 9,
+      "miss": 3,
+      "ok": 69,
+      "reverse": 24
+    },
+    "se": {
+      "blocks": 24,
+      "complete": 6,
+      "miss": 4,
+      "ok": 62,
+      "reverse": 30
+    },
+    "sensitivity": {
+      "blocks": 138,
+      "complete": 30,
+      "miss": 8,
+      "ok": 340,
+      "reverse": 204
+    },
+    "variance": {
+      "blocks": 24,
+      "complete": 3,
+      "ok": 57,
+      "reverse": 39
+    }
+  },
+  "development": {
+    "away_from": {
+      "miss": 14,
+      "ok": 52
+    },
+    "cohort": {
+      "blocks": 128,
+      "complete": 110,
+      "miss": 52,
+      "ok": 460,
+      "requests": 512
+    },
+    "cohort_aligned": {
+      "miss": 24,
+      "ok": 232,
+      "requests": 256
+    },
+    "cohort_new": {
+      "blocks": 40,
+      "complete": 26,
+      "miss": 36,
+      "ok": 124,
+      "requests": 160
+    },
+    "cohort_opposed": {
+      "miss": 28,
+      "ok": 228,
+      "requests": 256
+    },
+    "cohort_seed_1042": {
+      "blocks": 128,
+      "complete": 110,
+      "miss": 52,
+      "ok": 460,
+      "requests": 512
+    },
+    "cohort_seen": {
+      "blocks": 88,
+      "complete": 84,
+      "miss": 16,
+      "ok": 336,
+      "requests": 352
+    },
+    "cohort_switches": {
+      "miss->miss": 22,
+      "miss->ok": 2,
+      "ok->miss": 6,
+      "ok->ok": 226
+    },
+    "interval": {
+      "blocks": 32,
+      "complete": 27,
+      "miss": 15,
+      "ok": 113,
+      "requests": 128
+    },
+    "person": {
+      "blocks": 32,
+      "complete": 31,
+      "miss": 2,
+      "ok": 126,
+      "requests": 128
+    },
+    "person_aligned": {
+      "miss": 1,
+      "ok": 63,
+      "requests": 64
+    },
+    "person_new": {
+      "blocks": 8,
+      "complete": 8,
+      "ok": 32,
+      "requests": 32
+    },
+    "person_opposed": {
+      "miss": 1,
+      "ok": 63,
+      "requests": 64
+    },
+    "person_seed_1042": {
+      "blocks": 32,
+      "complete": 31,
+      "miss": 2,
+      "ok": 126,
+      "requests": 128
+    },
+    "person_seen": {
+      "blocks": 24,
+      "complete": 23,
+      "miss": 2,
+      "ok": 94,
+      "requests": 96
+    },
+    "person_switches": {
+      "miss->ok": 1,
+      "ok->miss": 1,
+      "ok->ok": 62
+    },
+    "positive": {
+      "blocks": 32,
+      "complete": 28,
+      "miss": 13,
+      "ok": 115,
+      "requests": 128
+    },
+    "se": {
+      "blocks": 32,
+      "complete": 27,
+      "miss": 13,
+      "ok": 115,
+      "requests": 128
+    },
+    "variance": {
+      "blocks": 32,
+      "complete": 28,
+      "miss": 11,
+      "ok": 117,
+      "requests": 128
+    },
+    "without_list": {
+      "miss": 2,
+      "ok": 62,
+      "requests": 64
+    }
+  },
+  "hashes": {
+    "balanced": "889f535c9be01453c0d56f02ae7db0bcf98916044f426e017b4f0c26cd29bfae",
+    "development": "e0396d26613f8af9efa91b799ba58403ca11863c5d52f78de720bc6dcffa75ff",
+    "regression": "b38c8f44020b7f5c6e49e2d3115de289b29540a795c79bc1bcd05523db942017",
+    "syntax": "5f98303bb21b3030a72172349feafb674e07a3ea000286f6f3dc623246677a93"
+  },
+  "regression": {
+    "general_knowledge": {
+      "correct": 26,
+      "total": 36
+    },
+    "instruction_following": {
+      "correct": 9,
+      "total": 36
+    },
+    "math": {
+      "correct": 3,
+      "total": 36
+    },
+    "tool_arguments": {
+      "correct": 0,
+      "total": 36
+    }
+  },
+  "syntax": {
+    "1": {
+      "blocks": 64,
+      "complete": 45,
+      "ok": 227,
+      "reverse": 29
+    },
+    "2": {
+      "blocks": 64,
+      "complete": 45,
+      "miss": 2,
+      "ok": 227,
+      "reverse": 27
+    },
+    "3": {
+      "blocks": 64,
+      "complete": 45,
+      "miss": 1,
+      "ok": 227,
+      "reverse": 28
+    },
+    "aligned": {
+      "ok": 327,
+      "reverse": 57
+    },
+    "all": {
+      "blocks": 192,
+      "complete": 135,
+      "miss": 3,
+      "ok": 681,
+      "reverse": 84
+    },
+    "backward": {
+      "miss": 3,
+      "ok": 312,
+      "reverse": 69
+    },
+    "cohort": {
+      "blocks": 96,
+      "complete": 66,
+      "miss": 1,
+      "ok": 340,
+      "reverse": 43
+    },
+    "forward": {
+      "ok": 369,
+      "reverse": 15
+    },
+    "interval": {
+      "blocks": 24,
+      "complete": 15,
+      "miss": 1,
+      "ok": 86,
+      "reverse": 9
+    },
+    "opposed": {
+      "miss": 3,
+      "ok": 354,
+      "reverse": 27
+    },
+    "person": {
+      "blocks": 96,
+      "complete": 69,
+      "miss": 2,
+      "ok": 341,
+      "reverse": 41
+    },
+    "positive": {
+      "blocks": 24,
+      "complete": 21,
+      "ok": 90,
+      "reverse": 6
+    },
+    "se": {
+      "blocks": 24,
+      "complete": 15,
+      "ok": 86,
+      "reverse": 10
+    },
+    "sensitivity": {
+      "blocks": 138,
+      "complete": 90,
+      "miss": 3,
+      "ok": 474,
+      "reverse": 75
+    },
+    "variance": {
+      "blocks": 24,
+      "complete": 15,
+      "ok": 78,
+      "reverse": 18
+    }
+  },
+  "syntax_minus_balanced": {
+    "better": 15,
+    "difference": 0.40625,
+    "interval": [
+      0.234375,
+      0.578125
+    ],
+    "tied": 16,
+    "worse": 1
+  }
+}

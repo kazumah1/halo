@@ -1,0 +1,866 @@
+{
+  "balanced": {
+    "answers_sha256": "c06d1f059cf029342aa66a3d30d5abfbfcc20ff4ea611b0d6986cf9ff22d64d1",
+    "arms": {
+      "varied": {
+        "aligned": {
+          "ok": 240,
+          "requests": 240
+        },
+        "all": {
+          "blocks": 120,
+          "complete": 120,
+          "ok": 480,
+          "requests": 480
+        },
+        "auditory": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "auditory_cohort": {
+          "blocks": 48,
+          "complete": 48,
+          "ok": 192,
+          "requests": 192
+        },
+        "auditory_interval": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "auditory_person": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "auditory_positive": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "auditory_se": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "auditory_variance": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "cohort": {
+          "blocks": 96,
+          "complete": 96,
+          "ok": 384,
+          "requests": 384
+        },
+        "cohort_aligned": {
+          "ok": 192,
+          "requests": 192
+        },
+        "cohort_opposed": {
+          "ok": 192,
+          "requests": 192
+        },
+        "interval": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "mean": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "minimum_20": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "minimum_35": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "opposed": {
+          "ok": 240,
+          "requests": 240
+        },
+        "peak": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "person": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "person_aligned": {
+          "ok": 48,
+          "requests": 48
+        },
+        "person_opposed": {
+          "ok": 48,
+          "requests": 48
+        },
+        "positive": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "se": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "variance": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "visual": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "visual_cohort": {
+          "blocks": 48,
+          "complete": 48,
+          "ok": 192,
+          "requests": 192
+        },
+        "visual_interval": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "visual_person": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "visual_positive": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "visual_se": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "visual_variance": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        }
+      }
+    },
+    "eligible": {
+      "auditory": {
+        "FC1_20": 24,
+        "FC1_35": 23,
+        "FC2_20": 24,
+        "FC2_35": 23,
+        "Fz_20": 24,
+        "Fz_35": 23
+      },
+      "visual": {
+        "Cz_20": 18,
+        "Cz_35": 4,
+        "Fz_20": 18,
+        "Fz_35": 4,
+        "Pz_20": 18,
+        "Pz_35": 4
+      }
+    },
+    "epochs_sha256": "ffb763e5752f4e6ffbdc8472c36b30a454a0d223817d05143ed96b76d2803b4e"
+  },
+  "bare": {
+    "answers_sha256": "c06d1f059cf029342aa66a3d30d5abfbfcc20ff4ea611b0d6986cf9ff22d64d1",
+    "arms": {
+      "varied": {
+        "aligned": {
+          "ok": 240,
+          "requests": 240
+        },
+        "all": {
+          "blocks": 120,
+          "complete": 120,
+          "ok": 480,
+          "requests": 480
+        },
+        "auditory": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "auditory_cohort": {
+          "blocks": 48,
+          "complete": 48,
+          "ok": 192,
+          "requests": 192
+        },
+        "auditory_interval": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "auditory_person": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "auditory_positive": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "auditory_se": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "auditory_variance": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "cohort": {
+          "blocks": 96,
+          "complete": 96,
+          "ok": 384,
+          "requests": 384
+        },
+        "cohort_aligned": {
+          "ok": 192,
+          "requests": 192
+        },
+        "cohort_opposed": {
+          "ok": 192,
+          "requests": 192
+        },
+        "interval": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "mean": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "minimum_20": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "minimum_35": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "opposed": {
+          "ok": 240,
+          "requests": 240
+        },
+        "peak": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "person": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "person_aligned": {
+          "ok": 48,
+          "requests": 48
+        },
+        "person_opposed": {
+          "ok": 48,
+          "requests": 48
+        },
+        "positive": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "se": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "variance": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "visual": {
+          "blocks": 60,
+          "complete": 60,
+          "ok": 240,
+          "requests": 240
+        },
+        "visual_cohort": {
+          "blocks": 48,
+          "complete": 48,
+          "ok": 192,
+          "requests": 192
+        },
+        "visual_interval": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "visual_person": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "visual_positive": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "visual_se": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "visual_variance": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        }
+      }
+    },
+    "eligible": {
+      "auditory": {
+        "FC1_20": 24,
+        "FC1_35": 23,
+        "FC2_20": 24,
+        "FC2_35": 23,
+        "Fz_20": 24,
+        "Fz_35": 23
+      },
+      "visual": {
+        "Cz_20": 18,
+        "Cz_35": 4,
+        "Fz_20": 18,
+        "Fz_35": 4,
+        "Pz_20": 18,
+        "Pz_35": 4
+      }
+    },
+    "epochs_sha256": "ffb763e5752f4e6ffbdc8472c36b30a454a0d223817d05143ed96b76d2803b4e"
+  },
+  "conversion": {
+    "checks": {
+      "auditory": {
+        "eligible": {
+          "FC1_20": 24,
+          "FC1_35": 23,
+          "FC2_20": 24,
+          "FC2_35": 23,
+          "Fz_20": 24,
+          "Fz_35": 23
+        },
+        "matched_cells": 288,
+        "oracle": {
+          "gold": 120,
+          "reverse_passed": 0
+        },
+        "rows_per_window": 24087
+      },
+      "visual": {
+        "eligible": {
+          "Cz_20": 18,
+          "Cz_35": 4,
+          "Fz_20": 18,
+          "Fz_35": 4,
+          "Pz_20": 18,
+          "Pz_35": 4
+        },
+        "matched_cells": 288,
+        "oracle": {
+          "gold": 120,
+          "reverse_passed": 0
+        },
+        "rows_per_window": 13377
+      }
+    },
+    "epochs_sha256": "ffb763e5752f4e6ffbdc8472c36b30a454a0d223817d05143ed96b76d2803b4e"
+  },
+  "previous": {
+    "answers_sha256": "65cbceb84a8c8bd796f29dfb62eb2d5f26ea583c6045c5b36f2ee592a1815979",
+    "arms": {
+      "base": {
+        "aligned": {
+          "length": 3,
+          "miss": 235,
+          "ok": 1,
+          "requests": 240,
+          "reverse": 1
+        },
+        "all": {
+          "blocks": 120,
+          "complete": 0,
+          "length": 7,
+          "miss": 469,
+          "ok": 2,
+          "requests": 480,
+          "reverse": 2
+        },
+        "auditory": {
+          "blocks": 60,
+          "complete": 0,
+          "length": 5,
+          "miss": 231,
+          "ok": 2,
+          "requests": 240,
+          "reverse": 2
+        },
+        "auditory_cohort": {
+          "blocks": 48,
+          "complete": 0,
+          "length": 5,
+          "miss": 187,
+          "requests": 192
+        },
+        "auditory_interval": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        },
+        "auditory_person": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 44,
+          "ok": 2,
+          "requests": 48,
+          "reverse": 2
+        },
+        "auditory_positive": {
+          "blocks": 12,
+          "complete": 0,
+          "length": 2,
+          "miss": 46,
+          "requests": 48
+        },
+        "auditory_se": {
+          "blocks": 12,
+          "complete": 0,
+          "length": 1,
+          "miss": 47,
+          "requests": 48
+        },
+        "auditory_variance": {
+          "blocks": 12,
+          "complete": 0,
+          "length": 2,
+          "miss": 46,
+          "requests": 48
+        },
+        "cohort": {
+          "blocks": 96,
+          "complete": 0,
+          "length": 7,
+          "miss": 377,
+          "requests": 384
+        },
+        "cohort_aligned": {
+          "length": 3,
+          "miss": 189,
+          "requests": 192
+        },
+        "cohort_opposed": {
+          "length": 4,
+          "miss": 188,
+          "requests": 192
+        },
+        "interval": {
+          "blocks": 24,
+          "complete": 0,
+          "miss": 96,
+          "requests": 96
+        },
+        "mean": {
+          "blocks": 60,
+          "complete": 0,
+          "length": 5,
+          "miss": 235,
+          "requests": 240
+        },
+        "minimum_20": {
+          "blocks": 60,
+          "complete": 0,
+          "length": 2,
+          "miss": 234,
+          "ok": 2,
+          "requests": 240,
+          "reverse": 2
+        },
+        "minimum_35": {
+          "blocks": 60,
+          "complete": 0,
+          "length": 5,
+          "miss": 235,
+          "requests": 240
+        },
+        "opposed": {
+          "length": 4,
+          "miss": 234,
+          "ok": 1,
+          "requests": 240,
+          "reverse": 1
+        },
+        "peak": {
+          "blocks": 60,
+          "complete": 0,
+          "length": 2,
+          "miss": 234,
+          "ok": 2,
+          "requests": 240,
+          "reverse": 2
+        },
+        "person": {
+          "blocks": 24,
+          "complete": 0,
+          "miss": 92,
+          "ok": 2,
+          "requests": 96,
+          "reverse": 2
+        },
+        "person_aligned": {
+          "miss": 46,
+          "ok": 1,
+          "requests": 48,
+          "reverse": 1
+        },
+        "person_opposed": {
+          "miss": 46,
+          "ok": 1,
+          "requests": 48,
+          "reverse": 1
+        },
+        "positive": {
+          "blocks": 24,
+          "complete": 0,
+          "length": 3,
+          "miss": 93,
+          "requests": 96
+        },
+        "se": {
+          "blocks": 24,
+          "complete": 0,
+          "length": 2,
+          "miss": 94,
+          "requests": 96
+        },
+        "variance": {
+          "blocks": 24,
+          "complete": 0,
+          "length": 2,
+          "miss": 94,
+          "requests": 96
+        },
+        "visual": {
+          "blocks": 60,
+          "complete": 0,
+          "length": 2,
+          "miss": 238,
+          "requests": 240
+        },
+        "visual_cohort": {
+          "blocks": 48,
+          "complete": 0,
+          "length": 2,
+          "miss": 190,
+          "requests": 192
+        },
+        "visual_interval": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        },
+        "visual_person": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        },
+        "visual_positive": {
+          "blocks": 12,
+          "complete": 0,
+          "length": 1,
+          "miss": 47,
+          "requests": 48
+        },
+        "visual_se": {
+          "blocks": 12,
+          "complete": 0,
+          "length": 1,
+          "miss": 47,
+          "requests": 48
+        },
+        "visual_variance": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        }
+      },
+      "varied": {
+        "aligned": {
+          "miss": 192,
+          "ok": 48,
+          "requests": 240
+        },
+        "all": {
+          "blocks": 120,
+          "complete": 24,
+          "miss": 384,
+          "ok": 96,
+          "requests": 480
+        },
+        "auditory": {
+          "blocks": 60,
+          "complete": 12,
+          "miss": 192,
+          "ok": 48,
+          "requests": 240
+        },
+        "auditory_cohort": {
+          "blocks": 48,
+          "complete": 0,
+          "miss": 192,
+          "requests": 192
+        },
+        "auditory_interval": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        },
+        "auditory_person": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "auditory_positive": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        },
+        "auditory_se": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        },
+        "auditory_variance": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        },
+        "cohort": {
+          "blocks": 96,
+          "complete": 0,
+          "miss": 384,
+          "requests": 384
+        },
+        "cohort_aligned": {
+          "miss": 192,
+          "requests": 192
+        },
+        "cohort_opposed": {
+          "miss": 192,
+          "requests": 192
+        },
+        "interval": {
+          "blocks": 24,
+          "complete": 0,
+          "miss": 96,
+          "requests": 96
+        },
+        "mean": {
+          "blocks": 60,
+          "complete": 12,
+          "miss": 192,
+          "ok": 48,
+          "requests": 240
+        },
+        "minimum_20": {
+          "blocks": 60,
+          "complete": 12,
+          "miss": 192,
+          "ok": 48,
+          "requests": 240
+        },
+        "minimum_35": {
+          "blocks": 60,
+          "complete": 12,
+          "miss": 192,
+          "ok": 48,
+          "requests": 240
+        },
+        "opposed": {
+          "miss": 192,
+          "ok": 48,
+          "requests": 240
+        },
+        "peak": {
+          "blocks": 60,
+          "complete": 12,
+          "miss": 192,
+          "ok": 48,
+          "requests": 240
+        },
+        "person": {
+          "blocks": 24,
+          "complete": 24,
+          "ok": 96,
+          "requests": 96
+        },
+        "person_aligned": {
+          "ok": 48,
+          "requests": 48
+        },
+        "person_opposed": {
+          "ok": 48,
+          "requests": 48
+        },
+        "positive": {
+          "blocks": 24,
+          "complete": 0,
+          "miss": 96,
+          "requests": 96
+        },
+        "se": {
+          "blocks": 24,
+          "complete": 0,
+          "miss": 96,
+          "requests": 96
+        },
+        "variance": {
+          "blocks": 24,
+          "complete": 0,
+          "miss": 96,
+          "requests": 96
+        },
+        "visual": {
+          "blocks": 60,
+          "complete": 12,
+          "miss": 192,
+          "ok": 48,
+          "requests": 240
+        },
+        "visual_cohort": {
+          "blocks": 48,
+          "complete": 0,
+          "miss": 192,
+          "requests": 192
+        },
+        "visual_interval": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        },
+        "visual_person": {
+          "blocks": 12,
+          "complete": 12,
+          "ok": 48,
+          "requests": 48
+        },
+        "visual_positive": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        },
+        "visual_se": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        },
+        "visual_variance": {
+          "blocks": 12,
+          "complete": 0,
+          "miss": 48,
+          "requests": 48
+        }
+      }
+    },
+    "eligible": {
+      "auditory": {
+        "FC1_20": 24,
+        "FC1_35": 23,
+        "FC2_20": 24,
+        "FC2_35": 23,
+        "Fz_20": 24,
+        "Fz_35": 23
+      },
+      "visual": {
+        "Cz_20": 18,
+        "Cz_35": 4,
+        "Fz_20": 18,
+        "Fz_35": 4,
+        "Pz_20": 18,
+        "Pz_35": 4
+      }
+    },
+    "epochs_sha256": "ffb763e5752f4e6ffbdc8472c36b30a454a0d223817d05143ed96b76d2803b4e"
+  }
+}

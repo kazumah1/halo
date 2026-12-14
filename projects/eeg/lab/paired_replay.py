@@ -9,6 +9,8 @@ from hashlib import file_digest
 from pathlib import Path
 
 from projects.eeg.lab import (
+    paired_context,
+    paired_joint,
     paired_language,
     paired_motor,
     paired_oddball,
@@ -34,7 +36,7 @@ def answers(archive, root):
 
 
 def replay(archive, motor=None, erp=None):
-    for study in (paired_language, paired_transfer, paired_oddball, paired_syntax):
+    for study in (paired_language, paired_transfer, paired_oddball, paired_syntax, paired_context, paired_joint):
         if study.freeze() != json.loads(study.LOCK.read_bytes()):
             raise ValueError("Study changed")
     with tempfile.TemporaryDirectory() as tmp:
@@ -55,6 +57,8 @@ def replay(archive, motor=None, erp=None):
             if panels[arm] != json.loads((root / f"{arm}.json").read_bytes()):
                 raise ValueError(f"Score changed for {arm}")
             language[arm] = paired_language.score(root / "language" / f"{arm}.jsonl", previous)
+        for arm in (*ARMS, "syntax", "context"):
+            previous = arm == "previous"
             if motor:
                 transfer[arm] = paired_transfer.score(root / "transfer" / arm / "results", table)
             if erp:
@@ -62,6 +66,8 @@ def replay(archive, motor=None, erp=None):
         return {
             "primary": paired_score.summarize(panels),
             "syntax": paired_syntax.score(root / "syntax"),
+            "context": paired_context.score(root / "context"),
+            "joint": paired_joint.score(root / "joint"),
             "language": language,
             "transfer": transfer,
             "oddball": oddball,

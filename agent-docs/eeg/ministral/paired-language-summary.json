@@ -1,0 +1,506 @@
+{
+  "balanced": {
+    "arms": {
+      "varied": {
+        "aligned": {
+          "miss": 2,
+          "ok": 126,
+          "requests": 128
+        },
+        "all": {
+          "blocks": 32,
+          "both_directions": 124,
+          "complete": 31,
+          "miss": 4,
+          "ok": 252,
+          "pairs": 128,
+          "requests": 256
+        },
+        "cohort": {
+          "blocks": 16,
+          "both_directions": 60,
+          "complete": 15,
+          "miss": 4,
+          "ok": 124,
+          "pairs": 64,
+          "requests": 128
+        },
+        "decoy": {
+          "miss": 2,
+          "ok": 126,
+          "requests": 128
+        },
+        "first_minus_second": {
+          "ok": 128,
+          "requests": 128
+        },
+        "interval": {
+          "blocks": 4,
+          "both_directions": 16,
+          "complete": 4,
+          "ok": 32,
+          "pairs": 16,
+          "requests": 32
+        },
+        "no_decoy": {
+          "miss": 2,
+          "ok": 126,
+          "requests": 128
+        },
+        "opposed": {
+          "miss": 2,
+          "ok": 126,
+          "requests": 128
+        },
+        "person": {
+          "blocks": 16,
+          "both_directions": 64,
+          "complete": 16,
+          "ok": 128,
+          "pairs": 64,
+          "requests": 128
+        },
+        "phrase_0": {
+          "ok": 64,
+          "requests": 64
+        },
+        "phrase_1": {
+          "ok": 64,
+          "requests": 64
+        },
+        "phrase_2": {
+          "ok": 64,
+          "requests": 64
+        },
+        "phrase_3": {
+          "miss": 4,
+          "ok": 60,
+          "requests": 64
+        },
+        "positive": {
+          "blocks": 4,
+          "both_directions": 12,
+          "complete": 3,
+          "miss": 4,
+          "ok": 28,
+          "pairs": 16,
+          "requests": 32
+        },
+        "se": {
+          "blocks": 4,
+          "both_directions": 16,
+          "complete": 4,
+          "ok": 32,
+          "pairs": 16,
+          "requests": 32
+        },
+        "second_minus_first": {
+          "miss": 4,
+          "ok": 124,
+          "requests": 128
+        },
+        "variance": {
+          "blocks": 4,
+          "both_directions": 16,
+          "complete": 4,
+          "ok": 32,
+          "pairs": 16,
+          "requests": 32
+        }
+      }
+    },
+    "order_only_ceiling": {
+      "both_directions": 0,
+      "complete": 0,
+      "ok": 128,
+      "requests": 256
+    },
+    "sha256": "1ff7031f6ff41a5e5396706799e3a7c6ef47df2ab7e1363b451ee1cdb750acc2"
+  },
+  "bare": {
+    "arms": {
+      "varied": {
+        "aligned": {
+          "miss": 1,
+          "ok": 125,
+          "requests": 128,
+          "reverse": 2
+        },
+        "all": {
+          "blocks": 32,
+          "both_directions": 90,
+          "complete": 13,
+          "miss": 2,
+          "ok": 218,
+          "pairs": 128,
+          "requests": 256,
+          "reverse": 36
+        },
+        "cohort": {
+          "blocks": 16,
+          "both_directions": 43,
+          "complete": 6,
+          "miss": 2,
+          "ok": 107,
+          "pairs": 64,
+          "requests": 128,
+          "reverse": 19
+        },
+        "decoy": {
+          "ok": 111,
+          "requests": 128,
+          "reverse": 17
+        },
+        "first_minus_second": {
+          "ok": 127,
+          "requests": 128,
+          "reverse": 1
+        },
+        "interval": {
+          "blocks": 4,
+          "both_directions": 12,
+          "complete": 2,
+          "ok": 28,
+          "pairs": 16,
+          "requests": 32,
+          "reverse": 4
+        },
+        "no_decoy": {
+          "miss": 2,
+          "ok": 107,
+          "requests": 128,
+          "reverse": 19
+        },
+        "opposed": {
+          "miss": 1,
+          "ok": 93,
+          "requests": 128,
+          "reverse": 34
+        },
+        "person": {
+          "blocks": 16,
+          "both_directions": 47,
+          "complete": 7,
+          "ok": 111,
+          "pairs": 64,
+          "requests": 128,
+          "reverse": 17
+        },
+        "phrase_0": {
+          "ok": 63,
+          "requests": 64,
+          "reverse": 1
+        },
+        "phrase_1": {
+          "ok": 46,
+          "requests": 64,
+          "reverse": 18
+        },
+        "phrase_2": {
+          "miss": 2,
+          "ok": 61,
+          "requests": 64,
+          "reverse": 1
+        },
+        "phrase_3": {
+          "ok": 48,
+          "requests": 64,
+          "reverse": 16
+        },
+        "positive": {
+          "blocks": 4,
+          "both_directions": 8,
+          "complete": 1,
+          "miss": 2,
+          "ok": 24,
+          "pairs": 16,
+          "requests": 32,
+          "reverse": 6
+        },
+        "se": {
+          "blocks": 4,
+          "both_directions": 11,
+          "complete": 1,
+          "ok": 27,
+          "pairs": 16,
+          "requests": 32,
+          "reverse": 5
+        },
+        "second_minus_first": {
+          "miss": 2,
+          "ok": 91,
+          "requests": 128,
+          "reverse": 35
+        },
+        "variance": {
+          "blocks": 4,
+          "both_directions": 12,
+          "complete": 2,
+          "ok": 28,
+          "pairs": 16,
+          "requests": 32,
+          "reverse": 4
+        }
+      }
+    },
+    "order_only_ceiling": {
+      "both_directions": 0,
+      "complete": 0,
+      "ok": 128,
+      "requests": 256
+    },
+    "sha256": "11d4beebb279a6f72e3ce32eb40d02a9aedb27b885dc3d9046bfb7598226e4f3"
+  },
+  "previous": {
+    "arms": {
+      "base": {
+        "aligned": {
+          "length": 2,
+          "miss": 126,
+          "requests": 128
+        },
+        "all": {
+          "blocks": 32,
+          "both_directions": 0,
+          "complete": 0,
+          "length": 6,
+          "miss": 248,
+          "pairs": 128,
+          "requests": 256,
+          "reverse": 2
+        },
+        "cohort": {
+          "blocks": 16,
+          "both_directions": 0,
+          "complete": 0,
+          "length": 6,
+          "miss": 122,
+          "pairs": 64,
+          "requests": 128
+        },
+        "decoy": {
+          "length": 5,
+          "miss": 122,
+          "requests": 128,
+          "reverse": 1
+        },
+        "first_minus_second": {
+          "length": 3,
+          "miss": 124,
+          "requests": 128,
+          "reverse": 1
+        },
+        "interval": {
+          "blocks": 4,
+          "both_directions": 0,
+          "complete": 0,
+          "length": 1,
+          "miss": 31,
+          "pairs": 16,
+          "requests": 32
+        },
+        "no_decoy": {
+          "length": 1,
+          "miss": 126,
+          "requests": 128,
+          "reverse": 1
+        },
+        "opposed": {
+          "length": 4,
+          "miss": 122,
+          "requests": 128,
+          "reverse": 2
+        },
+        "person": {
+          "blocks": 16,
+          "both_directions": 0,
+          "complete": 0,
+          "miss": 126,
+          "pairs": 64,
+          "requests": 128,
+          "reverse": 2
+        },
+        "phrase_0": {
+          "length": 1,
+          "miss": 63,
+          "requests": 64
+        },
+        "phrase_1": {
+          "length": 1,
+          "miss": 63,
+          "requests": 64
+        },
+        "phrase_2": {
+          "length": 4,
+          "miss": 60,
+          "requests": 64
+        },
+        "phrase_3": {
+          "miss": 62,
+          "requests": 64,
+          "reverse": 2
+        },
+        "positive": {
+          "blocks": 4,
+          "both_directions": 0,
+          "complete": 0,
+          "length": 4,
+          "miss": 28,
+          "pairs": 16,
+          "requests": 32
+        },
+        "se": {
+          "blocks": 4,
+          "both_directions": 0,
+          "complete": 0,
+          "length": 1,
+          "miss": 31,
+          "pairs": 16,
+          "requests": 32
+        },
+        "second_minus_first": {
+          "length": 3,
+          "miss": 124,
+          "requests": 128,
+          "reverse": 1
+        },
+        "variance": {
+          "blocks": 4,
+          "both_directions": 0,
+          "complete": 0,
+          "miss": 32,
+          "pairs": 16,
+          "requests": 32
+        }
+      },
+      "varied": {
+        "aligned": {
+          "miss": 64,
+          "ok": 64,
+          "requests": 128
+        },
+        "all": {
+          "blocks": 32,
+          "both_directions": 26,
+          "complete": 1,
+          "miss": 129,
+          "ok": 90,
+          "pairs": 128,
+          "requests": 256,
+          "reverse": 37
+        },
+        "cohort": {
+          "blocks": 16,
+          "both_directions": 0,
+          "complete": 0,
+          "miss": 128,
+          "pairs": 64,
+          "requests": 128
+        },
+        "decoy": {
+          "miss": 65,
+          "ok": 47,
+          "requests": 128,
+          "reverse": 16
+        },
+        "first_minus_second": {
+          "miss": 65,
+          "ok": 35,
+          "requests": 128,
+          "reverse": 28
+        },
+        "interval": {
+          "blocks": 4,
+          "both_directions": 0,
+          "complete": 0,
+          "miss": 32,
+          "pairs": 16,
+          "requests": 32
+        },
+        "no_decoy": {
+          "miss": 64,
+          "ok": 43,
+          "requests": 128,
+          "reverse": 21
+        },
+        "opposed": {
+          "miss": 65,
+          "ok": 26,
+          "requests": 128,
+          "reverse": 37
+        },
+        "person": {
+          "blocks": 16,
+          "both_directions": 26,
+          "complete": 1,
+          "miss": 1,
+          "ok": 90,
+          "pairs": 64,
+          "requests": 128,
+          "reverse": 37
+        },
+        "phrase_0": {
+          "miss": 33,
+          "ok": 24,
+          "requests": 64,
+          "reverse": 7
+        },
+        "phrase_1": {
+          "miss": 32,
+          "ok": 18,
+          "requests": 64,
+          "reverse": 14
+        },
+        "phrase_2": {
+          "miss": 32,
+          "ok": 26,
+          "requests": 64,
+          "reverse": 6
+        },
+        "phrase_3": {
+          "miss": 32,
+          "ok": 22,
+          "requests": 64,
+          "reverse": 10
+        },
+        "positive": {
+          "blocks": 4,
+          "both_directions": 0,
+          "complete": 0,
+          "miss": 32,
+          "pairs": 16,
+          "requests": 32
+        },
+        "se": {
+          "blocks": 4,
+          "both_directions": 0,
+          "complete": 0,
+          "miss": 32,
+          "pairs": 16,
+          "requests": 32
+        },
+        "second_minus_first": {
+          "miss": 64,
+          "ok": 55,
+          "requests": 128,
+          "reverse": 9
+        },
+        "variance": {
+          "blocks": 4,
+          "both_directions": 0,
+          "complete": 0,
+          "miss": 32,
+          "pairs": 16,
+          "requests": 32
+        }
+      }
+    },
+    "order_only_ceiling": {
+      "both_directions": 0,
+      "complete": 0,
+      "ok": 128,
+      "requests": 256
+    },
+    "sha256": "9caf18189fe9085f3aa46f8f8f45aeaf40dadccc62fdbd8de1ccd85de2f96ba3"
+  }
+}

@@ -58,3 +58,32 @@ python -m projects.eeg.lab.paired_syntax_fit /tokenizer --train-with-preflight "
 python -m projects.eeg.lab.paired_syntax generate --root /output --serving /checkpoints/seed-42/serving
 python -m projects.eeg.lab.paired_syntax generate --control --root /output --serving /models/balanced/serving
 ```
+
+## Reproduce the mixed fit
+
+The [mixed experiment](PAIRED_CONTEXT.md) uses the same image, tokenizer and recipe. Use clean directories as above.
+
+```bash
+preflight=$(sha256sum /models/context/state/preflight.json | cut -d' ' -f1)
+python -m projects.eeg.lab.paired_context_fit /tokenizer --train-with-preflight "$preflight"
+python -m projects.eeg.lab.paired_context generate --base --serving /checkpoints/seed-42/serving --answers /output/context.jsonl
+for arm in syntax balanced
+do
+  python -m projects.eeg.lab.paired_context generate --serving "/models/$arm/serving" --answers "/output/$arm.jsonl"
+done
+```
+
+For the extra recording and regression checks run paired_transfer and paired_oddball as above for each of syntax and context, with a separate output folder per model. The flag `--base` on paired_context includes untuned general probes only. Scoring does not depend on Hub access or a running model.
+
+## Reproduce the shared test
+
+The [common panel](PAIRED_JOINT.md) adds 4,608 responses to the default CPU replay. The archived model folders contain the adapters for this command. The previous arm also generates the untuned answers. Each run starts with a fresh process and uses the same sampling seeds.
+
+```bash
+for arm in previous bare balanced syntax context
+do
+  python -m projects.eeg.lab.paired_joint generate --arm "$arm" --serving "/models/$arm/serving" --root /output
+done
+```
+
+The CPU command above runs the grader on all archived responses. To inspect only the joint test with newly generated files, mount the output directory read-only at /inputs in that same isolated container and run `python -m projects.eeg.lab.paired_joint score --root /inputs` there. The joint summary records which seeds passed each scenario for the offline viewer.
