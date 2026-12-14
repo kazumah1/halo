@@ -34,7 +34,7 @@ partner_tracks: ["modal", "openrouter"]
 title: "Can Qwen3-4B follow an EEG protocol when one detail changes?"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "We used Halo LoRA to train a tool-using model to choose the direction, region, quality policy and minimum duration of an EEG contrast. With an identical checklist it completed 69 of 72 synthetic paired trials versus 7 through tools for the base, 53 with JSON recovery and 59 for the earlier adapter. The tools process the signal. The model selects a plan and submits a measurement or a supported abstention."
+description: "We trained Qwen3-4B with Halo LoRA to plan an EEG comparison and use tools to report the result or explain why the recording was insufficient. With the same checklist, the adapter passed 69 of 72 paired trials. Untuned Qwen passed 7 through tools and 53 when we also accepted its first standalone JSON answer. The earlier adapter passed 59."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
