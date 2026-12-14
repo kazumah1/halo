@@ -1,7 +1,7 @@
 """Reconcile saved Halo grades with tool calls and bootstrap over recordings."""
 
+import argparse
 import json
-import sys
 from collections import Counter
 from copy import deepcopy
 from hashlib import sha256
@@ -97,7 +97,14 @@ def prepare(root):
 
 
 def assess(
-    root, archives, models=("base", "original", "candidate"), flat=False, *, replica_receipt=None, controls=None
+    root,
+    archives,
+    models=("base", "original", "candidate"),
+    flat=False,
+    *,
+    replica_receipt=None,
+    controls=None,
+    candidate_receipt=CANDIDATE,
 ):
     public, identity, freeze, encoded, items, tasks, pairs = prepare(root)
     strata = {p["lineage"]: p["pair_type"] for p in pairs}
@@ -108,7 +115,7 @@ def assess(
     settings = {}
     results = {}
     for model in models:
-        receipt = (replica_receipt or CANDIDATE) if model == "candidate" else ORIGINAL
+        receipt = (replica_receipt or candidate_receipt) if model == "candidate" else ORIGINAL
         for prompt in (
             ["checklist"]
             if root.name in ("filtered", "balanced", "blind", "lemon") or replica_receipt
@@ -221,7 +228,14 @@ def assess(
 
 
 if __name__ == "__main__":
-    root = Path(sys.argv[1])
-    result = assess(root, Path(sys.argv[2]), replica_receipt=sys.argv[4] if len(sys.argv) == 5 else None)
-    with Path(sys.argv[3]).open("x") as f:
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("root", "archives", "output"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("replica_receipt", nargs="?")
+    parser.add_argument("--candidate-receipt", default=CANDIDATE)
+    args = parser.parse_args()
+    result = assess(
+        args.root, args.archives, replica_receipt=args.replica_receipt, candidate_receipt=args.candidate_receipt
+    )
+    with args.output.open("x") as f:
         json.dump(result, f, indent=2, sort_keys=True)

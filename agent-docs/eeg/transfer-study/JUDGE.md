@@ -1,10 +1,12 @@
 # Reproduce the EEG planning study
 
-Run from the checkout root on a Linux host with Python 3.12, Docker, an NVIDIA container runtime, one free H200 and enough disk space for both images, model weights and scratch files. The host launcher uses only the standard library. Each command takes a different, nonexistent output directory outside the repository.
+Run from the checkout root on a Linux host with Python 3.12, Docker, an NVIDIA container runtime, one free H200 and enough disk space for both images, model weights and scratch files. The host launcher uses only the standard library. The evaluation module lives in the submission checkout. The upstream Halo base alone lacks this module. The base comparison runs Qwen with the adapter disabled in the same experiment. The default command starts both public Halo images from a Docker host. If already inside Halo, see [the separate server instructions](#inside-the-halo-image).
 
 ```bash
-python -m projects.eeg.transfer_study.judge --output /tmp/eeg-result
+python -m projects.eeg.transfer_study.judge --output-parent /tmp
 ```
+
+Each invocation creates a private, unique `eeg-*` directory and prints its path to standard error. Use a parent with space for the inputs and results. For a fixed location, replace `--output-parent /tmp` with `--output /tmp/eeg-result`. The named output directory must be new and outside the checkout.
 
 This command downloads [the study packet](https://huggingface.co/datasets/kazumah/halo-eeg-alpha) and [the adapter](https://huggingface.co/kazumah/halo-eeg-alpha) anonymously. The [archive hash](kit.sha256), checkpoint receipts and protocol hash pin the bytes. It starts the pinned vLLM server, evaluates the base and both adapters on the same node, stops the server and grades the newly generated trajectories. The server sees tool messages and prompts. It receives neither the answer key nor the pair assignments.
 
@@ -24,6 +26,18 @@ python -m projects.eeg.transfer_study.judge --retrain --seed 42 --output /tmp/ee
 
 Retraining checks the preflight digest, split contents and Halo recipe before running 64 updates. The new serving bundle and its own receipt land under `seed-42/step-64/serving`. The published replay remains pinned to the original release weights. See [training details](REPRODUCE.md#repeat-training) to regenerate the inputs and inspect the configuration.
 
+## Evaluate a retrained checkpoint
+
+After the seed-42 training command above, use the complete step directory. Run the command twice to compare the original and fresh requests. Each invocation collects new responses from the base, earlier adapter and retrained adapter.
+
+```bash
+snapshot=/tmp/eeg-training/seed-42/step-64
+python -m projects.eeg.transfer_study.judge --retrained "$snapshot" --output-parent /tmp
+python -m projects.eeg.transfer_study.judge --retrained "$snapshot" --fresh-seed 942378 --output-parent /tmp
+```
+
+Use a fresh seed you have not examined. If you already used 942378 in the example above, choose another number. Add `--check-only` to check the inputs without running the server. The retrained path rejects archived scores. It checks the completion marker, seed, step, base model, revision, training configuration, split fingerprints and adapter file hashes. For a run trained inside Halo, preserve its absolute training directory so the two paths in its configuration still match. The server gets only the serving files, never the optimizer state. Compare `retrained_receipt_sha256` in the new `summary.json` against the final receipt printed during training. These checks establish consistency with your own run. They cannot attest how an arbitrary third-party snapshot was trained. Omitting `--retrained` always selects the pinned release checkpoint.
+
 ## Inside the Halo image
 
 For deployments without a Docker socket, start the server separately. Run the command below on the host, then execute the printed Docker command there. It binds the server to loopback and loads both verified study adapters.
@@ -32,7 +46,7 @@ For deployments without a Docker socket, start the server separately. Run the co
 python -m projects.eeg.transfer_study.judge --print-server-command --output /tmp/eeg-server
 ```
 
-Once the server is ready, run the evaluator in the pinned Halo image with host networking and the checkout as working directory. The image needs permission to create the temporary `/pilot` alias and the `/locked` adapter paths. Stop the server after scoring. The CPU audit and training commands also accept `--inside` and do not need a server.
+Once the server is ready, run the evaluator in the pinned Halo image with host networking and the checkout as working directory. The image needs permission to create the temporary `/pilot` alias and the `/locked` adapter paths. Stop the server after scoring. The CPU audit and training commands also accept `--inside` and do not need a server. For retrained scoring, pass the same `--retrained` snapshot to the host preparation and the in-image evaluator, with the snapshot mounted read-only in the latter.
 
 ```bash
 python -m projects.eeg.transfer_study.judge --inside --output /tmp/eeg-score

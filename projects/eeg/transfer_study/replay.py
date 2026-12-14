@@ -32,17 +32,17 @@ def panel_spec(root):
     return json.loads((EVIDENCE.parents[1] / "transfer-study/isolation.json").read_bytes())[root.name]
 
 
-def adapter_mounts(kit):
+def adapter_mounts(kit, candidate=CANDIDATE):
     mounts, aliases = [], []
-    for label, receipt in (("original", ORIGINAL), ("candidate", CANDIDATE)):
+    for label, receipt in (("original", ORIGINAL), ("candidate", candidate)):
         target = f"/locked/{label}/serving"
         mounts += bind(kit / label / "serving", target)
         aliases.append(f"eeg-sft-{receipt}={target}/adapter")
     return mounts, aliases
 
 
-def server_args(plan, kit):
-    mounts, aliases = adapter_mounts(kit)
+def server_args(plan, kit, candidate=CANDIDATE):
+    mounts, aliases = adapter_mounts(kit, candidate)
     image, _, executable, *args = plan["server_argv"]
     args = args[: args.index("--lora-modules") + 1] + aliases
     return [
@@ -62,12 +62,12 @@ def server_args(plan, kit):
     ]
 
 
-def run(kit, mode, output, panels=PANELS):
+def run(kit, mode, output, panels=PANELS, *, candidate=CANDIDATE):
     raw = (EVIDENCE / "replay-protocol.json").read_bytes()
     if sha256(raw).hexdigest() != PROTOCOL_SHA256:
         raise ValueError("Protocol has changed")
     plan = json.loads(raw)
-    mounts, _ = adapter_mounts(kit)
+    mounts, _ = adapter_mounts(kit, candidate)
     common = [
         "run",
         "--rm",
@@ -95,7 +95,7 @@ def run(kit, mode, output, panels=PANELS):
             "--original",
             ORIGINAL,
             "--candidate",
-            CANDIDATE,
+            candidate,
         ]
         if mode != "audit":
             docker_run(*common, "--network", "none", *measure[panel])
@@ -106,7 +106,7 @@ def run(kit, mode, output, panels=PANELS):
     if mode == "run":
         server = "plan-" + uuid.uuid4().hex
         archives.mkdir()
-        docker_run("run", "--detach", "--name", server, *server_args(plan, kit))
+        docker_run("run", "--detach", "--name", server, *server_args(plan, kit, candidate))
         try:
             wait_for_server(server)
             for panel in panels:
@@ -135,6 +135,8 @@ def run(kit, mode, output, panels=PANELS):
             "/" + panel,
             "/archives",
             f"/out/{panel}.json",
+            "--candidate-receipt",
+            candidate,
         )
         scores = json.loads((output / f"{panel}.json").read_bytes())["results"]
         for name, row in scores.items():
