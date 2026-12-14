@@ -1,0 +1,107 @@
+{
+  "balanced": {
+    "opposite_by_phrase": {
+      "2": 3,
+      "5": 54,
+      "7": 54,
+      "10": 45,
+      "15": 54,
+      "16": 26
+    },
+    "strings": {
+      "label_suffix": 8,
+      "literal": 1407,
+      "opposite_backward": 236,
+      "other": 77
+    }
+  },
+  "bare": {
+    "opposite_by_phrase": {
+      "1": 4,
+      "2": 23,
+      "3": 3,
+      "4": 6,
+      "5": 20,
+      "7": 23,
+      "8": 15,
+      "10": 46,
+      "11": 6,
+      "12": 10,
+      "15": 16,
+      "16": 38
+    },
+    "strings": {
+      "label_suffix": 28,
+      "literal": 1020,
+      "opposite_backward": 189,
+      "opposite_forward": 21,
+      "other": 470
+    }
+  },
+  "base": {
+    "opposite_by_phrase": {},
+    "strings": {
+      "other": 1691,
+      "truncated": 37
+    }
+  },
+  "base_demo": {
+    "opposite_by_phrase": {},
+    "strings": {
+      "other": 1726,
+      "truncated": 2
+    }
+  },
+  "context": {
+    "opposite_by_phrase": {
+      "7": 42,
+      "10": 45,
+      "15": 18
+    },
+    "strings": {
+      "label_suffix": 11,
+      "literal": 1289,
+      "opposite_backward": 105,
+      "other": 323
+    }
+  },
+  "syntax": {
+    "opposite_by_phrase": {
+      "2": 6,
+      "7": 13,
+      "10": 37,
+      "15": 48,
+      "16": 6
+    },
+    "strings": {
+      "literal": 1145,
+      "opposite_backward": 110,
+      "other": 473
+    }
+  },
+  "train42": {
+    "opposite_by_phrase": {
+      "7": 36,
+      "10": 22,
+      "15": 54
+    },
+    "strings": {
+      "label_suffix": 36,
+      "literal": 1580,
+      "opposite_backward": 112
+    }
+  },
+  "train73": {
+    "opposite_by_phrase": {
+      "7": 54,
+      "10": 54,
+      "15": 54,
+      "16": 18
+    },
+    "strings": {
+      "label_suffix": 34,
+      "literal": 1514,
+      "opposite_backward": 180
+    }
+  }
+}

@@ -23,7 +23,7 @@ offline_replay > synthetic.json
 offline_replay --weights-only > inventory.json
 ```
 
-The default command regenerates the prompts and test tables, verifies training examples, then scores the six models on the new requests and both new fits on the earlier synthetic tests. The separate weight audit checks the recipes, trained steps, tokenization records, splits, adapter files and checkpoint receipts. It does not run inference.
+The default command regenerates the prompts and test tables, verifies training examples, then scores the six models on the new requests and both new fits on the earlier synthetic tests. The separate weight audit checks the recipes, trained steps, digests of stored tokenization records, message splits, adapter files and checkpoint receipts. The preflight before fitting recomputes tokenized inputs. The offline audit only verifies their stored record. It does not run inference.
 
 The recording checks require independent local copies of the [imagery data](../transfer-study/MOTOR.md) and [oddball recordings](../transfer-study/EXTERNAL_ERP.md). See those protocols for filenames and preprocessing. These files are absent from the bundle. To include the recording tasks, motivating list-order test and small general probes, continue in the same Bash session.
 
@@ -66,7 +66,7 @@ do
 done
 ```
 
-For each control, use the previous experiment's model archive at /prior and the same new panel. Only text and model weights are needed on the GPU.
+For each control, use the previous review bundle’s paired-models.tar.gz, verified against paired.sha256 and extracted at /prior and the same new panel. Only text and model weights are needed on the GPU.
 
 ```bash
 for control in balanced bare syntax context
@@ -75,7 +75,7 @@ do
 done
 ```
 
-For newly generated answers use the same isolated CPU container settings as above, replacing the input mount with /output mounted read-only at /inputs. Replace the module and its arguments with `projects.eeg.lab.unified_panel score --root /inputs/fresh` or `projects.eeg.lab.unified_diagnostics score --root /inputs/train42`. To recreate the interactive review, use `projects.eeg.lab.unified_view /inputs/fresh` and redirect standard output to explore.html. The viewer contains prompts and answers as inert text. It makes no network requests.
+For newly generated answers use the same isolated CPU container settings as above, replacing the input mount with /output mounted read-only at /inputs. Replace the module and its arguments with `projects.eeg.lab.unified_panel score --root /inputs/fresh` or `projects.eeg.lab.unified_diagnostics score --root /inputs/train42`. To recreate the interactive review, place extracted controls.tar.gz in the controls subfolder next to fresh, then use `projects.eeg.lab.unified_view /inputs/fresh /inputs/controls` and redirect standard output to explore.html. The viewer contains prompts and answers as inert text. It makes no network requests.
 
 ## Additional control runs
 
@@ -102,3 +102,5 @@ python -m projects.eeg.lab.unified_cross generate /output/crossed.jsonl --servin
 ```
 
 To recheck the stored results, verify crossed.tar.gz against unified-cross.sha256 and extract it separately. Use its directory as the read-only /inputs mount in the offline CPU command and replace the module and arguments with `projects.eeg.lab.unified_cross score /inputs/crossed.jsonl`. Matrix rows index the 16 phrases, columns the first 16 scenarios, both starting at zero.
+
+For a text-only check, use `python -m projects.eeg.lab.unified_errors fresh controls` with the extracted fresh and control directories. This checks literal template matches and two specific errors. Only the offline execution evaluator decides whether an answer is correct.

@@ -22,7 +22,7 @@ The primary contrast is the fixed seed-42 unified fit versus balanced, which led
 
 The [audit](unified-overlap.json) removes the shared instructions and inventory, then masks the two condition names by order of mention. The 3,072 training rows have 2,990 distinct full prompts and 1,386 distinct EEG analyst questions without lists. None of the 192 fresh analyst questions matches a training or validation question. The largest three-word Jaccard similarity to any masked training question was 0.162. Shared sentence patterns, definitions and the same schema remain.
 
-One of 192 requests repeats a parameter combination when we ignore the names. The reverse per-person request of scenario 39 (index 38) has the same direction relative to mention order, mean voltage, PO8, limit 76 and minimum four as training row 1868. Keep it in the primary analysis and report the all-twelve score without that entire scenario as a sensitivity check. Validation has no repeated plan.
+One of 192 requests repeats a parameter combination when we ignore the names. The reverse per-person request of scenario 39 (index 38) has the same direction relative to mention order, mean voltage, PO8, limit 76 and minimum four as training rows 841–844 and 1,865–1,868 (one-based). Keep it in the primary analysis and report the all-twelve score without that entire scenario as a sensitivity check. Validation has no repeated plan.
 
 Using the true name spans, independent bag-of-words classifiers correctly identified all four of metric, summary, report and direction on 41/192 questions. A nearest training question by masked trigram similarity gave the right direction on 128/192. Neither control executes queries. These checks measure how much can be inferred from vocabulary. They do not rule out memorization or template learning. [Audit code](../../../projects/eeg/lab/unified_overlap.py)
 
@@ -34,7 +34,7 @@ The [retention check](../../../projects/eeg/lab/unified_retention.py) uses exact
 
 ## Wording follow-up after reviewing the primary scores
 
-The original schedule assigned each wording pair a fixed metric, summary, electrode and group statistic. Errors on a wording might reflect those assignments. To examine this, take scenarios 1–16 in order, keep everything except the subtraction clause and cross each scenario with all 16 pairs of phrases. This gives 256 twelve-query blocks. Run [the diagnostic](../../../projects/eeg/lab/unified_cross.py) once on the unmodified primary fit with sampling seed 1042. Each phrase occupies six batches of 32. Sampling draws advance across batches. The diagonal repeats the original questions and some individual clauses recur. Treat these results as a descriptive check within the same dataset. No retraining, model choice, primary score or interval depends on it.
+Each wording pair appeared in only three scenarios, spanning three channels and three group statistics. Errors on a wording might reflect those assignments. To examine this, take scenarios 1–16 in order, keep everything except the subtraction clause and cross each scenario with all 16 pairs of phrases. This gives 256 twelve-query blocks. Run [the diagnostic](../../../projects/eeg/lab/unified_cross.py) once on the unmodified primary fit with sampling seed 1042. Each phrase occupies six batches of 32. Sampling draws advance across batches. The diagonal repeats the original questions and some individual clauses recur. Treat these results as a descriptive check within the same dataset. No retraining, model choice, primary score or interval depends on it.
 
 ## What one adapter retained
 
@@ -105,3 +105,19 @@ Earlier protocols and numbers are in the [initial study](PAIRED.md), [recordings
 Both fits reached update 768 with the same 3,072 training and 64 validation inputs. The training logs reported 720.0 and 726.8 seconds of trainer runtime respectively. Those figures exclude model startup, preflight, separate text generation and CPU scoring. The model and data hashes, split counts and trainer receipts were checked separately. Regrading all 21,536 stored responses in the six-arm study and repeated checks from the compressed archive reproduced the component reports exactly in the offline Halo image. This verifies stored inference. It does not measure whether a fresh GPU run produces identical answers.
 
 [Full scores](unified-summary.json) · [Overlap of successes](unified-retention.json) · [Archive fingerprints](unified.sha256) · [Reproduction instructions](UNIFIED_REPLAY.md)
+
+## What training bought us
+
+The [additional controls](unified-controls.json) passed zero complete blocks. Untuned Ministral had 0/1,728 correct individual answers, one opposite, 37 truncated and 1,690 other misses. Five worked examples lifted it to 63/1,728 correct with 29 opposite, two truncated and 1,634 other misses. The executable grader accepts equivalent queries, and all 63 five-shot successes differed from the exact answer text. These numbers characterize this prompt, model and execution environment. They do not bound the performance of a better prompt, another model or a hand-built parser.
+
+The [literal comparison](unified-errors.json) makes the learned behavior unusually easy to inspect. All 1,580 correct primary answers matched the generated reference SQL byte for byte. The model learned to map a request to a known program pattern with the correct labels, parameters and arithmetic. There is no evidence here that it designed novel analyses.
+
+All 112 primary reversals used first-mentioned minus second-mentioned when the intended direction was the reverse. They came from three phrase pairs asking which difference should be positive. Reordering the inventory did not fix that interpretation. The other 36 misses came from the no-list version of one wording family. The model included the noun “estimate” in the label. Removing that suffix in a text comparison accounts for all 36, but we gave no credit for repaired queries. Seed 73 had 180 backward reversals and 34 suffix errors.
+
+Seed 42 solved the same 37 of 48 scenarios at all three decoding seeds. Seed 73 solved the same 35 of 48. The gains also differ by signal. Of 36 blocks per signal and summary, seed 42 versus balanced passed 27 vs 14 for mean voltage, 30 vs 15 for peak voltage, 27 vs 21 for mean power change and **27 vs 30 for peak power change**. These exploratory slices temper the overall gain. Peak power change is absent from the training targets.
+
+The strongest practical use is drafting a familiar analysis for inspection. Write the signed difference explicitly and verify that the generated condition strings match the database. Reversing the label list alone cannot detect an answer that is consistently wrong.
+
+## Provenance
+
+The 13 single-GPU jobs used the public Halo image on Hugging Face Jobs. Source revisions were 8a25983b for both fits and their recording and general checks, ed191eec for earlier models on the new panel, 3724dc68 for unified generation on the new and earlier panels, e30ee023 for the two untuned controls and c029050d for the wording diagnostic. The primary comparison, both optional controls and the later wording diagnostic have separate records. This research branch leaves the original competition checkpoint and scoring command unchanged.

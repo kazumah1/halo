@@ -1,0 +1,324 @@
+{
+  "base": {
+    "passes": [],
+    "per_scenario": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scores": {
+      "1042": {
+        "blocks": 48,
+        "complete": 0,
+        "length": 12,
+        "miss": 563,
+        "reverse": 1
+      },
+      "1043": {
+        "blocks": 48,
+        "complete": 0,
+        "length": 10,
+        "miss": 566
+      },
+      "1044": {
+        "blocks": 48,
+        "complete": 0,
+        "length": 15,
+        "miss": 561
+      },
+      "aligned": {
+        "length": 11,
+        "miss": 564,
+        "reverse": 1
+      },
+      "all": {
+        "blocks": 144,
+        "complete": 0,
+        "length": 37,
+        "miss": 1690,
+        "reverse": 1
+      },
+      "cohort": {
+        "blocks": 144,
+        "complete": 0,
+        "length": 35,
+        "miss": 829
+      },
+      "interval": {
+        "blocks": 36,
+        "complete": 0,
+        "length": 8,
+        "miss": 208
+      },
+      "listed": {
+        "blocks": 144,
+        "complete": 0,
+        "length": 25,
+        "miss": 1126,
+        "reverse": 1
+      },
+      "no_list": {
+        "blocks": 144,
+        "complete": 0,
+        "length": 12,
+        "miss": 564
+      },
+      "opposed": {
+        "length": 14,
+        "miss": 562
+      },
+      "person": {
+        "blocks": 144,
+        "complete": 0,
+        "length": 2,
+        "miss": 861,
+        "reverse": 1
+      },
+      "plain": {
+        "length": 12,
+        "miss": 564
+      },
+      "positive": {
+        "blocks": 36,
+        "complete": 0,
+        "length": 15,
+        "miss": 201
+      },
+      "se": {
+        "blocks": 36,
+        "complete": 0,
+        "length": 2,
+        "miss": 214
+      },
+      "switches": {
+        "length->miss": 11,
+        "miss->length": 14,
+        "miss->miss": 550,
+        "reverse->miss": 1
+      },
+      "variance": {
+        "blocks": 36,
+        "complete": 0,
+        "length": 10,
+        "miss": 206
+      }
+    },
+    "sha256": "7a1653b0b26a3ab604938e2fd2b0ee957ef791a573d39e3ef783324873868ea1"
+  },
+  "base_demo": {
+    "passes": [],
+    "per_scenario": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scores": {
+      "1042": {
+        "blocks": 48,
+        "complete": 0,
+        "length": 1,
+        "miss": 544,
+        "ok": 22,
+        "reverse": 9
+      },
+      "1043": {
+        "blocks": 48,
+        "complete": 0,
+        "length": 1,
+        "miss": 543,
+        "ok": 22,
+        "reverse": 10
+      },
+      "1044": {
+        "blocks": 48,
+        "complete": 0,
+        "miss": 547,
+        "ok": 19,
+        "reverse": 10
+      },
+      "aligned": {
+        "miss": 537,
+        "ok": 25,
+        "reverse": 14
+      },
+      "all": {
+        "blocks": 144,
+        "complete": 0,
+        "length": 2,
+        "miss": 1634,
+        "ok": 63,
+        "reverse": 29
+      },
+      "cohort": {
+        "blocks": 144,
+        "complete": 0,
+        "length": 1,
+        "miss": 857,
+        "ok": 5,
+        "reverse": 1
+      },
+      "interval": {
+        "blocks": 36,
+        "complete": 0,
+        "length": 1,
+        "miss": 215
+      },
+      "listed": {
+        "blocks": 144,
+        "complete": 0,
+        "length": 1,
+        "miss": 1078,
+        "ok": 50,
+        "reverse": 23
+      },
+      "no_list": {
+        "blocks": 144,
+        "complete": 0,
+        "length": 1,
+        "miss": 556,
+        "ok": 13,
+        "reverse": 6
+      },
+      "opposed": {
+        "length": 1,
+        "miss": 541,
+        "ok": 25,
+        "reverse": 9
+      },
+      "person": {
+        "blocks": 144,
+        "complete": 0,
+        "length": 1,
+        "miss": 777,
+        "ok": 58,
+        "reverse": 28
+      },
+      "plain": {
+        "length": 1,
+        "miss": 556,
+        "ok": 13,
+        "reverse": 6
+      },
+      "positive": {
+        "blocks": 36,
+        "complete": 0,
+        "miss": 214,
+        "ok": 2
+      },
+      "se": {
+        "blocks": 36,
+        "complete": 0,
+        "miss": 214,
+        "ok": 1,
+        "reverse": 1
+      },
+      "switches": {
+        "miss->length": 1,
+        "miss->miss": 507,
+        "miss->ok": 22,
+        "miss->reverse": 7,
+        "ok->miss": 22,
+        "ok->ok": 3,
+        "reverse->miss": 12,
+        "reverse->reverse": 2
+      },
+      "variance": {
+        "blocks": 36,
+        "complete": 0,
+        "miss": 214,
+        "ok": 2
+      }
+    },
+    "sha256": "839e96cd3642bae9b1a120ce62477b7c2923695e23c1126dafdef7d3bd1fdb32"
+  }
+}

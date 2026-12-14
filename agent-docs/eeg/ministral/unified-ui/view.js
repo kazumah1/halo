@@ -1,10 +1,12 @@
 "use strict";
 const el = id => document.getElementById(id);
-const {cases, outputs, scores, strings, retention} = JSON.parse(el("data").textContent);
+const {cases, outputs, scores, strings, retention, examples} = JSON.parse(el("data").textContent);
 const names = {
   train42: "Unified · 42", train73: "Unified · 73", balanced: "Balanced",
-  bare: "No lists", syntax: "Language", context: "Mixed"
+  bare: "No lists", syntax: "Language", context: "Mixed",
+  base: "Untuned", base_demo: "Five-shot"
 };
+el("examples").textContent = examples.map(item => item.role.toUpperCase() + "\n" + item.content).join("\n\n");
 const statusText = {ok: "Correct", reverse: "Reversed", miss: "Miss", length: "Truncated"};
 const node = (tag, text) => {
   const result = document.createElement(tag);

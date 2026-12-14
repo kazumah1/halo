@@ -14,7 +14,7 @@
 <div><div class="tag">01 / Independent comparison</div>
 <h1>Does the sign survive?</h1></div>
 <div><p>Two cues, two ways to subtract. We keep the names in the same order, change the question and shuffle the database inventory. Can one model get every variation right?</p>
-<p class="note">48 scenarios · 3 decoding seeds · 10,368 recorded answers</p></div>
+<p class="note">48 scenarios · 3 decoding seeds · 13,824 recorded answers</p></div>
 </header>
 <section id="results">
 <div class="row"><h2>Complete blocks</h2><select id="metric" aria-label="Score to display">
@@ -25,7 +25,7 @@
 <option value="cohort">Group statistic · 6 queries</option>
 </select></div>
 <div id="bars" aria-live="polite"></div>
-<p class="note">Each block is one scenario at one sampling seed. All queries must work on all four tables. The two unified runs use identical training examples. Seed 42 was the primary fit by design. Seed 73 checks training variability.</p>
+<p class="note">Each block is one scenario at one sampling seed. All queries must work on all four tables. The first six rows form the original study. The last two show the untuned model with and without five fixed examples, added as follow-up controls. The two unified runs use identical training examples. Seed 42 was the primary fit by design. Seed 73 checks training variability.</p>
 <div id="interval"></div>
 </section>
 <section id="inspect">
@@ -37,7 +37,7 @@
 <label>Direction<select id="dir"><option value="0">First minus second</option><option value="1">Second minus first</option></select></label>
 <label>Inventory<select id="order"><option value="0">First name first</option><option value="1">Second name first</option><option value="2">No list</option></select></label>
 </div>
-<div class="question"><p id="request"></p><p id="target"></p><details><summary>Full instructions</summary><pre id="prompt"></pre></details></div>
+<div class="question"><p id="request"></p><p id="target"></p><details><summary>Full instructions</summary><pre id="prompt"></pre></details><details><summary>Examples given only to the five-shot control</summary><pre id="examples"></pre></details></div>
 <p class="note">Select any cell to see the exact saved answer. “Reversed” means the calculation matched the opposite direction on all four tables. A miss can also be a wrong filter, missing output or invalid SQL.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Model</th><th scope="col">1042</th><th scope="col">1043</th><th scope="col">1044</th></tr></thead>
@@ -48,7 +48,7 @@
 <section id="limits"><div class="tag">03 / Interpretation</div><h2>What counts as correct?</h2>
 <p>The model gets a schema, formulas and a question. It writes a query. An offline grader checks it on four synthetic tables, including one with a single eligible person and one with none. A separate implementation calculates the expected answer. Different SQL can be correct.</p>
 <p>The test uses 16 pairs of subtraction phrases across 48 scenarios. These repeats share language. All condition names are fresh. One combination of settings repeats a training case in scenario 39. The full panel keeps it.</p>
-<p>These tasks test whether a model follows analysis instructions. They cannot establish clinical validity or show that the model can choose a statistical method or interpret a raw EEG signal. The viewer displays text and never runs a query.</p>
+<p>These tasks test whether a model follows analysis instructions. They cannot establish clinical validity or show that the model can choose a statistical method or interpret a raw EEG signal. Every correct primary answer exactly matched the reference SQL. The strongest evidence here is for filling in familiar query templates. The viewer displays text and never runs a query.</p>
 </section>
 <footer>Private research review · Synthetic requests only · Works offline</footer>
 </main>
