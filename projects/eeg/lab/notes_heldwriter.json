@@ -1,0 +1,657 @@
+[
+  {
+    "sites": [
+      "PO8",
+      "O1",
+      "PO7",
+      "O2"
+    ],
+    "features": [
+      "P1 amplitude",
+      "N170 voltage",
+      "late positivity"
+    ],
+    "conditions": [
+      "upright faces",
+      "inverted faces"
+    ],
+    "a": {
+      "selected": [
+        "PO7",
+        "PO8"
+      ],
+      "feature": "N170 voltage",
+      "first": "inverted faces",
+      "second": "upright faces",
+      "minimum": 16,
+      "margin": "0.35",
+      "question": "For the face rotation figure, could you subtract upright faces from inverted faces for each person? Use N170 voltage, giving PO7 and PO8 equal weight. I need at least 16 clean trials for each orientation at each electrode. Count anything from -0.35 to +0.35, endpoints included, as within."
+    },
+    "b": {
+      "selected": [
+        "PO7",
+        "PO8"
+      ],
+      "feature": "N170 voltage",
+      "first": "upright faces",
+      "second": "inverted faces",
+      "minimum": 16,
+      "margin": "0.35",
+      "question": "For the face rotation figure, could you subtract inverted faces from upright faces for each person? Use N170 voltage, giving PO7 and PO8 equal weight. I need at least 16 clean trials for each orientation at each electrode. Count anything from -0.35 to +0.35, endpoints included, as within."
+    }
+  },
+  {
+    "sites": [
+      "Fz",
+      "FCz",
+      "Pz",
+      "Cz"
+    ],
+    "features": [
+      "feedback negativity",
+      "reward positivity",
+      "P3 mean"
+    ],
+    "conditions": [
+      "small win",
+      "large win"
+    ],
+    "a": {
+      "selected": [
+        "FCz"
+      ],
+      "feature": "reward positivity",
+      "first": "small win",
+      "second": "large win",
+      "minimum": 20,
+      "margin": "0.50",
+      "question": "Can I get one line per player for the card task? At FCz I want the reward positivity for a small win minus that for a large win. Both outcomes need at least 20 usable trials apiece. Flag differences above +0.50 or below -0.50 and leave the boundaries in the middle group."
+    },
+    "b": {
+      "selected": [
+        "FCz"
+      ],
+      "feature": "reward positivity",
+      "first": "small win",
+      "second": "large win",
+      "minimum": 12,
+      "margin": "0.50",
+      "question": "Can I get one line per player for the card task? At FCz I want the reward positivity for a small win minus that for a large win. Both outcomes need at least 12 usable trials apiece. Flag differences above +0.50 or below -0.50 and leave the boundaries in the middle group."
+    }
+  },
+  {
+    "sites": [
+      "P3",
+      "P4",
+      "CPz",
+      "Cz"
+    ],
+    "features": [
+      "N400 mean",
+      "P600 mean",
+      "early negativity"
+    ],
+    "conditions": [
+      "related prime",
+      "unrelated prime"
+    ],
+    "a": {
+      "selected": [
+        "CPz",
+        "P3",
+        "P4"
+      ],
+      "feature": "N400 mean",
+      "first": "unrelated prime",
+      "second": "related prime",
+      "minimum": 24,
+      "margin": "0.28",
+      "question": "I'm checking the word pairs. For each reader, take the N400 mean after an unrelated prime and subtract the value after a related prime. Average the three differences at CPz, P3, and P4 equally. Require 24 or more accepted trials in each prime condition at every one of those sites. Use ±0.28 as the inclusive range around zero."
+    },
+    "b": {
+      "selected": [
+        "CPz",
+        "P3",
+        "P4"
+      ],
+      "feature": "P600 mean",
+      "first": "unrelated prime",
+      "second": "related prime",
+      "minimum": 24,
+      "margin": "0.28",
+      "question": "I'm checking the word pairs. For each reader, take the P600 mean after an unrelated prime and subtract the value after a related prime. Average the three differences at CPz, P3, and P4 equally. Require 24 or more accepted trials in each prime condition at every one of those sites. Use ±0.28 as the inclusive range around zero."
+    }
+  },
+  {
+    "sites": [
+      "O1",
+      "O2",
+      "PO3",
+      "PO4"
+    ],
+    "features": [
+      "scene onset P1",
+      "posterior alpha",
+      "late scene response"
+    ],
+    "conditions": [
+      "indoor scenes",
+      "outdoor scenes"
+    ],
+    "a": {
+      "selected": [
+        "O1",
+        "O2"
+      ],
+      "feature": "late scene response",
+      "first": "indoor scenes",
+      "second": "outdoor scenes",
+      "minimum": 8,
+      "margin": "0.40",
+      "question": "For the room and garden photos, please use O1 and O2 as the electrode pair. How much does the late scene response differ per participant (indoor scenes minus outdoor scenes)? Give the two sites equal weight. Each site needs at least 8 good epochs for each scene type. Only go outside 'within' if the absolute difference exceeds 0.40."
+    },
+    "b": {
+      "selected": [
+        "PO3",
+        "PO4"
+      ],
+      "feature": "late scene response",
+      "first": "indoor scenes",
+      "second": "outdoor scenes",
+      "minimum": 8,
+      "margin": "0.40",
+      "question": "For the room and garden photos, please use PO3 and PO4 as the electrode pair. How much does the late scene response differ per participant (indoor scenes minus outdoor scenes)? Give the two sites equal weight. Each site needs at least 8 good epochs for each scene type. Only go outside 'within' if the absolute difference exceeds 0.40."
+    }
+  },
+  {
+    "sites": [
+      "Cz",
+      "Fz",
+      "FC1",
+      "FC2"
+    ],
+    "features": [
+      "tone N1",
+      "tone P2",
+      "mismatch response"
+    ],
+    "conditions": [
+      "predicted tone",
+      "surprise tone"
+    ],
+    "a": {
+      "selected": [
+        "FC1",
+        "FC2",
+        "Cz"
+      ],
+      "feature": "tone N1",
+      "first": "surprise tone",
+      "second": "predicted tone",
+      "minimum": 12,
+      "margin": "0.22",
+      "question": "In the melody study, please use the predicted tone as the value to subtract from the surprise tone. I'd like each listener's tone N1 contrast averaged equally across FC1, FC2, and Cz. We need a minimum of 12 usable trials per tone type per electrode. Treat -0.22 through +0.22 as within, including both ends."
+    },
+    "b": {
+      "selected": [
+        "FC1",
+        "FC2",
+        "Cz"
+      ],
+      "feature": "tone N1",
+      "first": "predicted tone",
+      "second": "surprise tone",
+      "minimum": 12,
+      "margin": "0.22",
+      "question": "In the melody study, please use the surprise tone as the value to subtract from the predicted tone. I'd like each listener's tone N1 contrast averaged equally across FC1, FC2, and Cz. We need a minimum of 12 usable trials per tone type per electrode. Treat -0.22 through +0.22 as within, including both ends."
+    }
+  },
+  {
+    "sites": [
+      "POz",
+      "P7",
+      "P8",
+      "Oz"
+    ],
+    "features": [
+      "early visual mean",
+      "mask response",
+      "target P3"
+    ],
+    "conditions": [
+      "seen target",
+      "missed target"
+    ],
+    "a": {
+      "selected": [
+        "POz"
+      ],
+      "feature": "target P3",
+      "first": "missed target",
+      "second": "seen target",
+      "minimum": 20,
+      "margin": "0.65",
+      "question": "Could you pull the target P3 at POz from the masked letter experiment? For each observer subtract the mean for seen target from the mean for missed target. Keep the result within if it falls anywhere in [-0.65, +0.65]. I need at least 20 artifact-free trials in each of the two groups."
+    },
+    "b": {
+      "selected": [
+        "POz"
+      ],
+      "feature": "early visual mean",
+      "first": "missed target",
+      "second": "seen target",
+      "minimum": 20,
+      "margin": "0.65",
+      "question": "Could you pull the early visual mean at POz from the masked letter experiment? For each observer subtract the mean for seen target from the mean for missed target. Keep the result within if it falls anywhere in [-0.65, +0.65]. I need at least 20 artifact-free trials in each of the two groups."
+    }
+  },
+  {
+    "sites": [
+      "C3",
+      "C4",
+      "CP3",
+      "CP4"
+    ],
+    "features": [
+      "motor beta",
+      "mu power",
+      "prepress voltage"
+    ],
+    "conditions": [
+      "left press",
+      "right press"
+    ],
+    "a": {
+      "selected": [
+        "C4"
+      ],
+      "feature": "mu power",
+      "first": "left press",
+      "second": "right press",
+      "minimum": 16,
+      "margin": "0.18",
+      "question": "For my tapping analysis I'm looking at C4 alone. Work out left press minus right press in mu power for each volunteer. Require at least 16 valid presses with each hand at that site. Higher starts strictly above 0.18, lower strictly below -0.18."
+    },
+    "b": {
+      "selected": [
+        "C3"
+      ],
+      "feature": "mu power",
+      "first": "left press",
+      "second": "right press",
+      "minimum": 16,
+      "margin": "0.18",
+      "question": "For my tapping analysis I'm looking at C3 alone. Work out left press minus right press in mu power for each volunteer. Require at least 16 valid presses with each hand at that site. Higher starts strictly above 0.18, lower strictly below -0.18."
+    }
+  },
+  {
+    "sites": [
+      "Pz",
+      "CPz",
+      "Fz",
+      "Cz"
+    ],
+    "features": [
+      "recollection effect",
+      "late positive mean",
+      "frontal theta"
+    ],
+    "conditions": [
+      "new objects",
+      "old objects"
+    ],
+    "a": {
+      "selected": [
+        "Pz",
+        "CPz"
+      ],
+      "feature": "late positive mean",
+      "first": "old objects",
+      "second": "new objects",
+      "minimum": 8,
+      "margin": "0.75",
+      "question": "Can you do the recognition check by subject? Take the equal-weight average of late positive mean at Pz and CPz for old objects, then subtract the corresponding average for new objects. Use a floor of 8 retained trials for every combination of those electrodes and object types. Differences of exactly ±0.75 still count as within, as does everything between them."
+    },
+    "b": {
+      "selected": [
+        "Pz",
+        "CPz"
+      ],
+      "feature": "late positive mean",
+      "first": "old objects",
+      "second": "new objects",
+      "minimum": 24,
+      "margin": "0.75",
+      "question": "Can you do the recognition check by subject? Take the equal-weight average of late positive mean at Pz and CPz for old objects, then subtract the corresponding average for new objects. Use a floor of 24 retained trials for every combination of those electrodes and object types. Differences of exactly ±0.75 still count as within, as does everything between them."
+    }
+  },
+  {
+    "sites": [
+      "AFz",
+      "Fz",
+      "FCz",
+      "Cz"
+    ],
+    "features": [
+      "cue P2",
+      "delay voltage",
+      "probe N2"
+    ],
+    "conditions": [
+      "valid cue",
+      "invalid cue"
+    ],
+    "a": {
+      "selected": [
+        "Fz",
+        "FCz"
+      ],
+      "feature": "delay voltage",
+      "first": "valid cue",
+      "second": "invalid cue",
+      "minimum": 12,
+      "margin": "0.32",
+      "question": "For the arrows task, I'd like a subject-level delay voltage contrast over Fz and FCz. Please subtract the invalid cue response from the valid cue response at each listed site and take the simple average. If even one site has fewer than 12 usable epochs for either cue, mark that subject insufficient. The interval from -0.32 to +0.32 is inclusive for 'within'."
+    },
+    "b": {
+      "selected": [
+        "AFz",
+        "Fz",
+        "FCz"
+      ],
+      "feature": "delay voltage",
+      "first": "valid cue",
+      "second": "invalid cue",
+      "minimum": 12,
+      "margin": "0.32",
+      "question": "For the arrows task, I'd like a subject-level delay voltage contrast over AFz, Fz, and FCz. Please subtract the invalid cue response from the valid cue response at each listed site and take the simple average. If even one site has fewer than 12 usable epochs for either cue, mark that subject insufficient. The interval from -0.32 to +0.32 is inclusive for 'within'."
+    }
+  },
+  {
+    "sites": [
+      "T7",
+      "T8",
+      "C5",
+      "C6"
+    ],
+    "features": [
+      "speech envelope power",
+      "word onset N1",
+      "vowel P2"
+    ],
+    "conditions": [
+      "familiar voice",
+      "novel voice"
+    ],
+    "a": {
+      "selected": [
+        "T7",
+        "T8"
+      ],
+      "feature": "vowel P2",
+      "first": "familiar voice",
+      "second": "novel voice",
+      "minimum": 24,
+      "margin": "0.48",
+      "question": "Could you send me each listener's vowel P2 difference for the voice clips? I want familiar voice minus novel voice, with T7 and T8 contributing half each. The minimum is 24 clean clips per voice category at each of those electrodes. Use 0.48 either side of zero as the tolerance, including the cutoff itself."
+    },
+    "b": {
+      "selected": [
+        "T7",
+        "T8"
+      ],
+      "feature": "vowel P2",
+      "first": "novel voice",
+      "second": "familiar voice",
+      "minimum": 24,
+      "margin": "0.48",
+      "question": "Could you send me each listener's vowel P2 difference for the voice clips? I want novel voice minus familiar voice, with T7 and T8 contributing half each. The minimum is 24 clean clips per voice category at each of those electrodes. Use 0.48 either side of zero as the tolerance, including the cutoff itself."
+    }
+  },
+  {
+    "sites": [
+      "CP1",
+      "CP2",
+      "Pz",
+      "POz"
+    ],
+    "features": [
+      "target positivity",
+      "distractor negativity",
+      "delay alpha"
+    ],
+    "conditions": [
+      "one item",
+      "four items"
+    ],
+    "a": {
+      "selected": [
+        "CP1",
+        "CP2",
+        "Pz"
+      ],
+      "feature": "delay alpha",
+      "first": "four items",
+      "second": "one item",
+      "minimum": 16,
+      "margin": "0.15",
+      "question": "For the memory array, use 16 good trials as the minimum at each selected electrode for each load. What is each participant's delay alpha for four items with the value for one item subtracted? Weight CP1, CP2, and Pz equally. Please label a shift only when it goes past +0.15 or past -0.15."
+    },
+    "b": {
+      "selected": [
+        "CP1",
+        "CP2",
+        "Pz"
+      ],
+      "feature": "delay alpha",
+      "first": "four items",
+      "second": "one item",
+      "minimum": 20,
+      "margin": "0.15",
+      "question": "For the memory array, use 20 good trials as the minimum at each selected electrode for each load. What is each participant's delay alpha for four items with the value for one item subtracted? Weight CP1, CP2, and Pz equally. Please label a shift only when it goes past +0.15 or past -0.15."
+    }
+  },
+  {
+    "sites": [
+      "F1",
+      "F2",
+      "FCz",
+      "Cz"
+    ],
+    "features": [
+      "error negativity",
+      "error positivity",
+      "response theta"
+    ],
+    "conditions": [
+      "correct choice",
+      "wrong choice"
+    ],
+    "a": {
+      "selected": [
+        "FCz",
+        "Cz"
+      ],
+      "feature": "error negativity",
+      "first": "wrong choice",
+      "second": "correct choice",
+      "minimum": 8,
+      "margin": "0.60",
+      "question": "I'm putting together the flanker results. For every subject, calculate wrong choice minus correct choice using error negativity and a 50/50 split between FCz and Cz. Both sites must have at least 8 accepted trials of each response type. Keep differences up to and including 0.60 in either direction in the within category."
+    },
+    "b": {
+      "selected": [
+        "FCz",
+        "Cz"
+      ],
+      "feature": "response theta",
+      "first": "wrong choice",
+      "second": "correct choice",
+      "minimum": 8,
+      "margin": "0.60",
+      "question": "I'm putting together the flanker results. For every subject, calculate wrong choice minus correct choice using response theta and a 50/50 split between FCz and Cz. Both sites must have at least 8 accepted trials of each response type. Keep differences up to and including 0.60 in either direction in the within category."
+    }
+  },
+  {
+    "sites": [
+      "PO7",
+      "PO8",
+      "P7",
+      "P8"
+    ],
+    "features": [
+      "face N170",
+      "eye shift response",
+      "late gaze positivity"
+    ],
+    "conditions": [
+      "direct gaze",
+      "averted gaze"
+    ],
+    "a": {
+      "selected": [
+        "PO8"
+      ],
+      "feature": "eye shift response",
+      "first": "direct gaze",
+      "second": "averted gaze",
+      "minimum": 20,
+      "margin": "0.25",
+      "question": "On the eye contact task, can you give me a signed difference for each viewer at PO8? Start with the eye shift response for direct gaze and subtract the one for averted gaze. Require at least 20 usable trials for each gaze direction there. Anything in the closed interval [-0.25, +0.25] is within."
+    },
+    "b": {
+      "selected": [
+        "PO8"
+      ],
+      "feature": "eye shift response",
+      "first": "averted gaze",
+      "second": "direct gaze",
+      "minimum": 20,
+      "margin": "0.25",
+      "question": "On the eye contact task, can you give me a signed difference for each viewer at PO8? Start with the eye shift response for averted gaze and subtract the one for direct gaze. Require at least 20 usable trials for each gaze direction there. Anything in the closed interval [-0.25, +0.25] is within."
+    }
+  },
+  {
+    "sites": [
+      "Fz",
+      "F3",
+      "F4",
+      "FCz"
+    ],
+    "features": [
+      "anticipatory slope",
+      "cue positivity",
+      "outcome P3"
+    ],
+    "conditions": [
+      "gain cue",
+      "loss cue"
+    ],
+    "a": {
+      "selected": [
+        "F3",
+        "F4"
+      ],
+      "feature": "cue positivity",
+      "first": "loss cue",
+      "second": "gain cue",
+      "minimum": 24,
+      "margin": "0.55",
+      "question": "I need a separate result for each player in the points game. Average cue positivity across F3 and F4 with equal weights for each cue. Use the gain cue average as the amount to take away from the loss cue average. Each electrode in that pair needs 24 or more clean trials of each cue type. Treat ±0.55 and everything in between as within."
+    },
+    "b": {
+      "selected": [
+        "Fz",
+        "FCz"
+      ],
+      "feature": "cue positivity",
+      "first": "loss cue",
+      "second": "gain cue",
+      "minimum": 24,
+      "margin": "0.55",
+      "question": "I need a separate result for each player in the points game. Average cue positivity across Fz and FCz with equal weights for each cue. Use the gain cue average as the amount to take away from the loss cue average. Each electrode in that pair needs 24 or more clean trials of each cue type. Treat ±0.55 and everything in between as within."
+    }
+  },
+  {
+    "sites": [
+      "Oz",
+      "POz",
+      "Pz",
+      "CPz"
+    ],
+    "features": [
+      "motion N2",
+      "steady state power",
+      "offset positivity"
+    ],
+    "conditions": [
+      "coherent motion",
+      "random motion"
+    ],
+    "a": {
+      "selected": [
+        "Oz",
+        "POz",
+        "Pz"
+      ],
+      "feature": "motion N2",
+      "first": "coherent motion",
+      "second": "random motion",
+      "minimum": 12,
+      "margin": "0.38",
+      "question": "For the moving dots, could you check motion N2 for coherent motion minus random motion in each person? I want the unweighted mean of the differences at Oz, POz, and Pz. Please insist on at least 12 valid trials for both motion types separately at each site. Only differences strictly outside [-0.38, +0.38] should get a directional label."
+    },
+    "b": {
+      "selected": [
+        "Oz",
+        "POz",
+        "Pz"
+      ],
+      "feature": "offset positivity",
+      "first": "coherent motion",
+      "second": "random motion",
+      "minimum": 12,
+      "margin": "0.38",
+      "question": "For the moving dots, could you check offset positivity for coherent motion minus random motion in each person? I want the unweighted mean of the differences at Oz, POz, and Pz. Please insist on at least 12 valid trials for both motion types separately at each site. Only differences strictly outside [-0.38, +0.38] should get a directional label."
+    }
+  },
+  {
+    "sites": [
+      "T7",
+      "T8",
+      "TP7",
+      "TP8"
+    ],
+    "features": [
+      "sentence N400",
+      "phrase P2",
+      "closure positivity"
+    ],
+    "conditions": [
+      "expected ending",
+      "odd ending"
+    ],
+    "a": {
+      "selected": [
+        "TP7"
+      ],
+      "feature": "sentence N400",
+      "first": "odd ending",
+      "second": "expected ending",
+      "minimum": 20,
+      "margin": "0.45",
+      "question": "For each reader I'd like the sentence N400 at TP7 with the expected ending value subtracted from the odd ending value. In this sentence task, set the minimum to 20 usable trials per ending type at that electrode. Classify values above +0.45 as higher, below -0.45 as lower, and the rest as within."
+    },
+    "b": {
+      "selected": [
+        "TP7"
+      ],
+      "feature": "sentence N400",
+      "first": "odd ending",
+      "second": "expected ending",
+      "minimum": 8,
+      "margin": "0.45",
+      "question": "For each reader I'd like the sentence N400 at TP7 with the expected ending value subtracted from the odd ending value. In this sentence task, set the minimum to 8 usable trials per ending type at that electrode. Classify values above +0.45 as higher, below -0.45 as lower, and the rest as within."
+    }
+  }
+]

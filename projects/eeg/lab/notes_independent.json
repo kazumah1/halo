@@ -1,0 +1,657 @@
+[
+  {
+    "conditions": [
+      "Aligned",
+      "Skewed"
+    ],
+    "sites": [
+      "FT7",
+      "Fz",
+      "FCz",
+      "FT8"
+    ],
+    "features": [
+      "Onset slope",
+      "N1 mean",
+      "N1 latency"
+    ],
+    "a": {
+      "first": "Skewed",
+      "second": "Aligned",
+      "selected": [
+        "Fz",
+        "FCz"
+      ],
+      "feature": "N1 mean",
+      "minimum": 20,
+      "margin": "0.45",
+      "question": "For the Pendulum Choir run, pool Fz and FCz equally for N1 mean. Each channel needs 20 usable beats per condition. Which way does the effect go if we subtract Aligned from Skewed? Treat differences up to 0.45 in either direction as within range."
+    },
+    "b": {
+      "first": "Aligned",
+      "second": "Skewed",
+      "selected": [
+        "Fz",
+        "FCz"
+      ],
+      "feature": "N1 mean",
+      "minimum": 20,
+      "margin": "0.45",
+      "question": "For the Pendulum Choir run, pool Fz and FCz equally for N1 mean. Each channel needs 20 usable beats per condition. Which way does the effect go if we subtract Skewed from Aligned? Treat differences up to 0.45 in either direction as within range."
+    }
+  },
+  {
+    "conditions": [
+      "Trail shown",
+      "Trail hidden"
+    ],
+    "sites": [
+      "P1",
+      "POz",
+      "P2",
+      "Oz"
+    ],
+    "features": [
+      "Alpha change",
+      "Sustained voltage",
+      "Beta change"
+    ],
+    "a": {
+      "first": "Trail shown",
+      "second": "Trail hidden",
+      "selected": [
+        "POz"
+      ],
+      "feature": "Alpha change",
+      "minimum": 16,
+      "margin": "0.28",
+      "question": "Please regenerate the Drift Atlas panel with POz alone. The value to plot is Alpha change for Trail shown minus Trail hidden. Require at least 16 retained segments at each included electrode in each condition. The equivalence interval is [-0.28, +0.28]."
+    },
+    "b": {
+      "first": "Trail shown",
+      "second": "Trail hidden",
+      "selected": [
+        "P1",
+        "POz",
+        "P2"
+      ],
+      "feature": "Alpha change",
+      "minimum": 16,
+      "margin": "0.28",
+      "question": "Please regenerate the Drift Atlas panel with the equal-weight average of P1, POz and P2. The value to plot is Alpha change for Trail shown minus Trail hidden. Require at least 16 retained segments at each included electrode in each condition. The equivalence interval is [-0.28, +0.28]."
+    }
+  },
+  {
+    "conditions": [
+      "Fast ramp",
+      "Slow ramp"
+    ],
+    "sites": [
+      "C1",
+      "Cz",
+      "C2",
+      "FCz"
+    ],
+    "features": [
+      "Beta rebound",
+      "Beta suppression",
+      "Peak frequency"
+    ],
+    "a": {
+      "first": "Slow ramp",
+      "second": "Fast ramp",
+      "selected": [
+        "C1",
+        "C2"
+      ],
+      "feature": "Beta suppression",
+      "minimum": 12,
+      "margin": "0.60",
+      "question": "Kite Reel follow-up. My requested measure is Beta suppression. At C1 and C2, give both sides the same weight and take Fast ramp away from Slow ramp. Flag insufficient when any required cell falls below 12 accepted pulls. Use a two-sided margin of 0.60."
+    },
+    "b": {
+      "first": "Slow ramp",
+      "second": "Fast ramp",
+      "selected": [
+        "C1",
+        "C2"
+      ],
+      "feature": "Beta rebound",
+      "minimum": 12,
+      "margin": "0.60",
+      "question": "Kite Reel follow-up. My requested measure is Beta rebound. At C1 and C2, give both sides the same weight and take Fast ramp away from Slow ramp. Flag insufficient when any required cell falls below 12 accepted pulls. Use a two-sided margin of 0.60."
+    }
+  },
+  {
+    "conditions": [
+      "Near echo",
+      "Far echo"
+    ],
+    "sites": [
+      "T7",
+      "T8",
+      "TP7",
+      "TP8"
+    ],
+    "features": [
+      "Echo amplitude",
+      "Early energy",
+      "Offset latency"
+    ],
+    "a": {
+      "first": "Far echo",
+      "second": "Near echo",
+      "selected": [
+        "TP8"
+      ],
+      "feature": "Offset latency",
+      "minimum": 24,
+      "margin": "1.00",
+      "question": "Will the Rock Pool contrast survive our quality rule? I need 24 or more clean echoes for each condition at TP8. Return Far echo minus Near echo for Offset latency. Only classify it as higher or lower when the absolute difference exceeds 1.00."
+    },
+    "b": {
+      "first": "Far echo",
+      "second": "Near echo",
+      "selected": [
+        "TP8"
+      ],
+      "feature": "Offset latency",
+      "minimum": 8,
+      "margin": "1.00",
+      "question": "Will the Rock Pool contrast survive our quality rule? I need 8 or more clean echoes for each condition at TP8. Return Far echo minus Near echo for Offset latency. Only classify it as higher or lower when the absolute difference exceeds 1.00."
+    }
+  },
+  {
+    "conditions": [
+      "Solo",
+      "Ensemble"
+    ],
+    "sites": [
+      "AFz",
+      "F3",
+      "F4",
+      "Fz"
+    ],
+    "features": [
+      "Theta power",
+      "Theta phase spread",
+      "Spectral tilt"
+    ],
+    "a": {
+      "first": "Solo",
+      "second": "Ensemble",
+      "selected": [
+        "F3",
+        "F4",
+        "AFz"
+      ],
+      "feature": "Theta power",
+      "minimum": 8,
+      "margin": "0.18",
+      "question": "In Candle Relay, calculate Solo minus Ensemble for Theta power. Give F3, F4 and AFz equal weight. Each selected site must contribute at least 8 valid cues in each condition. Use 0.18 as the symmetric tolerance."
+    },
+    "b": {
+      "first": "Solo",
+      "second": "Ensemble",
+      "selected": [
+        "F3",
+        "F4"
+      ],
+      "feature": "Theta power",
+      "minimum": 8,
+      "margin": "0.18",
+      "question": "In Candle Relay, calculate Solo minus Ensemble for Theta power. Give F3 and F4 equal weight. Each selected site must contribute at least 8 valid cues in each condition. Use 0.18 as the symmetric tolerance."
+    }
+  },
+  {
+    "conditions": [
+      "Glide",
+      "Jump"
+    ],
+    "sites": [
+      "O1",
+      "Oz",
+      "O2",
+      "PO4"
+    ],
+    "features": [
+      "P1 amplitude",
+      "P1 latency",
+      "N2 amplitude"
+    ],
+    "a": {
+      "first": "Glide",
+      "second": "Jump",
+      "selected": [
+        "Oz"
+      ],
+      "feature": "P1 amplitude",
+      "minimum": 16,
+      "margin": "0.32",
+      "question": "For Paper Swifts, hold the recording site at Oz. I want a Glide minus Jump contrast in P1 amplitude, with each condition based on no fewer than 16 transitions. A difference in the closed interval from -0.32 to +0.32 counts as within."
+    },
+    "b": {
+      "first": "Jump",
+      "second": "Glide",
+      "selected": [
+        "Oz"
+      ],
+      "feature": "P1 amplitude",
+      "minimum": 16,
+      "margin": "0.32",
+      "question": "For Paper Swifts, hold the recording site at Oz. I want a Jump minus Glide contrast in P1 amplitude, with each condition based on no fewer than 16 transitions. A difference in the closed interval from -0.32 to +0.32 counts as within."
+    }
+  },
+  {
+    "conditions": [
+      "Predictable",
+      "Shuffled"
+    ],
+    "sites": [
+      "Pz",
+      "CP1",
+      "CP2",
+      "Cz"
+    ],
+    "features": [
+      "P3 area",
+      "Late positivity",
+      "Response duration"
+    ],
+    "a": {
+      "first": "Shuffled",
+      "second": "Predictable",
+      "selected": [
+        "CP1",
+        "Pz",
+        "CP2"
+      ],
+      "feature": "Late positivity",
+      "minimum": 12,
+      "margin": "0.55",
+      "question": "On the Lantern Grid, are we above or below tolerance for Late positivity? Average CP1, Pz and CP2 equally for each sequence type, then subtract Predictable from Shuffled. Mark a participant insufficient if even one of those electrode by sequence cells has fewer than 12 retained flashes. The tolerance is ±0.55."
+    },
+    "b": {
+      "first": "Shuffled",
+      "second": "Predictable",
+      "selected": [
+        "CP1",
+        "Pz",
+        "CP2"
+      ],
+      "feature": "Late positivity",
+      "minimum": 20,
+      "margin": "0.55",
+      "question": "On the Lantern Grid, are we above or below tolerance for Late positivity? Average CP1, Pz and CP2 equally for each sequence type, then subtract Predictable from Shuffled. Mark a participant insufficient if even one of those electrode by sequence cells has fewer than 20 retained flashes. The tolerance is ±0.55."
+    }
+  },
+  {
+    "conditions": [
+      "Copper",
+      "Glass"
+    ],
+    "sites": [
+      "Cz",
+      "FC1",
+      "FC2",
+      "Fz"
+    ],
+    "features": [
+      "Early peak",
+      "Late peak",
+      "Peak separation"
+    ],
+    "a": {
+      "first": "Copper",
+      "second": "Glass",
+      "selected": [
+        "Cz"
+      ],
+      "feature": "Early peak",
+      "minimum": 24,
+      "margin": "0.90",
+      "question": "Rain Chimes needs a single Cz summary for Early peak. Reference the Copper condition to Glass by subtracting Glass. Set the smallest acceptable count at 24 per condition. Allow a deviation of 0.90 either way, endpoints included."
+    },
+    "b": {
+      "first": "Copper",
+      "second": "Glass",
+      "selected": [
+        "Cz"
+      ],
+      "feature": "Late peak",
+      "minimum": 24,
+      "margin": "0.90",
+      "question": "Rain Chimes needs a single Cz summary for Late peak. Reference the Copper condition to Glass by subtracting Glass. Set the smallest acceptable count at 24 per condition. Allow a deviation of 0.90 either way, endpoints included."
+    }
+  },
+  {
+    "conditions": [
+      "Stable map",
+      "Rotated map"
+    ],
+    "sites": [
+      "PO3",
+      "PO4",
+      "P7",
+      "P8"
+    ],
+    "features": [
+      "Posterior alpha",
+      "Posterior beta",
+      "Theta power"
+    ],
+    "a": {
+      "first": "Stable map",
+      "second": "Rotated map",
+      "selected": [
+        "PO3",
+        "PO4"
+      ],
+      "feature": "Posterior beta",
+      "minimum": 8,
+      "margin": "0.25",
+      "question": "I am preparing the Glass Compass figure. For Posterior beta, report the average across PO3 and PO4 with equal weights, Stable map less Rotated map. Any required site with under 8 valid trials in either map condition makes the result insufficient. The neutral band extends from -0.25 through +0.25."
+    },
+    "b": {
+      "first": "Stable map",
+      "second": "Rotated map",
+      "selected": [
+        "PO3",
+        "PO4"
+      ],
+      "feature": "Posterior beta",
+      "minimum": 16,
+      "margin": "0.25",
+      "question": "I am preparing the Glass Compass figure. For Posterior beta, report the average across PO3 and PO4 with equal weights, Stable map less Rotated map. Any required site with under 16 valid trials in either map condition makes the result insufficient. The neutral band extends from -0.25 through +0.25."
+    }
+  },
+  {
+    "conditions": [
+      "Double tap",
+      "Single tap"
+    ],
+    "sites": [
+      "FC5",
+      "C5",
+      "C6",
+      "FC6"
+    ],
+    "features": [
+      "Mu attenuation",
+      "Beta attenuation",
+      "Mu recovery"
+    ],
+    "a": {
+      "first": "Single tap",
+      "second": "Double tap",
+      "selected": [
+        "C6",
+        "FC6"
+      ],
+      "feature": "Mu recovery",
+      "minimum": 20,
+      "margin": "0.12",
+      "question": "Could you put Mu recovery in the Thread Spool results? Start with Single tap and subtract Double tap. Use the arithmetic mean of C6 and FC6 in each condition, requiring 20 or more trials in every cell. The cutoff on either side of zero is 0.12, with equality inside."
+    },
+    "b": {
+      "first": "Single tap",
+      "second": "Double tap",
+      "selected": [
+        "C6",
+        "FC6"
+      ],
+      "feature": "Mu attenuation",
+      "minimum": 20,
+      "margin": "0.12",
+      "question": "Could you put Mu attenuation in the Thread Spool results? Start with Single tap and subtract Double tap. Use the arithmetic mean of C6 and FC6 in each condition, requiring 20 or more trials in every cell. The cutoff on either side of zero is 0.12, with equality inside."
+    }
+  },
+  {
+    "conditions": [
+      "Bright arch",
+      "Dim arch"
+    ],
+    "sites": [
+      "PO7",
+      "PO8",
+      "O1",
+      "O2"
+    ],
+    "features": [
+      "Visual drive",
+      "Harmonic power",
+      "Background power"
+    ],
+    "a": {
+      "first": "Bright arch",
+      "second": "Dim arch",
+      "selected": [
+        "O2",
+        "PO8"
+      ],
+      "feature": "Harmonic power",
+      "minimum": 12,
+      "margin": "0.70",
+      "question": "The Moon Gate spreadsheet needs a signed Harmonic power difference. Use Dim arch as the term subtracted from Bright arch. Include O2 and PO8 equally, with a floor of 12 artifact-free cycles per electrode per condition. Classify a magnitude of 0.70 or less as within."
+    },
+    "b": {
+      "first": "Dim arch",
+      "second": "Bright arch",
+      "selected": [
+        "O2",
+        "PO8"
+      ],
+      "feature": "Harmonic power",
+      "minimum": 12,
+      "margin": "0.70",
+      "question": "The Moon Gate spreadsheet needs a signed Harmonic power difference. Use Bright arch as the term subtracted from Dim arch. Include O2 and PO8 equally, with a floor of 12 artifact-free cycles per electrode per condition. Classify a magnitude of 0.70 or less as within."
+    }
+  },
+  {
+    "conditions": [
+      "Masked tick",
+      "Clear tick"
+    ],
+    "sites": [
+      "TP9",
+      "TP10",
+      "T7",
+      "T8"
+    ],
+    "features": [
+      "Click response",
+      "Phase variance",
+      "N1 peak"
+    ],
+    "a": {
+      "first": "Clear tick",
+      "second": "Masked tick",
+      "selected": [
+        "T7"
+      ],
+      "feature": "N1 peak",
+      "minimum": 16,
+      "margin": "0.40",
+      "question": "For Clock Orchard, restrict the analysis to T7. We planned to take Masked tick away from Clear tick for N1 peak. Both conditions need 16 accepted epochs or more at the requested site. The interval of practical equivalence is [-0.40, 0.40]."
+    },
+    "b": {
+      "first": "Clear tick",
+      "second": "Masked tick",
+      "selected": [
+        "T8"
+      ],
+      "feature": "N1 peak",
+      "minimum": 16,
+      "margin": "0.40",
+      "question": "For Clock Orchard, restrict the analysis to T8. We planned to take Masked tick away from Clear tick for N1 peak. Both conditions need 16 accepted epochs or more at the requested site. The interval of practical equivalence is [-0.40, 0.40]."
+    }
+  },
+  {
+    "conditions": [
+      "Curve",
+      "Corner"
+    ],
+    "sites": [
+      "P5",
+      "P6",
+      "CP5",
+      "CP6"
+    ],
+    "features": [
+      "Cue mean",
+      "Trace mean",
+      "Feedback mean"
+    ],
+    "a": {
+      "first": "Curve",
+      "second": "Corner",
+      "selected": [
+        "P5",
+        "CP5"
+      ],
+      "feature": "Trace mean",
+      "minimum": 12,
+      "margin": "0.46",
+      "question": "A detail from Ink Path. Which participants show a shift in Trace mean beyond ±0.46? The signed change is Curve minus Corner, averaged equally over P5 and CP5. Keep the row but withhold its difference if any of the four cells has under 12 usable traces."
+    },
+    "b": {
+      "first": "Curve",
+      "second": "Corner",
+      "selected": [
+        "P5",
+        "CP5"
+      ],
+      "feature": "Feedback mean",
+      "minimum": 12,
+      "margin": "0.46",
+      "question": "A detail from Ink Path. Which participants show a shift in Feedback mean beyond ±0.46? The signed change is Curve minus Corner, averaged equally over P5 and CP5. Keep the row but withhold its difference if any of the four cells has under 12 usable traces."
+    }
+  },
+  {
+    "conditions": [
+      "Locked beat",
+      "Drifting beat"
+    ],
+    "sites": [
+      "FCz",
+      "Cz",
+      "CPz",
+      "Pz"
+    ],
+    "features": [
+      "Pulse amplitude",
+      "Interbeat power",
+      "Envelope slope"
+    ],
+    "a": {
+      "first": "Drifting beat",
+      "second": "Locked beat",
+      "selected": [
+        "FCz",
+        "Cz",
+        "CPz"
+      ],
+      "feature": "Pulse amplitude",
+      "minimum": 24,
+      "margin": "0.30",
+      "question": "Please use an equal mix of FCz, Cz and CPz for the Reed Ferry analysis. Compute Pulse amplitude as Drifting beat minus Locked beat. Every site in the average needs at least 24 clear pulses in each condition. Use 0.30 for both sides of the decision band."
+    },
+    "b": {
+      "first": "Drifting beat",
+      "second": "Locked beat",
+      "selected": [
+        "Cz",
+        "CPz",
+        "Pz"
+      ],
+      "feature": "Pulse amplitude",
+      "minimum": 24,
+      "margin": "0.30",
+      "question": "Please use an equal mix of Cz, CPz and Pz for the Reed Ferry analysis. Compute Pulse amplitude as Drifting beat minus Locked beat. Every site in the average needs at least 24 clear pulses in each condition. Use 0.30 for both sides of the decision band."
+    }
+  },
+  {
+    "conditions": [
+      "Shadow",
+      "Outline"
+    ],
+    "sites": [
+      "O1",
+      "O2",
+      "PO9",
+      "PO10"
+    ],
+    "features": [
+      "Contour voltage",
+      "Field energy",
+      "Latency spread"
+    ],
+    "a": {
+      "first": "Shadow",
+      "second": "Outline",
+      "selected": [
+        "PO9",
+        "PO10"
+      ],
+      "feature": "Contour voltage",
+      "minimum": 20,
+      "margin": "0.85",
+      "question": "Night Stencil asks for the difference in Contour voltage between conditions, Shadow minus Outline. Use PO9 and PO10 with equal weight. Require 20 accepted displays at a minimum for every electrode in each condition. Count values from -0.85 to 0.85 inclusive as within."
+    },
+    "b": {
+      "first": "Shadow",
+      "second": "Outline",
+      "selected": [
+        "PO9",
+        "PO10"
+      ],
+      "feature": "Contour voltage",
+      "minimum": 12,
+      "margin": "0.85",
+      "question": "Night Stencil asks for the difference in Contour voltage between conditions, Shadow minus Outline. Use PO9 and PO10 with equal weight. Require 12 accepted displays at a minimum for every electrode in each condition. Count values from -0.85 to 0.85 inclusive as within."
+    }
+  },
+  {
+    "conditions": [
+      "Silent turn",
+      "Cued turn"
+    ],
+    "sites": [
+      "C3",
+      "Cz",
+      "C4",
+      "FCz"
+    ],
+    "features": [
+      "Preparation voltage",
+      "Motor peak",
+      "Slow shift"
+    ],
+    "a": {
+      "first": "Cued turn",
+      "second": "Silent turn",
+      "selected": [
+        "C3",
+        "Cz",
+        "C4"
+      ],
+      "feature": "Preparation voltage",
+      "minimum": 8,
+      "margin": "0.38",
+      "question": "For Windmill Key, the primary endpoint is Preparation voltage across C3, Cz and C4 with equal site weights. Please calculate Cued turn minus Silent turn. Minimum usable movements per site per condition is 8. Use a zero-centered band of ±0.38 including its edges."
+    },
+    "b": {
+      "first": "Silent turn",
+      "second": "Cued turn",
+      "selected": [
+        "C3",
+        "Cz",
+        "C4"
+      ],
+      "feature": "Preparation voltage",
+      "minimum": 8,
+      "margin": "0.38",
+      "question": "For Windmill Key, the primary endpoint is Preparation voltage across C3, Cz and C4 with equal site weights. Please calculate Silent turn minus Cued turn. Minimum usable movements per site per condition is 8. Use a zero-centered band of ±0.38 including its edges."
+    }
+  }
+]

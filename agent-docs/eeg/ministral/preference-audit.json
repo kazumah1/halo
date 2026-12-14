@@ -1,0 +1,60 @@
+{
+  "earlier_notes": {
+    "char5": {
+      "closest_ids": [
+        "revision-00-0",
+        "independent-14-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.202934
+    },
+    "comparisons": 10240,
+    "exact": 0,
+    "masked": 0,
+    "normalized": 0,
+    "protocol": 0,
+    "sql": 0,
+    "sql_shape": 3745,
+    "trigrams": {
+      "closest_ids": [
+        "methods-03-0",
+        "independent-04-1"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.057971
+    }
+  },
+  "reference": {
+    "counterfactual_solve": 64,
+    "solve": 64
+  },
+  "swapped": {
+    "counterfactual_solve": 0,
+    "solve": 0
+  },
+  "training_and_validation": {
+    "char5": {
+      "closest_ids": [
+        "varied-973",
+        "heldwriter-11-1"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.135255
+    },
+    "comparisons": 69632,
+    "exact": 0,
+    "masked": 0,
+    "normalized": 0,
+    "protocol": 0,
+    "sql": 0,
+    "sql_shape": 23140,
+    "trigrams": {
+      "closest_ids": [
+        "varied-820",
+        "independent-07-0"
+      ],
+      "jaccard_ge_0.80": 0,
+      "max_jaccard": 0.030769
+    }
+  }
+}

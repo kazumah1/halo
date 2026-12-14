@@ -1,0 +1,386 @@
+[
+  {
+    "id": "retention-order-01",
+    "category": "order",
+    "user": "The swim heat finished in these times in seconds. Ike took 63.8, Rio took 59.7, Val took 61.4. List the swimmers from fastest to slowest. Return only the names as written, separated by commas without spaces.",
+    "answer": "Rio,Val,Ike"
+  },
+  {
+    "id": "retention-order-02",
+    "category": "order",
+    "user": "I need to walk a row of storage lockers in increasing number order. My tickets say 47, 103, 5 and 11. Reply with just the four numbers in walking order, separated by single spaces.",
+    "answer": "5 11 47 103"
+  },
+  {
+    "id": "retention-order-03",
+    "category": "order",
+    "user": "Three board games went to a vote. Ash got 12, Dune got 31 and Cloud got 21. Give me only the names from most votes to fewest, joined by | with no spaces.",
+    "answer": "Dune|Cloud|Ash"
+  },
+  {
+    "id": "retention-order-04",
+    "category": "order",
+    "user": "For the fruit stand index, alphabetize Plum, Lime, Pear and Peach from A to Z. Reply only with the four words in their original case, separated by slashes without spaces.",
+    "answer": "Lime/Peach/Pear/Plum"
+  },
+  {
+    "id": "retention-order-05",
+    "category": "order",
+    "user": "My outward route went mill, inn, lake, park. Write the return route retracing every stop, starting at park and ending at mill. Use lowercase stop names joined by a greater-than sign with one space on each side. Nothing else.",
+    "answer": "park > lake > inn > mill"
+  },
+  {
+    "id": "retention-order-06",
+    "category": "order",
+    "user": "Put these three exhibitions in opening order, earliest first. S opens on 4 May 2027, H on 22 November 2026 and M on 15 February 2026. Output only their letters in order, comma-separated with no spaces.",
+    "answer": "M,H,S"
+  },
+  {
+    "id": "retention-order-07",
+    "category": "order",
+    "user": "At the bakery, Lo must be served before Kit and Bea must be served after Kit. Give the only possible service order for these three customers. Output just their names as written with one space between names.",
+    "answer": "Lo Kit Bea"
+  },
+  {
+    "id": "retention-order-08",
+    "category": "order",
+    "user": "Our library cart holds ELM, ASH, OAK and FIR. The shelf key ranks OAK first, then ELM, then FIR, then ASH. Return just the codes in shelf order, joined with semicolons and no spaces.",
+    "answer": "OAK;ELM;FIR;ASH"
+  },
+  {
+    "id": "retention-order-09",
+    "category": "order",
+    "user": "For the next shift, put the experienced staff first and keep the sign-up order within each group. In sign-up order we have Ari (new), Zoe (experienced), Ken (new), Dev (experienced). Reply only with the names as written, separated by a comma and one space.",
+    "answer": "Zoe, Dev, Ari, Ken"
+  },
+  {
+    "id": "retention-order-10",
+    "category": "order",
+    "user": "The three buses leave the same day. X leaves at 12:05 pm, Y at 11:50 am and W at 12:01 pm. List them earliest to latest. Return only the three bus letters with a hyphen between adjacent letters.",
+    "answer": "Y-W-X"
+  },
+  {
+    "id": "retention-order-11",
+    "category": "order",
+    "user": "For a word puzzle sort these words by letter count from shortest to longest. The words are forest, umbrella, kite, river. Return only the lowercase words in order, with commas and no spaces.",
+    "answer": "kite,river,forest,umbrella"
+  },
+  {
+    "id": "retention-order-12",
+    "category": "order",
+    "user": "My photo list is g1 g2 g3 g4. First move g4 to the front. Then move g3 directly after g4, preserving the order of the other photos. Reply with just the final four codes in lowercase separated by single spaces.",
+    "answer": "g4 g3 g1 g2"
+  },
+  {
+    "id": "retention-order-13",
+    "category": "order",
+    "user": "The guide gives hiking elevations in meters relative to sea level. Red is 40, Blue is -12, Gold is 0. Order the hikes from lowest elevation to highest. Output only their names with the original capitalization, separated by / without spaces.",
+    "answer": "Blue/Gold/Red"
+  },
+  {
+    "id": "retention-order-14",
+    "category": "order",
+    "user": "For the dance recital the first slot goes to B, the last to A, and D performs before C. Only A, B, C and D perform, once each. Return just the four act letters in show order, separated by commas with no spaces.",
+    "answer": "B,D,C,A"
+  },
+  {
+    "id": "retention-order-15",
+    "category": "order",
+    "user": "Pack the groceries with the lightest parcel first. Rice weighs 2 kg, tea weighs 180 g and oil weighs 750 g. Return only the lowercase item names in packing order, separated by single spaces.",
+    "answer": "tea oil rice"
+  },
+  {
+    "id": "retention-order-16",
+    "category": "order",
+    "user": "I have four draft posters. P1 is dated 2026-02-09, P2 is 2026-10-11, P3 is 2027-01-01 and P4 is 2026-03-15. Return only the poster IDs from newest to oldest, joined with | and no spaces.",
+    "answer": "P3|P2|P4|P1"
+  },
+  {
+    "id": "retention-format-01",
+    "category": "format",
+    "user": "For my chalkboard sign, turn the words Winter Market into all capitals. Return only the two words with a single space between them.",
+    "answer": "WINTER MARKET"
+  },
+  {
+    "id": "retention-format-02",
+    "category": "format",
+    "user": "The concert is on April 7, 2028. Return only its date in YYYY-MM-DD format with a two-digit month and day.",
+    "answer": "2028-04-07"
+  },
+  {
+    "id": "retention-format-03",
+    "category": "format",
+    "user": "I have ticket number 427. Pad it on the left with zeros to make exactly five digits. Output only those digits.",
+    "answer": "00427"
+  },
+  {
+    "id": "retention-format-04",
+    "category": "format",
+    "user": "The guest's first name is Nora and her last name is Li. Return only her name in Last, First order with one space after the comma. Keep the capitalization shown.",
+    "answer": "Li, Nora"
+  },
+  {
+    "id": "retention-format-05",
+    "category": "format",
+    "user": "My alarm is for 7:09 in the morning. Write it as a 24-hour time using exactly two digits for the hour and two for the minute, separated by a colon. Return nothing else.",
+    "answer": "07:09"
+  },
+  {
+    "id": "retention-format-06",
+    "category": "format",
+    "user": "The serial on the tripod is TR62KQ. Split it from the left into groups of two characters, putting one hyphen between groups. Output only the grouped serial, preserving case.",
+    "answer": "TR-62-KQ"
+  },
+  {
+    "id": "retention-format-07",
+    "category": "format",
+    "user": "Make an account name for Luna Cho by joining her lowercase first and last names with a period. Return only the account name.",
+    "answer": "luna.cho"
+  },
+  {
+    "id": "retention-format-08",
+    "category": "format",
+    "user": "I need tags for three plants. Wrap each word in square brackets in this order, rose, mint, sage. Return just the adjacent lowercase tags with no spaces or commas.",
+    "answer": "[rose][mint][sage]"
+  },
+  {
+    "id": "retention-format-09",
+    "category": "format",
+    "user": "Please prepare a two-line seating slip. The first line must be exactly Hall B and the second exactly Seat 14. Use a real line break between them. No bullets, punctuation or other text.",
+    "answer": "Hall B\nSeat 14"
+  },
+  {
+    "id": "retention-format-10",
+    "category": "format",
+    "user": "For a receipt, write the amount 4.5 with exactly two digits after the decimal point. Output only the number, using a period for the decimal point.",
+    "answer": "4.50"
+  },
+  {
+    "id": "retention-format-11",
+    "category": "format",
+    "user": "Our printed membership ID reads 98 51-320. Remove all spaces and hyphens, keeping every digit in its original order. Reply only with the resulting digits.",
+    "answer": "9851320"
+  },
+  {
+    "id": "retention-format-12",
+    "category": "format",
+    "user": "My club is called River Stone Players. Give only its initials in uppercase, one letter per word in name order with no punctuation or spaces.",
+    "answer": "RSP"
+  },
+  {
+    "id": "retention-format-13",
+    "category": "format",
+    "user": "For a theater lookup the box is 8 and the row is F. Write just the two fields in the exact pattern box=NUMBER&row=LETTER, replacing NUMBER and LETTER with their values. No spaces.",
+    "answer": "box=8&row=F"
+  },
+  {
+    "id": "retention-format-14",
+    "category": "format",
+    "user": "My palette is teal / ivory / gray. Replace each slash and its surrounding spaces with one comma. Output only the palette, keeping word order and case.",
+    "answer": "teal,ivory,gray"
+  },
+  {
+    "id": "retention-format-15",
+    "category": "format",
+    "user": "A print measures 10 cm across and 8 cm high. Return only its size in the pattern WIDTH x HEIGHT cm using a lowercase x and single spaces as shown. Use digits and include the unit just once.",
+    "answer": "10 x 8 cm"
+  },
+  {
+    "id": "retention-format-16",
+    "category": "format",
+    "user": "The mascot is called barana. Change every lowercase a to uppercase A, leaving every other letter unchanged. Return only the altered name.",
+    "answer": "bArAnA"
+  },
+  {
+    "id": "retention-filter-01",
+    "category": "filter",
+    "user": "I can take a workshop only if it costs at most 20 dollars and runs on Sunday. A is Sunday $20, B is Saturday $10, C is Sunday $28, D is Sunday $15. Output only the qualifying letters in input order, separated by commas with no spaces.",
+    "answer": "A,D"
+  },
+  {
+    "id": "retention-filter-02",
+    "category": "filter",
+    "user": "Tree labels in our garden are elm, maple, ash, spruce. Keep just the labels with exactly three letters. Reply only with those lowercase labels in original order, separated by one space.",
+    "answer": "elm ash"
+  },
+  {
+    "id": "retention-filter-03",
+    "category": "filter",
+    "user": "The parcel scanner read K2, M1, K7, L9, K2. Keep codes starting with K, including duplicates. Give only those codes in scan order joined by | without spaces.",
+    "answer": "K2|K7|K2"
+  },
+  {
+    "id": "retention-filter-04",
+    "category": "filter",
+    "user": "From the jersey numbers 8, 7, 9, 12, 11 and 10 keep only odd numbers. Return only the retained numbers in original order with commas and no spaces.",
+    "answer": "7,9,11"
+  },
+  {
+    "id": "retention-filter-05",
+    "category": "filter",
+    "user": "The lockers available are 22 cm, 28 cm and 30 cm wide. I need one strictly wider than 30 cm. Return only the qualifying widths in centimeters as comma-separated numbers without spaces, or the uppercase word NONE if there are no matches.",
+    "answer": "NONE"
+  },
+  {
+    "id": "retention-filter-06",
+    "category": "filter",
+    "user": "Club dues are marked Uma paid, Ben pending, Jo pending, Tom paid. Which members have paid? Return only their names in roster order with the original capitalization, joined by / with no spaces.",
+    "answer": "Uma/Tom"
+  },
+  {
+    "id": "retention-filter-07",
+    "category": "filter",
+    "user": "Our target room temperature is 11 through 15 degrees inclusive. The readings were 10, 11, 15, 16, 12. Return only the in-range numbers in the order measured, with a single space between numbers.",
+    "answer": "11 15 12"
+  },
+  {
+    "id": "retention-filter-08",
+    "category": "filter",
+    "user": "I want clothing names that start with c. From cap, belt, coat, sock, return only the matches in their original order, in lowercase with commas and no spaces.",
+    "answer": "cap,coat"
+  },
+  {
+    "id": "retention-filter-09",
+    "category": "filter",
+    "user": "The shuttle stops at Gate, Hill, Port, Lake in that order. Gate and Lake are closed today. Return only the open stop names in route order, preserving their case and joining them with semicolons without spaces.",
+    "answer": "Hill;Port"
+  },
+  {
+    "id": "retention-filter-10",
+    "category": "filter",
+    "user": "I need my train car identifiers ending in 2. Read M2, A1, R2, M3, X0. Output only the matching identifiers in source order with a single space between them.",
+    "answer": "M2 R2"
+  },
+  {
+    "id": "retention-filter-11",
+    "category": "filter",
+    "user": "Today's lesson has two requirements. Bring both a pencil and a ruler. Lee has both, Ivy has only a pencil, Sol has both and Max has only a ruler. Return only the eligible names in the listed order with commas and no spaces.",
+    "answer": "Lee,Sol"
+  },
+  {
+    "id": "retention-filter-12",
+    "category": "filter",
+    "user": "Check a festival schedule for events starting at or after 18:00 on the same day. F1 starts at 16:00, F2 at 17:59, F3 at 18:00 and F4 at 19:10. Return only event IDs in schedule order separated by commas without spaces.",
+    "answer": "F3,F4"
+  },
+  {
+    "id": "retention-filter-13",
+    "category": "filter",
+    "user": "The shopping list reads plum, oat, plum, fig, lime, lime. Keep only the items that appear twice. Give each qualifying item once, in order of first appearance. Reply with lowercase words separated by a single space, nothing else.",
+    "answer": "plum lime"
+  },
+  {
+    "id": "retention-filter-14",
+    "category": "filter",
+    "user": "Bakery stores report unsold loaves in this order. Store C has 9, A has 3, D has 5 and B has 8. Retain only stores with more than 5 unsold loaves. Output just their letters in report order, separated by / with no spaces.",
+    "answer": "C/B"
+  },
+  {
+    "id": "retention-filter-15",
+    "category": "filter",
+    "user": "My picture folder contains sun.png, rain.jpg, oak.png and tree.gif. Return only the filenames ending in .png, exactly as given in folder order, using | as the separator without spaces.",
+    "answer": "sun.png|oak.png"
+  },
+  {
+    "id": "retention-filter-16",
+    "category": "filter",
+    "user": "The craft fair offers stalls 2, 4, 3, 7 and 8 in that order. Stalls 4 and 7 have no power. Return only the numbers of the stalls with power in that same order, separated by commas without spaces.",
+    "answer": "2,3,8"
+  },
+  {
+    "id": "retention-extract-01",
+    "category": "extract",
+    "user": "The station sign reads East train platform C14, west train platform D3. Which platform serves the east train? Output only the platform code exactly as printed.",
+    "answer": "C14"
+  },
+  {
+    "id": "retention-extract-02",
+    "category": "extract",
+    "user": "The theater opens at 17:00. Seating begins at 17:45 and the performance starts at 18:15. Return only the seating start time in the HH:MM format shown.",
+    "answer": "17:45"
+  },
+  {
+    "id": "retention-extract-03",
+    "category": "extract",
+    "user": "My recipe calls for 180 grams of flour, 240 grams of milk and 12 grams of butter. Give the amount of milk in grams. Return only the digits.",
+    "answer": "240"
+  },
+  {
+    "id": "retention-extract-04",
+    "category": "extract",
+    "user": "The hike starts at Pine Point, passes Moss Creek and ends at Sand Ridge. Give only the middle place name with its original capitalization and spacing.",
+    "answer": "Moss Creek"
+  },
+  {
+    "id": "retention-extract-05",
+    "category": "extract",
+    "user": "The packing slip has order J6, parcel Q8 and bin F2. Copy only the parcel identifier, including its letter.",
+    "answer": "Q8"
+  },
+  {
+    "id": "retention-extract-06",
+    "category": "extract",
+    "user": "Kitchen duties changed. Rafi was originally on cleanup, but Pia and Rafi swapped assignments. The revised list now says cleanup Pia, cooking Rafi. Give only the name of the person assigned to cleanup on the revised list.",
+    "answer": "Pia"
+  },
+  {
+    "id": "retention-extract-07",
+    "category": "extract",
+    "user": "The neighborhood pool was built in 1996, repainted in 2014 and scheduled to reopen in 2029 after renovation. Return only the four-digit year of the scheduled reopening.",
+    "answer": "2029"
+  },
+  {
+    "id": "retention-extract-08",
+    "category": "extract",
+    "user": "In my notebook I wrote pen=black, folder=blue, clip=red. What's the value of folder? Return only the exact lowercase word.",
+    "answer": "blue"
+  },
+  {
+    "id": "retention-extract-09",
+    "category": "extract",
+    "user": "Our cafe sold 34 rolls on Monday, 72 on Tuesday and 41 on Wednesday. Reply only with Tuesday's sales count in digits.",
+    "answer": "72"
+  },
+  {
+    "id": "retention-extract-10",
+    "category": "extract",
+    "user": "The choir roll reads Ada, Jo, Wren, Tate, Gus. Which person is immediately before Tate? Reply with only the person's name as written.",
+    "answer": "Wren"
+  },
+  {
+    "id": "retention-extract-11",
+    "category": "extract",
+    "user": "I have a train reservation for coach 7, seat 12B, leaving from track 3. Copy just the seat code with its original case.",
+    "answer": "12B"
+  },
+  {
+    "id": "retention-extract-12",
+    "category": "extract",
+    "user": "The artist's note says 'Use copper for the border and silver for the lettering.' Which material is assigned to the border? Output just the lowercase material name.",
+    "answer": "copper"
+  },
+  {
+    "id": "retention-extract-13",
+    "category": "extract",
+    "user": "The receipt lists soup 4.75, pasta 8.25, juice 2.10. Copy only the pasta price exactly as displayed, with no currency symbol.",
+    "answer": "8.25"
+  },
+  {
+    "id": "retention-extract-14",
+    "category": "extract",
+    "user": "The shelf labels read 1 Fiction, 2 Maps, 3 History, 4 Music. Return just the label text for shelf 2, preserving its capitalization and omitting the number.",
+    "answer": "Maps"
+  },
+  {
+    "id": "retention-extract-15",
+    "category": "extract",
+    "user": "A road notice says the bicycle lane moves from North Road to Elm Street on Friday. What is the new location? Return only the street name exactly as written.",
+    "answer": "Elm Street"
+  },
+  {
+    "id": "retention-extract-16",
+    "category": "extract",
+    "user": "The old bike tag was AX-050. The replacement tag is AX-005. Copy only the replacement tag, preserving the hyphen and all zeros.",
+    "answer": "AX-005"
+  }
+]
