@@ -7,3 +7,5 @@ The primary endpoint is the fraction of complete pair trials for tuned versus un
 The [general screen](../../../projects/eeg/lab/ministral_general.py) uses 12 fixed prompts each for following instructions, arithmetic, general knowledge and simulated tool arguments, with 128 generated tokens and the same seeds. Grade exact trimmed answers and strict JSON for tool arguments, reporting every category. These are screening questions written for this project. Good scores cannot rule out wider regressions.
 
 [Request hashes](confirm-lock.json) · [Pre-inference audit](confirm-audit.json) · [Code](../../../projects/eeg/lab/ministral_confirm.py). The audit includes both training recipes and their validation data, plus prior named and writing panels. There is no complete question, query or protocol match. The SQL template remains shared. All reference queries pass and none survives the paired swap.
+
+[Results including the instruction screen](CONFIRM_RESULTS.md)

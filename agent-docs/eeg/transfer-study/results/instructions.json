@@ -1,0 +1,43 @@
+{
+  "by_category": {
+    "extract": {
+      "base": 30,
+      "gained": 2,
+      "lost": 0,
+      "trials": 36,
+      "varied": 36
+    },
+    "filter": {
+      "base": 18,
+      "gained": 0,
+      "lost": 2,
+      "trials": 36,
+      "varied": 12
+    },
+    "format": {
+      "base": 27,
+      "gained": 1,
+      "lost": 0,
+      "trials": 36,
+      "varied": 30
+    },
+    "order": {
+      "base": 15,
+      "gained": 2,
+      "lost": 3,
+      "trials": 36,
+      "varied": 10
+    }
+  },
+  "ci95": [
+    -0.125,
+    0.10416666666666667
+  ],
+  "overall": {
+    "base": 90,
+    "gained": 5,
+    "lost": 5,
+    "trials": 144,
+    "varied": 88
+  }
+}
