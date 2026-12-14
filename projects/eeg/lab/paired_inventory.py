@@ -22,14 +22,14 @@ def _audit(bundle, inventory):
                 raise ValueError(f"File content changed for {entry.name}")
 
 
-def verify_fit(rows, state, receipt, complete, inventory):
+def verify_fit(rows, state, receipt, complete, inventory, *, steps=256, seed=42):
     if (
-        receipt["step"] != 256
-        or receipt["seed"] != 42
+        receipt["step"] != steps
+        or receipt["seed"] != seed
         or receipt["model_revision"] != ministral_confirm.model.REVISION
     ):
         raise ValueError("Different training run")
-    if complete != {"step": 256, "receipt_sha256": inventory["serving/checkpoint.json"]}:
+    if complete != {"step": steps, "receipt_sha256": inventory["serving/checkpoint.json"]}:
         raise ValueError("Incomplete training")
     for name in ("adapter_model.safetensors", "adapter_config.json"):
         if inventory["serving/adapter/" + name] != receipt["adapter"][name]:
