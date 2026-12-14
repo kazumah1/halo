@@ -17,3 +17,7 @@ Train on **mean difference, maximum difference and mean percentage change**. Res
 ## Hosted context
 
 As a separate follow-up, use Claude Sonnet 4.6 and GPT-5.4 on the same 64 synthetic questions with no demonstrations. Send no recordings, tables or answers. Use the [same provider settings](HOSTED.md) and maximum 768 output tokens. Keep the first completion from each provider, including failures to finish. Use the identical grading rule. This descriptive comparison uses different decoding settings. It cannot decide which model is better overall.
+
+## Error analysis after the first pass
+
+The new trial adapter got 57/64 individual requests correct. In six failures the generated SQL treated the word “peak” as part of a condition name. In another it used the wrong per-trial operation. For a post-hoc diagnostic, append the complete alphabetically sorted list of stored condition names to the final request for all three local arms. Keep the same prompts, tables, decoding, scoring and demonstrations otherwise. This is a measurement on the inspected questions, excluded from the primary result. The [input digest](../transfer-study/epoch-inventory.json) includes all messages.
