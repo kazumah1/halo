@@ -1,0 +1,290 @@
+[
+  {
+    "first": "Mallow dial",
+    "second": "Nimblet",
+    "context": "Volunteers tracked a dim target as it moved between fixation points.",
+    "request": "At F3, average the trial percent power changes for each condition, keeping artifacts up to and including 80 µV and requiring at least 3 retained trials per condition.",
+    "forward": "Take Mallow dial minus Nimblet.",
+    "backward": "Subtract Mallow dial from Nimblet.",
+    "stat": "Give the sample variance of the complete pairs’ differences."
+  },
+  {
+    "first": "Skylatch",
+    "second": "Reed pocket",
+    "context": "We recorded the task during the participants’ usual afternoon break.",
+    "request": "For Pz, discard trials above 90 µV on the artifact measure. With 4 or more trials left in each condition, find each condition’s mean baseline-corrected voltage.",
+    "forward": "Start with Skylatch and subtract Reed pocket.",
+    "backward": "Use Skylatch as the value to subtract from Reed pocket.",
+    "stat": "Report the sample variance of the contrasts across complete pairs."
+  },
+  {
+    "first": "Kite cellar",
+    "second": "Thistle row",
+    "context": "A quiet click signaled when to switch hands.",
+    "request": "Use Oz and allow artifact readings through 100 µV inclusive. Require 5 or more accepted trials in each condition and take the highest trial percent power change within each one.",
+    "forward": "How much higher is Kite cellar than Thistle row, keeping the sign?",
+    "backward": "How much lower is Kite cellar than Thistle row, keeping the sign?",
+    "stat": "Calculate the sample variance of those signed values for complete pairs."
+  },
+  {
+    "first": "Vellumet",
+    "second": "Cinder hop",
+    "context": "Participants counted brief interruptions in an ongoing tone.",
+    "request": "At C4, exclude artifacts over 110 µV and use the largest baseline-corrected trial voltage in each condition. Both conditions need at least 6 surviving trials apiece.",
+    "forward": "From the Vellumet value, subtract Cinder hop.",
+    "backward": "Deduct the Vellumet value from Cinder hop.",
+    "stat": "Use the complete pairs to estimate the sample variance of the differences."
+  },
+  {
+    "first": "Brisk willow",
+    "second": "Clovercast",
+    "context": "The lab ran this block with the room lights dimmed.",
+    "request": "Work from Cz trials with artifact levels no greater than 120 µV. Average the individual percent power changes by condition if each has at least 3 qualifying trials.",
+    "forward": "Set the signed difference to Brisk willow minus Clovercast.",
+    "backward": "Treat Brisk willow as the reference and compute Clovercast minus that reference.",
+    "stat": "For complete pairs, what is the standard error of the mean difference?"
+  },
+  {
+    "first": "Pondmark",
+    "second": "Sable curve",
+    "context": "The response key was moved to the other side of the desk between visits.",
+    "request": "For F4 I need the average baseline-corrected voltage within each condition. Keep artifact scores of 80 µV or less and insist on a minimum of 4 kept trials per condition.",
+    "forward": "Use Pondmark as the starting value and take away Sable curve.",
+    "backward": "Take Pondmark away from Sable curve.",
+    "stat": "Find the standard error of the mean contrast using only complete pairs."
+  },
+  {
+    "first": "Orchid spool",
+    "second": "Hushgate",
+    "context": "Listeners followed a spoken story in a continuous background murmur.",
+    "request": "At P3, retain trials up to an artifact cutoff of 90 µV, including equality. If at least 5 pass per condition, select each condition’s maximum trial percent power change.",
+    "forward": "Give Orchid spool a positive sign and Hushgate a negative sign, then sum.",
+    "backward": "Give Orchid spool a negative sign and Hushgate a positive sign, then sum.",
+    "stat": "Report the SE of the average signed difference among complete pairs."
+  },
+  {
+    "first": "Dapple fin",
+    "second": "Quiet tusk",
+    "context": "The cue was delivered through a small vibrator on the wrist.",
+    "request": "Choose the highest baseline-corrected voltage across trials for each condition at P4. Reject only artifact levels above 100 µV and require at least 6 retained trials in each condition.",
+    "forward": "Compute Dapple fin less Quiet tusk.",
+    "backward": "Compute the signed change from Dapple fin to Quiet tusk.",
+    "stat": "Using complete pairs, give the standard error of the mean difference."
+  },
+  {
+    "first": "Lumenwick",
+    "second": "Moss chute",
+    "context": "Each participant learned a short sequence of finger taps before recording.",
+    "request": "Take the mean of the trial percent power changes at F3 by condition, with an inclusive artifact ceiling of 110 µV and at least 3 usable trials in each condition.",
+    "forward": "Find the signed change ending at Lumenwick and starting at Moss chute.",
+    "backward": "Find the signed change starting at Lumenwick and ending at Moss chute.",
+    "stat": "Construct an approximate 95% normal interval for the mean change across complete pairs."
+  },
+  {
+    "first": "Amber fold",
+    "second": "Siltwalk",
+    "context": "A brief practice run familiarized volunteers with the screen layout.",
+    "request": "Use Pz. Allow artifact readings at or below 120 µV and require 4 valid trials or more in each condition before averaging baseline-corrected trial voltages separately.",
+    "forward": "Use Amber fold as the minuend and Siltwalk as the subtrahend.",
+    "backward": "Use Amber fold as the subtrahend and Siltwalk as the minuend.",
+    "stat": "Give an approximate 95% normal confidence interval for the paired mean difference using complete pairs."
+  },
+  {
+    "first": "Frost quilt",
+    "second": "Velvet helm",
+    "context": "The recording captured silent reading of unfamiliar passages.",
+    "request": "For the Oz analysis, an artifact value of exactly 80 µV still passes and anything higher fails. Take the greatest trial percent power change per condition, requiring at least 5 passing trials in each.",
+    "forward": "Calculate Frost quilt minus Velvet helm.",
+    "backward": "With Frost quilt as the reference, subtract it from Velvet helm.",
+    "stat": "Estimate a 95% normal interval for the mean signed result over complete pairs."
+  },
+  {
+    "first": "Coalpetal",
+    "second": "Crisp lagoon",
+    "context": "We used a short bell sound to cue a delayed button press.",
+    "request": "From C4, keep trials whose artifact measurement does not exceed 90 µV. For each condition pick the maximum baseline-corrected voltage across those trials, provided each condition has at least 6 left.",
+    "forward": "For Coalpetal and Crisp lagoon, subtract the latter from the former.",
+    "backward": "For Coalpetal and Crisp lagoon, subtract the former from the latter.",
+    "stat": "Compute an approximate normal 95% interval for the mean difference using complete pairs only."
+  },
+  {
+    "first": "Lark prism",
+    "second": "Fernwheel",
+    "context": "The volunteer had to anticipate an occasional missing beat.",
+    "request": "At Cz, average trialwise percent power changes separately using at least 3 retained trials per condition. Screen out artifacts greater than 100 µV.",
+    "forward": "Set the contrast weights for Lark prism and Fernwheel to +1 and −1, respectively.",
+    "backward": "Set the contrast weights for Lark prism and Fernwheel to −1 and +1, respectively.",
+    "stat": "What fraction of complete pairs have a contrast strictly above zero?"
+  },
+  {
+    "first": "Plumelet",
+    "second": "Salt orchard",
+    "context": "Participants wore earplugs to reduce hallway noise during the visual task.",
+    "request": "For F4, cap accepted artifact readings at 110 µV inclusive. I want the mean baseline-corrected trial voltage by condition when both have 4 or more accepted trials each.",
+    "forward": "Measure the signed difference of Plumelet relative to Salt orchard by subtracting the latter.",
+    "backward": "Measure the signed change from Plumelet to Salt orchard by subtracting the former.",
+    "stat": "Give the proportion of complete pairs with a strictly positive difference."
+  },
+  {
+    "first": "Bramble veil",
+    "second": "Glenhook",
+    "context": "The participants watched slow shifts in the orientation of a grating.",
+    "request": "Use P3 for the maximum percent power change across trials in each condition. Let artifact values through 120 µV pass, including 120, and require at least 5 passing trials per condition.",
+    "forward": "Take Bramble veil and subtract Glenhook from it.",
+    "backward": "Take Bramble veil and subtract it from Glenhook.",
+    "stat": "Among complete pairs, find the fraction whose result exceeds zero."
+  },
+  {
+    "first": "Tinsel crow",
+    "second": "Copper den",
+    "context": "A padded chin rest helped keep gaze steady during the task.",
+    "request": "At P4, remove trials for artifacts above 80 µV. If there are at least 6 remaining in each condition, use each condition’s highest baseline-corrected trial voltage.",
+    "forward": "Use the signed expression Tinsel crow − Copper den.",
+    "backward": "Use the signed expression −(Tinsel crow − Copper den).",
+    "stat": "Report the share of complete pairs with a positive result, counting zero as nonpositive."
+  },
+  {
+    "first": "Pebble hymn",
+    "second": "Elmtrace",
+    "context": "We asked listeners to detect a soft change in pitch.",
+    "request": "Average the per-trial percent power change within each condition at F3. Keep trials with artifacts of 90 µV or below and use a minimum of 3 such trials per condition.",
+    "forward": "The difference should be Pebble hymn minus Elmtrace.",
+    "backward": "The difference should be the value you get by subtracting Pebble hymn from Elmtrace.",
+    "stat": "Return the sample variance of that difference across complete pairs."
+  },
+  {
+    "first": "Hazel nook",
+    "second": "Faint ridge",
+    "context": "The subjects silently rehearsed a list of familiar objects.",
+    "request": "Use the Pz recording to find each condition’s mean baseline-corrected voltage across trials. An artifact score up to and including 100 µV is acceptable, and each condition needs at least 4 accepted trials.",
+    "forward": "Begin with Hazel nook, then deduct Faint ridge.",
+    "backward": "Negate Hazel nook, then add Faint ridge.",
+    "stat": "What is the sample variance of the signed contrasts among complete pairs?"
+  },
+  {
+    "first": "Rillway",
+    "second": "Tulip mast",
+    "context": "Volunteers responded to an unexpected change in the color of a central dot.",
+    "request": "At Oz, choose the largest per-trial percent power change separately for each condition after dropping artifacts over 110 µV. Require no fewer than 5 retained trials in either condition.",
+    "forward": "Compute the signed difference by taking Rillway and removing the value of Tulip mast from it.",
+    "backward": "Compute the signed difference by subtracting Rillway from Tulip mast.",
+    "stat": "Find the sample variance of the differences using only complete pairs."
+  },
+  {
+    "first": "Dune bonnet",
+    "second": "Wisprail",
+    "context": "The task involved imagining a grasp while keeping both hands relaxed.",
+    "request": "Focus on C4 and allow artifact measurements no higher than 120 µV. With at least 6 qualifying trials per condition, select the highest baseline-corrected voltage across trials within each condition.",
+    "forward": "Use Dune bonnet minus Wisprail as the contrast.",
+    "backward": "Use Dune bonnet as the amount to deduct from Wisprail.",
+    "stat": "For the complete pairs, calculate the sample variance of the contrast."
+  },
+  {
+    "first": "Quartz nest",
+    "second": "Rustle wing",
+    "context": "Participants listened for the end of a short rhythmic sequence.",
+    "request": "From Cz, take trials with artifact readings at most 80 µV and require 3 or more of them in each condition. Compute each condition’s average trial percent power change.",
+    "forward": "Count Quartz nest positively and subtract Rustle wing.",
+    "backward": "Count Quartz nest negatively and add Rustle wing.",
+    "stat": "Estimate the standard error of the mean difference across complete pairs."
+  },
+  {
+    "first": "Snowpurl",
+    "second": "Briar hue",
+    "context": "The display showed a sequence of abstract shapes to memorize.",
+    "request": "At F4, average baseline-corrected voltage across valid trials by condition. Use 90 µV as the highest permitted artifact value and 4 as the minimum valid trial count per condition.",
+    "forward": "Let the difference equal Snowpurl minus Briar hue.",
+    "backward": "Let the difference equal the change from Snowpurl to Briar hue.",
+    "stat": "For complete pairs only, calculate the SE of the mean difference."
+  },
+  {
+    "first": "Still crest",
+    "second": "Oatglass",
+    "context": "A visual prompt asked volunteers to recall a recently viewed scene.",
+    "request": "For P3, keep artifact levels of 100 µV and under. Find the highest trial percent power change in each condition as long as both have at least 5 usable trials each.",
+    "forward": "Use Still crest as the endpoint of a signed change measured from Oatglass.",
+    "backward": "Use Still crest as the starting point of a signed change measured to Oatglass.",
+    "stat": "Give the standard error of the mean change for complete pairs."
+  },
+  {
+    "first": "Coral plinth",
+    "second": "Pine thimble",
+    "context": "Recordings were made while participants judged the spacing between flashes.",
+    "request": "After excluding P4 trials with artifacts greater than 110 µV, require at least 6 trials per condition. Take the maximum of the remaining baseline-corrected trial voltages in each condition.",
+    "forward": "Work out Coral plinth minus Pine thimble.",
+    "backward": "Work out how much to add to Coral plinth to get Pine thimble, retaining the sign.",
+    "stat": "Using all complete pairs, report the SE of the average difference."
+  },
+  {
+    "first": "Flintbud",
+    "second": "Dusk harbor",
+    "context": "The stimulus sequence was synchronized to a metronome.",
+    "request": "For each condition at F3, average the individual trial percent power changes. Accept artifacts through 120 µV inclusive and insist on at least 3 accepted trials in each condition.",
+    "forward": "Calculate the contrast as Flintbud less Dusk harbor.",
+    "backward": "Calculate the contrast as the signed change from Flintbud to Dusk harbor.",
+    "stat": "Use complete pairs to give an approximate 95% normal interval for the mean contrast."
+  },
+  {
+    "first": "Petal bridge",
+    "second": "Mistlock",
+    "context": "The experimenter asked each volunteer to watch for a repeated symbol.",
+    "request": "At Pz, reject a trial if its artifact reading exceeds 80 µV. Average baseline-corrected voltages within each condition, requiring a minimum of 4 surviving trials per condition.",
+    "forward": "For Petal bridge versus Mistlock, compute the first value minus the second.",
+    "backward": "For Petal bridge versus Mistlock, compute the second value minus the first.",
+    "stat": "Find the approximate 95% normal confidence interval for the mean of the complete paired differences."
+  },
+  {
+    "first": "Honey reef",
+    "second": "Chalkfall",
+    "context": "Each block included a series of slowly drifting textures.",
+    "request": "Keep Oz trials with artifact measures no larger than 90 µV and use at least 5 retained trials per condition. Select the maximum trial percent power change for each condition.",
+    "forward": "Apply coefficients of +1 to Honey reef and −1 to Chalkfall and add the terms.",
+    "backward": "Apply coefficients of −1 to Honey reef and +1 to Chalkfall and add the terms.",
+    "stat": "Report a 95% normal approximation interval for the mean contrast over complete pairs."
+  },
+  {
+    "first": "Sorrel loom",
+    "second": "Ivy ripple",
+    "context": "A light pulse told participants when to prepare a wrist movement.",
+    "request": "For C4, use each condition’s largest baseline-corrected trial voltage. Discard artifacts above 100 µV and require 6 or more retained trials per condition.",
+    "forward": "Take the value for Sorrel loom and reduce it by the value for Ivy ripple.",
+    "backward": "Subtract the value for Sorrel loom from the value for Ivy ripple.",
+    "stat": "On complete pairs, compute an approximate 95% normal interval for the mean difference."
+  },
+  {
+    "first": "Silkfen",
+    "second": "Rain tuft",
+    "context": "Participants judged whether a tone arrived on the expected beat.",
+    "request": "Use Cz with an inclusive upper artifact limit of 110 µV. Calculate the mean of each condition’s trial percent power changes if there are at least 3 accepted trials per condition.",
+    "forward": "Use Silkfen minus Rain tuft, preserving the sign.",
+    "backward": "Use the signed change from Silkfen to Rain tuft.",
+    "stat": "What proportion of complete pairs yield a value greater than zero?"
+  },
+  {
+    "first": "Umber bell",
+    "second": "Mintstone",
+    "context": "The task alternated between cues presented in different parts of the screen.",
+    "request": "For F4, average the baseline-corrected trial voltages by condition. Permit artifact scores up to and including 120 µV and require a minimum of 4 qualifying trials in each condition.",
+    "forward": "From Umber bell, take away Mintstone.",
+    "backward": "Take the Umber bell value away from Mintstone.",
+    "stat": "Report the fraction of complete pairs for which the difference is strictly positive."
+  },
+  {
+    "first": "Lilac knot",
+    "second": "Russet loop",
+    "context": "Volunteers monitored a stream of letters for familiar initials.",
+    "request": "At P3, take the greatest percent power change across individual trials within each condition. Accept artifacts of 80 µV or less and require at least 5 accepted trials per condition.",
+    "forward": "Define the contrast as Lilac knot minus Russet loop.",
+    "backward": "Define the contrast by deducting Lilac knot from Russet loop.",
+    "stat": "Across complete pairs, what share of contrasts are above zero?"
+  },
+  {
+    "first": "Shoreglint",
+    "second": "Beryl plume",
+    "context": "We recorded a spatial attention task in a soundproof booth.",
+    "request": "Use the highest baseline-corrected voltage across retained trials per condition at P4. Keep artifact values at or below 90 µV and require at least 6 remaining trials in each condition.",
+    "forward": "With Shoreglint first and Beryl plume second, subtract the second from the first.",
+    "backward": "With Shoreglint first and Beryl plume second, subtract the first from the second.",
+    "stat": "Give the fraction of complete pairs whose signed difference is strictly greater than zero."
+  }
+]
