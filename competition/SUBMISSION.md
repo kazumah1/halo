@@ -38,6 +38,8 @@ Built on [Halo](https://github.com/whitecircle/halo/tree/3a2f14edf675a35eb8330a7
 
 Additional sources include [MPI-LEMON](https://doi.org/10.15387/fcp_indi.mpi_lemon), [OpenNeuro](https://doi.org/10.18112/openneuro.ds006018.v1.2.2) and [Ministral](../agent-docs/eeg/transfer-study/MINISTRAL.md). [Research files and commands](../agent-docs/eeg/transfer-study/RESEARCH.md).
 
+[Public post](https://x.com/kazumahakushi/status/2132382503583588370)
+
 ## Acknowledgment
 
 - Rules read and accepted by: @kazumah1, 2026-12-02
