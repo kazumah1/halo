@@ -54,3 +54,11 @@ python -m projects.eeg.transfer_study.replications "$KIT" 44 /tmp/seed44.json
 This verifies the weights and that only the two seed settings changed. It matches each new trial to the original controls. To retrain either model independently, change the training seed and use a fresh output directory in the retraining command above.
 
 Use the pinned Linux Halo image for all regrades, including both replication commands. We reproduced a last-decimal difference in a spectral tool result on macOS. The replay verifier compares tool replies exactly, so a host Python environment can reject an otherwise intact archive. The audit does not round results or relax that check.
+
+## Independent recording source
+
+The [LEMON study](LEMON.md) uses a separate [pinned supplement](lemon.sha256) with 24 people. To regrade saved responses, use the same command with the LEMON panel and audit mode. To run inference, remove the audit flag.
+
+```bash
+python -m projects.eeg.transfer_study.judge --panel lemon --audit --output /tmp/lemon-archive
+```

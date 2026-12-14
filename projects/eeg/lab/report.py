@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import re
 from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
@@ -15,6 +14,7 @@ from projects.eeg.transfer_study.receipts import CANDIDATE
 MANIFEST = Path(__file__).resolve().parents[3] / "agent-docs/eeg/transfer-study/direct-panels.json"
 ALIASES = {
     "base": "eeg-base",
+    "ablation": "eeg-sft-5f205cf9404090088d8deb3a6aead2476bfbd4b8422e5b5e8f67f32ea0ea024a",
     "large": "eeg-large",
     "spectral": "eeg-sft-" + CANDIDATE,
     "direct": "eeg-sft-580625dbf3d733420f43c5718794b3a65a78275de8a6656f6f5d5feae690d3f0",
@@ -38,16 +38,7 @@ def _models(header, panels, used):
     ):
         raise ValueError("Unexpected coverage, settings or seeds")
     for arm, alias in models.items():
-        if arm in ALIASES:
-            valid = alias == ALIASES[arm]
-        else:
-            valid = (
-                arm == "ablation"
-                and isinstance(alias, str)
-                and re.fullmatch(r"eeg-sft-[0-9a-f]{64}", alias)
-                and alias not in ALIASES.values()
-            )
-        if not valid or arm in used or alias in used.values():
+        if arm not in ALIASES or alias != ALIASES[arm] or arm in used or alias in used.values():
             raise ValueError(f"Invalid or repeated model: {arm}")
         used[arm] = alias
     return models
