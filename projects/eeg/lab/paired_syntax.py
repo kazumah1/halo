@@ -129,7 +129,11 @@ def score(root):
         for (i, report, seed), outcomes in blocks.items():
             passed = int(outcomes == ["ok"] * 4)
             counts[i] += passed
-            for k in {report, "person" if report == "person" else "cohort", "all", str(seed)}:
+            keys = {report, "person" if report == "person" else "cohort", "all", str(seed)}
+            # Secondary subset identified by a reader before reviewing inference.
+            if i not in {1, 4, 7, 8, 11, 14, 23, 29, 30}:
+                keys.add("sensitivity")
+            for k in keys:
                 details[k].update(outcomes)
                 details[k].update(complete=passed, blocks=1)
         results[arm] = details
@@ -144,6 +148,9 @@ def score(root):
             else paired_score.classify(int(i), r, d, program_score._strip(row["text"]))
         )
     results["development"] = paired_score._rates(data, 1)[0]
+    results["development"]["away_from"] = Counter(
+        statuses[0] for key, statuses in data.items() if int(key.split("-")[0]) in {5, 19, 24}
+    )
     probes = {c["id"]: c for c in ministral_general.cases()}
     checks = defaultdict(Counter)
     for row in program_run.verify(root / "regression.jsonl", paired_transfer.design()["general"]):
