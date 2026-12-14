@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Can one EEG query model keep the sign when the labels move?"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "We trained one Ministral adapter to translate trial-level EEG analysis requests into SQLite. It must follow the requested subtraction even when condition names appear in the opposite order or no inventory is available. The model sees the schema and formulas. Measurements stay local."
+description: "We trained Ministral to write SQLite queries for paired EEG comparisons. We varied how the researcher described the subtraction and how the conditions appeared in a list, sometimes omitting the list entirely. The model sees the schema and formulas. We run the queries locally without sending it participant measurements."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
