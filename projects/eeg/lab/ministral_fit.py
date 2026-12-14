@@ -48,11 +48,11 @@ def _rows():
     return conversations(examples)
 
 
-def conversations(examples):
+def conversations(examples, *, train_rows=1024):
     data = {"train": [], "test": []}
     for split, _, chat in examples:
         data["train" if split == "train" else "test"].append({"messages": task.encode(chat), "tools": "[]"})
-    if len(data["train"]) != 1024 or len(data["test"]) != 64:
+    if len(data["train"]) != train_rows or len(data["test"]) != 64:
         raise ValueError("Unexpected split sizes")
     return data
 
@@ -66,7 +66,7 @@ def _check_labels(ids, labels, expected):
         raise ValueError("Expected only the assistant marker, full SQL and EOS as labels")
 
 
-def prepare(folder, config, *, conversations_by_split=None):
+def prepare(folder, config, *, conversations_by_split=None, recipe=RECIPE):
     files = {p.name: _digest(p) for p in sorted(folder.iterdir()) if p.is_file()}
     if task.fingerprint(files) != TOKENIZER:
         raise ValueError("Expected exactly the seven pinned Ministral tokenizer and configuration files")
@@ -91,7 +91,7 @@ def prepare(folder, config, *, conversations_by_split=None):
     dataset = config["dataset"][0]
     DatasetDict({k: Dataset.from_list(v) for k, v in data.items()}).save_to_disk(dataset)
     loaded = DatasetDict.load_from_disk(dataset)
-    report = {"recipe_sha256": _digest(RECIPE), "tokenizer": files, "splits": {}}
+    report = {"recipe_sha256": _digest(recipe), "tokenizer": files, "splits": {}}
     for split, rows in data.items():
         if loaded[split].to_list() != rows:
             raise ValueError("Saved conversations differ from the frozen export")
@@ -145,16 +145,17 @@ def _check_adapter(checkpoint, config):
             raise ValueError("Incomplete language adapter")
 
 
-def fit(config, digest):
+def fit(config, digest, *, recipe=RECIPE, output=OUTPUT):
+    steps = config["max_steps"]
     if torch.cuda.device_count() != 1 or "H200" not in torch.cuda.get_device_name(0):
         raise ValueError("This experiment requires one H200")
-    OUTPUT.mkdir()
-    state = OUTPUT / "state"
+    output.mkdir()
+    state = output / "state"
     state.mkdir()
-    shutil.copyfile(RECIPE, state / "training.yaml")
+    shutil.copyfile(recipe, state / "training.yaml")
     shutil.copyfile(STAGE / "preflight.json", state / "preflight.json")
-    command = [sys.executable, "-u", "-m", "scripts.training.sft", str(RECIPE)]
-    with (OUTPUT / "train.log").open("x") as log:
+    command = [sys.executable, "-u", "-m", "scripts.training.sft", str(recipe)]
+    with (output / "train.log").open("x") as log:
         subprocess.run(
             command,
             check=True,
@@ -162,13 +163,13 @@ def fit(config, digest):
             stderr=subprocess.STDOUT,
             env=os.environ | {"HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"},
         )
-    checkpoint = Path(config["output_dir"]) / "checkpoint-256"
+    checkpoint = Path(config["output_dir"]) / f"checkpoint-{steps}"
     trainer = checkpoint / "trainer_state.json"
-    if json.loads(trainer.read_bytes())["global_step"] != 256:
+    if json.loads(trainer.read_bytes())["global_step"] != steps:
         raise ValueError("Expected the final checkpoint")
     _check_adapter(checkpoint, config)
     shutil.copyfile(trainer, state / trainer.name)
-    serving = OUTPUT / "serving"
+    serving = output / "serving"
     (serving / "adapter").mkdir(parents=True)
     files = {}
     for name in ("adapter_config.json", "adapter_model.safetensors"):
@@ -177,17 +178,17 @@ def fit(config, digest):
         if _digest(serving / "adapter" / name) != files[name]:
             raise ValueError("Adapter copy mismatch")
     receipt = {
-        "step": 256,
-        "seed": 42,
+        "step": steps,
+        "seed": config["seed"],
         "base_model": config["model_name_or_path"],
         "model_revision": config["model_revision"],
-        "training_config_sha256": _digest(RECIPE),
+        "training_config_sha256": _digest(recipe),
         "preflight_sha256": digest,
         "trainer_state_sha256": _digest(trainer),
         "adapter": files,
     }
     _write(serving / "checkpoint.json", receipt)
-    _write(OUTPUT / "complete.json", {"step": 256, "receipt_sha256": _digest(serving / "checkpoint.json")})
+    _write(output / "complete.json", {"step": steps, "receipt_sha256": _digest(serving / "checkpoint.json")})
 
 
 if __name__ == "__main__":
