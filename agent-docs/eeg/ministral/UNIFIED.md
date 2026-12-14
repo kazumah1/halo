@@ -120,8 +120,27 @@ The strongest practical use is drafting a familiar analysis for inspection. Writ
 
 ## Provenance
 
-The 13 single-GPU jobs used the public Halo image on Hugging Face Jobs. Source revisions were 8a25983b for both fits and their recording and general checks, ed191eec for earlier models on the new panel, 3724dc68 for unified generation on the new and earlier panels, e30ee023 for the two untuned controls and c029050d for the wording diagnostic. The primary comparison, both optional controls and the later wording diagnostic have separate records. This research branch leaves the original competition checkpoint and scoring command unchanged.
+The 13 single-GPU jobs used the public Halo image on Hugging Face Jobs. Source revisions were 8a25983b for both fits and their recording and general checks, ed191eec for earlier models on the new panel, 3724dc68 for unified generation on the new and earlier panels, e30ee023 for the two untuned controls and c029050d for the wording diagnostic. The primary comparison, both optional controls and the later wording diagnostic have separate records. This candidate uses its own checkpoint and evaluation command. The previous adapter and its test form a separate study.
 
 ## Additional hosted comparison fixed after local evaluation
 
 To see how much a hosted model can do with the same instructions alone, take one full scenario from each wording group, always the first in file order. These are scenarios 1–16, including all four group reports and each signal and summary combination four times. Run all twelve variants once on Claude Sonnet 4.6 and GPT-5.4 with no examples. Compare with seed 1042 on those exact messages from the original local runs. Require the same execution results and count truncated answers as failures. Use OpenRouter with data collection denied and zero retention requested. Only synthetic prompts are sent. Hosted sampling differs from local decoding. This secondary comparison cannot support a model ranking.
+
+### How easy was it to close the gap?
+
+On these 16 scenarios, [the hosted pass](unified-hosted.json) exposed a problem with the way we asked for group reports. The prompt first specifies two per-person columns and then overrides that instruction for groups. For example, GPT-5.4 returned the fraction alone for `3-positive-0-0`. Claude returned only the standard error for `4-se-0-1`. Both omit the sample size and mean.
+
+After reading these failures, we [fixed a reminder](../../../projects/eeg/lab/unified_clarity.py) for all 96 cohort prompts. We left all per-person answers alone and reran the 96 changed prompts for each model. The same offline tests and denominators apply. The group comparison uses one draw per prompt, with new batching for the local models. This is exploratory and the intervention favors the observed failure mode.
+
+| Model | Per person /96 | Group /96 | Group with reminder /96 | Complete /16 | Complete with reminder /16 |
+|---|---:|---:|---:|---:|---:|
+| Untuned | 0 | 0 | 0 | 0 | 0 |
+| Unified 42 | 91 | 87 | 87 | 12 | 12 |
+| Claude Sonnet 4.6 | 87 | 54 | 79 | 1 | 5 |
+| GPT-5.4 | 90 | 41 | 84 | 2 | 10 |
+
+[The comparison](unified-clarity.json) shows why the original gap overstates the case for training. GPT closed eight of ten blocks with a short clarification. The local adapter's advantage here is giving a consistent output on a narrow task. We did not compare optimal prompts, inference costs, reasoning budgets or latency. Claude used temperature 0.2 and GPT used reasoning effort none. Both had 768 output tokens. OpenRouter usage across both stages was $3.628893 for 576 synthetic requests. We used no hosted output for training.
+
+### Changing the words while keeping the calculation fixed
+
+After seeing sign errors we [crossed](unified-cross.json) all 16 wording pairs with the same first 16 scenarios using training seed 42 and decoding seed 1042. Every cell had the original twelve variants. Twelve pairs passed all 16 scenarios. The phrases using “lower than” and “smaller than” passed 1 and 5, while “falls below” and the possessive “estimate” pair passed none. The total was 198/256 blocks. The three comparison phrases produced 58, 41 and 96 backward sign errors respectively. The possessive pair produced 64 misses. In this stress test, swapping the list changed the grade on three comparisons. The perfect list stability in the primary panel has a boundary.

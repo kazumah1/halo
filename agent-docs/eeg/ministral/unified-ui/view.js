@@ -82,6 +82,13 @@ function inspect() {
   el("sql").textContent = ref ? strings[q.target] : strings[text] || "(Empty response)";
 }
 for (const field of ["scenario","report","dir","order","reference"]) el(field).onchange = inspect;
+const link = new URLSearchParams(location.search);
+if (link.get("example") === "sign" || link.get("example") === "suffix") {
+  const sign = link.get("example") === "sign";
+  el("scenario").value = sign ? "14" : "13";
+  el("dir").value = sign ? "1" : "0";
+  el("order").value = sign ? "0" : "2";
+}
 inspect();
 const overlap = retention.train42;
 const prior = overlap.comparison.any_prior;

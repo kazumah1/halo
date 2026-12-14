@@ -1,10 +1,42 @@
 # Reproduce the unified experiment
 
-Use the private research checkout matching the review bundle, from its root. The [study plan](UNIFIED.md) fixes seed 42 as primary and seed 73 as a separate repetition. The unified model uses the pinned Ministral base and one adapter. The four [earlier fits](PAIRED_REPLAY.md) serve only as controls.
+Start at the root of the submitted checkout. The original upstream project predates these experiments. The same evaluator runs the unmodified base model and the tuned model on the same H200. The [study plan](UNIFIED.md) fixes seed 42 as primary and seed 73 as a separate repetition. The unified model uses the pinned Ministral base and one adapter. The four [earlier fits](PAIRED_REPLAY.md) serve only as controls.
+
+## One node
+
+Inside the official Linux Halo image pinned below, run the following from a clean checkout with one H200. After publication it downloads the original pinned base and [primary adapter](https://huggingface.co/kazumah/halo-eeg-unified) without credentials. During private review use `--local-adapter /path/to/adapter` with the downloaded flat repository instead.
+
+```bash
+python -m projects.eeg.lab.unified_node
+```
+
+The process generates both sets of text before grading in a separate Linux process. The worker has a clean environment, 180 CPU seconds, a 3,400 MiB address-space limit, no network or new file opens after loading inputs and a bounded in-memory SQLite database. It requires native Linux with libseccomp and permission to apply a more restrictive filter. It stops if isolation or its reference calculation fails. The command prints a new directory under /tmp containing both response files and report.json. Use `--output` with a new directory outside the source tree to keep those files elsewhere.
+
+On a Linux Docker host with NVIDIA Container Toolkit, use the commands below. This route runs inference in the same pinned image and grades in a separate CPU container with no network. A Docker client and daemon are required only for this route. The second command retrains before generating answers.
+
+```bash
+python -m projects.eeg.lab.unified_judge
+python -m projects.eeg.lab.unified_judge --retrain
+```
+
+Either evaluator accepts `--fresh-seed 20261213` for the reported label and wording stress test. Any other integer produces a different reassignment. Only the labels and assignment of existing phrase pairs change. The numerical settings, four test tables up to relabeling, and schema remain fixed.
+
+## Reproduce the primary scores without inference
+
+Download answers.jsonl from the [dataset](https://huggingface.co/datasets/kazumah/halo-eeg-unified) into a new directory named replay-input. For the stress test substitute remix.jsonl and supply the matching fresh seed at scoring. On a Docker host, from the checkout root, use these commands.
+
+```bash
+mkdir replay-input/saved
+head -n 1728 replay-input/answers.jsonl > replay-input/saved/base.jsonl
+tail -n +1729 replay-input/answers.jsonl > replay-input/saved/train42.jsonl
+python -m projects.eeg.lab.unified_judge --answers replay-input/saved
+```
+
+The native image command also accepts `--answers replay-input/saved`. For a CPU input audit run `python -m projects.eeg.lab.unified_export regenerated` in the image with a new output folder. Compare the resulting training, validation, request and instruction files byte for byte with the dataset. On a Docker host `python -m projects.eeg.lab.unified_judge --check-only` verifies tokenization and training labels without fitting a model.
 
 ## Verify and rescore saved answers
 
-Copy unified-data.tar.gz and contents.json into a clean folder named replay-input. For weight checks include unified-models.tar.gz too. These files come from the private review bundle. The verifier checks digests against this checkout and checks individual members before extracting data. All SQL grading runs offline on CPU inside the image. The saved text is untrusted. Do not run it against a real database.
+Copy unified-data.tar.gz and contents.json into a clean folder named replay-input. Both files are in the dataset. Only the optional two-fit weight inventory requires unified-models.tar.gz, an internal replication archive which is separate from the distributed primary adapter. Skip the weights-only line without that archive. The verifier checks digests against this checkout and checks individual members before extracting data. All SQL grading runs offline on CPU inside the image. The saved text is untrusted. Do not run it against a real database.
 
 ```bash
 image=public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5
@@ -49,7 +81,7 @@ digest=$(sha256sum "/models/$arm/state/preflight.json" | cut -d' ' -f1)
 python -m projects.eeg.lab.unified_fit /tokenizer "$seed" --train-with-preflight "$digest"
 ```
 
-Repeat with seed 73 in another fresh instance. [The generator](../../../projects/eeg/lab/unified_fit.py) builds the conversations from scratch and verifies the locked fingerprints. The training data in the private data archive include the 64 validation conversations with split name test. Earlier evaluation outcomes informed the recipe. The new panel was locked separately. Each recipe uses 768 updates. A fresh fit can yield different output bytes.
+Repeat with seed 73 in another fresh instance. [The generator](../../../projects/eeg/lab/unified_fit.py) builds the conversations from scratch and verifies the locked fingerprints. The training data in the dataset archive include the 64 validation conversations with split name test. Earlier evaluation outcomes informed the recipe. The new panel was locked separately. Each recipe uses 768 updates. A fresh fit can yield different output bytes.
 
 Generate responses into empty directories. For a retrained model set serving to /checkpoints/seed-$seed/serving. To regenerate the archived model's responses use the path below. In the original runs the transfer and oddball commands followed training, then we used independent jobs for the new panel, stress and primary requests. Each command uses its own Python process.
 
@@ -104,3 +136,23 @@ python -m projects.eeg.lab.unified_cross generate /output/crossed.jsonl --servin
 To recheck the stored results, verify crossed.tar.gz against unified-cross.sha256 and extract it separately. Use its directory as the read-only /inputs mount in the offline CPU command and replace the module and arguments with `projects.eeg.lab.unified_cross score /inputs/crossed.jsonl`. Matrix rows index the 16 phrases, columns the first 16 scenarios, both starting at zero.
 
 For a text-only check, use `python -m projects.eeg.lab.unified_errors fresh controls` with the extracted fresh and control directories. This checks literal template matches and two specific errors. Only the offline execution evaluator decides whether an answer is correct.
+
+
+## Hosted model and reporting reminder checks
+
+The following checks need no provider credentials. Place hosted.jsonl and clarified.jsonl from the dataset in replay-input. Verify the archives against the corresponding checksum files first. Extract unified-data.tar.gz into replay-input, and controls.tar.gz into replay-input/controls. Split the interleaved hosted answers into their original streams.
+
+```bash
+mkdir replay-input/hosted
+awk 'NR % 2 == 1' replay-input/hosted.jsonl > replay-input/hosted/anthropic.jsonl
+awk 'NR % 2 == 0' replay-input/hosted.jsonl > replay-input/hosted/openai.jsonl
+```
+
+Use these module names and arguments in place of `projects.eeg.lab.unified_replay /inputs` in the network-disabled container above. The first verifies and scores the original remote responses. The second pairs them with the unmodified local answers and the four new sets of cohort answers. The programs reconstruct model-specific payloads and verify request fingerprints before grading.
+
+```text
+projects.eeg.lab.unified_hosted /inputs/hosted
+projects.eeg.lab.unified_clarity score /inputs /inputs/clarified.jsonl
+```
+
+The original payloads are defined in [unified_hosted.py](../../../projects/eeg/lab/unified_hosted.py). The [follow-up](../../../projects/eeg/lab/unified_clarity.py) defines the 384 new model requests. Its generate mode takes a nested serving directory and a new path for the 192 local responses. The other 192 are independent single completions from OpenRouter in Claude then GPT order. Regeneration would consume credits and could yield different hosted outputs. The immutable evidence is the saved text.
