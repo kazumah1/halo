@@ -89,7 +89,7 @@ def audit():
     return result
 
 
-def generate(adapter, path):
+def generate(adapter, path, *, requests=None):
     import torch  # noqa: PLC0415
     from peft import PeftModel  # noqa: PLC0415
     from transformers import AutoModelForImageTextToText, AutoTokenizer  # noqa: PLC0415
@@ -109,7 +109,8 @@ def generate(adapter, path):
         .to("cuda")
         .eval()
     )
-    requests = list(jobs(*design()))
+    if requests is None:
+        requests = list(jobs(*design()))
     with path.open("x") as out, torch.inference_mode():
         for arm in model.ARMS:
             if arm == "varied":
