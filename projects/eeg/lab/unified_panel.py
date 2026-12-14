@@ -126,12 +126,12 @@ def grade(i, report, d, sql):
     return "miss"
 
 
-def score(path):
+def score(path, *, expected=None):
     with path.open("rb") as stream:
         digest = file_digest(stream, "sha256").hexdigest()
     groups = defaultdict(dict)
     counts = defaultdict(Counter)
-    for row in program_run.verify(path, requests()):
+    for row in program_run.verify(path, requests() if expected is None else expected):
         i, r, d, o = row["id"].split("-")
         status = grade(int(i), r, d, program_score._strip(row["text"])) if row["finish"] == "stop" else "length"
         groups[int(i), row["repetition"]][r, d, o] = status

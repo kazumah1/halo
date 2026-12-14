@@ -25,3 +25,9 @@ The [audit](unified-overlap.json) removes the shared instructions and inventory,
 One of 192 requests repeats a parameter combination when we ignore the names. The reverse per-person request of scenario 39 (index 38) has the same direction relative to mention order, mean voltage, PO8, limit 76 and minimum four as training row 1868. Keep it in the primary analysis and report the all-twelve score without that entire scenario as a sensitivity check. Validation has no repeated plan.
 
 Using the true name spans, independent bag-of-words classifiers correctly identified all four of metric, summary, report and direction on 41/192 questions. A nearest training question by masked trigram similarity gave the right direction on 128/192. Neither control executes queries. These checks measure how much can be inferred from vocabulary. They do not rule out memorization or template learning. [Audit code](../../../projects/eeg/lab/unified_overlap.py)
+
+## Additional descriptive comparisons
+
+After seeing the repeated recording checks and before grading the new panel we added [two untuned controls](../../../projects/eeg/lab/unified_controls.py). Both see the same final requests, use the same base weights, batch size and sampling settings and get the same output budget. The five-shot version receives the first training conversation of each report type in their original order, positions 0, 4, 12, 20 and 28. This gives an example of every output type in every request without choosing one for a particular question. It costs extra input tokens. The original six-way comparison and its primary endpoint stay fixed.
+
+The [retention check](../../../projects/eeg/lab/unified_retention.py) uses exactly matched scenario and decoding seed. We ask how often the new fit solves a whole twelve-query block solved by at least one specialist and how often it solves a block all four missed. Their union is an oracle that gets to see outcomes, so it cannot be used for prediction.
