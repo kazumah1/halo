@@ -1,0 +1,66 @@
+{
+  "blind": {
+    "dataset_sha256": "21883d7973dfd4a91f11fbb0f8df9f1d366529ede743ad6cd3531caf98d844c0",
+    "requests": 48,
+    "plan_outcomes": {
+      "correct": 48
+    },
+    "pairs": 24,
+    "both_correct": 24,
+    "both_correct_by_type": {
+      "invariant": 8,
+      "reversed": 8,
+      "count_threshold": 8
+    }
+  },
+  "synthetic": {
+    "dataset_sha256": "122c78eda7b509e001c39e3c6e692837c9b0bb74d7d407749d2f1e0200fe1faa",
+    "requests": 48,
+    "plan_outcomes": {
+      "unparsed": 48
+    },
+    "pairs": 24,
+    "both_correct": 0,
+    "both_correct_by_type": {
+      "invariant": 0,
+      "reversed": 0,
+      "count_threshold": 0
+    }
+  },
+  "real": {
+    "dataset_sha256": "9a10d711d239dfe98cfbe6cf81ad98653cfe42526b6ac03c31184262572f1aa2",
+    "requests": 48,
+    "plan_outcomes": {
+      "correct": 48
+    },
+    "pairs": 24,
+    "both_correct": 24,
+    "both_correct_by_type": {
+      "real": 24
+    }
+  },
+  "filtered": {
+    "dataset_sha256": "3b10ad4438ba69eb54818105dc13dfc54cbc328d5824cb9df6d029ec165ab11e",
+    "requests": 48,
+    "plan_outcomes": {
+      "correct": 48
+    },
+    "pairs": 24,
+    "both_correct": 24,
+    "both_correct_by_type": {
+      "real": 24
+    }
+  },
+  "balanced": {
+    "dataset_sha256": "571a1929e92562b4f996ff07fa2c6a7b172cd37e2beb77e2674c25a24398dc81",
+    "requests": 80,
+    "plan_outcomes": {
+      "unparsed": 80
+    },
+    "pairs": 40,
+    "both_correct": 0,
+    "both_correct_by_type": {
+      "real": 0
+    }
+  }
+}

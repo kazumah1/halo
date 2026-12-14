@@ -34,6 +34,26 @@ Each recording contributes the mean of three matched differences. We resampled r
 
 With the ordinary prompt, native pair counts on fresh synthetic data were 32 for base, 40 for the original and 66 for the new adapter. On unfiltered human recordings they were 5, 13 and 72. The filtered and balanced panels only used the checklist. No panel was added to the original sealed evaluation.
 
+## Could better formatting explain the gain?
+
+We matched each seed and recording after scoring. A gain means the submitted adapter passed through tools where base with JSON recovery failed. The middle column counts gains where the adapter committed both correct plans and the base did not. Losses are the reverse comparison on completion.
+
+| Recording panel | Gains | Gains with a corrected plan | Losses |
+|---|---:|---:|---:|
+| Synthetic | 16 | 15 | 0 |
+| Public EEG | 30 | 16 | 0 |
+| Same people, filtered | 25 | 15 | 2 |
+| Balanced EEG | 58 | 39 | 1 |
+| New wording | 10 | 9 | 0 |
+
+In 15 of the 16 synthetic gains, forwarding a differently formatted final answer would still leave the base with a wrong plan. One gain came after both models chose both plans correctly. The same distinction held for nine of the ten gains on new wording. This post hoc breakdown describes observed traces. It cannot tell us whether another prompt or a program that rewrites plans would close the gap.
+
+Recompute from the checkout root with the following command in Bash.
+
+```bash
+python -m projects.eeg.transfer_study.plan_gains agent-docs/eeg/transfer-study/results/{synthetic,real,filtered,balanced,blind}.json
+```
+
 ## What changed in the failures
 
 | With checklist, individual requests | Original wrong minimum | New wrong minimum | New correct plan | New correct numerical results | New correct abstentions |
@@ -80,4 +100,10 @@ The first four rows use [strict scoring](unforced.json). The last row is [a post
 
 ## Platforms used
 
-Hugging Face Jobs supplied the H200 for Halo SFT and protected vLLM inference. The private training bucket held synthetic training inputs and weights. Training took 102.3 seconds inside the trainer. The entire extension used approximately $5.34 in prepaid credits. Local Docker ran the evaluator and regraded the archives. CPU preprocessing used MNE, NumPy and SciPy. See the [execution log summary, data credit and commands](REPRODUCE.md). The fixed seed-42 adapter is the submission candidate. The previously reported sealed outcomes belong only to the original adapters.
+Hugging Face Jobs supplied the H200 for Halo SFT and protected vLLM inference. The private training bucket held synthetic training inputs and weights. Training took 102.3 seconds inside the trainer. The initial transfer study used about $5.34 in prepaid credits. Replication, wording and follow-up diagnostics used about $3.26 more. Local Docker ran the evaluator and regraded the archives. CPU preprocessing used MNE, NumPy and SciPy. See the [execution log summary, data credit and commands](REPRODUCE.md). The fixed seed-42 adapter is the submission candidate. The previously reported sealed outcomes belong only to the original adapters.
+
+## Replication and wording
+
+The submitted adapter stayed fixed at training seed 42. Two more Halo training runs with seeds 43 and 44 completed **62/72 and 72/72** pairs on the original synthetic recordings. We reused the archived controls. On a separately frozen challenge with 24 new synthetic recordings and 48 reworded requests, seed 42 completed **65/72**, the base with JSON recovery 55/72 and the earlier adapter 63/72. Both adapters chose both plans correctly on 66/72 paired trials. This is evidence of transfer beyond the original wording, with little separation between adapters.
+
+See the [training runs and general checks](REPLICATION.md), [wording design, uncertainty and failures](BLIND.md) and [regrade commands](JUDGE.md). A rule-based parser recovered all 48 plans in the designed wording challenge. It covered none of the primary synthetic or balanced requests. For a fixed lab form, validating explicit fields can be simpler.

@@ -96,7 +96,9 @@ def prepare(root):
     return public, identity, read(frozen), encoded, items, tasks, pairs
 
 
-def assess(root, archives, models=("base", "original", "candidate"), flat=False, *, replica_receipt=None):
+def assess(
+    root, archives, models=("base", "original", "candidate"), flat=False, *, replica_receipt=None, controls=None
+):
     public, identity, freeze, encoded, items, tasks, pairs = prepare(root)
     strata = {p["lineage"]: p["pair_type"] for p in pairs}
     if root.name == "balanced":
@@ -122,7 +124,8 @@ def assess(root, archives, models=("base", "original", "candidate"), flat=False,
             trials = []
             hashes = []
             for seed in SEEDS:
-                folder = archives / str(seed)
+                source = controls if controls is not None and model != "candidate" else archives
+                folder = source / str(seed)
                 if not flat:
                     folder = folder / model
                 meta, rows, proof = validate_arm(folder, arm, seed, receipt, identity, freeze, encoded)

@@ -45,3 +45,24 @@ python -m projects.eeg.transfer_study.blind_parser /tmp/wording-study
 The same author wrote the patterns and parser. The rules were written after the input lock, without inspecting model transcripts. They show how far simple software can go in a tightly specified language. This is an in-grammar planning control. It does not execute the analysis, submit receipts or measure general language understanding. Compare it with plan correctness only. For fixed lab forms, explicit fields and deterministic validation may be preferable.
 
 After freezing requests we extended the offline trajectory audit to recognize the wording “10 two-second windows of clean EEG” and its variants with 20 or “data”. The expression only affects reporting. We checked that every request resolves to the minimum in its verifier and left prompts, model settings, tools and grading unchanged. The [overlap report](blind-isolation.json) checks both training exports. The largest word-set Jaccard similarity with candidate training wording was one third.
+
+## Does the parser travel?
+
+We ran the same parser without further changes on the older panels. It parsed all 48 requests on the ordinary public EEG panel correctly, and all 48 for those same people after filtering. It rejected every request on the primary synthetic and balanced panels. Those are coverage failures. See the [cross-panel counts](parser-check.json). This follow-up compares one narrow implementation across wording styles, without estimating what a more general parser could do.
+
+## Results on the frozen requests
+
+Each column covers eight recordings with three matched samples each. A pair passes only when both requests succeed. The base client submits the first valid standalone JSON verbatim before a reminder. Correct plans count separately from successful execution.
+
+| Checklist condition | Same meaning | New minimum | Reversed | All pairs | Both plans correct |
+|---|---:|---:|---:|---:|---:|
+| Base through tools | 4/24 | 0/24 | 5/24 | 9/72 | 56/72 |
+| Base with JSON recovery | 15/24 | 18/24 | 22/24 | 55/72 | Same base traces |
+| Earlier adapter | 21/24 | 18/24 | 24/24 | 63/72 | 66/72 |
+| Submitted adapter | 20/24 | 21/24 | 24/24 | 65/72 | 66/72 |
+
+The submitted adapter passed 21, 22 and 22 pairs by sampling seed. Relative to the base with JSON recovery, it improved on five recordings and tied on 19. The paired difference was +13.9 percentage points, with a 95% stratified bootstrap interval of +2.8 to +26.4. The two-sided exact sign test gave p = 0.0625. The interval uses the sizes of gains and losses. The sign test counts only their directions, with just five non-ties.
+
+The earlier adapter was close. The submitted adapter improved on two recordings and regressed on one, a difference of +2.8 points (95% interval −2.8 to +9.7, sign test p = 1). Both chose correct plans on 66/72 pairs. The new adapter gained three threshold pairs and lost one equivalent-wording pair. These data give little evidence that the newer recipe improves planning over the earlier one on this language.
+
+Even with 24/24 reversed pairs correct, the submitted adapter made six wrong-direction submissions elsewhere in the 144 requests. It gave 113/120 correct numerical results and 21/24 correct abstentions. One generation hit its token limit. Both adapters avoided minimum errors, while the base made six. See [all trials and contrasts](results/blind.json) and [the replay instructions](JUDGE.md).

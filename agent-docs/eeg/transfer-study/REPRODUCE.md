@@ -4,7 +4,7 @@ The development study branches from `1564bb97`. Its inputs, weights and results 
 
 ## Regrade the exact trajectories
 
-Use a full clone of this branch, Python 3.12 with the EEG package dependencies, and Docker. Set `KIT` to the absolute path of the private study packet. The saved input layout matters. It contains `original/serving`, `candidate/serving`, `cohorts/{synthetic,real,filtered,balanced}`, and `archives/{synthetic,real,filtered,balanced}`. Use a new output directory for each command. From the checkout root run
+Use a full clone of this branch, Python 3.12 with the EEG package dependencies, and Docker. Start with the [single-panel audit](JUDGE.md) and set `KIT` to the absolute path of its extracted inputs directory. The saved input layout matters. It contains `original/serving`, `candidate/serving`, `cohorts/{synthetic,real,filtered,balanced}`, and `archives/{synthetic,real,filtered,balanced}`. Use a new output directory for each command. From the checkout root run
 
 ```bash
 python -m projects.eeg.transfer_study.replay check "$KIT"
@@ -94,7 +94,7 @@ To rebuild the interactive view, run `python -m projects.eeg.transfer_study.expl
 
 ### Execution details
 
-The H200 training job used 102.3 seconds of trainer time. No timing claim covers provisioning, model downloads or validation of these artifacts. The full private study consumed approximately $5.34 of Hugging Face prepaid credits including failed starts, diagnostics and serving. The hosted server ran the pinned vLLM image with adapter loading disabled at runtime. The evaluation containers ran locally with the pinned Halo image. The server received dialogue and tool outputs. EEG arrays and grading records stayed local. The candidate training inputs and adapter are in the private training bucket.
+The H200 training job used 102.3 seconds of trainer time. No timing claim covers provisioning, model downloads or validation of these artifacts. The initial transfer study consumed approximately $5.34 of Hugging Face prepaid credits including failed starts, diagnostics and serving. The hosted server ran the pinned vLLM image with adapter loading disabled at runtime. The evaluation containers ran locally with the pinned Halo image. The server received dialogue and tool outputs. EEG arrays and grading records stayed local. The candidate training inputs and adapter are in the private training bucket.
 
 One initial training launch and a serving launch failed before completing startup. An initial local evaluation omitted the checkout's Halo parser, so the evaluator could not parse its arguments. A subsequent H200 queue delay exhausted a startup timeout. We corrected the mount, separated queue time from startup and kept the frozen workloads. Local memory pressure then killed individual evaluator processes. We preserved completed runs and repeated interrupted model, prompt and seed combinations in full. The balanced panel also needed the pre-generation wording correction documented in [its design](BALANCED.md). The second scoring job ran that panel and the four outstanding synthetic arms at seed 1043. All completed runs contribute, including tool errors. There was no model-driven retry or replacement of failed answers.
 

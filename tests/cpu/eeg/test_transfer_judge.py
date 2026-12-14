@@ -67,3 +67,17 @@ def test_no_archived_shortcut_for_fresh_items(tmp_path, monkeypatch):
         judge.main()
     assert exc.value.code == 2
     assert not (tmp_path / "study").exists()
+
+
+def test_wording_supplement_cannot_replace_main_inputs(tmp_path, monkeypatch):
+    monkeypatch.setattr(judge, "STUDY", tmp_path)
+    archive = tmp_path / "wording.tar.gz"
+    with tarfile.open(archive, "w:gz") as tar:
+        tar.addfile(tarfile.TarInfo("existing"))
+    (tmp_path / "wording.sha256").write_text(sha256(archive.read_bytes()).hexdigest())
+    dest = tmp_path / "staged"
+    dest.mkdir()
+    (dest / "existing").write_text("checked")
+    with pytest.raises(ValueError, match="Unexpected kit entry"):
+        judge._unpack(dest, tmp_path, "wording")
+    assert (dest / "existing").read_text() == "checked"

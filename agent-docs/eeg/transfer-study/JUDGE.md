@@ -37,3 +37,20 @@ Once the server is ready, run the evaluator in the pinned Halo image with host n
 ```bash
 python -m projects.eeg.transfer_study.judge --inside --output /tmp/eeg-score
 ```
+
+## Wording challenge and training replicas
+
+For the fixed new wording, use `--panel blind`. The launcher checks the separate wording archive against its SHA-256 digest before reading any cases. Add `--audit` for a CPU-only regrade. The distinct `--fresh-seed` path regenerates recordings and checks training isolation before scoring.
+
+To regrade both independent training runs, download replicas.tar.gz from the dataset repository. Start with the inputs directory created by the synthetic audit as KIT. In a clean copy of that directory, verify the supplement and unpack it. Run from the checkout root in the Halo environment.
+
+```bash
+sha256sum -c agent-docs/eeg/transfer-study/replicas.sha256
+tar -xzf replicas.tar.gz -C "$KIT"
+python -m projects.eeg.transfer_study.replications "$KIT" 43 /tmp/seed43.json
+python -m projects.eeg.transfer_study.replications "$KIT" 44 /tmp/seed44.json
+```
+
+This verifies the weights and that only the two seed settings changed. It matches each new trial to the original controls. To retrain either model independently, change the training seed and use a fresh output directory in the retraining command above.
+
+Use the pinned Linux Halo image for all regrades, including both replication commands. We reproduced a last-decimal difference in a spectral tool result on macOS. The replay verifier compares tool replies exactly, so a host Python environment can reject an otherwise intact archive. The audit does not round results or relax that check.

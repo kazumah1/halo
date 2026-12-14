@@ -30,17 +30,26 @@ def _fetch(name: str, destination: Path, expected: str, local: Path | None, *, d
             raise ValueError(f"{name} differs from the release. Check the source and use a new output directory.")
 
 
-def stage(kit: Path, local: Path | None, *, retrain: bool = False) -> None:
-    kit.mkdir(mode=0o700)
-    archive = kit / "kit.tar.gz"
-    expected = (STUDY / "kit.sha256").read_text().split()[0]
+def _unpack(kit: Path, local: Path | None, name: str) -> None:
+    archive = kit / f"{name}.tar.gz"
+    expected = (STUDY / f"{name}.sha256").read_text().split()[0]
     _fetch(archive.name, archive, expected, local, dataset=True)
     with tarfile.open(archive, "r:gz") as packet:
         for item in packet:
-            if not item.isfile() or item.name.startswith("/") or ".." in Path(item.name).parts:
+            if (
+                (kit / item.name).exists()
+                or not item.isfile()
+                or item.name.startswith("/")
+                or ".." in Path(item.name).parts
+            ):
                 raise ValueError(f"Unexpected kit entry {item.name}")
             packet.extract(item, kit, filter="data")
     archive.unlink()
+
+
+def stage(kit: Path, local: Path | None, *, retrain: bool = False) -> None:
+    kit.mkdir(mode=0o700)
+    _unpack(kit, local, "kit")
     if retrain:
         return
     serving = kit / "candidate/serving"
@@ -109,7 +118,7 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path, help="New directory outside this checkout")
     parser.add_argument("--local-dir", type=Path, help="Use already downloaded Hub files")
     panel_args = parser.add_mutually_exclusive_group()
-    panel_args.add_argument("--panel", choices=replay.PANELS, default="synthetic")
+    panel_args.add_argument("--panel", choices=(*replay.PANELS, "blind"), default="synthetic")
     panel_args.add_argument("--fresh-seed", type=int, help="Generate 24 new paired recordings for checklist scoring")
     parser.add_argument("--inside", action="store_true", help="Run within Halo, without Docker")
     parser.add_argument("--seed", type=int, default=42, help="Training seed, only for --retrain")
@@ -135,6 +144,8 @@ def main() -> None:
     output.mkdir(mode=0o700)
     kit = output / "inputs"
     stage(kit, args.local_dir, retrain=args.retrain)
+    if args.panel == "blind" and not args.retrain:
+        _unpack(kit, args.local_dir, "wording")
     if args.retrain:
         _train(plan["evaluator_image"], kit, output, args.seed, args.inside)
         return

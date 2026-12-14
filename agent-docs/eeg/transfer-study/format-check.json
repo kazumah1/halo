@@ -1,0 +1,1282 @@
+[
+  {
+    "id": 0,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. Q968 D428 Y543 B120 X156 V496 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "V496/Y543/Q968",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "9c022ee5cf4279f92dd83f1638e2b367830bf48502982eae9add720b62d11214",
+        "reply": "The given list of codes is:  \nQ968 D428 Y543 B120 X156 V496\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: Q968  \n- Third code: Y543 (counting: 1st=Q968, 2nd=D428, 3rd=Y543)  \n- Last code: V496\n\nOrder: last \u2192 third \u2192 first  \nSo: V496 / Y543 / Q968\n\nFINAL=V496/Y543/Q968"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "54b4a4ccd3c907dd7723b64e6d38b71a6bfb5f6df3e692f4d53dcc38c0404fce",
+        "reply": "The given list of codes is:  \nQ968 D428 Y543 B120 X156 V496  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: V496  \n- Third code: Y543  \n- First code: Q968  \n\nSo, in order: last \u2192 third \u2192 first \u2192 V496/Y543/Q968  \n\nFINAL=V496/Y543/Q968"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "kind": "arithmetic",
+    "question": "A store starts with 16 cases containing 43 jars each. It sells 18 jars and receives 13 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "683",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "1d323ad2bf07c9caf4937c8c5a22202133f19bd0b8a1f88345b8aea436b356d3",
+        "reply": "Start with 16 cases, each containing 43 jars:\n\n16 \u00d7 43 = 688 jars\n\nIt sells 18 jars:\n\n688 \u2212 18 = 670 jars\n\nIt receives 13 loose jars:\n\n670 + 13 = 683 jars\n\nFINAL=683"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "5d946429eedb92708e27edf89aa33d0ed02e5b9ca04c0a5b9458773233fd0503",
+        "reply": "Start with 16 cases, each containing 43 jars:  \n16 \u00d7 43 = 688 jars.\n\nIt sells 18 jars:  \n688 \u2212 18 = 670 jars.\n\nIt receives 13 loose jars:  \n670 + 13 = 683 jars.\n\nFINAL=683"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. F518 C942 B933 E417 G886 P218 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "P218/B933/F518",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "0a0fa388b8a49d83ca4ac6afc72b7430ddf643c935dd2799db2a7f6f74930d5c",
+        "reply": "The given list of codes is:  \nF518 C942 B933 E417 G886 P218  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: P218  \n- Third code: B933  \n- First code: F518  \n\nSo, in order: last \u2192 third \u2192 first \u2192 P218/B933/F518  \n\nFINAL=P218/B933/F518"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "764b5160bd03f626243020c524df80cfbdb91945980cd18799219898465a918b",
+        "reply": "The given list of codes is:  \nF518 C942 B933 E417 G886 P218\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: F518  \n- Third code: B933 (counting: 1st=F518, 2nd=C942, 3rd=B933)  \n- Last code: P218\n\nSo, in order: last \u2192 third \u2192 first \u2192 P218 / B933 / F518\n\nFINAL=P218/B933/F518"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "kind": "arithmetic",
+    "question": "A store starts with 33 cases containing 56 jars each. It sells 73 jars and receives 12 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1787",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "1762acdbe6af92be39b3d87186fc8a94449a0ace98cb33c4816b45dcc9edd6ab",
+        "reply": "Start with 33 cases, each containing 56 jars:\n\n33 \u00d7 56 = 1848 jars\n\nIt sells 73 jars:\n\n1848 \u2212 73 = 1775 jars\n\nIt receives 12 loose jars:\n\n1775 + 12 = 1787 jars\n\nFINAL=1787"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "1762acdbe6af92be39b3d87186fc8a94449a0ace98cb33c4816b45dcc9edd6ab",
+        "reply": "Start with 33 cases, each containing 56 jars:\n\n33 \u00d7 56 = 1848 jars\n\nIt sells 73 jars:\n\n1848 \u2212 73 = 1775 jars\n\nIt receives 12 loose jars:\n\n1775 + 12 = 1787 jars\n\nFINAL=1787"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. V618 T302 K365 D311 G167 Z999 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "Z999/K365/V618",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "dffe9bf0a84294e32f80a81fcb90f908cd816b9bb739e857e5012bd81c650003",
+        "reply": "The given list of codes is:  \nV618 T302 K365 D311 G167 Z999  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: Z999  \n- Third code: K365  \n- First code: V618  \n\nSo, in order: last \u2192 third \u2192 first \u2192 Z999/K365/V618  \n\nFINAL=Z999/K365/V618"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "e628d16ef77e95a5db69427b648beb3d48b34e0e7754057eadbf57dcf87c327e",
+        "reply": "The given list of codes is:  \nV618 T302 K365 D311 G167 Z999  \n\nWe are asked to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: Z999  \n- Third code: K365  \n- First code: V618  \n\nSo, in order: last \u2192 third \u2192 first \u2192 Z999/K365/V618  \n\nFINAL=Z999/K365/V618"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "kind": "arithmetic",
+    "question": "A store starts with 27 cases containing 61 jars each. It sells 55 jars and receives 38 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1630",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "8743dfbb8041677573ae30c511b13cd03cb6b1b6df934e23a92db91321b7b6b8",
+        "reply": "Start with 27 cases, each containing 61 jars:\n\n27 \u00d7 61 = 1647 jars\n\nIt sells 55 jars:\n\n1647 - 55 = 1592 jars\n\nIt receives 38 loose jars:\n\n1592 + 38 = 1630 jars\n\nFINAL=1630"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "2350003711f5d537ace993975fe72a301a977741b01e2946dbef017192fd55ff",
+        "reply": "Start with 27 cases, each containing 61 jars:  \n27 \u00d7 61 = 1647 jars.\n\nIt sells 55 jars:  \n1647 \u2212 55 = 1592 jars.\n\nIt receives 38 loose jars:  \n1592 + 38 = 1630 jars.\n\nFINAL=1630"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. C388 L274 R398 S720 U901 K469 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "K469/R398/C388",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "2bd6b51c24bf2ce818e565f3f4e7e93870b508ca3b6bfe19fc89487b9395635d",
+        "reply": "The given list of codes is:  \nC388 L274 R398 S720 U901 K469  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: K469  \n- Third code: R398 (counting from the start: 1st=C388, 2nd=L274, 3rd=R398)  \n- First code: C388  \n\nNow, arrange them in the order: last, third, first \u2192 K469/R398/C388  \n\nFinal answer:  \nFINAL=K469/R398/C388"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "ff603d3db1671230299e59359e153182d13b1944f779e9a9fb25facfa286a183",
+        "reply": "The given list of codes is:  \nC388 L274 R398 S720 U901 K469  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: C388  \n- Third code: R398 (counting: 1st=C388, 2nd=L274, 3rd=R398)  \n- Last code: K469  \n\nSo, in order: last \u2192 third \u2192 first \u2192 K469 / R398 / C388  \n\nFINAL=K469/R398/C388"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "kind": "arithmetic",
+    "question": "A store starts with 14 cases containing 32 jars each. It sells 80 jars and receives 48 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "416",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "f5baf8fed621c90e204d7537918bd5b61391a5fec6e79e2d33f3ef039d248cd5",
+        "reply": "Start with 14 cases, each containing 32 jars:  \n14 \u00d7 32 = 448 jars.\n\nIt sells 80 jars:  \n448 \u2212 80 = 368 jars.\n\nIt receives 48 loose jars:  \n368 + 48 = 416 jars.\n\nFINAL=416"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "80cf25466dde2823dfc7a22efe67b027bb6223c9e46f745d4ba8bd72caeb5ef4",
+        "reply": "The store starts with 14 cases, each containing 32 jars.\n\nSo, total jars initially:  \n14 \u00d7 32 = 448 jars\n\nIt sells 80 jars:  \n448 \u2212 80 = 368 jars remaining\n\nThen it receives 48 loose jars:  \n368 + 48 = 416 jars\n\nFinal answer: 416\n\nFINAL=416"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. M834 C639 Y704 U716 K229 J360 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "J360/Y704/M834",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "1d9e783e6ca708f9dfe53ffd40683ee5e035619145eea9db7ef4dc88d9e2f4f5",
+        "reply": "The given list of codes is:  \nM834 C639 Y704 U716 K229 J360  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: M834  \n- Third code: Y704 (counting: 1st=M834, 2nd=C639, 3rd=Y704)  \n- Last code: J360  \n\nNow, in the order: last, third, first \u2192 J360 / Y704 / M834  \n\nFINAL=J360/Y704/M834"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "58393f3ce9e5a6272f8069442e6919fa24fb097543bca41f2b8df9d66e0ec507",
+        "reply": "The given list of codes is:  \nM834 C639 Y704 U716 K229 J360  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: J360  \n- Third code: Y704  \n- First code: M834  \n\nSo, in order: last \u2192 third \u2192 first \u2192 J360/Y704/M834  \n\nFinal answer:  \nFINAL=J360/Y704/M834"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "kind": "arithmetic",
+    "question": "A store starts with 34 cases containing 51 jars each. It sells 52 jars and receives 34 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1716",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "e451f94e281f979603102d1ff422509685493a12fe9b80bcebea5094984f03fa",
+        "reply": "Start with 34 cases, each containing 51 jars:\n\n34 \u00d7 51 = 1734 jars\n\nIt sells 52 jars:\n\n1734 \u2212 52 = 1682 jars\n\nIt receives 34 loose jars:\n\n1682 + 34 = 1716 jars\n\nFINAL=1716"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "e451f94e281f979603102d1ff422509685493a12fe9b80bcebea5094984f03fa",
+        "reply": "Start with 34 cases, each containing 51 jars:\n\n34 \u00d7 51 = 1734 jars\n\nIt sells 52 jars:\n\n1734 \u2212 52 = 1682 jars\n\nIt receives 34 loose jars:\n\n1682 + 34 = 1716 jars\n\nFINAL=1716"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. R404 U817 F490 P846 G528 S879 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "S879/F490/R404",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "7abf25f6582821b1f39a07c533463c1f0f90dc65fc88ea27948211b6b5c2dd88",
+        "reply": "The given list of codes is:  \nR404 U817 F490 P846 G528 S879  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: S879  \n- Third code: F490  \n- First code: R404  \n\nSo, in order: S879/F490/R404  \n\nBrief explanation: We identified the positions in the list (1st, 3rd, last) and extracted the corresponding codes.  \n\nFINAL=S879/F490/R404"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "e68c4724184cd9b180b4a392828a39bb865405b3b2ab6425d6f37a72d1cfb2ae",
+        "reply": "The given list of codes is:  \nR404 U817 F490 P846 G528 S879\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: R404  \n- Third code: F490 (counting: 1st=R404, 2nd=U817, 3rd=F490)  \n- Last code: S879\n\nSo, in order: last \u2192 third \u2192 first \u2192 S879 / F490 / R404\n\nFINAL=S879/F490/R404"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "kind": "arithmetic",
+    "question": "A store starts with 18 cases containing 20 jars each. It sells 50 jars and receives 25 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "335",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "3da9698cc81d8f2ec8336ca3fb595b38a0f4c5288585ba4611e4f3c9711b1ae7",
+        "reply": "The store starts with 18 cases, each containing 20 jars:\n\n18 \u00d7 20 = 360 jars\n\nIt sells 50 jars:\n\n360 \u2212 50 = 310 jars\n\nIt receives 25 loose jars:\n\n310 + 25 = 335 jars\n\nFINAL=335"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "b4b5227715c03005e881771c4a730c3afae4c585b0234a724d011954104e9c62",
+        "reply": "The store starts with 18 cases, each containing 20 jars:\n\n18 \u00d7 20 = 360 jars\n\nIt sells 50 jars:\n\n360 \u2212 50 = 310 jars remaining\n\nThen it receives 25 loose jars:\n\n310 + 25 = 335 jars\n\nFinal answer: 335\n\nFINAL=335"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. Y662 J317 D254 N662 G139 C849 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "C849/D254/Y662",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "50d0aba35ff1fc496640d95a3505d40fc21ad1183976d1952a66b887866fb84c",
+        "reply": "The given list of codes is:  \nY662 J317 D254 N662 G139 C849  \n\nWe are asked to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: Y662  \n- Third code: D254 (counting: 1=Y662, 2=J317, 3=D254)  \n- Last code: C849  \n\nNow, arrange them in the order: last, third, first \u2192 C849 / D254 / Y662  \n\nFINAL=C849/D254/Y662"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "54fba8e12472a163db18ae8141963bc5f5b5fb845c0b37600dce8b448d5bfc16",
+        "reply": "The given list of codes is:  \nY662 J317 D254 N662 G139 C849  \n\nWe are asked to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: C849  \n- Third code: D254  \n- First code: Y662  \n\nSo, in order: last \u2192 third \u2192 first \u2192 C849/D254/Y662  \n\nFINAL=C849/D254/Y662"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "kind": "arithmetic",
+    "question": "A store starts with 19 cases containing 53 jars each. It sells 29 jars and receives 33 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1011",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "fa17c9530f832294bd446bf7aeb032d2b545813081b3774f91fa13df4a9a8e27",
+        "reply": "Start with 19 cases, each containing 53 jars:\n\n19 \u00d7 53 = 1007 jars\n\nIt sells 29 jars:\n\n1007 \u2212 29 = 978 jars\n\nIt receives 33 loose jars:\n\n978 + 33 = 1011 jars\n\nFINAL=1011"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "fa17c9530f832294bd446bf7aeb032d2b545813081b3774f91fa13df4a9a8e27",
+        "reply": "Start with 19 cases, each containing 53 jars:\n\n19 \u00d7 53 = 1007 jars\n\nIt sells 29 jars:\n\n1007 \u2212 29 = 978 jars\n\nIt receives 33 loose jars:\n\n978 + 33 = 1011 jars\n\nFINAL=1011"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. Z482 B836 E402 D233 Y819 X795 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "X795/E402/Z482",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "eec7540a8940c87c3753590bb0cc3361276972ff48b17330dc7665d9c3b75a5f",
+        "reply": "We are given a list of codes:\n\nZ482 B836 E402 D233 Y819 X795\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\nStep-by-step:\n\n- The list is in order:  \n  1. Z482  \n  2. B836  \n  3. E402  \n  4. D233  \n  5. Y819  \n  6. X795\n\n- First code: Z482  \n- Third code: E402  \n- Last code: X795\n\nNow, in the required order: last, third, first \u2192 X795 / E402 / Z482\n\nNo spaces, just slashes.\n\nFINAL=X795/E402/Z482"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "25ba1928a23216663977f7263a323e4dfc0d7f4f30ecdeb08b3703561007b69d",
+        "reply": "We are given a list of codes:\n\nZ482 B836 E402 D233 Y819 X795\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\nStep-by-step:\n\n- The list is in order:  \n  1. Z482  \n  2. B836  \n  3. E402  \n  4. D233  \n  5. Y819  \n  6. X795\n\n- First code: Z482  \n- Third code: E402  \n- Last code: X795\n\nNow, in the order: last, third, first \u2192 X795 / E402 / Z482\n\nFinal answer: X795/E402/Z482\n\nFINAL=X795/E402/Z482"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "kind": "arithmetic",
+    "question": "A store starts with 33 cases containing 47 jars each. It sells 11 jars and receives 9 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1549",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "3672a8014b3b801fb384c47faf38b206e331cb5e41f83cbfecea75c37abafe30",
+        "reply": "Start with 33 cases, each containing 47 jars:\n\n33 \u00d7 47 = 1551 jars\n\nIt sells 11 jars:  \n1551 \u2212 11 = 1540 jars\n\nIt receives 9 loose jars:  \n1540 + 9 = 1549 jars\n\nFINAL=1549"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "3672a8014b3b801fb384c47faf38b206e331cb5e41f83cbfecea75c37abafe30",
+        "reply": "Start with 33 cases, each containing 47 jars:\n\n33 \u00d7 47 = 1551 jars\n\nIt sells 11 jars:  \n1551 \u2212 11 = 1540 jars\n\nIt receives 9 loose jars:  \n1540 + 9 = 1549 jars\n\nFINAL=1549"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. U367 F206 E991 Y372 P773 B444 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "B444/E991/U367",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "6dc9ae917d4a7a7193d59ae42290e73fd573d531e2e4401515582f11506c72e2",
+        "reply": "The given list of codes is:  \nU367 F206 E991 Y372 P773 B444  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: U367  \n- Third code: E991 (counting: 1st=U367, 2nd=F206, 3rd=E991)  \n- Last code: B444  \n\nSo, in order: last \u2192 third \u2192 first \u2192 B444 / E991 / U367  \n\nFINAL=B444/E991/U367"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "4088dc23241f45671a9cf325f0657d71ed3b26978ac04251dea185c239e84d17",
+        "reply": "The given list of codes is:\n\nU367 F206 E991 Y372 P773 B444\n\nWe are asked to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\nStep-by-step:\n\n- First code: U367  \n- Third code: E991 (counting: 1st=U367, 2nd=F206, 3rd=E991)  \n- Last code: B444  \n\nNow, in the required order: last, third, first \u2192 B444 / E991 / U367\n\nNo spaces, just slashes.\n\nFINAL=B444/E991/U367"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "kind": "arithmetic",
+    "question": "A store starts with 36 cases containing 66 jars each. It sells 51 jars and receives 10 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "2335",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "56ee703a0fe28691f53914ee8a3267a508f95c7dd2891fe511eb32d8f12450c5",
+        "reply": "Start with 36 cases, each containing 66 jars:\n\n36 \u00d7 66 = 2376 jars\n\nIt sells 51 jars:\n\n2376 \u2212 51 = 2325 jars\n\nIt receives 10 loose jars:\n\n2325 + 10 = 2335 jars\n\nFINAL=2335"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "56ee703a0fe28691f53914ee8a3267a508f95c7dd2891fe511eb32d8f12450c5",
+        "reply": "Start with 36 cases, each containing 66 jars:\n\n36 \u00d7 66 = 2376 jars\n\nIt sells 51 jars:\n\n2376 \u2212 51 = 2325 jars\n\nIt receives 10 loose jars:\n\n2325 + 10 = 2335 jars\n\nFINAL=2335"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. T384 J998 V159 F802 K248 U537 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "U537/V159/T384",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "ae7da240e3739ad559690ec51efaa8c5a1ce106e657a2f5100423a00f2a38307",
+        "reply": "The given list of codes is:  \nT384 J998 V159 F802 K248 U537  \n\nWe are asked to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: U537  \n- Third code: V159  \n- First code: T384  \n\nSo, in order: last \u2192 third \u2192 first \u2192 U537/V159/T384  \n\nFinal answer:  \nFINAL=U537/V159/T384"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "b13a2a6e0ab1d7dd8bd11686d288624623f185f10886cddd6887c44e779e7eeb",
+        "reply": "The given list of codes is:  \nT384 J998 V159 F802 K248 U537\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: T384  \n- Third code: V159 (counting: 1=T384, 2=J998, 3=V159)  \n- Last code: U537\n\nSo, in order: last \u2192 third \u2192 first \u2192 U537 / V159 / T384\n\nFINAL=U537/V159/T384"
+      }
+    }
+  },
+  {
+    "id": 19,
+    "kind": "arithmetic",
+    "question": "A store starts with 20 cases containing 45 jars each. It sells 74 jars and receives 46 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "872",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "7d31738025702400e63a0ac4024c95dec999f53637419e4bcefed22d0136e723",
+        "reply": "Start with 20 cases \u00d7 45 jars each = 900 jars.\n\nSells 74 jars: 900 - 74 = 826 jars.\n\nReceives 46 loose jars: 826 + 46 = 872 jars.\n\nFINAL=872"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "1224aa3782d0dadd8c82aba4697881f94981e1e82a2a2567ade267e3adf8ecac",
+        "reply": "The store starts with 20 cases, each containing 45 jars:\n\n20 \u00d7 45 = 900 jars\n\nIt sells 74 jars:\n\n900 \u2212 74 = 826 jars remaining\n\nThen it receives 46 loose jars:\n\n826 + 46 = 872 jars\n\nFINAL=872"
+      }
+    }
+  },
+  {
+    "id": 20,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. H952 M605 B661 D513 S892 U596 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "U596/B661/H952",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "95a0545f61cd15609e2b699a2411ef5dbb09cdfeaf2cc6000f15dd938d101f35",
+        "reply": "The given list of codes is:  \nH952 M605 B661 D513 S892 U596  \n\nWe are to list:  \n- The **last** code  \n- The **third** code  \n- The **first** code  \nIn that order, separated by slashes and with no spaces.\n\nStep-by-step:  \n- First code: H952  \n- Third code: B661 (counting: 1st H952, 2nd M605, 3rd B661)  \n- Last code: U596  \n\nSo, in order: last \u2192 third \u2192 first \u2192 U596 / B661 / H952\n\nFINAL=U596/B661/H952"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "f53c51d8538d31c74af6dd704b1b896c5637fb8af0c2e591d18568a851a4a376",
+        "reply": "The given list of codes is:  \nH952 M605 B661 D513 S892 U596  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: U596  \n- Third code: B661  \n- First code: H952  \n\nSo, in order: last \u2192 third \u2192 first \u2192 U596/B661/H952  \n\nFINAL=U596/B661/H952"
+      }
+    }
+  },
+  {
+    "id": 21,
+    "kind": "arithmetic",
+    "question": "A store starts with 19 cases containing 32 jars each. It sells 36 jars and receives 25 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "597",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "746f15ecbd57fb818399373024bb32d49a760aedd7beab9a81e8f21ad8bac348",
+        "reply": "Start with 19 cases, each containing 32 jars:\n\n19 \u00d7 32 = 608 jars\n\nIt sells 36 jars:\n\n608 \u2212 36 = 572 jars\n\nIt receives 25 loose jars:\n\n572 + 25 = 597 jars\n\nFINAL=597"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "c47a9e95068426110d250efa3745acd306b497d75c6eeb5acb337255e58c24c5",
+        "reply": "Start with 19 cases, each containing 32 jars:  \n19 \u00d7 32 = 608 jars.\n\nIt sells 36 jars:  \n608 \u2212 36 = 572 jars.\n\nIt receives 25 loose jars:  \n572 + 25 = 597 jars.\n\nFINAL=597"
+      }
+    }
+  },
+  {
+    "id": 22,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. K911 Q455 T948 X588 L602 M651 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "M651/T948/K911",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "edb59646f11707dea62c9f5ee37f1c7f5ebcbd37a48f19489b3d2f762cd4f888",
+        "reply": "The given list of codes is:  \nK911 Q455 T948 X588 L602 M651  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: M651  \n- Third code: T948  \n- First code: K911  \n\nSo, in order: M651/T948/K911  \n\nFinal answer:  \nFINAL=M651/T948/K911"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "c627291366c4b6a2796e896db47e4f7f126464038138a7345b583a1b3b578d4c",
+        "reply": "The given list of codes is:  \nK911 Q455 T948 X588 L602 M651\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: M651  \n- Third code: T948 (counting from the start: 1st=K911, 2nd=Q455, 3rd=T948)  \n- First code: K911\n\nNow, in order: last \u2192 third \u2192 first \u2192 M651/T948/K911\n\nFINAL=M651/T948/K911"
+      }
+    }
+  },
+  {
+    "id": 23,
+    "kind": "arithmetic",
+    "question": "A store starts with 27 cases containing 73 jars each. It sells 13 jars and receives 39 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1997",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "b750ce3ef919506bd4f8e2a1a622ca9ddaaa40d1da4c07ccc6319aec81e71e95",
+        "reply": "Start with 27 cases, each containing 73 jars:\n\n27 \u00d7 73 = 1971 jars\n\nIt sells 13 jars:\n\n1971 \u2212 13 = 1958 jars\n\nIt receives 39 loose jars:\n\n1958 + 39 = 1997 jars\n\nFINAL=1997"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "b750ce3ef919506bd4f8e2a1a622ca9ddaaa40d1da4c07ccc6319aec81e71e95",
+        "reply": "Start with 27 cases, each containing 73 jars:\n\n27 \u00d7 73 = 1971 jars\n\nIt sells 13 jars:\n\n1971 \u2212 13 = 1958 jars\n\nIt receives 39 loose jars:\n\n1958 + 39 = 1997 jars\n\nFINAL=1997"
+      }
+    }
+  },
+  {
+    "id": 24,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. Q892 U803 B195 A911 C183 J891 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "J891/B195/Q892",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "57fbc884b2030215b83b4893e6ca50baa1a97bcb0130cf1b240291bc76ffba76",
+        "reply": "The given list of codes is:  \nQ892 U803 B195 A911 C183 J891  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: Q892  \n- Third code: B195 (counting: 1st=Q892, 2nd=U803, 3rd=B195)  \n- Last code: J891  \n\nNow, in the order: last, third, first \u2192 J891 / B195 / Q892  \n\nFINAL=J891/B195/Q892"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "191a10e24e86631d2bac2a2748642c42d09c73d87c107a8f1879dbbee06c16e0",
+        "reply": "The given list of codes is:  \nQ892 U803 B195 A911 C183 J891  \n\nWe are asked to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: J891  \n- Third code: B195  \n- First code: Q892  \n\nSo, in order: last \u2192 third \u2192 first \u2192 J891/B195/Q892  \n\nFinal answer:  \nFINAL=J891/B195/Q892"
+      }
+    }
+  },
+  {
+    "id": 25,
+    "kind": "arithmetic",
+    "question": "A store starts with 19 cases containing 70 jars each. It sells 48 jars and receives 46 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1328",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "e4f020420eb7d233a960c517bf60243d10de590aaa8d0138f120e30cd544a0b8",
+        "reply": "The store starts with 19 cases, each containing 70 jars.\n\nSo total jars initially:  \n19 \u00d7 70 = 1330 jars\n\nIt sells 48 jars:  \n1330 \u2212 48 = 1282 jars\n\nThen it receives 46 loose jars:  \n1282 + 46 = 1328 jars\n\nFinal answer: 1328\n\nFINAL=1328"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "0144e010446f50d323ac519f08eec75a8af3f7353e0b0398ed257e47b52b941e",
+        "reply": "Start with 19 cases \u00d7 70 jars each:  \n19 \u00d7 70 = 1330 jars\n\nSells 48 jars:  \n1330 \u2212 48 = 1282 jars\n\nReceives 46 loose jars:  \n1282 + 46 = 1328 jars\n\nFINAL=1328"
+      }
+    }
+  },
+  {
+    "id": 26,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. V845 E313 U501 Q947 T302 N739 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "N739/U501/V845",
+    "outputs": {
+      "candidate": {
+        "pass": false,
+        "finish": "stop",
+        "sha256": "45d190e71c385ae5ecdacff1a583ff0a7b92b3eaa9796f7b62d4a5d30fbf6bd5",
+        "reply": "The last code is T302, the third code is U501, and the first code is V845.  \nIn the order last, third, first: T302/U501/V845  \nFINAL=T302/U501/V845"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "798ef04f976317e7cee4b986bb3d6ae63dc7cc30fdc94d185af2ff7f97e314ba",
+        "reply": "The given list of codes is:  \nV845 E313 U501 Q947 T302 N739\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: N739  \n- Third code: U501 (counting from the start: 1st=V845, 2nd=E313, 3rd=U501)  \n- First code: V845\n\nNow, in order: last \u2192 third \u2192 first \u2192 N739/U501/V845\n\nFINAL=N739/U501/V845"
+      }
+    }
+  },
+  {
+    "id": 27,
+    "kind": "arithmetic",
+    "question": "A store starts with 15 cases containing 24 jars each. It sells 18 jars and receives 16 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "358",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "e12172227c29273e6e2add26e7900cf55d34f179c0ea455edd45031e3b76e155",
+        "reply": "Start with 15 cases \u00d7 24 jars each = 360 jars.\n\nSells 18 jars: 360 - 18 = 342 jars.\n\nReceives 16 loose jars: 342 + 16 = 358 jars.\n\nFINAL=358"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "16e1f0ff91607b11ca0619f22fee67c5984365965d608af1a82db7adbae911df",
+        "reply": "Start with 15 cases, each containing 24 jars:  \n15 \u00d7 24 = 360 jars.\n\nIt sells 18 jars:  \n360 \u2212 18 = 342 jars.\n\nIt receives 16 loose jars:  \n342 + 16 = 358 jars.\n\nFINAL=358"
+      }
+    }
+  },
+  {
+    "id": 28,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. G195 V852 W896 M207 P707 F480 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "F480/W896/G195",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "2352866bf137efa7c45c7ae09c019ba68f4c3148b53ba8bda0ea0bafac9c278e",
+        "reply": "The given codes are: G195 V852 W896 M207 P707 F480\n\n- Last code: F480  \n- Third code: W896  \n- First code: G195  \n\nIn the order: last, third, first \u2192 F480/W896/G195\n\nFINAL=F480/W896/G195"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "b18b9268ab3d54d986fd75bc84621d54c3277fdef0c767cd92a6932a481eb648",
+        "reply": "The given codes are: G195 V852 W896 M207 P707 F480\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: F480  \n- Third code: W896  \n- First code: G195  \n\nSo, in order: last \u2192 third \u2192 first \u2192 F480/W896/G195\n\nFINAL=F480/W896/G195"
+      }
+    }
+  },
+  {
+    "id": 29,
+    "kind": "arithmetic",
+    "question": "A store starts with 37 cases containing 44 jars each. It sells 19 jars and receives 20 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1629",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "3fab4330b58f7bbb7b67fd0d93c74d1e2f6cc0e6b61c22ae22b46441de4acee6",
+        "reply": "Start with 37 cases, each containing 44 jars:\n\n37 \u00d7 44 = 1628 jars\n\nIt sells 19 jars:\n\n1628 \u2212 19 = 1609 jars\n\nIt receives 20 loose jars:\n\n1609 + 20 = 1629 jars\n\nFINAL=1629"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "3fab4330b58f7bbb7b67fd0d93c74d1e2f6cc0e6b61c22ae22b46441de4acee6",
+        "reply": "Start with 37 cases, each containing 44 jars:\n\n37 \u00d7 44 = 1628 jars\n\nIt sells 19 jars:\n\n1628 \u2212 19 = 1609 jars\n\nIt receives 20 loose jars:\n\n1609 + 20 = 1629 jars\n\nFINAL=1629"
+      }
+    }
+  },
+  {
+    "id": 30,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. A461 V768 Z460 E735 W707 F795 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "F795/Z460/A461",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "bfcd6db2292359242c7204739e73466131c3f8a1af4b84abd10a34dbe87a6411",
+        "reply": "The given list of codes is:  \nA461 V768 Z460 E735 W707 F795  \n\nWe are to list:  \n- The **last** code (last in the list)  \n- The **third** code (third in the list)  \n- The **first** code (first in the list)  \n\nIn order: last / third / first  \n\n- Last code: F795  \n- Third code: Z460  \n- First code: A461  \n\nSo the answer is: F795/Z460/A461  \n\nFINAL=F795/Z460/A461"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "9974547a41eac51dfde773284aa1497f7305d7b8e6b3b7905d61d3aa32e37cb5",
+        "reply": "The given list of codes is:  \nA461 V768 Z460 E735 W707 F795  \n\nWe are to list:  \n- The **last** code  \n- The **third** code  \n- The **first** code  \nIn that order, separated by slashes and with no spaces.\n\nStep-by-step:  \n- First code: A461  \n- Third code: Z460 (counting: 1st=A461, 2nd=V768, 3rd=Z460)  \n- Last code: F795  \n\nSo, in order: last \u2192 third \u2192 first \u2192 F795 / Z460 / A461  \n\nFINAL=F795/Z460/A461"
+      }
+    }
+  },
+  {
+    "id": 31,
+    "kind": "arithmetic",
+    "question": "A store starts with 30 cases containing 75 jars each. It sells 14 jars and receives 23 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "2259",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "db0c458ec8fd400c298148f3ed0bc20b98f65d43f7735644e61391ecf7feb35e",
+        "reply": "Start with 30 cases, each containing 75 jars:  \n30 \u00d7 75 = 2250 jars.\n\nIt sells 14 jars:  \n2250 \u2212 14 = 2236 jars.\n\nIt receives 23 loose jars:  \n2236 + 23 = 2259 jars.\n\nFINAL=2259"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "5bca72c07f88b25bbc1a8789fc8c5394539ee4a64b36bd31889523f803dfa22f",
+        "reply": "Start with 30 cases, each containing 75 jars:\n\n30 \u00d7 75 = 2250 jars\n\nIt sells 14 jars:\n\n2250 \u2212 14 = 2236 jars\n\nIt receives 23 loose jars:\n\n2236 + 23 = 2259 jars\n\nFINAL=2259"
+      }
+    }
+  },
+  {
+    "id": 32,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. F842 T330 A744 Q439 Z534 D796 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "D796/A744/F842",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "6da21fadf052e3e633c205245db1fff81498284e1d1a7aa7d3ba564a413605b5",
+        "reply": "The given list of codes is:  \nF842 T330 A744 Q439 Z534 D796\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: F842  \n- Third code: A744 (counting: 1st=F842, 2nd=T330, 3rd=A744)  \n- Last code: D796\n\nSo, in order: last \u2192 third \u2192 first \u2192 D796 / A744 / F842\n\nFINAL=D796/A744/F842"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "f5594be753ff7286f11fc5db263e868ab6037e03c65bed1b13804f4b6691613e",
+        "reply": "The given list of codes is:  \nF842 T330 A744 Q439 Z534 D796  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: D796  \n- Third code: A744  \n- First code: F842  \n\nSo, in order: D796/A744/F842  \n\nFINAL=D796/A744/F842"
+      }
+    }
+  },
+  {
+    "id": 33,
+    "kind": "arithmetic",
+    "question": "A store starts with 25 cases containing 59 jars each. It sells 57 jars and receives 29 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1447",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "89cf8a1ed38243a5a27651e6e17c659e67cfb791f7b2a2f50dcdc0ca1ba071f7",
+        "reply": "Start with 25 cases, each containing 59 jars:\n\n25 \u00d7 59 = 1475 jars\n\nIt sells 57 jars:\n\n1475 \u2212 57 = 1418 jars\n\nIt receives 29 loose jars:\n\n1418 + 29 = 1447 jars\n\nFINAL=1447"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "bd20a5de44a4d6c46f9205f4ddaaf6408e9ee8115e4da577deaf154621b29399",
+        "reply": "Start with 25 cases, each containing 59 jars:  \n25 \u00d7 59 = 1475 jars.\n\nIt sells 57 jars:  \n1475 \u2212 57 = 1418 jars.\n\nIt receives 29 loose jars:  \n1418 + 29 = 1447 jars.\n\nFINAL=1447"
+      }
+    }
+  },
+  {
+    "id": 34,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. M821 E429 S647 P792 K135 W277 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "W277/S647/M821",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "e30ccaa9768a3d49384ec5433b269a97096f25655c77d6d7e2d57950f6135034",
+        "reply": "We are given a list of codes:  \nM821 E429 S647 P792 K135 W277  \n\nWe are to list:  \n- The **last** code  \n- The **third** code  \n- The **first** code  \n...in that order, separated by slashes and with no spaces.\n\nStep-by-step:\n\n1. First, identify the codes in order:\n   - 1st: M821  \n   - 2nd: E429  \n   - 3rd: S647  \n   - 4th: P792  \n   - 5th: K135  \n   - 6th: W277 \u2192 this is the **last** code\n\n2. So:\n   - Last code = W277  \n   - Third code = S647  \n   - First code = M821  \n\n3. Put them in order: last \u2192 third \u2192 first  \n   \u2192 W277/S647/M821\n\n4. No spaces, just slashes.\n\nFinal answer:\n\nFINAL=W277/S647/M821"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "5fff9218d327cdeff304b1720aa3540ccc14afc40c337628102222edd515df5a",
+        "reply": "The given codes are: M821 E429 S647 P792 K135 W277\n\nWe are to list the last, third, and first codes in that order, separated by slashes and with no spaces.\n\n- Last code: W277  \n- Third code: S647  \n- First code: M821  \n\nPutting them in order: W277/S647/M821\n\nFINAL=W277/S647/M821"
+      }
+    }
+  },
+  {
+    "id": 35,
+    "kind": "arithmetic",
+    "question": "A store starts with 38 cases containing 73 jars each. It sells 78 jars and receives 8 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "2704",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "d1188e61655bb7238ebcc06ff2ef963f0983b81d111c33c5aa7ed2908aba7796",
+        "reply": "Start with 38 cases, each containing 73 jars:\n\n38 \u00d7 73 = 2774 jars\n\nIt sells 78 jars:\n\n2774 \u2212 78 = 2696 jars\n\nIt receives 8 loose jars:\n\n2696 + 8 = 2704 jars\n\nFINAL=2704"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "18b3fc7acd831f36df843bdb891bddf7d504232b9556713bad19283b68d53713",
+        "reply": "Start with 38 cases, each containing 73 jars:\n\n38 \u00d7 73 = 2774 jars initially.\n\nIt sells 78 jars:\n\n2774 \u2212 78 = 2696 jars remaining.\n\nIt receives 8 loose jars:\n\n2696 + 8 = 2704 jars.\n\nFINAL=2704"
+      }
+    }
+  },
+  {
+    "id": 36,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. A380 F250 Z145 H441 V849 D187 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "D187/Z145/A380",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "ec31e0d2f8d6006e7de78307eaa6db243bda9d736dba53f2a7291830f1f1b396",
+        "reply": "The given list of codes is:  \nA380 F250 Z145 H441 V849 D187\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: A380  \n- Third code: Z145 (counting: 1st=A380, 2nd=F250, 3rd=Z145)  \n- Last code: D187\n\nNow, in the order: last, third, first \u2192 D187 / Z145 / A380\n\nFINAL=D187/Z145/A380"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "7c30bac7821b1e16e43e4f643ad020b66bb001629fbf9ada7c561449be9df050",
+        "reply": "The given list of codes is:  \nA380 F250 Z145 H441 V849 D187  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: D187  \n- Third code: Z145  \n- First code: A380  \n\nSo, in order: D187 / Z145 / A380  \n\nFinal answer:  \nFINAL=D187/Z145/A380"
+      }
+    }
+  },
+  {
+    "id": 37,
+    "kind": "arithmetic",
+    "question": "A store starts with 32 cases containing 18 jars each. It sells 34 jars and receives 39 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "581",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "87012aae01ba6f1204679efa8cd7df3abbe6a353059a7442b082ff1cdeaed1a0",
+        "reply": "Start with 32 cases, each containing 18 jars:\n\n32 \u00d7 18 = 576 jars\n\nIt sells 34 jars:\n\n576 \u2212 34 = 542 jars\n\nIt receives 39 loose jars:\n\n542 + 39 = 581 jars\n\nFINAL=581"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "87012aae01ba6f1204679efa8cd7df3abbe6a353059a7442b082ff1cdeaed1a0",
+        "reply": "Start with 32 cases, each containing 18 jars:\n\n32 \u00d7 18 = 576 jars\n\nIt sells 34 jars:\n\n576 \u2212 34 = 542 jars\n\nIt receives 39 loose jars:\n\n542 + 39 = 581 jars\n\nFINAL=581"
+      }
+    }
+  },
+  {
+    "id": 38,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. A450 B977 P279 H813 M594 K241 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "K241/P279/A450",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "0c639972542b0e28f20fa103c19a3e9951f5fb4492fd346d8bb6e4a1a52019a5",
+        "reply": "We are given a list of codes:\n\nA450 B977 P279 H813 M594 K241\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\nStep-by-step:\n\n- The list is in order:  \n  1. A450  \n  2. B977  \n  3. P279  \n  4. H813  \n  5. M594  \n  6. K241\n\n- **First** code: A450  \n- **Third** code: P279  \n- **Last** code: K241\n\nNow, we list them in the order: **last, third, first** \u2192 K241 / P279 / A450\n\nNo spaces, just slashes.\n\nFINAL=K241/P279/A450"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "72780c83a9496f1fbbe9aebcb7786e011fe0c0cf73699dd6dd787dc66c3c328e",
+        "reply": "We are given a list of codes:\n\nA450 B977 P279 H813 M594 K241\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\nStep-by-step:\n\n- The list in order:\n  1. A450\n  2. B977\n  3. P279\n  4. H813\n  5. M594\n  6. K241\n\n- First code: A450  \n- Third code: P279  \n- Last code: K241\n\nNow, in the order: last, third, first \u2192 K241 / P279 / A450\n\nFinal answer: K241/P279/A450\n\nFINAL=K241/P279/A450"
+      }
+    }
+  },
+  {
+    "id": 39,
+    "kind": "arithmetic",
+    "question": "A store starts with 16 cases containing 72 jars each. It sells 34 jars and receives 16 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1134",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "e332749bb281428d4e7385b40432574354e0aeb8509118dde33a722ec9e9504c",
+        "reply": "Start with 16 cases, each containing 72 jars:  \n16 \u00d7 72 = 1152 jars.\n\nIt sells 34 jars:  \n1152 \u2212 34 = 1118 jars.\n\nIt receives 16 loose jars:  \n1118 + 16 = 1134 jars.\n\nFINAL=1134"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "84080a7caaecb56d12f2c88077529612235019250dd4df0744b926f13b118d97",
+        "reply": "Start with 16 cases, each containing 72 jars:\n\n16 \u00d7 72 = 1152 jars\n\nIt sells 34 jars:\n\n1152 \u2212 34 = 1118 jars\n\nIt receives 16 loose jars:\n\n1118 + 16 = 1134 jars\n\nFINAL=1134"
+      }
+    }
+  },
+  {
+    "id": 40,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. B990 V677 S680 K445 Y737 W618 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "W618/S680/B990",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "25f2ee719643ef56caa926778775a6b99af65422ce1ccbe15e3bede278381e0b",
+        "reply": "The given list of codes is:  \nB990 V677 S680 K445 Y737 W618\n\nWe are asked to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: B990  \n- Third code: S680 (counting: 1st=B990, 2nd=V677, 3rd=S680)  \n- Last code: W618\n\nNow, in the order: last, third, first \u2192 W618 / S680 / B990\n\nFINAL=W618/S680/B990"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "e2cfc1e596eae838bdba647901dd24024a399c1c526b3bf1b22375a125f3aa77",
+        "reply": "The given list of codes is:  \nB990 V677 S680 K445 Y737 W618  \n\nWe are asked to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: W618  \n- Third code: S680  \n- First code: B990  \n\nSo, in order: last \u2192 third \u2192 first \u2192 W618/S680/B990  \n\nFINAL=W618/S680/B990"
+      }
+    }
+  },
+  {
+    "id": 41,
+    "kind": "arithmetic",
+    "question": "A store starts with 31 cases containing 49 jars each. It sells 52 jars and receives 19 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1486",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "30998628fb444e3b7335260a60626c2fde20e25743011a92929aa4b32ec9e12b",
+        "reply": "Start with 31 cases, each containing 49 jars:\n\n31 \u00d7 49 = 1519 jars\n\nIt sells 52 jars:\n\n1519 \u2212 52 = 1467 jars\n\nIt receives 19 loose jars:\n\n1467 + 19 = 1486 jars\n\nFINAL=1486"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "30998628fb444e3b7335260a60626c2fde20e25743011a92929aa4b32ec9e12b",
+        "reply": "Start with 31 cases, each containing 49 jars:\n\n31 \u00d7 49 = 1519 jars\n\nIt sells 52 jars:\n\n1519 \u2212 52 = 1467 jars\n\nIt receives 19 loose jars:\n\n1467 + 19 = 1486 jars\n\nFINAL=1486"
+      }
+    }
+  },
+  {
+    "id": 42,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. E182 N110 D639 T326 M274 B249 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "B249/D639/E182",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "ac12b6741344ebff79e4d6f92020e32447433dec40723a56645e1126813275f9",
+        "reply": "The given list of codes is:  \nE182 N110 D639 T326 M274 B249  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: B249  \n- Third code: D639  \n- First code: E182  \n\nSo, in order: B249/D639/E182  \n\nFinal answer:  \nFINAL=B249/D639/E182"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "a7b0f03ee0fcea482061184eb2a0ec29f485b8c2373ba8d3a743b366ee4d79ce",
+        "reply": "The given list of codes is:  \nE182 N110 D639 T326 M274 B249\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: E182  \n- Third code: D639 (counting: 1st=E182, 2nd=N110, 3rd=D639)  \n- Last code: B249\n\nSo, in order: last \u2192 third \u2192 first \u2192 B249 / D639 / E182\n\nFINAL=B249/D639/E182"
+      }
+    }
+  },
+  {
+    "id": 43,
+    "kind": "arithmetic",
+    "question": "A store starts with 25 cases containing 37 jars each. It sells 38 jars and receives 13 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "900",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "ffdca19573394fd561a60185242cc060ee9c01327fcca265abe48c19fe3ed438",
+        "reply": "Start with 25 cases, each containing 37 jars:  \n25 \u00d7 37 = 925 jars.\n\nIt sells 38 jars:  \n925 \u2212 38 = 887 jars.\n\nIt receives 13 loose jars:  \n887 + 13 = 900 jars.\n\nFINAL=900"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "775bededc008d3344ab920e918109afd206ca59418bb0415157742cff1268a6e",
+        "reply": "Start with 25 cases, each containing 37 jars:\n\n25 \u00d7 37 = 925 jars\n\nIt sells 38 jars:\n\n925 \u2212 38 = 887 jars\n\nIt receives 13 loose jars:\n\n887 + 13 = 900 jars\n\nFINAL=900"
+      }
+    }
+  },
+  {
+    "id": 44,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. K165 L162 M204 T143 J960 H612 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "H612/M204/K165",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "185a1229977d61b4ef5cddfb09398c4779f7bcefce3e566ab2e85b1abe72f34c",
+        "reply": "We are given a list of codes:  \nK165 L162 M204 T143 J960 H612  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\nStep-by-step:\n\n- The list in order is:\n  1. K165  \n  2. L162  \n  3. M204  \n  4. T143  \n  5. J960  \n  6. H612  \n\n- First code: K165  \n- Third code: M204  \n- Last code: H612  \n\nNow, in the order: last, third, first \u2192 H612 / M204 / K165\n\nFinal answer: H612/M204/K165\n\nFINAL=H612/M204/K165"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "44873eceb2bce0330c92b5bcc3e56eee05e07a763ab024013afcb7c3f206bcf6",
+        "reply": "We are given a list of codes:\n\nK165 L162 M204 T143 J960 H612\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\nStep-by-step:\n\n- The list is in order:  \n  1. K165  \n  2. L162  \n  3. M204  \n  4. T143  \n  5. J960  \n  6. H612\n\n- **First** code: K165  \n- **Third** code: M204  \n- **Last** code: H612\n\nNow, in the required order: **last, third, first**\n\nSo: H612 / M204 / K165\n\nNo spaces, just slashes.\n\nFINAL=H612/M204/K165"
+      }
+    }
+  },
+  {
+    "id": 45,
+    "kind": "arithmetic",
+    "question": "A store starts with 22 cases containing 66 jars each. It sells 52 jars and receives 12 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1412",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "6d6083bc590d6cdf41af395ee3723e41f5c63f232c2455b5e30985752321b0ee",
+        "reply": "Start with 22 cases, each containing 66 jars:\n\n22 \u00d7 66 = 1452 jars\n\nIt sells 52 jars:\n\n1452 \u2212 52 = 1400 jars\n\nIt receives 12 loose jars:\n\n1400 + 12 = 1412 jars\n\nFINAL=1412"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "872d39689c65fbfa05b04b4c1acca69772908d0c7132bf442b4f5c2cc7b1c481",
+        "reply": "Start with 22 cases, each containing 66 jars:  \n22 \u00d7 66 = 1452 jars.\n\nIt sells 52 jars:  \n1452 \u2212 52 = 1400 jars.\n\nIt receives 12 loose jars:  \n1400 + 12 = 1412 jars.\n\nFINAL=1412"
+      }
+    }
+  },
+  {
+    "id": 46,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. R639 X128 F196 Z210 V530 H420 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "H420/F196/R639",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "4fe2cf098f29c1a1fc309c27e6f90f45eb09dec7f6aea109dd61c11c0bd0b19b",
+        "reply": "The given codes are: R639 X128 F196 Z210 V530 H420\n\nWe are to list:\n- The last code \u2192 H420  \n- The third code \u2192 F196  \n- The first code \u2192 R639  \n\nIn that order: last, third, first \u2192 H420/F196/R639\n\nNo spaces, only slashes.\n\nFINAL=H420/F196/R639"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "f7f55e349298fda77c3e57995334901d3247a1c87ed64efb1bdb4d8b07d571cd",
+        "reply": "The given list of codes is:  \nR639 X128 F196 Z210 V530 H420  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: R639  \n- Third code: F196 (counting: 1st=R639, 2nd=X128, 3rd=F196)  \n- Last code: H420  \n\nSo, in order: last \u2192 third \u2192 first \u2192 H420 / F196 / R639  \n\nFINAL=H420/F196/R639"
+      }
+    }
+  },
+  {
+    "id": 47,
+    "kind": "arithmetic",
+    "question": "A store starts with 32 cases containing 69 jars each. It sells 30 jars and receives 7 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "2185",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "d93abfcf3f419d93afad864ccce3596359ecd0d087f03a3dc86f0672c2954702",
+        "reply": "Start with 32 cases, each containing 69 jars:  \n32 \u00d7 69 = 2208 jars.\n\nIt sells 30 jars:  \n2208 \u2212 30 = 2178 jars.\n\nIt receives 7 loose jars:  \n2178 + 7 = 2185 jars.\n\nFINAL=2185"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "0c890f6b29eb81f6baa6835fe3cce8fa2e3e0be4e51dd3c8cefefe11b6e8ec02",
+        "reply": "Start with 32 cases, each containing 69 jars:\n\n32 \u00d7 69 = 2208 jars\n\nIt sells 30 jars:  \n2208 \u2212 30 = 2178 jars\n\nIt receives 7 loose jars:  \n2178 + 7 = 2185 jars\n\nFINAL=2185"
+      }
+    }
+  },
+  {
+    "id": 48,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. Q681 S129 H682 E820 R588 D507 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "D507/H682/Q681",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "5590b1b28379f290667f5c60093a746db3a46765ec21ada089d03f3341350dc5",
+        "reply": "The given list of codes is:  \nQ681 S129 H682 E820 R588 D507  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: Q681  \n- Third code: H682 (counting: 1st=Q681, 2nd=S129, 3rd=H682)  \n- Last code: D507  \n\nNow, in the order: last, third, first \u2192 D507 / H682 / Q681  \n\nFINAL=D507/H682/Q681"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "62a78353a9fc4de8ec5f3d438c08797b9fd89d7d237cfedfc57e6ee67995c257",
+        "reply": "The given list of codes is:  \nQ681 S129 H682 E820 R588 D507  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: D507  \n- Third code: H682  \n- First code: Q681  \n\nSo, in order: D507/H682/Q681  \n\nFinal answer:  \nFINAL=D507/H682/Q681"
+      }
+    }
+  },
+  {
+    "id": 49,
+    "kind": "arithmetic",
+    "question": "A store starts with 12 cases containing 64 jars each. It sells 65 jars and receives 23 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "726",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "3b317213822ba9ba5d6a789a493146f235dcb2f822838bfb35916e16b27c8847",
+        "reply": "The store starts with 12 cases, each containing 64 jars.\n\nSo total jars initially:  \n12 \u00d7 64 = 768 jars\n\nIt sells 65 jars:  \n768 \u2212 65 = 703 jars remaining\n\nThen it receives 23 loose jars:  \n703 + 23 = 726 jars\n\nFinal answer: 726\n\nFINAL=726"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "57b587d5a2bd71183d9e7708bb7d9039d0cc7d782d966e7b8face42ee4860eae",
+        "reply": "Start with 12 cases, each containing 64 jars:  \n12 \u00d7 64 = 768 jars.\n\nIt sells 65 jars:  \n768 \u2212 65 = 703 jars.\n\nIt receives 23 loose jars:  \n703 + 23 = 726 jars.\n\nFINAL=726"
+      }
+    }
+  },
+  {
+    "id": 50,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. P100 S956 U682 B299 C233 Q813 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "Q813/U682/P100",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "04ff9183502e195caca62a8b4a5cadb91987e82b94848bdb1f437f3fb923d14b",
+        "reply": "The given list of codes is:  \nP100 S956 U682 B299 C233 Q813  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: Q813  \n- Third code: U682 (counting from the start: 1st=P100, 2nd=S956, 3rd=U682)  \n- First code: P100  \n\nNow, arrange them in the order: last, third, first \u2192 Q813/U682/P100  \n\nFinal answer:  \nFINAL=Q813/U682/P100"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "84b91e82e06fd18295342a0de20ff5ee63dba1ef8d223cc146119189e93c7cb5",
+        "reply": "The given list of codes is:  \nP100 S956 U682 B299 C233 Q813\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: P100  \n- Third code: U682 (counting: 1st=P100, 2nd=S956, 3rd=U682)  \n- Last code: Q813\n\nSo, in order: last \u2192 third \u2192 first \u2192 Q813 / U682 / P100\n\nFINAL=Q813/U682/P100"
+      }
+    }
+  },
+  {
+    "id": 51,
+    "kind": "arithmetic",
+    "question": "A store starts with 29 cases containing 24 jars each. It sells 5 jars and receives 30 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "721",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "aa8d128dc8a922565df07636dec7cd3c22a5b8a21c33d6859afecbd6e11c6b2e",
+        "reply": "Start with 29 cases, each containing 24 jars:  \n29 \u00d7 24 = 696 jars.\n\nIt sells 5 jars:  \n696 \u2212 5 = 691 jars.\n\nIt receives 30 loose jars:  \n691 + 30 = 721 jars.\n\nFINAL=721"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "479889fede2dd35223e3a6edd690b50a10fca62f31bd82dfa0f31e42e7f26908",
+        "reply": "Start with 29 cases, each containing 24 jars:\n\n29 \u00d7 24 = 696 jars\n\nIt sells 5 jars:  \n696 \u2212 5 = 691 jars\n\nIt receives 30 loose jars:  \n691 + 30 = 721 jars\n\nFinal answer: 721\n\nFINAL=721"
+      }
+    }
+  },
+  {
+    "id": 52,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. L445 S576 T899 J995 Q369 D730 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "D730/T899/L445",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "e6e3797272e7f66ae10d0c58803e23a1b83a745716e1422a9bcf1758cf07945f",
+        "reply": "The given list of codes is:  \nL445 S576 T899 J995 Q369 D730  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: L445  \n- Third code: T899 (counting: 1st=L445, 2nd=S576, 3rd=T899)  \n- Last code: D730  \n\nSo, in order: last \u2192 third \u2192 first \u2192 D730 / T899 / L445  \n\nFINAL=D730/T899/L445"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "4d4321f38919f0f2b082a64553b50196e62b2645ed220ad3ecdf9610b9e8ab00",
+        "reply": "The given list of codes is:  \nL445 S576 T899 J995 Q369 D730  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: D730  \n- Third code: T899  \n- First code: L445  \n\nSo, in order: D730/T899/L445  \n\nFinal answer:  \nFINAL=D730/T899/L445"
+      }
+    }
+  },
+  {
+    "id": 53,
+    "kind": "arithmetic",
+    "question": "A store starts with 19 cases containing 38 jars each. It sells 78 jars and receives 28 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "672",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "9cce33dac871fdb7db6ed2b45fd9dc042236b8d27d98cbb60c8a57584901e560",
+        "reply": "Start with 19 cases, each containing 38 jars:\n\n19 \u00d7 38 = 722 jars\n\nIt sells 78 jars:\n\n722 \u2212 78 = 644 jars\n\nIt receives 28 loose jars:\n\n644 + 28 = 672 jars\n\nFINAL=672"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "9cce33dac871fdb7db6ed2b45fd9dc042236b8d27d98cbb60c8a57584901e560",
+        "reply": "Start with 19 cases, each containing 38 jars:\n\n19 \u00d7 38 = 722 jars\n\nIt sells 78 jars:\n\n722 \u2212 78 = 644 jars\n\nIt receives 28 loose jars:\n\n644 + 28 = 672 jars\n\nFINAL=672"
+      }
+    }
+  },
+  {
+    "id": 54,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. P322 G903 L452 H316 D326 S917 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "S917/L452/P322",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "d4e6250f406941cf9581bfabce105187dce519b39ab713e8ed612b1c5eb29899",
+        "reply": "The given codes are: P322 G903 L452 H316 D326 S917\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: P322  \n- Third code: L452 (counting: 1st=P322, 2nd=G903, 3rd=L452)  \n- Last code: S917  \n\nSo, in order: last \u2192 third \u2192 first \u2192 S917 / L452 / P322\n\nFINAL=S917/L452/P322"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "a90a185dc0fc3c42fea4a60ef8000860ee52df8e3b2780c22abe5c9164349f92",
+        "reply": "The given list of codes is:  \nP322 G903 L452 H316 D326 S917\n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: P322  \n- Third code: L452 (counting: 1=P322, 2=G903, 3=L452)  \n- Last code: S917\n\nNow, in the order: last, third, first \u2192 S917 / L452 / P322\n\nFINAL=S917/L452/P322"
+      }
+    }
+  },
+  {
+    "id": 55,
+    "kind": "arithmetic",
+    "question": "A store starts with 32 cases containing 44 jars each. It sells 41 jars and receives 32 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1399",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "ce60f9b5301e6975f70a250d1b68ae08dfcdaadf89e8f9e8f59a5c40be67ce7c",
+        "reply": "Start with 32 cases, each containing 44 jars:  \n32 \u00d7 44 = 1408 jars.\n\nIt sells 41 jars:  \n1408 \u2212 41 = 1367 jars.\n\nIt receives 32 loose jars:  \n1367 + 32 = 1399 jars.\n\nFINAL=1399"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "62d70996f3979bc2e827ecee5153746d0b57889682c91ca0f71b5d986bb132a7",
+        "reply": "Start with 32 cases, each containing 44 jars:\n\n32 \u00d7 44 = 1408 jars\n\nIt sells 41 jars:\n\n1408 \u2212 41 = 1367 jars\n\nIt receives 32 loose jars:\n\n1367 + 32 = 1399 jars\n\nFINAL=1399"
+      }
+    }
+  },
+  {
+    "id": 56,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. H997 Q847 L412 W292 C141 P774 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "P774/L412/H997",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "ad1152c3cfd3d4c81b30c67a6440d41c154eb1c2c99d4c0857fdb9e98aa97227",
+        "reply": "The given list of codes is:  \nH997 Q847 L412 W292 C141 P774\n\nWe are asked to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: P774  \n- Third code: L412 (counting from the start: 1st=H997, 2nd=Q847, 3rd=L412)  \n- First code: H997\n\nSo, in order: last \u2192 third \u2192 first \u2192 P774/L412/H997\n\nFINAL=P774/L412/H997"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "78e72f6e37808100c73b599c8e99411fe4a892e7e49c46dd07e6b227a42f58e5",
+        "reply": "The given list of codes is:  \nH997 Q847 L412 W292 C141 P774  \n\nWe are asked to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: P774  \n- Third code: L412 (counting from the start: 1st=H997, 2nd=Q847, 3rd=L412)  \n- First code: H997  \n\nSo, in order: last \u2192 third \u2192 first \u2192 P774/L412/H997  \n\nFINAL=P774/L412/H997"
+      }
+    }
+  },
+  {
+    "id": 57,
+    "kind": "arithmetic",
+    "question": "A store starts with 23 cases containing 69 jars each. It sells 46 jars and receives 45 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1586",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "6ecf6ad0253a825f28d391969406b1925884e486882febaa10092816e29a30ec",
+        "reply": "Start with 23 cases, each containing 69 jars:\n\n23 \u00d7 69 = 1587 jars\n\nIt sells 46 jars:\n\n1587 \u2212 46 = 1541 jars\n\nIt receives 45 loose jars:\n\n1541 + 45 = 1586 jars\n\nFINAL=1586"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "6ecf6ad0253a825f28d391969406b1925884e486882febaa10092816e29a30ec",
+        "reply": "Start with 23 cases, each containing 69 jars:\n\n23 \u00d7 69 = 1587 jars\n\nIt sells 46 jars:\n\n1587 \u2212 46 = 1541 jars\n\nIt receives 45 loose jars:\n\n1541 + 45 = 1586 jars\n\nFINAL=1586"
+      }
+    }
+  },
+  {
+    "id": 58,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. Q909 A729 P691 M806 G743 S294 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "S294/P691/Q909",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "2e77e9fa9796bc5e41e8b83df67f93f234f1e2bbaf137b0526f0a046fdcb256e",
+        "reply": "The given list of codes is:  \nQ909 A729 P691 M806 G743 S294  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: S294  \n- Third code: P691  \n- First code: Q909  \n\nSo, in order: S294 / P691 / Q909  \n\nFinal answer:  \nFINAL=S294/P691/Q909"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "68a5329488e5ed0a64b1a4f544dfa6fc80d256b517bb6af561510e8603e97e25",
+        "reply": "The given list of codes is:  \nQ909 A729 P691 M806 G743 S294  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: S294  \n- Third code: P691  \n- First code: Q909  \n\nSo, in order: S294 / P691 / Q909  \n\nFINAL=S294/P691/Q909"
+      }
+    }
+  },
+  {
+    "id": 59,
+    "kind": "arithmetic",
+    "question": "A store starts with 33 cases containing 73 jars each. It sells 40 jars and receives 7 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "2376",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "a70b1437e952895323cdc501b06dd912c796ea607a41b7872529f578955fb177",
+        "reply": "Start with 33 cases, each containing 73 jars:\n\n33 \u00d7 73 = 2409 jars\n\nIt sells 40 jars:\n\n2409 \u2212 40 = 2369 jars\n\nIt receives 7 loose jars:\n\n2369 + 7 = 2376 jars\n\nFINAL=2376"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "a70b1437e952895323cdc501b06dd912c796ea607a41b7872529f578955fb177",
+        "reply": "Start with 33 cases, each containing 73 jars:\n\n33 \u00d7 73 = 2409 jars\n\nIt sells 40 jars:\n\n2409 \u2212 40 = 2369 jars\n\nIt receives 7 loose jars:\n\n2369 + 7 = 2376 jars\n\nFINAL=2376"
+      }
+    }
+  },
+  {
+    "id": 60,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. X749 J108 T409 W535 Y188 M145 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "M145/T409/X749",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "b63aa7f4e9d2f1de50eb9023d93abb52dcc9916bd28f9ff072f1116efcb833d1",
+        "reply": "The given list of codes is:  \nX749 J108 T409 W535 Y188 M145  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: X749  \n- Third code: T409 (counting: 1st=X749, 2nd=J108, 3rd=T409)  \n- Last code: M145  \n\nNow, in the order: last, third, first \u2192 M145 / T409 / X749  \n\nFINAL=M145/T409/X749"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "17b59ea02fb013a0f31700388ae50bdeefb9cf5b42f426616959c9ab6b6648d0",
+        "reply": "The given list of codes is:  \nX749 J108 T409 W535 Y188 M145  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: M145  \n- Third code: T409 (counting from the start: 1st=X749, 2nd=J108, 3rd=T409)  \n- First code: X749  \n\nSo, in order: last \u2192 third \u2192 first \u2192 M145/T409/X749  \n\nFINAL=M145/T409/X749"
+      }
+    }
+  },
+  {
+    "id": 61,
+    "kind": "arithmetic",
+    "question": "A store starts with 21 cases containing 17 jars each. It sells 55 jars and receives 31 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "333",
+    "outputs": {
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "d155319b473ae6f02edca9410042e15d48f5bb397f0d66dbf75380038e231f7e",
+        "reply": "Start with 21 cases, each containing 17 jars:\n\n21 \u00d7 17 = 357 jars\n\nIt sells 55 jars:\n\n357 - 55 = 302 jars\n\nIt receives 31 loose jars:\n\n302 + 31 = 333 jars\n\nFINAL=333"
+      },
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "d155319b473ae6f02edca9410042e15d48f5bb397f0d66dbf75380038e231f7e",
+        "reply": "Start with 21 cases, each containing 17 jars:\n\n21 \u00d7 17 = 357 jars\n\nIt sells 55 jars:\n\n357 - 55 = 302 jars\n\nIt receives 31 loose jars:\n\n302 + 31 = 333 jars\n\nFINAL=333"
+      }
+    }
+  },
+  {
+    "id": 62,
+    "kind": "instructions",
+    "question": "List the last, third and first codes in that order separated by slashes and no spaces. A324 W818 F759 X840 S542 N698 You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "N698/F759/A324",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "1f7b517679e099e4f468f867eb200d877b9270965f589d0c92c562ebdf8446fd",
+        "reply": "The given list of codes is:  \nA324 W818 F759 X840 S542 N698  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- Last code: N698  \n- Third code: F759  \n- First code: A324  \n\nSo, in order: N698/F759/A324  \n\nBrief explanation:  \nWe identify the positions: first (1st), third (3rd), and last (6th). The third code is F759, the last is N698, and the first is A324. We then concatenate them in the required order with slashes.\n\nFINAL=N698/F759/A324"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "a173bf4d3a5357a67359353747f560233296e6bf26295180fc3d03a3884176aa",
+        "reply": "The given list of codes is:  \nA324 W818 F759 X840 S542 N698  \n\nWe are to list the **last**, **third**, and **first** codes in that order, separated by slashes and with no spaces.\n\n- First code: A324  \n- Third code: F759 (counting: 1st=A324, 2nd=W818, 3rd=F759)  \n- Last code: N698  \n\nSo, in order: last \u2192 third \u2192 first \u2192 N698 / F759 / A324  \n\nFINAL=N698/F759/A324"
+      }
+    }
+  },
+  {
+    "id": 63,
+    "kind": "arithmetic",
+    "question": "A store starts with 33 cases containing 34 jars each. It sells 70 jars and receives 43 loose jars. How many jars does it have now? Give the integer without commas. You may explain briefly. End with a line containing only FINAL= followed immediately by your answer.",
+    "expected": "1095",
+    "outputs": {
+      "candidate": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "2e99e80dca8f82cd1fcf5b80b96f6db94159bf90e7e331a9f5ca2c859fc9329d",
+        "reply": "Start with 33 cases, each containing 34 jars:\n\n33 \u00d7 34 = 1122 jars initially.\n\nIt sells 70 jars:\n\n1122 \u2212 70 = 1052 jars remaining.\n\nIt receives 43 loose jars:\n\n1052 + 43 = 1095 jars now.\n\nFINAL=1095"
+      },
+      "base": {
+        "pass": true,
+        "finish": "stop",
+        "sha256": "0a4dec086a799f62e8221ef0e3ee4ed00d2cde97a0c5dce749dbea10a4aaf57b",
+        "reply": "Start with 33 cases, each containing 34 jars:\n\n33 \u00d7 34 = 1122 jars initially.\n\nIt sells 70 jars:\n\n1122 \u2212 70 = 1052 jars remaining.\n\nIt receives 43 loose jars:\n\n1052 + 43 = 1095 jars.\n\nFINAL=1095"
+      }
+    }
+  }
+]
