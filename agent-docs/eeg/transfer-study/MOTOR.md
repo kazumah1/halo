@@ -1,0 +1,11 @@
+# Hand imagery comparison on PhysioNet
+
+## Fixed analysis
+
+Use every subject S086 through S109, in numerical order. Take [runs 4, 8 and 12](https://mne.tools/stable/generated/mne.datasets.eegbci.load_data.html) for left and right fist imagery. T1 denotes the left cue and T2 the right cue. T0 is rest. Keep all participants regardless of their signal quality or answers. Do not downselect trials by their power or agreement with any expected effect.
+
+Filter the continuous C3, C4 and Cz channels of each run independently at their original sampling rate with a fourth-order Butterworth 1–40 Hz bandpass applied forward and backward. Use the recorded reference. Take one two-second window per imagery cue, starting half a second after onset. Skip an epoch if its window would cross the cue end or the recording end. Reject a channel-window if its peak-to-peak range is outside 0.5–150 µV. Aggregate the remaining trials across all three runs per participant, condition and site. Integrate the one-sided Hamming periodogram over 8 to under 13 Hz or 15 to under 25 Hz. Express the mean power across trials in dB relative to 1 µV². Round once to 0.1 dB before constructing the table. Keep the usable trial counts alongside each value. Halt on a missing condition or a site without any accepted trials.
+
+Every participant gets two questions on one shuffled table. One asks for an equal-weight comparison across C3 and C4. The other keeps the same direction, band, tolerance and quality threshold but uses only C3 or only C4. Counterbalance both directions and both single sites. Cross the four combinations with minimums of 10, 18 or 22 trials and margins of 0.2 or 1.0 dB. The 8–13 Hz band is always requested. Cz and the 15–25 Hz band are present in the table as distractors.
+
+A pair succeeds only if both answers agree with the numerical reference, including the precise list of any failed rows. Evaluate all rows and all prespecified sampling seeds with the same model interface. The independent unit is the participant. These are comparisons of summaries from cued imagery. C3 and C4 are scalp sites. A single-site contrast does not estimate a difference of hemispheric effects. There is no movement classification or prediction for an individual.
