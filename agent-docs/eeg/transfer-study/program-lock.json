@@ -1,0 +1,19 @@
+{
+  "cases": "ecf16fd4096c76bd216cd31aa34d492aabc0aadaf8aaaec562bf188a4ca73778",
+  "external": "790a5842c61150a51da912308e3bde09ba11ebfe9e40da788aa71b77b50e9bb6",
+  "hosted": "a2dbaf8925e9b1923eadc93bb89f59f6dc0956ec4e2447bdfaac5cf8c888d104",
+  "prompts": "0a646a8a1387eb90f08eabdec6482e9d737709ebce915c96295f83b781015d97",
+  "sampling": {
+    "max_tokens": 768,
+    "repetition_penalty": 1.0,
+    "temperature": 0.2,
+    "top_k": -1,
+    "top_p": 1.0
+  },
+  "seeds": [
+    1042,
+    1043,
+    1044
+  ],
+  "training": "3dbd925b983ddb3e225200ad1598a358178a228616d1330bf9a6d47f36e3f067"
+}
