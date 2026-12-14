@@ -40,7 +40,7 @@ def run(
         if only_seed is not None and seed != only_seed:
             continue
         order = ["candidate"] if replica else ["base", "original", "candidate"]
-        for checklist in [True] if panel in ("filtered", "balanced", "blind") or replica else [True, False]:
+        for checklist in [True] if panel in ("filtered", "balanced", "blind", "lemon") or replica else [True, False]:
             for model in order[offset:] + order[:offset]:
                 arm = (
                     ("base" if model == "base" else "trained")

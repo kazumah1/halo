@@ -111,7 +111,7 @@ def assess(
         receipt = (replica_receipt or CANDIDATE) if model == "candidate" else ORIGINAL
         for prompt in (
             ["checklist"]
-            if root.name in ("filtered", "balanced", "blind") or replica_receipt
+            if root.name in ("filtered", "balanced", "blind", "lemon") or replica_receipt
             else ["checklist", "ordinary"]
         ):
             name = f"{model}_{prompt}"
