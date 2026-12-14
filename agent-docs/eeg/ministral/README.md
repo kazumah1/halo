@@ -42,3 +42,5 @@ python -m projects.eeg.lab.ministral_judge --retrained /path/to/output/seed-42
 ```
 
 This separately labeled path checks the completion receipt, trainer state, base revision, recipe, preflight, seed, step, adapter configuration and weights digest. The new weights can differ from the released bytes. The receipt checks consistency, not authorship. Keep the copied `retrained.json` with that report. The default command always requires the published weights.
+
+We subsequently ran a [one-pass comparison with Claude and GPT](HOSTED.md). Its inputs, archived responses and results have a separate offline replay.

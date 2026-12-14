@@ -1,0 +1,358 @@
+{
+  "anthropic/claude-sonnet-4.6": {
+    "primary": {
+      "by_edit": {
+        "count": {
+          "complete": 8,
+          "decision": 16,
+          "difference": 16,
+          "executed": 16,
+          "pairs": 8,
+          "qc": 16,
+          "requests": 16,
+          "shape": 16,
+          "solve": 16,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 2
+        },
+        "direction": {
+          "complete": 7,
+          "decision": 16,
+          "difference": 15,
+          "executed": 16,
+          "pairs": 8,
+          "qc": 15,
+          "requests": 16,
+          "shape": 16,
+          "solve": 15,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 8
+        },
+        "measure": {
+          "complete": 7,
+          "decision": 16,
+          "difference": 14,
+          "executed": 16,
+          "pairs": 8,
+          "qc": 14,
+          "requests": 16,
+          "shape": 16,
+          "solve": 14,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 3
+        },
+        "site": {
+          "complete": 7,
+          "decision": 16,
+          "difference": 15,
+          "executed": 16,
+          "pairs": 8,
+          "qc": 15,
+          "requests": 16,
+          "shape": 16,
+          "solve": 15,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 1
+        }
+      },
+      "by_repetition": {
+        "1": {
+          "complete": 29,
+          "decision": 64,
+          "difference": 60,
+          "executed": 64,
+          "pairs": 32,
+          "qc": 60,
+          "requests": 64,
+          "shape": 64,
+          "solve": 60,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 14
+        }
+      },
+      "complete": 29,
+      "decision": 64,
+      "difference": 60,
+      "executed": 64,
+      "pairs": 32,
+      "qc": 60,
+      "requests": 64,
+      "shape": 64,
+      "solve": 60,
+      "truncated": 0,
+      "unknown_finish": 0,
+      "unwrapped": 14
+    },
+    "raw": {
+      "by_edit": {
+        "count": {
+          "complete": 7,
+          "decision": 14,
+          "difference": 14,
+          "executed": 14,
+          "pairs": 8,
+          "qc": 14,
+          "requests": 16,
+          "shape": 14,
+          "solve": 14,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "direction": {
+          "complete": 3,
+          "decision": 8,
+          "difference": 8,
+          "executed": 8,
+          "pairs": 8,
+          "qc": 8,
+          "requests": 16,
+          "shape": 8,
+          "solve": 8,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "measure": {
+          "complete": 5,
+          "decision": 13,
+          "difference": 11,
+          "executed": 13,
+          "pairs": 8,
+          "qc": 11,
+          "requests": 16,
+          "shape": 13,
+          "solve": 11,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "site": {
+          "complete": 6,
+          "decision": 15,
+          "difference": 14,
+          "executed": 15,
+          "pairs": 8,
+          "qc": 14,
+          "requests": 16,
+          "shape": 15,
+          "solve": 14,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "by_repetition": {
+        "1": {
+          "complete": 21,
+          "decision": 50,
+          "difference": 47,
+          "executed": 50,
+          "pairs": 32,
+          "qc": 47,
+          "requests": 64,
+          "shape": 50,
+          "solve": 47,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "complete": 21,
+      "decision": 50,
+      "difference": 47,
+      "executed": 50,
+      "pairs": 32,
+      "qc": 47,
+      "requests": 64,
+      "shape": 50,
+      "solve": 47,
+      "truncated": 0,
+      "unknown_finish": 0,
+      "unwrapped": 0
+    }
+  },
+  "openai/gpt-5.4": {
+    "primary": {
+      "by_edit": {
+        "count": {
+          "complete": 8,
+          "decision": 16,
+          "difference": 16,
+          "executed": 16,
+          "pairs": 8,
+          "qc": 16,
+          "requests": 16,
+          "shape": 16,
+          "solve": 16,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "direction": {
+          "complete": 6,
+          "decision": 14,
+          "difference": 14,
+          "executed": 15,
+          "pairs": 8,
+          "qc": 14,
+          "requests": 16,
+          "shape": 15,
+          "solve": 14,
+          "truncated": 1,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "measure": {
+          "complete": 8,
+          "decision": 16,
+          "difference": 16,
+          "executed": 16,
+          "pairs": 8,
+          "qc": 16,
+          "requests": 16,
+          "shape": 16,
+          "solve": 16,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "site": {
+          "complete": 8,
+          "decision": 16,
+          "difference": 16,
+          "executed": 16,
+          "pairs": 8,
+          "qc": 16,
+          "requests": 16,
+          "shape": 16,
+          "solve": 16,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "by_repetition": {
+        "1": {
+          "complete": 30,
+          "decision": 62,
+          "difference": 62,
+          "executed": 63,
+          "pairs": 32,
+          "qc": 62,
+          "requests": 64,
+          "shape": 63,
+          "solve": 62,
+          "truncated": 1,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "complete": 30,
+      "decision": 62,
+      "difference": 62,
+      "executed": 63,
+      "pairs": 32,
+      "qc": 62,
+      "requests": 64,
+      "shape": 63,
+      "solve": 62,
+      "truncated": 1,
+      "unknown_finish": 0,
+      "unwrapped": 0
+    },
+    "raw": {
+      "by_edit": {
+        "count": {
+          "complete": 8,
+          "decision": 16,
+          "difference": 16,
+          "executed": 16,
+          "pairs": 8,
+          "qc": 16,
+          "requests": 16,
+          "shape": 16,
+          "solve": 16,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "direction": {
+          "complete": 6,
+          "decision": 14,
+          "difference": 14,
+          "executed": 15,
+          "pairs": 8,
+          "qc": 14,
+          "requests": 16,
+          "shape": 15,
+          "solve": 14,
+          "truncated": 1,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "measure": {
+          "complete": 8,
+          "decision": 16,
+          "difference": 16,
+          "executed": 16,
+          "pairs": 8,
+          "qc": 16,
+          "requests": 16,
+          "shape": 16,
+          "solve": 16,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "site": {
+          "complete": 8,
+          "decision": 16,
+          "difference": 16,
+          "executed": 16,
+          "pairs": 8,
+          "qc": 16,
+          "requests": 16,
+          "shape": 16,
+          "solve": 16,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "by_repetition": {
+        "1": {
+          "complete": 30,
+          "decision": 62,
+          "difference": 62,
+          "executed": 63,
+          "pairs": 32,
+          "qc": 62,
+          "requests": 64,
+          "shape": 63,
+          "solve": 62,
+          "truncated": 1,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "complete": 30,
+      "decision": 62,
+      "difference": 62,
+      "executed": 63,
+      "pairs": 32,
+      "qc": 62,
+      "requests": 64,
+      "shape": 63,
+      "solve": 62,
+      "truncated": 1,
+      "unknown_finish": 0,
+      "unwrapped": 0
+    }
+  }
+}

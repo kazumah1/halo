@@ -4,7 +4,7 @@ from collections import Counter
 import pytest
 
 from projects.eeg.lab import ministral_confirm as study
-from projects.eeg.lab import ministral_instructions
+from projects.eeg.lab import ministral_hosted, ministral_instructions
 
 
 def test_confirm_design_is_frozen():
@@ -56,6 +56,22 @@ def test_instruction_requests_and_grades(tmp_path):
     report = ministral_instructions.score(path)
     assert report["overall"] == {"base": 144, "varied": 0, "gained": 0, "lost": 48, "trials": 144}
     assert report["ci95"] == [-1.0, -1.0]
+
+
+def test_hosted_comparison_uses_only_the_same_synthetic_sql_prompts():
+    local = {
+        k["id"]: body["messages"]
+        for k, body in study.jobs(*study.design())
+        if k["arm"] == "base" and k["repetition"] == 1 and k["group"] == "sql"
+    }
+    jobs = ministral_hosted.requests()
+    assert len(jobs) == 128
+    assert Counter(key["id"] for key, _ in jobs) == dict.fromkeys(local, 2)
+    for key, body in jobs:
+        assert body["messages"] == local[key["id"]]
+        assert body["max_tokens"] == 768
+        assert body["provider"]["zdr"] and body["provider"]["data_collection"] == "deny"
+        assert not body["provider"]["allow_fallbacks"]
 
 
 if __name__ == "__main__":

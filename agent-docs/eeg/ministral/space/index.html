@@ -37,6 +37,8 @@
 <tr><th>Fixed parser</th><td>One pass</td><td>19/32</td></tr>
 <tr><th>Trained 3B</th><td>29 · 29 · 30</td><td>88/96</td></tr>
 </tbody></table>
+<h3>Could a larger model do it without training?</h3>
+<p>Yes. In a later <a href="https://github.com/kazumah1/halo/blob/ft-mistral-eeg/agent-docs/eeg/ministral/HOSTED.md">one-pass comparison</a> on the same 32 pairs, Claude Sonnet 4.6 passed 29 and GPT-5.4 passed 30. The trained 3B model passed 29 on its first pass. The grader accepts one complete SQL code block. Requiring raw SQL lowered Claude to 21 and left the others unchanged. The models used different decoding settings. These counts cannot establish equivalence.</p>
 <p>The parser extracts the settings from text and fills a trusted query. Compared with that rule, training gained 12 pairs, lost one and tied 19 after averaging seeds. The advantage was 32.3 percentage points. The 95% paired bootstrap interval was 15.6 to 50.0 points, resampling pairs within edit type. It covers these two writing styles.</p>
 </div></article>
 <article><div><div class="kicker">02 / Training</div><h2>What did it learn?</h2></div><div class="text">
@@ -62,6 +64,7 @@
 <pre>python -m projects.eeg.lab.ministral_judge</pre>
 <p>Generation uses a fixed revision of Ministral 3 3B Instruct BF16 and three seeds, 1042 through 1044. The grader runs in an offline container. Our measurements used a remote H200 and a separate local grader. We verified the archived replay. Full single-host runtime remains unmeasured.</p>
 <h3>Platforms used</h3>
+<p>OpenRouter supplied 128 synthetic-only requests for the additional Claude and GPT comparison. Reported cost was $0.87 in credits. No participant data went to either provider.</p>
 <p>Hugging Face Jobs supplied a prepaid H200 for Halo training and inference. Training took 229.8 seconds in the trainer. The three-seed run and instruction follow-up together used about $0.50 in prepaid credits. The Hub stores the weights and data. This static Hugging Face Space replays the answers. Local Docker ran the Halo evaluator. The queries ran only against disposable SQLite databases.</p>
 </div></article>
 </main>

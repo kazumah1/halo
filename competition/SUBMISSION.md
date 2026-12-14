@@ -11,6 +11,8 @@ A researcher can change an electrode, a measurement, a minimum count or the dire
 
 After a [development run](../agent-docs/eeg/transfer-study/MINISTRAL_RESULTS.md), we kept step 256 and [locked a new test](../agent-docs/eeg/transfer-study/CONFIRM.md). Two AI writers each wrote 16 pairs without seeing prior prompts or scores. Both requests must return every required row correctly on two hidden synthetic databases. At three matched sampling seeds the adapter passed **88/96** paired trials, the base passed **0/96** and the base with an example passed **1/96**. A fixed parser passed **19/32** distinct pairs. The 96 trials reuse 32 pairs.
 
+On the same 32 pairs, [Claude Sonnet 4.6 and GPT-5.4](../agent-docs/eeg/ministral/HOSTED.md) passed 29 and 30 respectively in a later single pass. Ministral passed 29 on its first pass. The models used different decoding settings. We cannot infer equivalence.
+
 The trained queries computed all 192 differences correctly. Fourteen answers used `unchanged` where the contract required `within`. We counted every such response as a miss. The adapter learned one query pattern. A structured form can handle the same calculation. We did not test general SQL or clinical interpretation.
 
 [Instruction following](../agent-docs/eeg/transfer-study/CONFIRM_RESULTS.md) fell from 18/36 to 12/36. On a separate follow-up it changed from 90/144 to 88/144, with losses on filtering and ordering. Use this adapter selectively for the documented task.
@@ -20,6 +22,8 @@ The trained queries computed all 192 differences correctly. Fourteen answers use
 From this checkout on one Linux H200 Docker host, run `python -m projects.eeg.lab.ministral_judge` for the paired comparison. Run `python -m projects.eeg.lab.ministral_retrain` to repeat the [recipe](../examples/sft/ministral3/ministral-3b-eeg.yaml) at seed 42. The host wrappers use the public Halo image. We measured inference and offline grading separately and verified the saved-answer replay.
 
 ## Platforms used
+
+OpenRouter supplied 128 synthetic-only calls ($0.87) for the hosted comparison. This submission enters only ft-mistral.
 
 Hugging Face Jobs supplied one prepaid H200 per training or inference job. Training took 229.8 seconds in the trainer. The two confirmation and follow-up jobs together reduced the prepaid balance by about $0.50. The Hub hosts the data and weights. Spaces hosts the interactive replay. We reused the scripted query generator from our Qwen experiments, Mistral weights and tokenizer, Halo SFT, Transformers, PEFT and SQLite.
 
