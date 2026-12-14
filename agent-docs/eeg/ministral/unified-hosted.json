@@ -1,0 +1,227 @@
+{
+  "anthropic/claude-sonnet-4.6": {
+    "cost": 1.31982,
+    "scenario_pass": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scores": {
+      "1042": {
+        "blocks": 16,
+        "complete": 1,
+        "miss": 48,
+        "ok": 141,
+        "reverse": 3
+      },
+      "aligned": {
+        "miss": 13,
+        "ok": 49,
+        "reverse": 2
+      },
+      "all": {
+        "blocks": 16,
+        "complete": 1,
+        "miss": 48,
+        "ok": 141,
+        "reverse": 3
+      },
+      "cohort": {
+        "blocks": 16,
+        "complete": 2,
+        "miss": 41,
+        "ok": 54,
+        "reverse": 1
+      },
+      "interval": {
+        "blocks": 4,
+        "complete": 2,
+        "miss": 4,
+        "ok": 19,
+        "reverse": 1
+      },
+      "listed": {
+        "blocks": 16,
+        "complete": 6,
+        "miss": 28,
+        "ok": 97,
+        "reverse": 3
+      },
+      "no_list": {
+        "blocks": 16,
+        "complete": 3,
+        "miss": 20,
+        "ok": 44
+      },
+      "opposed": {
+        "miss": 15,
+        "ok": 48,
+        "reverse": 1
+      },
+      "person": {
+        "blocks": 16,
+        "complete": 12,
+        "miss": 7,
+        "ok": 87,
+        "reverse": 2
+      },
+      "plain": {
+        "miss": 20,
+        "ok": 44
+      },
+      "positive": {
+        "blocks": 4,
+        "complete": 0,
+        "miss": 18,
+        "ok": 6
+      },
+      "se": {
+        "blocks": 4,
+        "complete": 0,
+        "miss": 12,
+        "ok": 12
+      },
+      "switches": {
+        "miss->miss": 9,
+        "miss->ok": 4,
+        "ok->miss": 6,
+        "ok->ok": 43,
+        "reverse->ok": 1,
+        "reverse->reverse": 1
+      },
+      "variance": {
+        "blocks": 4,
+        "complete": 0,
+        "miss": 7,
+        "ok": 17
+      }
+    },
+    "sha256": "56972a64183fff3295a183c6e67e6e66eb32f31b3d42c19d7d4b751dc887082f"
+  },
+  "openai/gpt-5.4": {
+    "cost": 0.8837700000000001,
+    "scenario_pass": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scores": {
+      "1042": {
+        "blocks": 16,
+        "complete": 2,
+        "miss": 54,
+        "ok": 131,
+        "reverse": 7
+      },
+      "aligned": {
+        "miss": 18,
+        "ok": 43,
+        "reverse": 3
+      },
+      "all": {
+        "blocks": 16,
+        "complete": 2,
+        "miss": 54,
+        "ok": 131,
+        "reverse": 7
+      },
+      "cohort": {
+        "blocks": 16,
+        "complete": 2,
+        "miss": 54,
+        "ok": 41,
+        "reverse": 1
+      },
+      "interval": {
+        "blocks": 4,
+        "complete": 1,
+        "miss": 16,
+        "ok": 8
+      },
+      "listed": {
+        "blocks": 16,
+        "complete": 2,
+        "miss": 36,
+        "ok": 88,
+        "reverse": 4
+      },
+      "no_list": {
+        "blocks": 16,
+        "complete": 4,
+        "miss": 18,
+        "ok": 43,
+        "reverse": 3
+      },
+      "opposed": {
+        "miss": 18,
+        "ok": 45,
+        "reverse": 1
+      },
+      "person": {
+        "blocks": 16,
+        "complete": 13,
+        "ok": 90,
+        "reverse": 6
+      },
+      "plain": {
+        "miss": 18,
+        "ok": 43,
+        "reverse": 3
+      },
+      "positive": {
+        "blocks": 4,
+        "complete": 0,
+        "miss": 12,
+        "ok": 12
+      },
+      "se": {
+        "blocks": 4,
+        "complete": 0,
+        "miss": 15,
+        "ok": 8,
+        "reverse": 1
+      },
+      "switches": {
+        "miss->miss": 12,
+        "miss->ok": 6,
+        "ok->miss": 6,
+        "ok->ok": 37,
+        "reverse->ok": 2,
+        "reverse->reverse": 1
+      },
+      "variance": {
+        "blocks": 4,
+        "complete": 1,
+        "miss": 11,
+        "ok": 13
+      }
+    },
+    "sha256": "f10360d9591a9dfa38454f9db6a0f115a4fb0e431b1b9371dcb844e21bb34ccf"
+  }
+}
