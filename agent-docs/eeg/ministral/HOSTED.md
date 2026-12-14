@@ -1,0 +1,5 @@
+# Hosted comparison on the same 32 pairs
+
+We saw the [confirmation results](../transfer-study/CONFIRM_RESULTS.md) before adding this control. Freeze [all 128 requests](../transfer-study/hosted-confirm-lock.json) first. Use one pass each of GPT-5.4 with reasoning effort none and Claude Sonnet 4.6 at temperature 0.2. Use the same 64 synthetic questions, full inventory, no example and 768 generated tokens as the trained model. Send only synthetic task text through OpenRouter with zero retention, data collection denied and provider fallbacks disabled. Keep the first returned completion including truncations. Only transient service failures may retry.
+
+Report all pairs and individual requests under the original execution rule accepting a single complete SQL code block. Also report raw SQL without removing fences. Compare descriptively with the first local pass (1042) and show all three local passes. The hosted APIs use different decoding. This check cannot establish a model ranking. It will have no effect on training, model selection, primary endpoints or grading.
