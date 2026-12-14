@@ -1,0 +1,44 @@
+{
+  "operations_only": {
+    "erp_mean": {
+      "independent": 16,
+      "independent_erp_mean": 16,
+      "n": 16,
+      "nearest": 12
+    },
+    "erp_peak": {
+      "independent": 15,
+      "independent_erp_mean": 1,
+      "independent_erp_peak": 15,
+      "n": 16,
+      "nearest": 11
+    },
+    "power_mean": {
+      "independent": 16,
+      "independent_power_mean": 16,
+      "n": 16,
+      "nearest": 15
+    },
+    "power_peak": {
+      "independent": 0,
+      "independent_erp_peak": 8,
+      "independent_power_mean": 8,
+      "n": 16,
+      "nearest": 0
+    }
+  },
+  "training": {
+    "exact_plan": 0,
+    "exact_tokens": 0,
+    "examples": 1024,
+    "jaccard_at_least_0.8": 0,
+    "max_jaccard": 0.32142857142857145
+  },
+  "validation": {
+    "exact_plan": 0,
+    "exact_tokens": 0,
+    "examples": 64,
+    "jaccard_at_least_0.8": 0,
+    "max_jaccard": 0.3157894736842105
+  }
+}

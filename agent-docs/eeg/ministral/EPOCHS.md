@@ -58,3 +58,23 @@ The reference list alone could change the sign. Consider the same question twice
 The table uses execution on both hidden databases. Repeating the same items isolates sensitivity to irrelevant order. It gives no additional independent test cases. For a researcher this is a reason to verify the direction of the contrast before using a generated query, even if it runs successfully.
 
 [Ascending](epoch-inventory.json) · [Descending](epoch-descending.json) · [Paired query comparison](epoch-order.json)
+
+## Could a nearby training sentence explain this result?
+
+We checked this after scoring. Strip the shared SQL rules, lowercase the question and split it into runs of ASCII letters and digits. Among 64 evaluation questions, none exactly matched a token sequence or a complete seven-field analysis plan in either the 1,024 training rows or the 64 validation rows. The largest word-set Jaccard similarity was 0.321 against training and 0.316 against validation. These checks address literal reuse. They cannot exclude semantic similarity or exposure during pretraining. The schema, definitions and much of the SQL structure are deliberately shared.
+
+We also tried predicting **only the metric and aggregation**. This easier diagnostic ignores which condition comes first, the channel, artifact limit, minimum count and SQL generation. Neither control sees validation examples at fit time.
+
+| Correct operation pairs | Three familiar combinations / 48 | Maximum percentage change / 16 |
+|---|---:|---:|
+| Copy the closest training question’s operations | 38 | 0 |
+| Predict metric and aggregation separately | 47 | 0 |
+
+The first method maximizes word-set Jaccard, breaking ties by generation order. It cannot produce the missing combination by design. The second uses two multinomial naive Bayes models with empirical class frequencies and add-one smoothing over the training vocabulary. It can predict unseen combinations. On the withheld questions it chose maximum difference eight times and mean percentage change eight times. Both shortcuts did well on familiar combinations, which makes the separate 12/16 execution result on the omitted combination more informative. A hand-written parser with the right vocabulary could still solve this task.
+
+Run the following from the checkout root to recompute [the overlap and operation counts](epoch-overlap.json) without model calls or SQL execution.
+
+```bash
+python -m projects.eeg.lab.epoch_overlap > /tmp/epoch-overlap.json
+cmp /tmp/epoch-overlap.json agent-docs/eeg/ministral/epoch-overlap.json
+```

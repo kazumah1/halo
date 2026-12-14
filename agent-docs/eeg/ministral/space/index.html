@@ -68,6 +68,7 @@
 <tr><th>GPT-5.4</th><td>16/16</td><td>64/64</td></tr>
 </tbody></table>
 <p>The small model recombined familiar operations on 12 new requests. Both hosted models did better. <a href="trials.html">Inspect the questions, rejected trials and results</a> or <a href="https://github.com/kazumah1/halo/blob/ft-mistral-eeg/agent-docs/eeg/ministral/EPOCHS.md">read the protocol</a>.</p>
+<p>After excluding the shared rules, none of the 64 questions or complete analysis plans matched training or validation exactly. In a follow-up, two simple word classifiers predicted the metric and aggregation together on 47/48 familiar requests but 0/16 withheld ones. That check measures operation choice alone. The model also had to write executable SQL.</p>
 <h3>One harmless-looking change can flip the answer</h3>
 <p>In a follow-up we listed the two condition names, then swapped their order without changing the question. On 42 of 64 requests, the trial adapter generated exactly the right SQL when the names appeared in the requested order and exactly the reverse subtraction when they did not. A query can run and still give a researcher the wrong sign.</p>
 <h3>How far does the original model travel?</h3>
