@@ -128,3 +128,14 @@ python -m projects.eeg.halo.sft_worker --dataset /scratch/eeg-dataset \
 ```
 
 The [recipe](../../../examples/sft/qwen3/qwen3-4b-eeg-lora.yaml) uses rank 64, alpha 128, a learning rate of 0.0001 and batch size one. The worker overrides accumulation to four steps for this run. The training and validation generators use seeds 951473 and 158349. The worked example uses seed 302. Inspect the resolved settings in `program/candidate/state/training.yaml`. For a retrained run, set `BUNDLE` to the host path for `/checkpoints/seed-42/step-256/serving` and recompute `ALIAS` from its own receipt before launching the server. Keep the original release files intact.
+
+### Keep the training script and library together
+
+The H200 jobs used the public evaluator image's own `/workspace/scripts/training/sft.py` (SHA-256 `22b192b0451d3c5f1e7ab726921b18398146df791138309a5cb014b233a57ec6`) and its installed Halo package. To match this environment, stage only the project files, recipes and experiment documents into a clean `/work` folder. Keep both the checkout's `scripts` and `halo` directories off the import path inside that container.
+
+```bash
+# From the submission checkout on the host
+STAGE="$(mktemp -d)"
+git archive HEAD projects/eeg examples/sft agent-docs/eeg | tar -xf - -C "$STAGE"
+# Mount "$STAGE" read-only at /work, set the working directory to /work and PYTHONPATH=/work.
+```

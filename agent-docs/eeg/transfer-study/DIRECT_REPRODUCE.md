@@ -62,3 +62,14 @@ python -m projects.eeg.halo.sft_worker --dataset /scratch/eeg-dataset \
 ```
 
 The two conditions use the same [Halo recipe](../../../examples/sft/qwen3/qwen3-4b-eeg-lora.yaml). The worker checks the preflight digest and training splits, then sets the update count and accumulation in `/scratch/eeg-sft/training.yaml`. Keep the final serving bundle at `/checkpoints/seed-42/step-256/serving` with its own receipt. A new training run may yield different bytes. Keep the release digests and archived study unchanged.
+
+### Keep the training script and library together
+
+The H200 jobs used the public evaluator image's own `/workspace/scripts/training/sft.py` (SHA-256 `22b192b0451d3c5f1e7ab726921b18398146df791138309a5cb014b233a57ec6`) and its installed Halo package. To match this environment, stage only the project files, recipes and experiment documents into a clean `/work` folder. Keep both the checkout's `scripts` and `halo` directories off the import path inside that container.
+
+```bash
+# From the submission checkout on the host
+STAGE="$(mktemp -d)"
+git archive HEAD projects/eeg examples/sft agent-docs/eeg | tar -xf - -C "$STAGE"
+# Mount "$STAGE" read-only at /work, set the working directory to /work and PYTHONPATH=/work.
+```

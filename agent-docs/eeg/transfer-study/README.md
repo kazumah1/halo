@@ -2,7 +2,7 @@
 
 **Team lead:** @kazumah1
 White Circle Halo Competition · ft-hf · Development study
-[Interactive article](space/index.html) · [Judge command](JUDGE.md) · [Interactive results](explorer.html) · [Reproduction](REPRODUCE.md) · [Artifact descriptions](CARDS.md)
+[Interactive article](space/index.html) · [Judge command](JUDGE.md) · [Interactive results](explorer.html) · [Reproduction](REPRODUCE.md) · [Artifact descriptions](CARDS.md) · [Research files](RESEARCH.md)
 
 A request for 20 seconds of clean EEG asks for ten two-second windows. A request for 20 clean windows needs twice as much data. An agent can submit a perfectly formatted result for the wrong minimum. A client that forwards its answer cannot correct that mistake.
 
@@ -17,6 +17,10 @@ On [24 people recorded in Leipzig](LEMON.md), the submitted model completed 72/7
 Taking the tools away exposed a problem. In the [table experiment](DIRECT_RESULTS.md), a separately trained model learned to flag missing evidence but rarely got the arithmetic right. [Explore the 72 paired tables](space/tables.html) or [regrade the answers](DIRECT_REPRODUCE.md).
 
 What if the model writes the calculation once for everyone? We trained a [separate query adapter](PROGRAM_RESULTS.md) to write SQL and tested its answers against hidden records. It passed 141/144 synthetic pair trials, then failed all 180 recorded pair trials. A query could run and silently return no rows because the feature label was wrong. [Walk through one pair](space/queries.html), [reproduce the experiment](PROGRAM_REPRODUCE.md) or read the [follow-up design](VARIED.md) and [overlap audit](VARIED_AUDIT.md). These studies use different adapters. The judge command scores the tool model.
+
+### The cheapest fix for an empty result
+
+For the [follow-up](VARIED_RESULTS.md), we gave every model all valid column labels, including distractors. The first query adapter then passed all 180 previously failed pair trials. Untuned Qwen with the same labels and a worked example passed eight. On 48 new synthetic pairs **without** a label list, more varied training raised the first adapter’s 96/144 to 141/144. With the list, a [simple parser](LABEL_BASELINE.md) recovered every requested setting on those new pairs. A form or rules can be enough for a fixed workflow.
 
 ## What counted
 

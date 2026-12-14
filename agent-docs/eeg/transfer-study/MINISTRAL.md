@@ -14,7 +14,7 @@ This comparison asks whether the training recipe helps relative to this backbone
 
 The [recipe](../../../examples/sft/ministral3/ministral-3b-eeg.yaml) pins `mistralai/Ministral-3-3B-Instruct-2512-BF16` at `ef287ce8b4b5f858eaf679e9d6402265beb8624f`. Following the [family guidance](../../models/ministral3.md), load the whole composite and use rank 64, alpha 128 on seven projections in each language layer. Keep the vision tower and projector frozen. Train with one H200, microbatch one, four accumulation steps, learning rate 0.0001, one epoch and training and data seeds 42. The [worker](../../../projects/eeg/lab/ministral_fit.py) calls stock Halo SFT.
 
-Use the evaluator image in the [replay protocol](../release/evidence/replay-protocol.json) with the checkout as the working directory. Mount a fresh writable `/scratch` on each run. At `/tokenizer`, mount just these seven files from the same pinned revision.
+Use the evaluator image in the [replay protocol](../release/evidence/replay-protocol.json) with the staged project as the working directory (see below). Mount a fresh writable `/scratch` on each run. At `/tokenizer`, mount just these seven files from the same pinned revision.
 
 - `chat_template.jinja`, `config.json`, `generation_config.json`
 - `special_tokens_map.json`, `tekken.json`, `tokenizer.json`, `tokenizer_config.json`
@@ -39,3 +39,16 @@ python -m projects.eeg.lab.ministral_fit --tokenizer /tokenizer \
 ```
 
 Read `/checkpoints/seed-42/train.log` for trainer output. Expect `state/` to contain the recipe, preflight and trainer state. The serving directory holds the adapter and `checkpoint.json`. The worker checks the final step, language projection names and rank, then verifies copied adapter hashes before writing `complete.json`. Require the completion marker and matching hashes before inference. The serving bundle omits optimizer state.
+
+### Keep the training script and library together
+
+The H200 jobs used the public evaluator image's own `/workspace/scripts/training/sft.py` (SHA-256 `22b192b0451d3c5f1e7ab726921b18398146df791138309a5cb014b233a57ec6`) and its installed Halo package. To match this environment, stage only the project files, recipes and experiment documents into a clean `/work` folder. Keep both the checkout's `scripts` and `halo` directories off the import path inside that container.
+
+```bash
+# From the submission checkout on the host
+STAGE="$(mktemp -d)"
+git archive HEAD projects/eeg examples/sft agent-docs/eeg | tar -xf - -C "$STAGE"
+# Mount "$STAGE" read-only at /work, set the working directory to /work and PYTHONPATH=/work.
+```
+
+The first launch paired the checkout script with the installed library and stopped before training because the library did not accept the script’s `checkpoint_probe` argument. We corrected the launch environment without changing the training data or hyperparameters.
