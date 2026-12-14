@@ -20,7 +20,7 @@ SEED = 1042
 PAIR = ("native", "native_direct", "verbatim_direct", "correct_plan_committed", "correct_decision_reached")
 
 
-def _hosted(folder, expected, identity, freeze, encoded):
+def _hosted(folder, expected, identity, freeze, encoded, seed=SEED):
     payload = (folder / "checklist-trajectories.jsonl").read_bytes()
     raw = (folder / "checklist-results.json").read_bytes()
     verified = verify_native_artifacts(freeze, encoded, json.loads(raw), payload, checklist_control=True)
@@ -36,7 +36,7 @@ def _hosted(folder, expected, identity, freeze, encoded):
             saved["model"] != MODEL
             or saved["cohort"] != identity
             or saved["checklist"] != checklist_provenance()
-            or saved["requested_seed"] != SEED
+            or saved["requested_seed"] != seed
             or saved["request_timeout"] != 195
             or saved["archive_sha256"]
             != {
@@ -139,30 +139,32 @@ def _summarize(public, items, tasks, pairs, rows):
     }, trials
 
 
-def compare(kit, archive):
-    root = kit / "cohorts/synthetic"
+def compare(kit, archive, panel="synthetic", seed=SEED):
+    if panel not in ("synthetic", "blind") or seed not in (1042, 1043, 1044):
+        raise ValueError("Unknown native panel or seed")
+    root = kit / "cohorts" / panel
     replay.verify_panel(root, replay.panel_spec(root))
     public, identity, freeze, encoded, items, tasks, pairs = report.prepare(root)
-    original = report.read(EVIDENCE.parents[1] / "transfer-study/results/synthetic.json")
+    original = report.read(EVIDENCE.parents[1] / f"transfer-study/results/{panel}.json")
     if identity != original["identity"]:
         raise ValueError("Wrong synthetic cohort")
     results, trials = {}, {}
     settings = None
     for name in ("base", "original", "candidate", MODEL):
         if name == MODEL:
-            rows, hashes = _hosted(archive, settings, identity, freeze, encoded)
+            rows, hashes = _hosted(archive, settings, identity, freeze, encoded, seed)
         else:
-            folder = kit / "archives/synthetic" / str(SEED) / name
+            folder = kit / "archives" / panel / str(seed) / name
             arm = "checklist" if name == "base" else "trained_checklist"
             receipt = report.CANDIDATE if name == "candidate" else report.ORIGINAL
-            meta, rows, hashes = report.validate_arm(folder, arm, SEED, receipt, identity, freeze, encoded)
+            meta, rows, hashes = report.validate_arm(folder, arm, seed, receipt, identity, freeze, encoded)
             saved = original["results"][name + "_checklist"]
-            if hashes != saved["archives"][0] or (settings is not None and settings != meta):
+            if hashes != saved["archives"][seed - 1042] or (settings is not None and settings != meta):
                 raise ValueError("Qwen release archive or settings changed")
             settings = meta
         summary, matched = _summarize(public, items, tasks, pairs, rows)
         if name != MODEL:
-            reference = {r["recording"]: {k: int(r[k]) for k in PAIR} for r in saved["trials"] if r["seed"] == SEED}
+            reference = {r["recording"]: {k: int(r[k]) for k in PAIR} for r in saved["trials"] if r["seed"] == seed}
             if matched != reference:
                 raise ValueError("Qwen regrade differs from the release")
         results[name] = summary | {"archive_sha256": hashes}
@@ -177,7 +179,7 @@ def compare(kit, archive):
             contrasts[name] = comparisons
     return {
         "cohort": identity,
-        "qwen_seed": SEED,
+        "qwen_seed": seed,
         "hosted_sampling_attested": False,
         "hosted_checkpoint_attested": False,
         "results": results,
@@ -189,8 +191,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("kit", "archive", "output"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--panel", choices=("synthetic", "blind"), default="synthetic")
+    parser.add_argument("--seed", type=int, choices=(1042, 1043, 1044), default=1042)
     args = parser.parse_args()
-    scores = compare(args.kit, args.archive)
+    scores = compare(args.kit, args.archive, args.panel, args.seed)
     with args.output.open("x") as stream:
         json.dump(scores, stream, sort_keys=True, indent=2, allow_nan=False)
         stream.write("\n")

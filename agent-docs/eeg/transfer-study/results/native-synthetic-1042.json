@@ -1,0 +1,361 @@
+{
+  "cohort": {
+    "cases": 48,
+    "dataset_sha256": "122c78eda7b509e001c39e3c6e692837c9b0bb74d7d407749d2f1e0200fe1faa",
+    "evaluation_config_sha256": "f0bdbeb9f701597f9d847b5b7d2cf7dc5974f1b1cc3dbc641d8a85cfce3980ae",
+    "freeze_sha256": "d6b12d081f349f888dbc473f78b8f14eec1b82dafdb2750dc9715fff581ffa16"
+  },
+  "hosted_checkpoint_attested": false,
+  "hosted_sampling_attested": false,
+  "matched_pairs": {
+    "base": {
+      "correct_decision_reached": {
+        "hosted_only": 6,
+        "qwen_only": 1,
+        "tied": 17
+      },
+      "correct_plan_committed": {
+        "hosted_only": 6,
+        "qwen_only": 1,
+        "tied": 17
+      },
+      "native": {
+        "hosted_only": 21,
+        "qwen_only": 0,
+        "tied": 3
+      },
+      "native_direct": {
+        "hosted_only": 21,
+        "qwen_only": 0,
+        "tied": 3
+      },
+      "verbatim_direct": {
+        "hosted_only": 6,
+        "qwen_only": 1,
+        "tied": 17
+      }
+    },
+    "candidate": {
+      "correct_decision_reached": {
+        "hosted_only": 1,
+        "qwen_only": 1,
+        "tied": 22
+      },
+      "correct_plan_committed": {
+        "hosted_only": 1,
+        "qwen_only": 1,
+        "tied": 22
+      },
+      "native": {
+        "hosted_only": 1,
+        "qwen_only": 1,
+        "tied": 22
+      },
+      "native_direct": {
+        "hosted_only": 1,
+        "qwen_only": 1,
+        "tied": 22
+      },
+      "verbatim_direct": {
+        "hosted_only": 1,
+        "qwen_only": 1,
+        "tied": 22
+      }
+    },
+    "original": {
+      "correct_decision_reached": {
+        "hosted_only": 4,
+        "qwen_only": 1,
+        "tied": 19
+      },
+      "correct_plan_committed": {
+        "hosted_only": 4,
+        "qwen_only": 1,
+        "tied": 19
+      },
+      "native": {
+        "hosted_only": 4,
+        "qwen_only": 1,
+        "tied": 19
+      },
+      "native_direct": {
+        "hosted_only": 4,
+        "qwen_only": 1,
+        "tied": 19
+      },
+      "verbatim_direct": {
+        "hosted_only": 4,
+        "qwen_only": 1,
+        "tied": 19
+      }
+    }
+  },
+  "qwen_seed": 1042,
+  "results": {
+    "base": {
+      "archive_sha256": {
+        "results_sha256": "b9939226c54fb16eedd13f8b521fc210fc848cba8e8af8a08a1dc82a779d2f8b",
+        "trajectories_sha256": "2a18ff0dc9ce550ee157b0be4b5cb51256d26bbce9460c283d4d03c1bdbe16fb"
+      },
+      "attempted_plan_errors": {
+        "contrast": 2
+      },
+      "by_relation": {
+        "count_threshold": {
+          "correct_decision_reached": 8,
+          "correct_plan_committed": 8,
+          "native": 0,
+          "native_direct": 0,
+          "pairs": 8,
+          "verbatim_direct": 8
+        },
+        "invariant": {
+          "correct_decision_reached": 4,
+          "correct_plan_committed": 4,
+          "native": 0,
+          "native_direct": 0,
+          "pairs": 8,
+          "verbatim_direct": 4
+        },
+        "reversed": {
+          "correct_decision_reached": 6,
+          "correct_plan_committed": 6,
+          "native": 2,
+          "native_direct": 2,
+          "pairs": 8,
+          "verbatim_direct": 6
+        }
+      },
+      "episodes": {
+        "correct_decision_reached": 41,
+        "correct_plan_committed": 41,
+        "false_abstention": 1,
+        "incorrect_minimum": 4,
+        "incorrect_plan": 6,
+        "json": 31,
+        "native": 14,
+        "native_direct": 14,
+        "no_accepted_plan": 1,
+        "reminders": 32,
+        "requests": 48,
+        "submission_recorded": 16,
+        "tool_attempts": 207,
+        "truncated": 0,
+        "verbatim_direct": 41,
+        "verbatim_recorded": 31,
+        "wrong_direction_submitted": 1
+      },
+      "failure_causes": {
+        "abstention_not_submitted": 8,
+        "invented_receipt": 1,
+        "minimum_unit_silently_accepted": 4,
+        "plan_field_wrong": 2,
+        "submission_written_as_text": 19
+      },
+      "pairs": {
+        "correct_decision_reached": 18,
+        "correct_plan_committed": 18,
+        "native": 2,
+        "native_direct": 2,
+        "pairs": 24,
+        "verbatim_direct": 18
+      }
+    },
+    "candidate": {
+      "archive_sha256": {
+        "results_sha256": "b5dba712454fdd759e4b6f1d232bdb8bc12864ae1f2c78a796a61cf1b1efde7c",
+        "trajectories_sha256": "1ac8b35c7f4523f6ac2a07146170ed3fc323bdb61a569c9dc0afe709b25a8e41"
+      },
+      "attempted_plan_errors": {
+        "contrast": 1
+      },
+      "by_relation": {
+        "count_threshold": {
+          "correct_decision_reached": 8,
+          "correct_plan_committed": 8,
+          "native": 8,
+          "native_direct": 8,
+          "pairs": 8,
+          "verbatim_direct": 8
+        },
+        "invariant": {
+          "correct_decision_reached": 8,
+          "correct_plan_committed": 8,
+          "native": 8,
+          "native_direct": 8,
+          "pairs": 8,
+          "verbatim_direct": 8
+        },
+        "reversed": {
+          "correct_decision_reached": 7,
+          "correct_plan_committed": 7,
+          "native": 7,
+          "native_direct": 7,
+          "pairs": 8,
+          "verbatim_direct": 7
+        }
+      },
+      "episodes": {
+        "correct_decision_reached": 47,
+        "correct_plan_committed": 47,
+        "false_abstention": 0,
+        "incorrect_minimum": 0,
+        "incorrect_plan": 1,
+        "json": 0,
+        "native": 47,
+        "native_direct": 47,
+        "no_accepted_plan": 0,
+        "reminders": 0,
+        "requests": 48,
+        "submission_recorded": 48,
+        "tool_attempts": 245,
+        "truncated": 0,
+        "verbatim_direct": 47,
+        "verbatim_recorded": 0,
+        "wrong_direction_submitted": 1
+      },
+      "failure_causes": {
+        "plan_field_wrong": 1
+      },
+      "pairs": {
+        "correct_decision_reached": 23,
+        "correct_plan_committed": 23,
+        "native": 23,
+        "native_direct": 23,
+        "pairs": 24,
+        "verbatim_direct": 23
+      }
+    },
+    "openai/gpt-5.4": {
+      "archive_sha256": {
+        "results_sha256": "95f505c7559bbacd6f4353b214bb4e61c6e6630e1f7a4acd88d597c5eb149dd6",
+        "trajectories_sha256": "e3213e4b4374715573a2ae4d666238041bb79481f71105fe94d06d22d36d528a"
+      },
+      "attempted_plan_errors": {
+        "roi_profile": 1
+      },
+      "by_relation": {
+        "count_threshold": {
+          "correct_decision_reached": 8,
+          "correct_plan_committed": 8,
+          "native": 8,
+          "native_direct": 8,
+          "pairs": 8,
+          "verbatim_direct": 8
+        },
+        "invariant": {
+          "correct_decision_reached": 7,
+          "correct_plan_committed": 7,
+          "native": 7,
+          "native_direct": 7,
+          "pairs": 8,
+          "verbatim_direct": 7
+        },
+        "reversed": {
+          "correct_decision_reached": 8,
+          "correct_plan_committed": 8,
+          "native": 8,
+          "native_direct": 8,
+          "pairs": 8,
+          "verbatim_direct": 8
+        }
+      },
+      "episodes": {
+        "correct_decision_reached": 47,
+        "correct_plan_committed": 47,
+        "false_abstention": 0,
+        "incorrect_minimum": 0,
+        "incorrect_plan": 1,
+        "json": 0,
+        "native": 47,
+        "native_direct": 47,
+        "no_accepted_plan": 0,
+        "reminders": 0,
+        "requests": 48,
+        "submission_recorded": 48,
+        "tool_attempts": 240,
+        "truncated": 0,
+        "verbatim_direct": 47,
+        "verbatim_recorded": 0,
+        "wrong_direction_submitted": 0
+      },
+      "failure_causes": {
+        "plan_field_wrong": 1
+      },
+      "pairs": {
+        "correct_decision_reached": 23,
+        "correct_plan_committed": 23,
+        "native": 23,
+        "native_direct": 23,
+        "pairs": 24,
+        "verbatim_direct": 23
+      }
+    },
+    "original": {
+      "archive_sha256": {
+        "results_sha256": "c8708d54f7247e480fb590ba7a88381144a80fe6dcba83ffffc52488045bfb54",
+        "trajectories_sha256": "11db91efb80ccd2589459756c23e85b6a9a2417eec54b5b7b01c578cc7d498d4"
+      },
+      "attempted_plan_errors": {
+        "contrast": 1
+      },
+      "by_relation": {
+        "count_threshold": {
+          "correct_decision_reached": 8,
+          "correct_plan_committed": 8,
+          "native": 8,
+          "native_direct": 8,
+          "pairs": 8,
+          "verbatim_direct": 8
+        },
+        "invariant": {
+          "correct_decision_reached": 4,
+          "correct_plan_committed": 4,
+          "native": 4,
+          "native_direct": 4,
+          "pairs": 8,
+          "verbatim_direct": 4
+        },
+        "reversed": {
+          "correct_decision_reached": 8,
+          "correct_plan_committed": 8,
+          "native": 8,
+          "native_direct": 8,
+          "pairs": 8,
+          "verbatim_direct": 8
+        }
+      },
+      "episodes": {
+        "correct_decision_reached": 43,
+        "correct_plan_committed": 43,
+        "false_abstention": 0,
+        "incorrect_minimum": 4,
+        "incorrect_plan": 5,
+        "json": 0,
+        "native": 43,
+        "native_direct": 43,
+        "no_accepted_plan": 0,
+        "reminders": 0,
+        "requests": 48,
+        "submission_recorded": 48,
+        "tool_attempts": 240,
+        "truncated": 0,
+        "verbatim_direct": 43,
+        "verbatim_recorded": 0,
+        "wrong_direction_submitted": 1
+      },
+      "failure_causes": {
+        "minimum_unit_silently_accepted": 4,
+        "plan_field_wrong": 1
+      },
+      "pairs": {
+        "correct_decision_reached": 20,
+        "correct_plan_committed": 20,
+        "native": 20,
+        "native_direct": 20,
+        "pairs": 24,
+        "verbatim_direct": 20
+      }
+    }
+  }
+}

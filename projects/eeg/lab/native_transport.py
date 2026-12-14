@@ -16,12 +16,18 @@ from projects.eeg.evaluation.checklist import checklist_provenance, locked_check
 from projects.eeg.halo.bundle import verify_pilot_bundle
 
 _MODEL = "openai/gpt-5.4"
-_SEED = 1042
+_SEED = int(os.environ.get("EEG_NATIVE_PASS", "1042"))
+if _SEED not in (1042, 1043, 1044):
+    raise ValueError("Unknown native pass")
 _SYNTHETIC = {
     "cases": 48,
     "dataset_sha256": "122c78eda7b509e001c39e3c6e692837c9b0bb74d7d407749d2f1e0200fe1faa",
     "freeze_sha256": "d6b12d081f349f888dbc473f78b8f14eec1b82dafdb2750dc9715fff581ffa16",
     "evaluation_config_sha256": "f0bdbeb9f701597f9d847b5b7d2cf7dc5974f1b1cc3dbc641d8a85cfce3980ae",
+}
+_BLIND = _SYNTHETIC | {
+    "dataset_sha256": "21883d7973dfd4a91f11fbb0f8df9f1d366529ede743ad6cd3531caf98d844c0",
+    "freeze_sha256": "2e18a8bccd85cc833962aa209ba8808a7e3a91989654bbf2580e2d49bc889287",
 }
 _BAD_REQUEST = b'{"error":{"message":"Offline exchange failed","type":"invalid_request_error"}}'
 
@@ -129,9 +135,10 @@ def main() -> None:
         raise RuntimeError("Run inside Docker with --network none")
     pilot, queue, archive = Path("/pilot"), Path("/queue"), Path("/out")
     freeze = pilot / "trusted/freeze.json"
-    if hashlib.sha256(freeze.read_bytes()).hexdigest() != _SYNTHETIC["freeze_sha256"]:
+    expected_panel = _BLIND if os.environ.get("EEG_NATIVE_BLIND") == "1" else _SYNTHETIC
+    if hashlib.sha256(freeze.read_bytes()).hexdigest() != expected_panel["freeze_sha256"]:
         raise ValueError("Expected frozen synthetic pilot")
-    if verify_pilot_bundle(pilot, freeze) != _SYNTHETIC:
+    if verify_pilot_bundle(pilot, freeze) != expected_panel:
         raise ValueError("Synthetic pilot identity mismatch")
     results = archive / "checklist-results.json"
     trajectories = archive / "checklist-trajectories.jsonl"
@@ -196,7 +203,7 @@ def main() -> None:
         "requested_seed": _SEED,
         "workers": 4,
         "request_timeout": 195,
-        "cohort": _SYNTHETIC,
+        "cohort": expected_panel,
         "checklist": checklist_provenance(),
         "archive_sha256": {
             path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in (results, trajectories)
