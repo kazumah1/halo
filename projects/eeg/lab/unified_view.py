@@ -1,0 +1,68 @@
+"""Generate one local results viewer in offline isolation. Only saved grading runs execute model SQL."""
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+from projects.eeg.lab import paired_replay, paired_tasks, program_run, program_score, unified_panel
+
+UI = paired_replay.DOC / "unified-ui"
+
+
+def build(folder):
+    if unified_panel.freeze() != json.loads(unified_panel.LOCK.read_bytes()):
+        raise ValueError("Unexpected test inputs")
+    scores = unified_panel.compare(folder)
+    strings = {}
+
+    def key(text):
+        return strings.setdefault(text, len(strings))
+
+    cases = {}
+    for name, (spec, prompt) in unified_panel.design().items():
+        i, r, d, o = name.split("-")
+        case = cases.setdefault(i, {"names": [], "questions": {}})
+        if r != "person":
+            case["report"] = r
+        if d == o == "0":
+            case["names"] = [spec["first"], spec["second"]]
+        case["questions"][name] = {"prompt": key(prompt), "target": key(paired_tasks.gold(spec))}
+    outputs = {}
+    jobs = unified_panel.requests()
+    for arm in unified_panel.ARMS:
+        counts = Counter()
+        answers = {}
+        for row in program_run.verify(folder / (arm + ".jsonl"), jobs):
+            i, report, d, _ = row["id"].split("-")
+            status = (
+                unified_panel.grade(int(i), report, d, program_score._strip(row["text"]))
+                if row["finish"] == "stop"
+                else "length"
+            )
+            counts[status] += 1
+            answers.setdefault(row["id"], []).append([status, key(row["text"])])
+        expected = scores["arms"][arm]["scores"]["all"]
+        if (
+            len(answers) != 576
+            or any(len(a) != 3 for a in answers.values())
+            or any(n != expected[k] for k, n in counts.items())
+        ):
+            raise ValueError("Viewer does not match saved results")
+        outputs[arm] = answers
+    data = {"cases": cases, "outputs": outputs, "scores": scores, "strings": list(strings)}
+    payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
+    return (
+        (UI / "template.html")
+        .read_text()
+        .replace("/*STYLES*/", (UI / "view.css").read_text())
+        .replace("/*SCRIPT*/", (UI / "view.js").read_text())
+        .replace("PAYLOAD_JSON", payload)
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    sys.stdout.write(build(parser.parse_args().folder))
