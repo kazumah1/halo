@@ -35,3 +35,20 @@ These two half-data models answer a different question from the submitted full-d
 ## Post-hoc removal of the checklist
 
 After seeing the ceiling, repeat every arm once using the original brief prompt without the checklist. Use the same two adapters, three seeds, frozen recordings, tools, native grader and JSON recovery checks. The primary descriptive comparison is held versus familiar requests on this shorter prompt. Preserve all results. This is a diagnostic on the same items. It cannot replace the planned comparison or provide additional independent recordings.
+
+## Results without the checklist
+
+Without the checklist, the two adapters succeeded on 96/96 held-out requests and 96/96 familiar ones. On this shorter prompt the base scored 12/96 with first-response JSON recovery alone and 63/96 when reminders were allowed. Both adapters finished every request without reminders. The held minus familiar difference was 0.0 percentage points (95% recording bootstrap interval 0.0 to 0.0). Every observed difference was zero, so resampling these same recordings cannot reveal how often new cases might fail. The adapter selected the right plan on 96/96 held and 96/96 familiar requests, versus 80/96 for the base. A correct plan alone does not finish the task.
+
+| Prompt | Native base | Base, first JSON without reminders | Base, JSON with fallback | Familiar | Held out |
+|---|---:|---:|---:|---:|---:|
+| Checklist | 12 | 92 | 92 | 96 | 96 |
+| Short | 63 | 12 | 63 | 96 | 96 |
+
+The native client can issue a reminder. The first-JSON client accepts a valid first text submission or a direct tool submission before a reminder. The fallback client preserves the rest of the native interaction if no JSON submission was recorded. With the short prompt, the native base finished 12 before reminders and another 51 afterwards. The larger native count reflects those extra turns.
+
+Each entry counts successes out of 96 requests on the same 16 recordings. Both adapters saw the same two requests per recording in each of three passes. Each contributes one answer per recording and seed to each of the last two columns. JSON recovery re-reads an existing response, so it adds no model calls. The two training sets differ in recordings as well as configuration. This comparison is descriptive.
+
+One local evaluation process was killed before writing results for seed 1044 on the short prompt. We reran only that seed with the same frozen inputs, model receipts and settings. The other two seeds were retained. A separate serving attempt failed at image retrieval before inference.
+
+[Short-prompt counts and intervals](results/composition-plain.json) · [Replay both comparisons](PARITY_REPLAY.md) · [Archive hashes](parity.sha256)

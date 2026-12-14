@@ -41,6 +41,7 @@ REPO=kazumah/halo-eeg-alpha/resolve/main
 | Can it write reusable SQL instead? | [First query study](PROGRAM_RESULTS.md) | [Regrade](PROGRAM_REPRODUCE.md) |
 | What if names in the database change? | [Follow-up results](VARIED_RESULTS.md) | [Regrade](VARIED_REPRODUCE.md) |
 | Do the rules work across writing styles? | [Independent wording](NOTES_RESULTS.md) | [Regrade](INDEPENDENT_REPLAY.md) |
+| Can it combine settings never seen together? | [Complementary training sets](PARITY.md) | [Separate packets and offline replay](PARITY_REPLAY.md) |
 | Can another backbone learn this template? | [Ministral 3B](MINISTRAL_RESULTS.md) | [Regrade](INDEPENDENT_REPLAY.md) |
 
 The dataset contains requests, completions, training exports and measured input tables. The model archive contains four additional adapters under `candidate`, `control/candidate`, `program/candidate` and `varied/candidate`, including the training documents required to check their identities. A base or hosted response is an observation. It does not imply hosted weights are included or that a provider will reproduce identical text. No API key or paid service is needed to regrade.

@@ -18,9 +18,13 @@ On [24 participants in MPI-LEMON](../agent-docs/eeg/transfer-study/LEMON.md), th
 
 Separate query adapters tested whether a researcher could specify a group analysis in free text without sending participant values to the model. [Changing the label inventory](../agent-docs/eeg/transfer-study/VARIED_RESULTS.md) explained a large transfer failure. [New prose](../agent-docs/eeg/transfer-study/NOTES_RESULTS.md) exposed where the frozen parser broke. These are supplementary studies. The judge command evaluates the tool adapter.
 
+Two [additional adapters](../agent-docs/eeg/transfer-study/PARITY.md) trained on complementary halves of the protocol settings. With the checklist, they solved 96/96 held-out and 96/96 familiar requests. Base solved 12/96 through tools and 92/96 with JSON recovery. Without the checklist, the two adapters succeeded on 96/96 held-out requests and 96/96 familiar ones. On this shorter prompt the base scored 12/96 with first-response JSON recovery alone and 63/96 when reminders were allowed. Both adapters finished every request without reminders. The short prompt was a follow-up on the same 16 supported recordings. These are request counts. The primary result counts pairs.
+
 ## Platforms used
 
 Hugging Face Jobs ran the Halo training and protected H200 inference. The Hub and Space host the checkpoints, data and interactive writeup. Modal independently replayed the earlier sealed study on one H200 and a CPU evaluator for 11 minutes 37 seconds at $0 billed. OpenRouter supplied 3,168 synthetic-only calls to GPT-5.4 and Claude Sonnet 4.6 for tool, table and SQL controls ($13.71 reported). See the [article](../agent-docs/eeg/transfer-study/README.md) for the breakdown and the distinct adapters used in the supplemental studies. The prepaid Hugging Face balance fell by about $9.34 during the additional recording, table, SQL and single-pass replication studies. This is an account change across overlapping runs.
+
+The complementary split used two additional 64-step Halo fits and three inference jobs on single prepaid H200s, including a retry for one interrupted seed. One further attempt stopped before inference while fetching the image.
 
 ## Reproduction
 
