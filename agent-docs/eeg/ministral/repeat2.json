@@ -1,0 +1,834 @@
+{
+  "arms": {
+    "base": {
+      "by_edit": {
+        "count": {
+          "complete": 0,
+          "decision": 0,
+          "difference": 1,
+          "executed": 21,
+          "pairs": 24,
+          "qc": 1,
+          "requests": 48,
+          "shape": 10,
+          "solve": 0,
+          "truncated": 1,
+          "unknown_finish": 0,
+          "unwrapped": 40
+        },
+        "direction": {
+          "complete": 0,
+          "decision": 0,
+          "difference": 0,
+          "executed": 32,
+          "pairs": 24,
+          "qc": 0,
+          "requests": 48,
+          "shape": 10,
+          "solve": 0,
+          "truncated": 2,
+          "unknown_finish": 0,
+          "unwrapped": 40
+        },
+        "measure": {
+          "complete": 0,
+          "decision": 0,
+          "difference": 0,
+          "executed": 34,
+          "pairs": 24,
+          "qc": 0,
+          "requests": 48,
+          "shape": 15,
+          "solve": 0,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 47
+        },
+        "site": {
+          "complete": 0,
+          "decision": 0,
+          "difference": 0,
+          "executed": 25,
+          "pairs": 24,
+          "qc": 0,
+          "requests": 48,
+          "shape": 9,
+          "solve": 0,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 44
+        }
+      },
+      "by_repetition": {
+        "1": {
+          "complete": 0,
+          "decision": 0,
+          "difference": 1,
+          "executed": 41,
+          "pairs": 32,
+          "qc": 1,
+          "requests": 64,
+          "shape": 19,
+          "solve": 0,
+          "truncated": 1,
+          "unknown_finish": 0,
+          "unwrapped": 58
+        },
+        "2": {
+          "complete": 0,
+          "decision": 0,
+          "difference": 0,
+          "executed": 35,
+          "pairs": 32,
+          "qc": 0,
+          "requests": 64,
+          "shape": 11,
+          "solve": 0,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 55
+        },
+        "3": {
+          "complete": 0,
+          "decision": 0,
+          "difference": 0,
+          "executed": 36,
+          "pairs": 32,
+          "qc": 0,
+          "requests": 64,
+          "shape": 14,
+          "solve": 0,
+          "truncated": 2,
+          "unknown_finish": 0,
+          "unwrapped": 58
+        }
+      },
+      "complete": 0,
+      "decision": 0,
+      "difference": 1,
+      "executed": 112,
+      "pairs": 96,
+      "qc": 1,
+      "requests": 192,
+      "shape": 44,
+      "solve": 0,
+      "truncated": 3,
+      "unknown_finish": 0,
+      "unwrapped": 171
+    },
+    "base_demo": {
+      "by_edit": {
+        "count": {
+          "complete": 1,
+          "decision": 5,
+          "difference": 5,
+          "executed": 25,
+          "pairs": 24,
+          "qc": 6,
+          "requests": 48,
+          "shape": 18,
+          "solve": 4,
+          "truncated": 1,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "direction": {
+          "complete": 0,
+          "decision": 0,
+          "difference": 3,
+          "executed": 18,
+          "pairs": 24,
+          "qc": 5,
+          "requests": 48,
+          "shape": 16,
+          "solve": 0,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "measure": {
+          "complete": 0,
+          "decision": 0,
+          "difference": 2,
+          "executed": 16,
+          "pairs": 24,
+          "qc": 3,
+          "requests": 48,
+          "shape": 13,
+          "solve": 0,
+          "truncated": 1,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "site": {
+          "complete": 0,
+          "decision": 0,
+          "difference": 2,
+          "executed": 13,
+          "pairs": 24,
+          "qc": 2,
+          "requests": 48,
+          "shape": 12,
+          "solve": 0,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "by_repetition": {
+        "1": {
+          "complete": 0,
+          "decision": 2,
+          "difference": 2,
+          "executed": 24,
+          "pairs": 32,
+          "qc": 5,
+          "requests": 64,
+          "shape": 23,
+          "solve": 1,
+          "truncated": 1,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "2": {
+          "complete": 1,
+          "decision": 2,
+          "difference": 5,
+          "executed": 24,
+          "pairs": 32,
+          "qc": 5,
+          "requests": 64,
+          "shape": 17,
+          "solve": 2,
+          "truncated": 1,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "3": {
+          "complete": 0,
+          "decision": 1,
+          "difference": 5,
+          "executed": 24,
+          "pairs": 32,
+          "qc": 6,
+          "requests": 64,
+          "shape": 19,
+          "solve": 1,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "complete": 1,
+      "decision": 5,
+      "difference": 12,
+      "executed": 72,
+      "pairs": 96,
+      "qc": 16,
+      "requests": 192,
+      "shape": 59,
+      "solve": 4,
+      "truncated": 2,
+      "unknown_finish": 0,
+      "unwrapped": 0
+    },
+    "parser": {
+      "by_edit": {
+        "count": {
+          "complete": 15,
+          "decision": 30,
+          "difference": 30,
+          "executed": 30,
+          "pairs": 24,
+          "qc": 30,
+          "requests": 48,
+          "shape": 30,
+          "solve": 30,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "direction": {
+          "complete": 9,
+          "decision": 18,
+          "difference": 18,
+          "executed": 18,
+          "pairs": 24,
+          "qc": 18,
+          "requests": 48,
+          "shape": 18,
+          "solve": 18,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "measure": {
+          "complete": 15,
+          "decision": 30,
+          "difference": 30,
+          "executed": 30,
+          "pairs": 24,
+          "qc": 30,
+          "requests": 48,
+          "shape": 30,
+          "solve": 30,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "site": {
+          "complete": 18,
+          "decision": 36,
+          "difference": 36,
+          "executed": 36,
+          "pairs": 24,
+          "qc": 36,
+          "requests": 48,
+          "shape": 36,
+          "solve": 36,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "by_repetition": {
+        "1": {
+          "complete": 19,
+          "decision": 38,
+          "difference": 38,
+          "executed": 38,
+          "pairs": 32,
+          "qc": 38,
+          "requests": 64,
+          "shape": 38,
+          "solve": 38,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "2": {
+          "complete": 19,
+          "decision": 38,
+          "difference": 38,
+          "executed": 38,
+          "pairs": 32,
+          "qc": 38,
+          "requests": 64,
+          "shape": 38,
+          "solve": 38,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "3": {
+          "complete": 19,
+          "decision": 38,
+          "difference": 38,
+          "executed": 38,
+          "pairs": 32,
+          "qc": 38,
+          "requests": 64,
+          "shape": 38,
+          "solve": 38,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "complete": 57,
+      "decision": 114,
+      "difference": 114,
+      "executed": 114,
+      "pairs": 96,
+      "qc": 114,
+      "requests": 192,
+      "shape": 114,
+      "solve": 114,
+      "truncated": 0,
+      "unknown_finish": 0,
+      "unwrapped": 0
+    },
+    "varied": {
+      "by_edit": {
+        "count": {
+          "complete": 21,
+          "decision": 42,
+          "difference": 48,
+          "executed": 48,
+          "pairs": 24,
+          "qc": 48,
+          "requests": 48,
+          "shape": 48,
+          "solve": 42,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "direction": {
+          "complete": 24,
+          "decision": 48,
+          "difference": 48,
+          "executed": 48,
+          "pairs": 24,
+          "qc": 48,
+          "requests": 48,
+          "shape": 48,
+          "solve": 48,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "measure": {
+          "complete": 24,
+          "decision": 48,
+          "difference": 48,
+          "executed": 48,
+          "pairs": 24,
+          "qc": 48,
+          "requests": 48,
+          "shape": 48,
+          "solve": 48,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "site": {
+          "complete": 21,
+          "decision": 45,
+          "difference": 45,
+          "executed": 48,
+          "pairs": 24,
+          "qc": 45,
+          "requests": 48,
+          "shape": 48,
+          "solve": 45,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "by_repetition": {
+        "1": {
+          "complete": 30,
+          "decision": 61,
+          "difference": 63,
+          "executed": 64,
+          "pairs": 32,
+          "qc": 63,
+          "requests": 64,
+          "shape": 64,
+          "solve": 61,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "2": {
+          "complete": 30,
+          "decision": 61,
+          "difference": 63,
+          "executed": 64,
+          "pairs": 32,
+          "qc": 63,
+          "requests": 64,
+          "shape": 64,
+          "solve": 61,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        },
+        "3": {
+          "complete": 30,
+          "decision": 61,
+          "difference": 63,
+          "executed": 64,
+          "pairs": 32,
+          "qc": 63,
+          "requests": 64,
+          "shape": 64,
+          "solve": 61,
+          "truncated": 0,
+          "unknown_finish": 0,
+          "unwrapped": 0
+        }
+      },
+      "complete": 90,
+      "decision": 183,
+      "difference": 189,
+      "executed": 192,
+      "pairs": 96,
+      "qc": 189,
+      "requests": 192,
+      "shape": 192,
+      "solve": 183,
+      "truncated": 0,
+      "unknown_finish": 0,
+      "unwrapped": 0
+    }
+  },
+  "comparisons": {
+    "varied_minus_base": {
+      "complete": {
+        "by_edit": {
+          "count": {
+            "ci95": [
+              0.625,
+              1.0
+            ],
+            "delta": 0.875,
+            "gained": 7,
+            "lost": 0,
+            "tied": 1
+          },
+          "direction": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0,
+            "gained": 8,
+            "lost": 0,
+            "tied": 0
+          },
+          "measure": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0,
+            "gained": 8,
+            "lost": 0,
+            "tied": 0
+          },
+          "site": {
+            "ci95": [
+              0.625,
+              1.0
+            ],
+            "delta": 0.875,
+            "gained": 7,
+            "lost": 0,
+            "tied": 1
+          }
+        },
+        "ci95": [
+          0.84375,
+          1.0
+        ],
+        "delta": 0.9375,
+        "gained": 30,
+        "lost": 0,
+        "tied": 2
+      },
+      "solve": {
+        "by_edit": {
+          "count": {
+            "ci95": [
+              0.625,
+              1.0
+            ],
+            "delta": 0.875,
+            "gained": 7,
+            "lost": 0,
+            "tied": 1
+          },
+          "direction": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0,
+            "gained": 8,
+            "lost": 0,
+            "tied": 0
+          },
+          "measure": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0,
+            "gained": 8,
+            "lost": 0,
+            "tied": 0
+          },
+          "site": {
+            "ci95": [
+              0.8125,
+              1.0
+            ],
+            "delta": 0.9375,
+            "gained": 8,
+            "lost": 0,
+            "tied": 0
+          }
+        },
+        "ci95": [
+          0.875,
+          1.0
+        ],
+        "delta": 0.953125,
+        "gained": 31,
+        "lost": 0,
+        "tied": 1
+      }
+    },
+    "varied_minus_base_demo": {
+      "complete": {
+        "by_edit": {
+          "count": {
+            "ci95": [
+              0.5833333333333333,
+              1.0
+            ],
+            "delta": 0.8333333333333333,
+            "gained": 7,
+            "lost": 0,
+            "tied": 1
+          },
+          "direction": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0,
+            "gained": 8,
+            "lost": 0,
+            "tied": 0
+          },
+          "measure": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0,
+            "gained": 8,
+            "lost": 0,
+            "tied": 0
+          },
+          "site": {
+            "ci95": [
+              0.625,
+              1.0
+            ],
+            "delta": 0.875,
+            "gained": 7,
+            "lost": 0,
+            "tied": 1
+          }
+        },
+        "ci95": [
+          0.8333333333333333,
+          1.0
+        ],
+        "delta": 0.9270833333333333,
+        "gained": 30,
+        "lost": 0,
+        "tied": 2
+      },
+      "solve": {
+        "by_edit": {
+          "count": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "delta": 0.7916666666666666,
+            "gained": 7,
+            "lost": 0,
+            "tied": 1
+          },
+          "direction": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0,
+            "gained": 8,
+            "lost": 0,
+            "tied": 0
+          },
+          "measure": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0,
+            "gained": 8,
+            "lost": 0,
+            "tied": 0
+          },
+          "site": {
+            "ci95": [
+              0.8125,
+              1.0
+            ],
+            "delta": 0.9375,
+            "gained": 8,
+            "lost": 0,
+            "tied": 0
+          }
+        },
+        "ci95": [
+          0.8541666666666666,
+          1.0
+        ],
+        "delta": 0.9322916666666667,
+        "gained": 31,
+        "lost": 0,
+        "tied": 1
+      }
+    },
+    "varied_minus_parser": {
+      "complete": {
+        "by_edit": {
+          "count": {
+            "ci95": [
+              -0.25,
+              0.75
+            ],
+            "delta": 0.25,
+            "gained": 3,
+            "lost": 1,
+            "tied": 4
+          },
+          "direction": {
+            "ci95": [
+              0.25,
+              0.875
+            ],
+            "delta": 0.625,
+            "gained": 5,
+            "lost": 0,
+            "tied": 3
+          },
+          "measure": {
+            "ci95": [
+              0.125,
+              0.75
+            ],
+            "delta": 0.375,
+            "gained": 3,
+            "lost": 0,
+            "tied": 5
+          },
+          "site": {
+            "ci95": [
+              -0.25,
+              0.5
+            ],
+            "delta": 0.125,
+            "gained": 2,
+            "lost": 1,
+            "tied": 5
+          }
+        },
+        "ci95": [
+          0.15625,
+          0.53125
+        ],
+        "delta": 0.34375,
+        "gained": 13,
+        "lost": 2,
+        "tied": 17
+      },
+      "solve": {
+        "by_edit": {
+          "count": {
+            "ci95": [
+              -0.25,
+              0.75
+            ],
+            "delta": 0.25,
+            "gained": 3,
+            "lost": 1,
+            "tied": 4
+          },
+          "direction": {
+            "ci95": [
+              0.25,
+              0.875
+            ],
+            "delta": 0.625,
+            "gained": 5,
+            "lost": 0,
+            "tied": 3
+          },
+          "measure": {
+            "ci95": [
+              0.125,
+              0.75
+            ],
+            "delta": 0.375,
+            "gained": 3,
+            "lost": 0,
+            "tied": 5
+          },
+          "site": {
+            "ci95": [
+              -0.125,
+              0.5625
+            ],
+            "delta": 0.1875,
+            "gained": 2,
+            "lost": 1,
+            "tied": 5
+          }
+        },
+        "ci95": [
+          0.171875,
+          0.546875
+        ],
+        "delta": 0.359375,
+        "gained": 13,
+        "lost": 2,
+        "tied": 17
+      }
+    }
+  },
+  "general": {
+    "base": {
+      "general_knowledge": {
+        "correct": 27,
+        "total": 36,
+        "truncated": 0
+      },
+      "instruction_following": {
+        "correct": 18,
+        "total": 36,
+        "truncated": 0
+      },
+      "math": {
+        "correct": 4,
+        "total": 36,
+        "truncated": 0
+      },
+      "tool_arguments": {
+        "correct": 0,
+        "total": 36,
+        "truncated": 4
+      }
+    },
+    "varied": {
+      "general_knowledge": {
+        "correct": 30,
+        "total": 36,
+        "truncated": 0
+      },
+      "instruction_following": {
+        "correct": 15,
+        "total": 36,
+        "truncated": 0
+      },
+      "math": {
+        "correct": 3,
+        "total": 36,
+        "truncated": 0
+      },
+      "tool_arguments": {
+        "correct": 14,
+        "total": 36,
+        "truncated": 0
+      }
+    }
+  }
+}

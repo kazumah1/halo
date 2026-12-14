@@ -1,0 +1,109 @@
+{
+  "arms": {
+    "base": {
+      "by_edit": {
+        "count": {
+          "complete": 0,
+          "executed": 2,
+          "pairs": 8,
+          "requests": 16,
+          "shape": 2,
+          "solve": 0,
+          "truncated": 0,
+          "unwrapped": 0
+        },
+        "direction": {
+          "complete": 0,
+          "executed": 4,
+          "pairs": 8,
+          "requests": 16,
+          "shape": 2,
+          "solve": 0,
+          "truncated": 0,
+          "unwrapped": 0
+        },
+        "measure": {
+          "complete": 0,
+          "executed": 5,
+          "pairs": 8,
+          "requests": 16,
+          "shape": 4,
+          "solve": 0,
+          "truncated": 0,
+          "unwrapped": 0
+        },
+        "site": {
+          "complete": 0,
+          "executed": 5,
+          "pairs": 8,
+          "requests": 16,
+          "shape": 5,
+          "solve": 0,
+          "truncated": 0,
+          "unwrapped": 0
+        }
+      },
+      "complete": 0,
+      "executed": 16,
+      "pairs": 32,
+      "requests": 64,
+      "shape": 13,
+      "solve": 0,
+      "truncated": 0,
+      "unwrapped": 0
+    },
+    "varied": {
+      "by_edit": {
+        "count": {
+          "complete": 5,
+          "executed": 12,
+          "pairs": 8,
+          "requests": 16,
+          "shape": 12,
+          "solve": 11,
+          "truncated": 0,
+          "unwrapped": 0
+        },
+        "direction": {
+          "complete": 5,
+          "executed": 10,
+          "pairs": 8,
+          "requests": 16,
+          "shape": 10,
+          "solve": 10,
+          "truncated": 0,
+          "unwrapped": 0
+        },
+        "measure": {
+          "complete": 2,
+          "executed": 12,
+          "pairs": 8,
+          "requests": 16,
+          "shape": 12,
+          "solve": 7,
+          "truncated": 0,
+          "unwrapped": 0
+        },
+        "site": {
+          "complete": 3,
+          "executed": 7,
+          "pairs": 8,
+          "requests": 16,
+          "shape": 7,
+          "solve": 7,
+          "truncated": 0,
+          "unwrapped": 0
+        }
+      },
+      "complete": 15,
+      "executed": 41,
+      "pairs": 32,
+      "requests": 64,
+      "shape": 41,
+      "solve": 35,
+      "truncated": 0,
+      "unwrapped": 0
+    }
+  },
+  "mode": "renamed_example"
+}

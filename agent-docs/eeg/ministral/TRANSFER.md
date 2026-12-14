@@ -11,3 +11,17 @@ Grade each person from exact decimal values using the frozen count threshold, eq
 ## Post-hoc check with one example
 
 The unchanged adapter passed 30/32 pairs with renamed columns but 0/32 for grouped output. After seeing that gap we added one example for **both** tasks and both models, keeping all other settings. The example uses the first training request with a correct answer for the changed interface. In the grouping example the demonstration supplies the structure of the additional aggregation. This measures the value of supplying a template on already inspected tasks. It cannot establish independent generalization. [Locked demonstration requests](example-lock.json).
+
+## Outcomes
+
+| Condition | Base pairs | SFT pairs | Base requests | SFT requests |
+|---|---:|---:|---:|---:|
+| Original interface, first pass | 0/32 | 31/32 | 0/64 | 62/64 |
+| [Renamed](renamed.json) | 0/32 | 30/32 | 0/64 | 60/64 |
+| [Grouped](summary.json) | 0/32 | 0/32 | 0/64 | 0/64 |
+| [Renamed with one example](renamed-example.json) | 0/32 | 15/32 | 0/64 | 35/64 |
+| [Grouped with one example](summary-example.json) | 0/32 | 0/32 | 1/64 | 0/64 |
+
+All 64 trained queries executed with the renamed schema. None executed successfully across both tables for the grouped report. For example, the first grouped answer attempted to group by a decision that its inner query had never computed. Both sets of 64 reference answers passed. All 128 paired swaps failed.
+
+A different field name and a different analysis are two distinct obstacles. The former cost one completed pair here. Grouping required a new aggregation and exposed a much larger weakness. A demonstration did not fix it, and it made renamed queries less reliable. Treat these results as a warning against silently extending the supported interface. [Regrade the two studies](SENSITIVITY.md).

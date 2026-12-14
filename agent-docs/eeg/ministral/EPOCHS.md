@@ -44,3 +44,17 @@ For example, in pair 2 both trained queries looked up `Stop peak` and `Go peak` 
 The sorted inventory resolved all six suffix errors, but the adapter fell from 57 to 43 correct requests. Eighteen of the 21 failures exactly matched the SQL for reversing the requested subtraction. They occurred where ascending order put the second condition first.
 
 To test whether this is an ordering effect, repeat the same inventory run with only the two names exchanged. Keep all three arms and 64 prompts. Compare exact matches to the reversed query, question-level switches between the correct and reversed queries, and accuracy split by whether the inventory order matches the requested subtraction. Count all other errors separately. This follow-up is exploratory and uses the same test cases. [Reverse-order inputs](../transfer-study/epoch-descending.json).
+
+### Result of exchanging the names
+
+The reference list alone could change the sign. Consider the same question twice, first with the list in the requested order of subtraction, then in the opposite order. On **42 of 64 questions**, the adapter went from the exact reference SQL to the exact SQL for the reverse subtraction. It stayed exact on 18 and matched neither string on four. Across both runs, all 42 exact reversals occurred when list order opposed the request. This string diagnostic is deliberately narrow. A different query can compute the same answer.
+
+| Prompt | Untuned | Untuned with examples | Trial adapter | Complete adapter pairs |
+|---|---:|---:|---:|---:|
+| Original | 0/64 | 4/64 | 57/64 | 28/32 |
+| Names ascending | 0/64 | 5/64 | 43/64 | 19/32 |
+| Names descending | 0/64 | 12/64 | 37/64 | 17/32 |
+
+The table uses execution on both hidden databases. Repeating the same items isolates sensitivity to irrelevant order. It gives no additional independent test cases. For a researcher this is a reason to verify the direction of the contrast before using a generated query, even if it runs successfully.
+
+[Ascending](epoch-inventory.json) · [Descending](epoch-descending.json) · [Paired query comparison](epoch-order.json)

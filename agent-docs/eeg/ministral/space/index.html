@@ -11,7 +11,7 @@
 <main>
 <header><div><div class="kicker">White Circle Halo Competition &nbsp; / &nbsp; ft-mistral</div><h1>One word can break a correct calculation.</h1></div>
 <div><p>A researcher wants a difference for each participant, but only if every selected electrode has enough usable trials. Can a small model turn the request into a query without seeing anyone’s measurements?</p>
-<p>Halo-tuned Ministral 3B passed <strong>88 of 96</strong> paired trials. Untuned, it passed zero. The trained queries got every numerical difference right. All 14 failed responses returned the wrong word for a tie.</p><p class="small">Team lead <strong>@kazumah1</strong> · 32 synthetic pairs · three sampling seeds</p></div></header>
+<p>Halo-tuned Ministral 3B passed <strong>88 of 96</strong> paired trials. Untuned, it passed zero. The trained queries got every numerical difference right. All 14 failed responses returned the wrong word for a tie.</p><p>Three new fits with the same training seed scored 73, 90 and 94 of 96. The headline describes the original checkpoint. <a href="trials.html">Explore the separate trial-level study →</a></p><p class="small">Team lead <strong>@kazumah1</strong> · 32 synthetic pairs · three sampling seeds</p></div></header>
 <section id="viewer" aria-label="Replay an archived request">
 <div class="controls">
 <label>Pair and edit<select id="pair"></select></label>
@@ -57,15 +57,31 @@
 </tbody></table>
 <p>We then commissioned 48 fresh instructions from another AI agent. Over three passes the adapter scored 88/144 versus 90/144. Extraction and formatting improved. Filtering and ordering got worse. The 95% interval for the difference spans −12.5 to +10.4 points. We cannot rule out regressions. We would enable this adapter only for this query family. These are research examples without clinical validation.</p>
 </div></article>
-<article id="resources"><div><div class="kicker">04 / Materials</div><h2>Reproduce the study</h2></div><div class="text">
+<article><div><div class="kicker">04 / Transfer</div><h2>Can it combine two operations?</h2></div><div class="text">
+<p>Imagine asking for each person’s largest percentage change after dropping noisy trials. Getting this right means filtering individual trials, checking that enough survive in each condition, computing the percentage for each trial and only then taking a maximum. Reversing the final subtraction changes the sign.</p>
+<p>We trained a <strong>separate 3B adapter</strong> on three combinations. It saw averages of percentages, plus averages and maxima of differences. We kept maxima of percentages out of both training and validation. A separate AI writer wrote 32 new question pairs without seeing examples or results. The model saw only the schema and question. We tested each query on two hidden synthetic tables.</p>
+<table><thead><tr><th>One pass</th><th>Held out</th><th>All requests</th></tr></thead><tbody>
+<tr><th>Untuned</th><td>0/16</td><td>0/64</td></tr>
+<tr><th>Untuned + 3 examples</th><td>2/16</td><td>4/64</td></tr>
+<tr><th>Trial adapter</th><td>12/16</td><td>57/64</td></tr>
+<tr><th>Claude Sonnet 4.6</th><td>16/16</td><td>61/64</td></tr>
+<tr><th>GPT-5.4</th><td>16/16</td><td>64/64</td></tr>
+</tbody></table>
+<p>The small model recombined familiar operations on 12 new requests. Both hosted models did better. <a href="trials.html">Inspect the questions, rejected trials and results</a> or <a href="https://github.com/kazumah1/halo/blob/ft-mistral-eeg/agent-docs/eeg/ministral/EPOCHS.md">read the protocol</a>.</p>
+<h3>One harmless-looking change can flip the answer</h3>
+<p>In a follow-up we listed the two condition names, then swapped their order without changing the question. On 42 of 64 requests, the trial adapter generated exactly the right SQL when the names appeared in the requested order and exactly the reverse subtraction when they did not. A query can run and still give a researcher the wrong sign.</p>
+<h3>How far does the original model travel?</h3>
+<p>Renaming the fields cost the original adapter one pair on the first pass, from 31/32 to 30/32. Asking for a grouped summary instead cost it all 32. Giving one worked example left it at zero. On a separate set of 32 new pairs over three seeds, preference training reduced completion from 93/96 to 66/96. We kept the original model. <a href="https://github.com/kazumah1/halo/blob/ft-mistral-eeg/agent-docs/eeg/ministral/SENSITIVITY.md">Regrade these controls and the three retrains</a>.</p>
+</div></article>
+<article id="resources"><div><div class="kicker">05 / Materials</div><h2>Reproduce the study</h2></div><div class="text">
 <div class="links"><a href="https://github.com/kazumah1/halo/tree/ft-mistral-eeg/agent-docs/eeg/ministral">Instructions ↗</a>
 <a href="https://huggingface.co/kazumah/halo-eeg-ministral">Adapter ↗</a><a href="https://huggingface.co/datasets/kazumah/halo-eeg-ministral">Data and answers ↗</a></div>
 <p>From the submission checkout on a Linux Docker host with one H200, run</p>
 <pre>python -m projects.eeg.lab.ministral_judge</pre>
 <p>Generation uses a fixed revision of Ministral 3 3B Instruct BF16 and three seeds, 1042 through 1044. The grader runs in an offline container. Our measurements used a remote H200 and a separate local grader. We verified the archived replay. Full single-host runtime remains unmeasured.</p>
 <h3>Platforms used</h3>
-<p>OpenRouter supplied 128 synthetic-only requests for the additional Claude and GPT comparison. Reported cost was $0.87 in credits. No participant data went to either provider.</p>
-<p>Hugging Face Jobs supplied a prepaid H200 for Halo training and inference. Training took 229.8 seconds in the trainer. The three-seed run and instruction follow-up together used about $0.50 in prepaid credits. The Hub stores the weights and data. This static Hugging Face Space replays the answers. Local Docker ran the Halo evaluator. The queries ran only against disposable SQLite databases.</p>
+<p>OpenRouter supplied 256 synthetic-only requests across the two Claude and GPT comparisons. Reported cost was $1.40 in credits. No participant data went to either provider.</p>
+<p>Hugging Face Jobs supplied a prepaid H200 for Halo training and inference. Training took 229.8 seconds in the trainer. The three-seed run and instruction follow-up together used about $0.50 in prepaid credits. Nine additional prepaid H200 jobs covered three retrains, preference training, two interface checks, trial training and two label-order controls. The retrain trainers took 240.4, 248.9 and 216.3 seconds. The trial trainer took 207.4 seconds. These times exclude setup and scoring. The Hub stores the weights and data. This static Hugging Face Space replays the answers. Local Docker ran the Halo evaluator. The queries ran only against disposable SQLite databases.</p>
 </div></article>
 </main>
 <footer>White Circle Halo Competition · Team lead @kazumah1 · ft-mistral</footer>

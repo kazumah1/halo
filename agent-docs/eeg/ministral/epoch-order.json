@@ -1,0 +1,62 @@
+{
+  "base": {
+    "aligned": {
+      "other": 64
+    },
+    "aligned_to_opposed": {
+      "other to other": 64
+    },
+    "ascending": {
+      "other": 64
+    },
+    "descending": {
+      "other": 64
+    },
+    "opposed": {
+      "other": 64
+    }
+  },
+  "base_demo": {
+    "aligned": {
+      "other": 64
+    },
+    "aligned_to_opposed": {
+      "other to other": 64
+    },
+    "ascending": {
+      "other": 64
+    },
+    "descending": {
+      "other": 64
+    },
+    "opposed": {
+      "other": 64
+    }
+  },
+  "varied": {
+    "aligned": {
+      "exact": 60,
+      "other": 4
+    },
+    "aligned_to_opposed": {
+      "exact to exact": 18,
+      "exact to reversed": 42,
+      "other to other": 4
+    },
+    "ascending": {
+      "exact": 42,
+      "other": 4,
+      "reversed": 18
+    },
+    "descending": {
+      "exact": 36,
+      "other": 4,
+      "reversed": 24
+    },
+    "opposed": {
+      "exact": 18,
+      "other": 4,
+      "reversed": 42
+    }
+  }
+}
