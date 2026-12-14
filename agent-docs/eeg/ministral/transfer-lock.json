@@ -1,0 +1,20 @@
+{
+  "renamed": {
+    "batch": 32,
+    "cohorts_and_targets": "e742b74be833cfc6d569b65323681f41db35d2d3758fd37fbc4a11802376e0db",
+    "config": "8e003a451d2d30e82721c0c2290f9633a1660e4b24a24615b1138b9ff44d14cc",
+    "mode": "renamed",
+    "pairs": "653a00cdf3e9982321544499c64d88d63e610c6104199ea9682a632f3006981a",
+    "requests": "2c268c2abd056ea112afd0f1d8d853f1412cdde69d120567434d93eda43bc4d8",
+    "weights": "b6f569a8047a3bf3c2a8abeb4fbfcc7bfad2b48050449db3c43737d739db4dbc"
+  },
+  "summary": {
+    "batch": 32,
+    "cohorts_and_targets": "bf9b4473b9539767f97258cc4a6c6912253c6631633112375f9b903f94094ff2",
+    "config": "8e003a451d2d30e82721c0c2290f9633a1660e4b24a24615b1138b9ff44d14cc",
+    "mode": "summary",
+    "pairs": "653a00cdf3e9982321544499c64d88d63e610c6104199ea9682a632f3006981a",
+    "requests": "2de5faf6bad7fd6fb67dfb98760802020c565dc409c14ec39d9f3d3f4392fad6",
+    "weights": "b6f569a8047a3bf3c2a8abeb4fbfcc7bfad2b48050449db3c43737d739db4dbc"
+  }
+}
