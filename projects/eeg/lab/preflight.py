@@ -74,11 +74,9 @@ def bake(root, tokenizer_dir, output):
                     raise ValueError("Halo rejected example")
                 labels = collate([processed])["labels"][0].tolist()
                 kept = [t for t in labels if t != LABEL_IGNORE_INDEX]
-                if (
-                    tokenizer.decode(kept, skip_special_tokens=True).strip()
-                    != json.loads(row["messages"])[-1]["content"]
-                ):
-                    raise ValueError("Training labels differ from the requested answer")
+                answer = json.loads(row["messages"])[-1]["content"]
+                if tokenizer.decode(kept) != "<|im_start|>assistant\n" + answer + "<|im_end|>":
+                    raise ValueError("Halo labels differ from the assistant turn")
                 count += len(kept)
             report["splits"][key] = {
                 "rows": len(expected),
