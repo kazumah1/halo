@@ -1,0 +1,434 @@
+[
+  {
+    "first": "Farune",
+    "second": "Melbor kite",
+    "context": "A photodiode marked the onset of each image.",
+    "request": "At F3, measure peak percent power change. Allow artifacts up to and including 62 µV and require at least 8 retained trials per condition.",
+    "forward": "Compute Farune minus Melbor kite.",
+    "backward": "Subtract Farune from Melbor kite.",
+    "stat": "Report the standard error of the mean difference across complete pairs."
+  },
+  {
+    "first": "Kemtal arc",
+    "second": "Lodessa",
+    "context": "The recordings came from a study of delayed recognition.",
+    "request": "After rejecting artifacts over 75 microvolts, estimate mean baseline-corrected voltage at Oz wherever a participant has at least 3 surviving trials in a condition.",
+    "forward": "Give Kemtal arc a weight of +1 and Lodessa a weight of −1.",
+    "backward": "Give Kemtal arc a weight of −1 and Lodessa a weight of +1.",
+    "stat": "Give the sample variance of the differences across complete pairs."
+  },
+  {
+    "first": "Zemira",
+    "second": "Orvello",
+    "context": "Participants listened to a sequence of brief tones with their eyes open.",
+    "request": "Apply an inclusive upper bound of 88 µV to the artifact measure. I want mean percent power change at CPz, based on at least 4 accepted trials in each condition per participant.",
+    "forward": "Calculate a paired difference of Zemira minus Orvello.",
+    "backward": "Calculate a paired difference by subtracting Zemira from Orvello.",
+    "stat": "Report a 95% normal confidence interval for the mean difference across complete pairs."
+  },
+  {
+    "first": "Tashun bloom",
+    "second": "Peltri fan",
+    "context": "The team repeated the visual search task after a short rest.",
+    "request": "Could you give me mean percent power change at Fz using only trials with artifact readings of 101 microvolts or less? Require at least 5 of those trials in each condition for each individual.",
+    "forward": "Define the signed contrast as Tashun bloom less the value of Peltri fan.",
+    "backward": "Define the signed contrast by subtracting Tashun bloom from Peltri fan.",
+    "stat": "What fraction of complete pairs have a strictly positive difference?"
+  },
+  {
+    "first": "Novali",
+    "second": "Gundel crest",
+    "context": "The technician checked electrode contact between blocks.",
+    "request": "Please use C3 for the estimate of the largest baseline-corrected voltage. Set the artifact ceiling to 66 µV inclusive and the minimum usable trial count to 6 per participant per condition.",
+    "forward": "Define each difference as the result for Novali minus the result for Gundel crest.",
+    "backward": "To get each difference, take the result for Novali away from the result for Gundel crest.",
+    "stat": "Using participants with both values, what is the standard error of the average paired difference?"
+  },
+  {
+    "first": "Delmon plume",
+    "second": "Esvarin",
+    "context": "Each participant completed the finger tapping task in one visit.",
+    "request": "Can you extract peak percent power change from C4? Screen out artifact values greater than 79 µV and treat a participant's condition as missing if fewer than 7 trials remain.",
+    "forward": "Take the value for Delmon plume and deduct the value for Esvarin.",
+    "backward": "Deduct the value for Delmon plume from the value for Esvarin.",
+    "stat": "Among people with both measurements, what is the sample variance of the paired differences?"
+  },
+  {
+    "first": "Quenora",
+    "second": "Rivashi",
+    "context": "The team aligned the epochs to the final syllable of each word.",
+    "request": "Set the artifact filter to discard values strictly above 92 µV. Then obtain mean baseline-corrected voltage from PO8 for each participant and condition with at least 8 trials left.",
+    "forward": "I want the contrast to be positive when Quenora is higher than Rivashi.",
+    "backward": "I want the contrast to be positive when Quenora is lower than Rivashi.",
+    "stat": "For participants with both values, give the 95% normal approximation interval for the average paired difference."
+  },
+  {
+    "first": "Bavro coil",
+    "second": "Hunzel beam",
+    "context": "A fixation cross stayed on screen during the delay.",
+    "request": "I need mean baseline-corrected voltage for channel P4. Keep trials at or below the 57 µV artifact cutoff, with at least 3 trials remaining per condition for each person.",
+    "forward": "Use Bavro coil as the starting value and subtract Hunzel beam.",
+    "backward": "Use Bavro coil as the value to subtract from Hunzel beam.",
+    "stat": "Among participants with both estimates, report the proportion whose difference is greater than zero."
+  },
+  {
+    "first": "Talune",
+    "second": "Ospen bell",
+    "context": "We recorded these data during a simulated driving session.",
+    "request": "Please summarize mean percent power change at electrode F3 using an artifact threshold of 70 microvolts, allowing equality. Each condition needs at least 4 retained trials per person.",
+    "forward": "Take Talune minus Ospen bell within each participant.",
+    "backward": "Within each participant, subtract the estimate for Talune from that for Ospen bell.",
+    "stat": "For the complete cases, give the standard error of the group mean of these differences."
+  },
+  {
+    "first": "Zorlan shade",
+    "second": "Demavi",
+    "context": "The study used a button box to collect confidence ratings.",
+    "request": "Let's look at the largest baseline-corrected voltage on Oz. Accept artifact readings up to 83 µV inclusive and use a minimum of 5 retained trials per person in each condition.",
+    "forward": "Score the difference as positive if Zorlan shade is greater than Demavi.",
+    "backward": "Score the difference as positive if Zorlan shade is smaller than Demavi.",
+    "stat": "Calculate the sample variance of the individual contrasts using complete cases only."
+  },
+  {
+    "first": "Casoro",
+    "second": "Ivella",
+    "context": "Listeners heard a short story before the memory test.",
+    "request": "Drop trials with artifact levels above 96 µV. For each participant and condition with 6 or more trials left, calculate peak percent power change at CPz.",
+    "forward": "For each pair, take the value of Casoro minus that of Ivella.",
+    "backward": "For each pair, subtract the value of Casoro from that of Ivella.",
+    "stat": "Using only complete cases, calculate a 95% confidence interval for the mean contrast with the normal approximation."
+  },
+  {
+    "first": "Jorvan loop",
+    "second": "Milgo stem",
+    "context": "We used a chin rest to reduce head movement.",
+    "request": "Use trials whose artifact level is no greater than 61 µV. At Fz, calculate peak percent power change for each subject in each condition with at least 7 such trials.",
+    "forward": "For the contrast, start with Jorvan loop and take away Milgo stem.",
+    "backward": "For the contrast, take Jorvan loop away from Milgo stem.",
+    "stat": "Using everyone with a complete pair, give the fraction of differences above zero."
+  },
+  {
+    "first": "Paluri",
+    "second": "Wenlo shell",
+    "context": "Each session started with five minutes of quiet rest.",
+    "request": "With the maximum allowed artifact level set at 74 µV, calculate mean baseline-corrected voltage at C3. Skip any participant's condition that has fewer than 8 usable trials.",
+    "forward": "For each person, use Paluri minus Wenlo shell.",
+    "backward": "For each person, subtract Paluri from Wenlo shell.",
+    "stat": "How large is the standard error of the mean within-person difference among participants with both estimates?"
+  },
+  {
+    "first": "Nerbi crest",
+    "second": "Ardelo",
+    "context": "The participants practiced the sequence until they could perform it from memory.",
+    "request": "Could you calculate mean percent power change at C4? Use an inclusive artifact limit of 87 microvolts and a minimum of 3 clean trials in each condition.",
+    "forward": "From each person's Nerbi crest estimate, subtract their Ardelo estimate.",
+    "backward": "Subtract each person's Nerbi crest estimate from their Ardelo estimate.",
+    "stat": "Report the sample variance of these differences after omitting incomplete pairs."
+  },
+  {
+    "first": "Soleni",
+    "second": "Vantora",
+    "context": "A research assistant marked the start of each reach using motion capture.",
+    "request": "For PO8, can you work out the largest baseline-corrected voltage with a 100 µV artifact cutoff? Keep trials on the boundary and require 4 or more accepted trials per condition for each subject.",
+    "forward": "A positive difference should mean that Soleni exceeds Vantora.",
+    "backward": "A positive difference should mean that Soleni falls below Vantora.",
+    "stat": "What's the 95% normal confidence interval for the mean within-person difference among people with both estimates?"
+  },
+  {
+    "first": "Fendri leaf",
+    "second": "Torvo wheel",
+    "context": "The lab recorded the feedback task on two consecutive mornings.",
+    "request": "Use P4 to compute the largest baseline-corrected voltage by participant and condition. Reject trials above 65 µV on the artifact measure, then require a minimum of 5 trials in each cell.",
+    "forward": "Use the difference with Fendri leaf on the positive side and Torvo wheel on the negative side.",
+    "backward": "Use the difference with Fendri leaf on the negative side and Torvo wheel on the positive side.",
+    "stat": "Of the people with results for both conditions, what share have a difference strictly greater than zero?"
+  },
+  {
+    "first": "Rulessa",
+    "second": "Kemri tide",
+    "context": "The data are from a pilot study of speech perception in noise.",
+    "request": "I need peak percent power change for channel F3. Keep trials at or below the 78 µV artifact cutoff, with at least 6 trials remaining per condition for each person.",
+    "forward": "Define the signed contrast as Rulessa less the value of Kemri tide.",
+    "backward": "Define the signed contrast by subtracting Rulessa from Kemri tide.",
+    "stat": "Estimate the standard error of the mean contrast using only complete pairs."
+  },
+  {
+    "first": "Ervinel path",
+    "second": "Shanori",
+    "context": "The experiment included a short break every forty trials.",
+    "request": "Please summarize mean baseline-corrected voltage at electrode Oz using an artifact threshold of 91 microvolts, allowing equality. Each condition needs at least 7 retained trials per person.",
+    "forward": "Define each difference as the result for Ervinel path minus the result for Shanori.",
+    "backward": "To get each difference, take the result for Ervinel path away from the result for Shanori.",
+    "stat": "Across participants who have both estimates, estimate the sample variance of the within-person differences."
+  },
+  {
+    "first": "Baslora",
+    "second": "Olvani",
+    "context": "Participants responded with their dominant hand.",
+    "request": "Let's look at mean percent power change on CPz. Accept artifact readings up to 104 µV inclusive and use a minimum of 8 retained trials per person in each condition.",
+    "forward": "Take the value for Baslora and deduct the value for Olvani.",
+    "backward": "Deduct the value for Baslora from the value for Olvani.",
+    "stat": "Leave out incomplete pairs and use the normal approximation to give a 95% confidence interval for the mean difference."
+  },
+  {
+    "first": "Lurven fin",
+    "second": "Dalmu veil",
+    "context": "The epochs are time locked to the appearance of a reward cue.",
+    "request": "Drop trials with artifact levels above 69 µV. For each participant and condition with 3 or more trials left, calculate mean percent power change at Fz.",
+    "forward": "I want the contrast to be positive when Lurven fin is higher than Dalmu veil.",
+    "backward": "I want the contrast to be positive when Lurven fin is lower than Dalmu veil.",
+    "stat": "Count complete pairs with positive differences and divide by the total number of complete pairs."
+  },
+  {
+    "first": "Paveli",
+    "second": "Zurbo knot",
+    "context": "The team collected eye tracking data alongside the EEG.",
+    "request": "Use trials whose artifact level is no greater than 82 µV. At C3, calculate the largest baseline-corrected voltage for each subject in each condition with at least 4 such trials.",
+    "forward": "Use Paveli as the starting value and subtract Zurbo knot.",
+    "backward": "Use Paveli as the value to subtract from Zurbo knot.",
+    "stat": "Restrict the analysis to people with both measurements and report the standard error of their mean difference."
+  },
+  {
+    "first": "Rasken pine",
+    "second": "Minora",
+    "context": "We used a metronome to pace the movement task.",
+    "request": "With the maximum allowed artifact level set at 95 µV, calculate peak percent power change at C4. Skip any participant's condition that has fewer than 5 usable trials.",
+    "forward": "Take Rasken pine minus Minora within each participant.",
+    "backward": "Within each participant, subtract the estimate for Rasken pine from that for Minora.",
+    "stat": "What sample variance do you get for the differences if you include only complete pairs?"
+  },
+  {
+    "first": "Tisere",
+    "second": "Faluno",
+    "context": "The pictures in the recognition test were grayscale photographs.",
+    "request": "Could you calculate mean baseline-corrected voltage at PO8? Use an inclusive artifact limit of 60 microvolts and a minimum of 6 clean trials in each condition.",
+    "forward": "Score the difference as positive if Tisere is greater than Faluno.",
+    "backward": "Score the difference as positive if Tisere is smaller than Faluno.",
+    "stat": "Construct a 95% normal interval for the group mean of the differences, using participants with both measurements."
+  },
+  {
+    "first": "Omri spark",
+    "second": "Gavrel rod",
+    "context": "Volunteers completed the task in a soundproof booth.",
+    "request": "For P4, can you work out mean baseline-corrected voltage with a 73 µV artifact cutoff? Keep trials on the boundary and require 7 or more accepted trials per condition for each subject.",
+    "forward": "For each pair, take the value of Omri spark minus that of Gavrel rod.",
+    "backward": "For each pair, subtract the value of Omri spark from that of Gavrel rod.",
+    "stat": "Report the proportion of paired differences that exceed zero, excluding incomplete pairs."
+  },
+  {
+    "first": "Loravi",
+    "second": "Belko crown",
+    "context": "We recorded these sessions as part of a spatial attention study.",
+    "request": "Use F3 to compute mean percent power change by participant and condition. Reject trials above 86 µV on the artifact measure, then require a minimum of 8 trials in each cell.",
+    "forward": "For the contrast, start with Loravi and take away Belko crown.",
+    "backward": "For the contrast, take Loravi away from Belko crown.",
+    "stat": "Report the standard error of the mean difference across complete pairs."
+  },
+  {
+    "first": "Vilnor dune",
+    "second": "Perissa",
+    "context": "A microphone captured the onset of each spoken response.",
+    "request": "At Oz, measure the largest baseline-corrected voltage. Allow artifacts up to and including 99 µV and require at least 3 retained trials per condition.",
+    "forward": "For each person, use Vilnor dune minus Perissa.",
+    "backward": "For each person, subtract Vilnor dune from Perissa.",
+    "stat": "Give the sample variance of the differences across complete pairs."
+  },
+  {
+    "first": "Denaro",
+    "second": "Ulvira",
+    "context": "The lab used a short calibration run to set the stimulus duration.",
+    "request": "After rejecting artifacts over 64 microvolts, estimate peak percent power change at CPz wherever a participant has at least 4 surviving trials in a condition.",
+    "forward": "From each person's Denaro estimate, subtract their Ulvira estimate.",
+    "backward": "Subtract each person's Denaro estimate from their Ulvira estimate.",
+    "stat": "Report a 95% normal confidence interval for the mean difference across complete pairs."
+  },
+  {
+    "first": "Jaspi vine",
+    "second": "Hedro stone",
+    "context": "Participants tracked a moving dot with a joystick.",
+    "request": "Apply an inclusive upper bound of 77 µV to the artifact measure. I want peak percent power change at Fz, based on at least 5 accepted trials in each condition per participant.",
+    "forward": "A positive difference should mean that Jaspi vine exceeds Hedro stone.",
+    "backward": "A positive difference should mean that Jaspi vine falls below Hedro stone.",
+    "stat": "What fraction of complete pairs have a strictly positive difference?"
+  },
+  {
+    "first": "Arvona",
+    "second": "Cunel star",
+    "context": "The task required keeping a sequence of digits in mind.",
+    "request": "Could you give me mean baseline-corrected voltage at C3 using only trials with artifact readings of 90 microvolts or less? Require at least 6 of those trials in each condition for each individual.",
+    "forward": "Use the difference with Arvona on the positive side and Cunel star on the negative side.",
+    "backward": "Use the difference with Arvona on the negative side and Cunel star on the positive side.",
+    "stat": "Using participants with both values, what is the standard error of the average paired difference?"
+  },
+  {
+    "first": "Sovra reed",
+    "second": "Lemuri",
+    "context": "Our team is preparing a figure for the stop signal study.",
+    "request": "Please use C4 for the estimate of mean percent power change. Set the artifact ceiling to 103 µV inclusive and the minimum usable trial count to 7 per participant per condition.",
+    "forward": "Compute Sovra reed minus Lemuri.",
+    "backward": "Subtract Sovra reed from Lemuri.",
+    "stat": "Among people with both measurements, what is the sample variance of the paired differences?"
+  },
+  {
+    "first": "Navessa",
+    "second": "Toliri",
+    "context": "All participants wore the same model of headphones.",
+    "request": "Can you extract the largest baseline-corrected voltage from PO8? Screen out artifact values greater than 68 µV and treat a participant's condition as missing if fewer than 8 trials remain.",
+    "forward": "Give Navessa a weight of +1 and Toliri a weight of −1.",
+    "backward": "Give Navessa a weight of −1 and Toliri a weight of +1.",
+    "stat": "For participants with both values, give the 95% normal approximation interval for the average paired difference."
+  },
+  {
+    "first": "Weska orb",
+    "second": "Renlo flare",
+    "context": "The experimenter logged the timing of each tactile pulse.",
+    "request": "Set the artifact filter to discard values strictly above 81 µV. Then obtain the largest baseline-corrected voltage from P4 for each participant and condition with at least 3 trials left.",
+    "forward": "Calculate a paired difference of Weska orb minus Renlo flare.",
+    "backward": "Calculate a paired difference by subtracting Weska orb from Renlo flare.",
+    "stat": "Among participants with both estimates, report the proportion whose difference is greater than zero."
+  },
+  {
+    "first": "Merilo",
+    "second": "Voskin sail",
+    "context": "We tested participants individually in a dimly lit room.",
+    "request": "For F3, can you work out peak percent power change with a 94 µV artifact cutoff? Keep trials on the boundary and require 4 or more accepted trials per condition for each subject.",
+    "forward": "I want the contrast to be positive when Merilo is higher than Voskin sail.",
+    "backward": "I want the contrast to be positive when Merilo is lower than Voskin sail.",
+    "stat": "For the complete cases, give the standard error of the group mean of these differences."
+  },
+  {
+    "first": "Anselu wing",
+    "second": "Kovari",
+    "context": "The recordings cover the learning phase of a probabilistic choice task.",
+    "request": "Use Oz to compute mean baseline-corrected voltage by participant and condition. Reject trials above 59 µV on the artifact measure, then require a minimum of 5 trials in each cell.",
+    "forward": "Use Anselu wing as the starting value and subtract Kovari.",
+    "backward": "Use Anselu wing as the value to subtract from Kovari.",
+    "stat": "Calculate the sample variance of the individual contrasts using complete cases only."
+  },
+  {
+    "first": "Tavessa",
+    "second": "Gemoro",
+    "context": "Our group used a brief auditory cue to signal the start of each trial.",
+    "request": "At CPz, measure mean percent power change. Allow artifacts up to and including 72 µV and require at least 6 retained trials per condition.",
+    "forward": "Take Tavessa minus Gemoro within each participant.",
+    "backward": "Within each participant, subtract the estimate for Tavessa from that for Gemoro.",
+    "stat": "Using only complete cases, calculate a 95% confidence interval for the mean contrast with the normal approximation."
+  },
+  {
+    "first": "Nirvo arch",
+    "second": "Calten spool",
+    "context": "Participants saw a mask immediately after each face.",
+    "request": "After rejecting artifacts over 85 microvolts, estimate mean percent power change at Fz wherever a participant has at least 7 surviving trials in a condition.",
+    "forward": "Score the difference as positive if Nirvo arch is greater than Calten spool.",
+    "backward": "Score the difference as positive if Nirvo arch is smaller than Calten spool.",
+    "stat": "Using everyone with a complete pair, give the fraction of differences above zero."
+  },
+  {
+    "first": "Brinela",
+    "second": "Usko ridge",
+    "context": "The first block served as practice for the main session.",
+    "request": "Apply an inclusive upper bound of 98 µV to the artifact measure. I want the largest baseline-corrected voltage at C3, based on at least 8 accepted trials in each condition per participant.",
+    "forward": "For each pair, take the value of Brinela minus that of Usko ridge.",
+    "backward": "For each pair, subtract the value of Brinela from that of Usko ridge.",
+    "stat": "How large is the standard error of the mean within-person difference among participants with both estimates?"
+  },
+  {
+    "first": "Iskan petal",
+    "second": "Virelo",
+    "context": "We collected these EEG traces during silent reading.",
+    "request": "Could you give me peak percent power change at C4 using only trials with artifact readings of 63 microvolts or less? Require at least 3 of those trials in each condition for each individual.",
+    "forward": "For the contrast, start with Iskan petal and take away Virelo.",
+    "backward": "For the contrast, take Iskan petal away from Virelo.",
+    "stat": "Report the sample variance of these differences after omitting incomplete pairs."
+  },
+  {
+    "first": "Fosari",
+    "second": "Javena",
+    "context": "The response deadline was fixed throughout the session.",
+    "request": "Please use PO8 for the estimate of mean baseline-corrected voltage. Set the artifact ceiling to 76 µV inclusive and the minimum usable trial count to 4 per participant per condition.",
+    "forward": "For each person, use Fosari minus Javena.",
+    "backward": "For each person, subtract Fosari from Javena.",
+    "stat": "What's the 95% normal confidence interval for the mean within-person difference among people with both estimates?"
+  },
+  {
+    "first": "Eldra sail",
+    "second": "Ponvi curl",
+    "context": "Participants used a foot pedal to report changes in motion.",
+    "request": "Can you extract mean baseline-corrected voltage from P4? Screen out artifact values greater than 89 µV and treat a participant's condition as missing if fewer than 5 trials remain.",
+    "forward": "From each person's Eldra sail estimate, subtract their Ponvi curl estimate.",
+    "backward": "Subtract each person's Eldra sail estimate from their Ponvi curl estimate.",
+    "stat": "Of the people with results for both conditions, what share have a difference strictly greater than zero?"
+  },
+  {
+    "first": "Kireva",
+    "second": "Rundo moss",
+    "context": "These epochs come from the cue period of a task switching experiment.",
+    "request": "Set the artifact filter to discard values strictly above 102 µV. Then obtain mean percent power change from F3 for each participant and condition with at least 6 trials left.",
+    "forward": "A positive difference should mean that Kireva exceeds Rundo moss.",
+    "backward": "A positive difference should mean that Kireva falls below Rundo moss.",
+    "stat": "Estimate the standard error of the mean contrast using only complete pairs."
+  },
+  {
+    "first": "Simra wave",
+    "second": "Ondaro",
+    "context": "We synchronized the music playback with the EEG recorder.",
+    "request": "I need the largest baseline-corrected voltage for channel Oz. Keep trials at or below the 67 µV artifact cutoff, with at least 7 trials remaining per condition for each person.",
+    "forward": "Use the difference with Simra wave on the positive side and Ondaro on the negative side.",
+    "backward": "Use the difference with Simra wave on the negative side and Ondaro on the positive side.",
+    "stat": "Across participants who have both estimates, estimate the sample variance of the within-person differences."
+  },
+  {
+    "first": "Talvero",
+    "second": "Nesira",
+    "context": "Each volunteer completed a brief questionnaire after the final block.",
+    "request": "Please summarize peak percent power change at electrode CPz using an artifact threshold of 80 microvolts, allowing equality. Each condition needs at least 8 retained trials per person.",
+    "forward": "Compute Talvero minus Nesira.",
+    "backward": "Subtract Talvero from Nesira.",
+    "stat": "Leave out incomplete pairs and use the normal approximation to give a 95% confidence interval for the mean difference."
+  },
+  {
+    "first": "Morvu bell",
+    "second": "Zalta bead",
+    "context": "The lab used a virtual maze to test route learning.",
+    "request": "Let's look at peak percent power change on Fz. Accept artifact readings up to 93 µV inclusive and use a minimum of 3 retained trials per person in each condition.",
+    "forward": "Give Morvu bell a weight of +1 and Zalta bead a weight of −1.",
+    "backward": "Give Morvu bell a weight of −1 and Zalta bead a weight of +1.",
+    "stat": "Count complete pairs with positive differences and divide by the total number of complete pairs."
+  },
+  {
+    "first": "Esnora",
+    "second": "Dravo cloud",
+    "context": "The protocol included a short pause after each set of judgments.",
+    "request": "Drop trials with artifact levels above 58 µV. For each participant and condition with 4 or more trials left, calculate mean baseline-corrected voltage at C3.",
+    "forward": "Calculate a paired difference of Esnora minus Dravo cloud.",
+    "backward": "Calculate a paired difference by subtracting Esnora from Dravo cloud.",
+    "stat": "Restrict the analysis to people with both measurements and report the standard error of their mean difference."
+  },
+  {
+    "first": "Yelmi fan",
+    "second": "Borevi",
+    "context": "An accelerometer recorded wrist motion during the grasping task.",
+    "request": "Use trials whose artifact level is no greater than 71 µV. At C4, calculate mean percent power change for each subject in each condition with at least 5 such trials.",
+    "forward": "Define the signed contrast as Yelmi fan less the value of Borevi.",
+    "backward": "Define the signed contrast by subtracting Yelmi fan from Borevi.",
+    "stat": "What sample variance do you get for the differences if you include only complete pairs?"
+  },
+  {
+    "first": "Haluri",
+    "second": "Quivano",
+    "context": "The stimuli were familiar objects shown against a plain background.",
+    "request": "With the maximum allowed artifact level set at 84 µV, calculate the largest baseline-corrected voltage at PO8. Skip any participant's condition that has fewer than 6 usable trials.",
+    "forward": "Define each difference as the result for Haluri minus the result for Quivano.",
+    "backward": "To get each difference, take the result for Haluri away from the result for Quivano.",
+    "stat": "Construct a 95% normal interval for the group mean of the differences, using participants with both measurements."
+  },
+  {
+    "first": "Temro glass",
+    "second": "Laska thorn",
+    "context": "A central arrow indicated where to direct attention.",
+    "request": "Could you calculate the largest baseline-corrected voltage at P4? Use an inclusive artifact limit of 97 microvolts and a minimum of 7 clean trials in each condition.",
+    "forward": "Take the value for Temro glass and deduct the value for Laska thorn.",
+    "backward": "Deduct the value for Temro glass from the value for Laska thorn.",
+    "stat": "Report the proportion of paired differences that exceed zero, excluding incomplete pairs."
+  }
+]
