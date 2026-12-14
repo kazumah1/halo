@@ -1,0 +1,56 @@
+nav .brand{font-size:16px}
+header p+p,#prompt-text,#screen,#worked .small,#responses .small{margin-top:13px}
+#viewer h2{font-size:clamp(28px,3vw,36px)}
+#viewer #jump{margin:0}
+#changed{margin-top:10px}
+#viewer .controls label,.groups>*{min-width:0}
+#viewer pre{background:#f0f3f7;font-size:13px}
+#worked{border-block:1px solid var(--line);background:#f8fafc}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.groups h3{border-bottom:2px solid var(--green);padding-bottom:7px;font-size:18px}
+.groups table{font-size:14px}
+.groups td,.groups th{padding:7px 4px;text-align:right}
+.groups th:first-child{text-align:left}
+.groups tr.drop{color:var(--soft)}
+.groups tr.drop td:last-child{color:var(--warn)}
+.groups .winner{background:#dfedfc}
+.groups .winner td:last-child{font-weight:700}
+.group-total{font-size:15px;margin:10px 0 0;color:var(--ink)}
+#contrast{background:var(--ink);color:#fff;margin-top:18px;padding:14px 16px;border-radius:5px;font-size:17px}
+#contrast strong{display:block;color:#c4e3ff;font-size:20px}
+#methods{grid-template-columns:repeat(3,minmax(0,1fr))}
+#methods button{min-width:0;overflow-wrap:anywhere}
+#methods strong{margin-top:3px;font-weight:650;font-size:16px}
+#methods button[aria-pressed=true] strong{color:white}
+#outcome{margin-top:18px;font-weight:600}
+#scores caption{text-align:left;font-weight:650;padding-bottom:8px}
+#scores th,#scores td{vertical-align:bottom}
+#scores td,#scores thead th:not(:first-child){text-align:right}
+#scores tr.held{background:#dfedfc}
+#scores tr.held th{padding-left:6px}
+#scores tr.held td:last-child{padding-right:6px}
+#scores small{display:block;color:var(--green);font-size:12px}
+#scores tbody th{width:41%}
+#scores thead th{line-height:1.25}
+@media(max-width:870px){.groups{grid-template-columns:1fr}.groups table{font-size:15px}.groups th,.groups td{padding:8px 5px}}
+@media(max-width:520px){
+#methods{gap:6px}
+#methods button{padding:9px 6px;font-size:12px}
+#methods strong{font-size:14px}
+#viewer .controls{gap:12px 7px}
+#viewer .controls select{font-size:14px;padding:10px 5px}
+.groups table,.groups thead th{font-size:12px}
+.groups td,.groups th{padding:7px 2px}
+#contrast{padding:12px}
+#scores tbody th{width:34%}
+#scores thead th{font-size:12px}
+#scores th,#scores td{padding-inline:3px}
+#viewer pre{font-size:12px}
+#viewer .row{gap:8px}
+#viewer .micro{font-size:11px}
+}
+@media(max-width:365px){
+.groups table,.groups thead th{font-size:11px}
+.groups td,.groups th{padding:6px 1px}
+#viewer .controls select{font-size:13px}
+}
