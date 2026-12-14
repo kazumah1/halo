@@ -21,3 +21,26 @@ As a separate follow-up, use Claude Sonnet 4.6 and GPT-5.4 on the same 64 synthe
 ## Error analysis after the first pass
 
 The new trial adapter got 57/64 individual requests correct. In six failures the generated SQL treated the word “peak” as part of a condition name. In another it used the wrong per-trial operation. For a post-hoc diagnostic, append the complete alphabetically sorted list of stored condition names to the final request for all three local arms. Keep the same prompts, tables, decoding, scoring and demonstrations otherwise. This is a measurement on the inspected questions, excluded from the primary result. The [input digest](../transfer-study/epoch-inventory.json) includes all messages.
+
+## Outcomes before showing the labels
+
+| Procedure | Base | Base + three examples | Trial adapter | Claude Sonnet 4.6 | GPT-5.4 |
+|---|---:|---:|---:|---:|---:|
+| Mean difference / 16 | 0 | 2 | 16 | 13 | 16 |
+| Largest difference / 16 | 0 | 0 | 13 | 16 | 16 |
+| Mean percent change / 16 | 0 | 0 | 16 | 16 | 16 |
+| **Largest percent change / 16, held out** | **0** | **2** | **12** | **16** | **16** |
+| Requests / 64 | 0 | 4 | 57 | 61 | 64 |
+| Both requests / 32 | 0 | 1 | 28 | 30 | 32 |
+
+Here “largest” means finding the largest signed change within each condition before taking the contrast. This differs from subtracting the two conditions first or finding the largest absolute value. Each request must handle missing channels, missing conditions and people with too few usable trials. Tests reuse 32 question pairs, with one generation per question per model. Both larger models outperformed this separate 3B adapter overall. The gain over the prompted local base supports training for this particular workflow.
+
+For example, in pair 2 both trained queries looked up `Stop peak` and `Go peak` where the database stored `Stop` and `Go`. This would silently turn a supported contrast into a missing one. In pair 32 the adapter instead omitted division by the baseline and scaling by 100 in the second request. These are different errors and changing the list of condition names should only address the first kind.
+
+[Local responses scored](epoch-results.json) · [Hosted responses scored](epoch-hosted.json) · [Offline replay](SENSITIVITY.md)
+
+## Does the order of a label list change the sign?
+
+The sorted inventory resolved all six suffix errors, but the adapter fell from 57 to 43 correct requests. Eighteen of the 21 failures exactly matched the SQL for reversing the requested subtraction. They occurred where ascending order put the second condition first.
+
+To test whether this is an ordering effect, repeat the same inventory run with only the two names exchanged. Keep all three arms and 64 prompts. Compare exact matches to the reversed query, question-level switches between the correct and reversed queries, and accuracy split by whether the inventory order matches the requested subtraction. Count all other errors separately. This follow-up is exploratory and uses the same test cases. [Reverse-order inputs](../transfer-study/epoch-descending.json).

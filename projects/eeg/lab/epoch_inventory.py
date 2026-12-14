@@ -12,14 +12,16 @@ LOCK = study.LOCK.with_name("epoch-inventory.json")
 WEIGHTS = "37bae6f239b0f115bb37794591734ce0ba6d3da92be58e82c5c90546f748e81f"
 
 
-def requests():
+def requests(*, descending=False):
     pairs, _, jobs = study.locked()
     for key, body in jobs:
         i, _ = map(int, key["id"].split("-"))
         labels = sorted({r[1] for table in study.tables(i, pairs[i]) for r in table})
         if len(labels) != 2:
             raise ValueError("Expected two conditions")
-        body["messages"][-1]["content"] += "\nComplete list of stored condition names: " + task.encode(labels)
+        body["messages"][-1]["content"] += "\nComplete list of stored condition names: " + task.encode(
+            labels[::-1] if descending else labels
+        )
         key["request_sha256"] = task.fingerprint(body)
     return jobs
 
@@ -29,9 +31,11 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=["generate", "score"])
     parser.add_argument("path", type=Path)
     parser.add_argument("--adapter", type=Path)
+    parser.add_argument("--descending", action="store_true")
     args = parser.parse_args()
-    jobs = requests()
-    if json.loads(LOCK.read_bytes()) != {"requests": task.fingerprint(jobs), "weights": WEIGHTS}:
+    jobs = requests(descending=args.descending)
+    lock = LOCK.with_name("epoch-descending.json") if args.descending else LOCK
+    if json.loads(lock.read_bytes()) != {"requests": task.fingerprint(jobs), "weights": WEIGHTS}:
         raise ValueError("Changed inventory control")
     if args.mode == "generate":
         study.confirm.generate(args.adapter, args.path, requests=jobs, retrained_sha256=WEIGHTS)
