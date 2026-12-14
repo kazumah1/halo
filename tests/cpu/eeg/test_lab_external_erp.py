@@ -5,7 +5,16 @@ from itertools import product
 import numpy as np
 import pytest
 
-from projects.eeg.lab.external_erp import SUFFIXES, measurements, requests, source, trials, verify_sources
+from projects.eeg.lab.external_erp import (
+    SUFFIXES,
+    measurements,
+    requests,
+    reversals,
+    source,
+    tones,
+    trials,
+    verify_sources,
+)
 
 
 def test_source_digest_refuses_replacements(tmp_path):
@@ -59,6 +68,39 @@ def test_identical_table_with_one_plan_change():
         assert sorted(single["rows"]) == list(range(12))
         combinations.add((single["first"], single["minimum"], single["margin"]))
     assert combinations == set(product(("target", "standard"), (20, 30, 34), (0.5, 2, 4, 6)))
+
+
+def test_tones_exclude_pre_standards_and_retain_all_recorded_test_tones():
+    events = [
+        {"sample": i * 300, "value": value}
+        for i, value in enumerate(["S180"] * 15 + ["S 70", "S 80"] * 70 + ["S 80"] * 193)
+    ]
+    responses = list(tones(events))
+    assert responses[:2] == [(4510, "rare"), (4810, "frequent")]
+    assert len(responses) == 333
+    with pytest.raises(ValueError, match="70 deviants"):
+        list(tones(events[1:]))
+
+
+def test_auditory_window_ceilings_and_contrast_reversal():
+    traces = np.zeros((4, 600))
+    for t in (100, 400):
+        traces[:3, t + 62] = 50
+        traces[:3, t + 63 : t + 113] = 3
+        traces[:3, t + 113] = 50
+        traces[:3, t + 125 : t + 175] = 5
+    rows = measurements(traces, [(100, "rare"), (400, "frequent")], auditory=True)
+    assert len(rows) == 12
+    for row in rows:
+        assert row["value"] == {"125-225ms": 3, "250-350ms": 5}[row["feature"]]
+    settings = set()
+    for slot in range(24):
+        a, b = reversals(slot, rows)
+        assert {key for key in a if a[key] != b[key]} == {"id", "question", "first", "second"}
+        assert a["first"] == b["second"] == "rare"
+        assert a["second"] == b["first"] == "frequent"
+        settings.add((tuple(a["sites"]), a["minimum"], a["margin"]))
+    assert settings == set(product((("Fz",), ("FC1", "FC2")), (20, 35, 50), (0.25, 0.5, 1, 2)))
 
 
 if __name__ == "__main__":
