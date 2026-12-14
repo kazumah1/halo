@@ -1,0 +1,228 @@
+{
+  "design_sha256": "19abc8f35184c7b3d5d5eff49ab7fed589cb189190bc63bc9636525c3ca60e6b",
+  "failures": {
+    "external-auditory-01-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-01-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-02-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-02-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-03-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-03-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-04-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-04-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-05-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-05-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-06-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-06-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-07-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-07-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-08-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-08-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-09-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-09-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-10-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-10-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-11-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-11-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-12-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-12-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-13-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-13-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-14-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-14-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-15-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-15-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-16-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-16-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-17-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-17-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-18-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-18-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-19-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-19-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-20-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-20-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-21-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-21-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-22-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-22-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-23-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-23-1": [
+      "first",
+      "second"
+    ],
+    "external-auditory-24-0": [
+      "first",
+      "second"
+    ],
+    "external-auditory-24-1": [
+      "first",
+      "second"
+    ]
+  },
+  "panels": {
+    "auditory": {
+      "complete": 0,
+      "exact": 0,
+      "pairs": 24,
+      "parsed": 48,
+      "requests": 48
+    },
+    "motor": {
+      "complete": 12,
+      "exact": 24,
+      "pairs": 12,
+      "parsed": 24,
+      "requests": 24
+    },
+    "named": {
+      "complete": 48,
+      "exact": 96,
+      "pairs": 48,
+      "parsed": 96,
+      "requests": 96
+    },
+    "visual": {
+      "complete": 24,
+      "exact": 48,
+      "pairs": 24,
+      "parsed": 48,
+      "requests": 48
+    }
+  },
+  "source_sha256": "719512ee1f07f7a3570677e2db1d71e541bf92dafefee05dc0186145c77e069d"
+}
