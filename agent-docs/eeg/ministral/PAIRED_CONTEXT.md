@@ -1,0 +1,9 @@
+# Does background information distract the model?
+
+The balanced model treated “hand imagery” as a condition in some failed queries. The per-person and group reports sometimes contained mutually exclusive filters. We also observed a decline in short tool-argument probes. The following experiment is a response to those failures. The three recording tests and all existing questions are development checks for this revision.
+
+We committed the [new training mix](../../../projects/eeg/lab/paired_context_fit.py) before importing [32 independent new requests](../../../projects/eeg/lab/paired_context_voice.json). A separate AI writer had the task distribution, definitions and schema but no access to this repository, model outputs or training examples. The 64 names are distinct and absent from the new training set. Each request appears with both orders of an irrelevant condition list and with or without one sentence of experiment background. Neither the background nor its absence changes the answer. This is a fixed-schema test of following the requested analysis.
+
+We compare balanced, the subtraction language fit and one mixed fit. The mixed fit uses the language curriculum, adds single-word labels and incidental study context and replaces 32 training quartets with 128 short synthetic non-EEG tasks. All use seed 42 and 256 updates. These changes vary together. Differences do not estimate the isolated effect of any one ingredient.
+
+We count sets of four correct programs on four synthetic tables at each of 1042, 1043 and 1044. Report all 96 sets and separate person and group results. Use paired resampling by scenario. We also replay the same 64 original prompts, hand imagery, both oddball tasks and general probes. Include untuned general probes under the same settings. All gains or losses on the original material remain descriptive. [Input fingerprints](../../../projects/eeg/lab/paired_context_lock.json).
