@@ -87,3 +87,7 @@ def test_generation_and_order_only_ceiling(tmp_path, monkeypatch):
     lock.write_text("{}")
     with pytest.raises(ValueError, match="panel changed"):
         panel.locked()
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

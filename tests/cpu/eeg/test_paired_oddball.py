@@ -104,3 +104,7 @@ def test_two_windows_and_complete_blocks(tmp_path, monkeypatch):
     epochs.write_text(task.encode({"tables": tables, "sha256": task.fingerprint(tables)}))
     with pytest.raises(ValueError, match="Both windows"):
         panel.score(answers, epochs)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

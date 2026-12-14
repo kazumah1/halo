@@ -1,0 +1,654 @@
+{
+  "balanced_minus": {
+    "bare": {
+      "cohort": {
+        "better": 8,
+        "difference": 0.125,
+        "interval": [
+          -0.005208333333333332,
+          0.2630208333333333
+        ],
+        "tied": 22,
+        "worse": 2
+      },
+      "person": {
+        "better": 7,
+        "difference": 0.1875,
+        "interval": [
+          0.03125,
+          0.34375
+        ],
+        "tied": 24,
+        "worse": 1
+      }
+    },
+    "previous": {
+      "cohort": {
+        "better": 28,
+        "difference": 0.8671875,
+        "interval": [
+          0.7421875,
+          0.96875
+        ],
+        "tied": 4,
+        "worse": 0
+      },
+      "person": {
+        "better": 25,
+        "difference": 0.78125,
+        "interval": [
+          0.625,
+          0.90625
+        ],
+        "tied": 7,
+        "worse": 0
+      }
+    }
+  },
+  "scores": {
+    "balanced": {
+      "cohort": {
+        "blocks": 384,
+        "complete": 333,
+        "miss": 57,
+        "ok": 1335,
+        "requests": 1536,
+        "reverse": 144
+      },
+      "cohort_aligned": {
+        "miss": 28,
+        "ok": 668,
+        "requests": 768,
+        "reverse": 72
+      },
+      "cohort_new": {
+        "blocks": 120,
+        "complete": 108,
+        "ok": 432,
+        "requests": 480,
+        "reverse": 48
+      },
+      "cohort_opposed": {
+        "miss": 29,
+        "ok": 667,
+        "requests": 768,
+        "reverse": 72
+      },
+      "cohort_seed_1042": {
+        "blocks": 128,
+        "complete": 111,
+        "miss": 19,
+        "ok": 445,
+        "requests": 512,
+        "reverse": 48
+      },
+      "cohort_seed_1043": {
+        "blocks": 128,
+        "complete": 111,
+        "miss": 18,
+        "ok": 446,
+        "requests": 512,
+        "reverse": 48
+      },
+      "cohort_seed_1044": {
+        "blocks": 128,
+        "complete": 111,
+        "miss": 20,
+        "ok": 444,
+        "requests": 512,
+        "reverse": 48
+      },
+      "cohort_seen": {
+        "blocks": 264,
+        "complete": 225,
+        "miss": 57,
+        "ok": 903,
+        "requests": 1056,
+        "reverse": 96
+      },
+      "cohort_switches": {
+        "miss->miss": 28,
+        "ok->miss": 1,
+        "ok->ok": 667,
+        "reverse->reverse": 72
+      },
+      "interval": {
+        "blocks": 96,
+        "complete": 84,
+        "miss": 9,
+        "ok": 339,
+        "requests": 384,
+        "reverse": 36
+      },
+      "person": {
+        "blocks": 96,
+        "complete": 84,
+        "miss": 12,
+        "ok": 336,
+        "requests": 384,
+        "reverse": 36
+      },
+      "person_aligned": {
+        "miss": 6,
+        "ok": 168,
+        "requests": 192,
+        "reverse": 18
+      },
+      "person_new": {
+        "blocks": 24,
+        "complete": 21,
+        "ok": 84,
+        "requests": 96,
+        "reverse": 12
+      },
+      "person_opposed": {
+        "miss": 6,
+        "ok": 168,
+        "requests": 192,
+        "reverse": 18
+      },
+      "person_seed_1042": {
+        "blocks": 32,
+        "complete": 28,
+        "miss": 4,
+        "ok": 112,
+        "requests": 128,
+        "reverse": 12
+      },
+      "person_seed_1043": {
+        "blocks": 32,
+        "complete": 28,
+        "miss": 4,
+        "ok": 112,
+        "requests": 128,
+        "reverse": 12
+      },
+      "person_seed_1044": {
+        "blocks": 32,
+        "complete": 28,
+        "miss": 4,
+        "ok": 112,
+        "requests": 128,
+        "reverse": 12
+      },
+      "person_seen": {
+        "blocks": 72,
+        "complete": 63,
+        "miss": 12,
+        "ok": 252,
+        "requests": 288,
+        "reverse": 24
+      },
+      "person_switches": {
+        "miss->miss": 6,
+        "ok->ok": 168,
+        "reverse->reverse": 18
+      },
+      "positive": {
+        "blocks": 96,
+        "complete": 81,
+        "miss": 24,
+        "ok": 324,
+        "requests": 384,
+        "reverse": 36
+      },
+      "se": {
+        "blocks": 96,
+        "complete": 84,
+        "miss": 12,
+        "ok": 336,
+        "requests": 384,
+        "reverse": 36
+      },
+      "variance": {
+        "blocks": 96,
+        "complete": 84,
+        "miss": 12,
+        "ok": 336,
+        "requests": 384,
+        "reverse": 36
+      },
+      "without_list": {
+        "miss": 6,
+        "ok": 168,
+        "requests": 192,
+        "reverse": 18
+      }
+    },
+    "bare": {
+      "cohort": {
+        "blocks": 384,
+        "complete": 285,
+        "miss": 152,
+        "ok": 1252,
+        "requests": 1536,
+        "reverse": 132
+      },
+      "cohort_aligned": {
+        "miss": 72,
+        "ok": 637,
+        "requests": 768,
+        "reverse": 59
+      },
+      "cohort_new": {
+        "blocks": 120,
+        "complete": 67,
+        "miss": 110,
+        "ok": 322,
+        "requests": 480,
+        "reverse": 48
+      },
+      "cohort_opposed": {
+        "miss": 80,
+        "ok": 615,
+        "requests": 768,
+        "reverse": 73
+      },
+      "cohort_seed_1042": {
+        "blocks": 128,
+        "complete": 95,
+        "miss": 48,
+        "ok": 420,
+        "requests": 512,
+        "reverse": 44
+      },
+      "cohort_seed_1043": {
+        "blocks": 128,
+        "complete": 94,
+        "miss": 52,
+        "ok": 416,
+        "requests": 512,
+        "reverse": 44
+      },
+      "cohort_seed_1044": {
+        "blocks": 128,
+        "complete": 96,
+        "miss": 52,
+        "ok": 416,
+        "requests": 512,
+        "reverse": 44
+      },
+      "cohort_seen": {
+        "blocks": 264,
+        "complete": 218,
+        "miss": 42,
+        "ok": 930,
+        "requests": 1056,
+        "reverse": 84
+      },
+      "cohort_switches": {
+        "miss->miss": 47,
+        "miss->ok": 25,
+        "ok->miss": 33,
+        "ok->ok": 590,
+        "ok->reverse": 14,
+        "reverse->reverse": 59
+      },
+      "interval": {
+        "blocks": 96,
+        "complete": 70,
+        "miss": 52,
+        "ok": 299,
+        "requests": 384,
+        "reverse": 33
+      },
+      "person": {
+        "blocks": 96,
+        "complete": 66,
+        "miss": 72,
+        "ok": 282,
+        "requests": 384,
+        "reverse": 30
+      },
+      "person_aligned": {
+        "miss": 36,
+        "ok": 144,
+        "requests": 192,
+        "reverse": 12
+      },
+      "person_new": {
+        "blocks": 24,
+        "complete": 9,
+        "miss": 42,
+        "ok": 42,
+        "requests": 96,
+        "reverse": 12
+      },
+      "person_opposed": {
+        "miss": 36,
+        "ok": 138,
+        "requests": 192,
+        "reverse": 18
+      },
+      "person_seed_1042": {
+        "blocks": 32,
+        "complete": 22,
+        "miss": 24,
+        "ok": 94,
+        "requests": 128,
+        "reverse": 10
+      },
+      "person_seed_1043": {
+        "blocks": 32,
+        "complete": 22,
+        "miss": 24,
+        "ok": 94,
+        "requests": 128,
+        "reverse": 10
+      },
+      "person_seed_1044": {
+        "blocks": 32,
+        "complete": 22,
+        "miss": 24,
+        "ok": 94,
+        "requests": 128,
+        "reverse": 10
+      },
+      "person_seen": {
+        "blocks": 72,
+        "complete": 57,
+        "miss": 30,
+        "ok": 240,
+        "requests": 288,
+        "reverse": 18
+      },
+      "person_switches": {
+        "miss->miss": 30,
+        "miss->ok": 6,
+        "ok->miss": 6,
+        "ok->ok": 132,
+        "ok->reverse": 6,
+        "reverse->reverse": 12
+      },
+      "positive": {
+        "blocks": 96,
+        "complete": 73,
+        "miss": 35,
+        "ok": 316,
+        "requests": 384,
+        "reverse": 33
+      },
+      "se": {
+        "blocks": 96,
+        "complete": 70,
+        "miss": 37,
+        "ok": 313,
+        "requests": 384,
+        "reverse": 34
+      },
+      "variance": {
+        "blocks": 96,
+        "complete": 72,
+        "miss": 28,
+        "ok": 324,
+        "requests": 384,
+        "reverse": 32
+      },
+      "without_list": {
+        "miss": 33,
+        "ok": 141,
+        "requests": 192,
+        "reverse": 18
+      }
+    },
+    "previous": {
+      "cohort": {
+        "blocks": 384,
+        "complete": 0,
+        "length": 2,
+        "miss": 1534,
+        "requests": 1536
+      },
+      "cohort_aligned": {
+        "length": 1,
+        "miss": 767,
+        "requests": 768
+      },
+      "cohort_new": {
+        "blocks": 120,
+        "complete": 0,
+        "miss": 480,
+        "requests": 480
+      },
+      "cohort_opposed": {
+        "length": 1,
+        "miss": 767,
+        "requests": 768
+      },
+      "cohort_seed_1042": {
+        "blocks": 128,
+        "complete": 0,
+        "length": 1,
+        "miss": 511,
+        "requests": 512
+      },
+      "cohort_seed_1043": {
+        "blocks": 128,
+        "complete": 0,
+        "length": 1,
+        "miss": 511,
+        "requests": 512
+      },
+      "cohort_seed_1044": {
+        "blocks": 128,
+        "complete": 0,
+        "miss": 512,
+        "requests": 512
+      },
+      "cohort_seen": {
+        "blocks": 264,
+        "complete": 0,
+        "length": 2,
+        "miss": 1054,
+        "requests": 1056
+      },
+      "cohort_switches": {
+        "length->miss": 1,
+        "miss->length": 1,
+        "miss->miss": 766
+      },
+      "interval": {
+        "blocks": 96,
+        "complete": 0,
+        "miss": 384,
+        "requests": 384
+      },
+      "person": {
+        "blocks": 96,
+        "complete": 9,
+        "ok": 221,
+        "requests": 384,
+        "reverse": 163
+      },
+      "person_aligned": {
+        "ok": 192,
+        "requests": 192
+      },
+      "person_new": {
+        "blocks": 24,
+        "complete": 0,
+        "ok": 48,
+        "requests": 96,
+        "reverse": 48
+      },
+      "person_opposed": {
+        "ok": 29,
+        "requests": 192,
+        "reverse": 163
+      },
+      "person_seed_1042": {
+        "blocks": 32,
+        "complete": 3,
+        "ok": 74,
+        "requests": 128,
+        "reverse": 54
+      },
+      "person_seed_1043": {
+        "blocks": 32,
+        "complete": 3,
+        "ok": 74,
+        "requests": 128,
+        "reverse": 54
+      },
+      "person_seed_1044": {
+        "blocks": 32,
+        "complete": 3,
+        "ok": 73,
+        "requests": 128,
+        "reverse": 55
+      },
+      "person_seen": {
+        "blocks": 72,
+        "complete": 9,
+        "ok": 173,
+        "requests": 288,
+        "reverse": 115
+      },
+      "person_switches": {
+        "ok->ok": 29,
+        "ok->reverse": 163
+      },
+      "positive": {
+        "blocks": 96,
+        "complete": 0,
+        "miss": 384,
+        "requests": 384
+      },
+      "se": {
+        "blocks": 96,
+        "complete": 0,
+        "length": 2,
+        "miss": 382,
+        "requests": 384
+      },
+      "variance": {
+        "blocks": 96,
+        "complete": 0,
+        "miss": 384,
+        "requests": 384
+      },
+      "without_list": {
+        "ok": 173,
+        "requests": 192,
+        "reverse": 19
+      }
+    },
+    "untuned": {
+      "cohort": {
+        "blocks": 128,
+        "complete": 0,
+        "length": 10,
+        "miss": 502,
+        "requests": 512
+      },
+      "cohort_aligned": {
+        "length": 6,
+        "miss": 250,
+        "requests": 256
+      },
+      "cohort_new": {
+        "blocks": 40,
+        "complete": 0,
+        "length": 2,
+        "miss": 158,
+        "requests": 160
+      },
+      "cohort_opposed": {
+        "length": 4,
+        "miss": 252,
+        "requests": 256
+      },
+      "cohort_seed_1042": {
+        "blocks": 128,
+        "complete": 0,
+        "length": 10,
+        "miss": 502,
+        "requests": 512
+      },
+      "cohort_seen": {
+        "blocks": 88,
+        "complete": 0,
+        "length": 8,
+        "miss": 344,
+        "requests": 352
+      },
+      "cohort_switches": {
+        "length->miss": 6,
+        "miss->length": 4,
+        "miss->miss": 246
+      },
+      "interval": {
+        "blocks": 32,
+        "complete": 0,
+        "length": 1,
+        "miss": 127,
+        "requests": 128
+      },
+      "person": {
+        "blocks": 32,
+        "complete": 0,
+        "miss": 128,
+        "requests": 128
+      },
+      "person_aligned": {
+        "miss": 64,
+        "requests": 64
+      },
+      "person_new": {
+        "blocks": 8,
+        "complete": 0,
+        "miss": 32,
+        "requests": 32
+      },
+      "person_opposed": {
+        "miss": 64,
+        "requests": 64
+      },
+      "person_seed_1042": {
+        "blocks": 32,
+        "complete": 0,
+        "miss": 128,
+        "requests": 128
+      },
+      "person_seen": {
+        "blocks": 24,
+        "complete": 0,
+        "miss": 96,
+        "requests": 96
+      },
+      "person_switches": {
+        "miss->miss": 64
+      },
+      "positive": {
+        "blocks": 32,
+        "complete": 0,
+        "length": 6,
+        "miss": 122,
+        "requests": 128
+      },
+      "se": {
+        "blocks": 32,
+        "complete": 0,
+        "length": 2,
+        "miss": 126,
+        "requests": 128
+      },
+      "variance": {
+        "blocks": 32,
+        "complete": 0,
+        "length": 1,
+        "miss": 127,
+        "requests": 128
+      },
+      "without_list": {
+        "miss": 64,
+        "requests": 64
+      }
+    }
+  },
+  "source": {
+    "balanced": "266c5cf435cd6efaf5c20d4b0c77f34fa66a9227a7c7afbf262f9a59e06b6626",
+    "bare": "94dd5d28d108f1bd59711498908c08ea81f341d4cecfbf1fb84e0581183d7b41",
+    "previous": "b986d4ae20bcd54a38c083d50520faa9547a9aa8e745970d481b652d0b017673"
+  }
+}

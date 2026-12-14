@@ -13,3 +13,7 @@ def test_replay_rejects_untrusted_data(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Unexpected data archive"):
         paired_replay.answers(archive, tmp_path / "out")
     assert not (tmp_path / "out").exists()
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

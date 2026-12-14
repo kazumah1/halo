@@ -72,3 +72,7 @@ def test_reject_changed_archive_or_scores(tmp_path):
     scores.write_text(task.encode(report))
     with pytest.raises(ValueError, match="Response key mismatch"):
         list(paired_explorer._archive(tmp_path, "bare", jobs))
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

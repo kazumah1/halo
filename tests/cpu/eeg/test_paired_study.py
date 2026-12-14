@@ -68,3 +68,7 @@ def test_blocks_require_all_four_and_no_missing_rows():
     del data["2-person-0-bare"]
     with pytest.raises(ValueError, match="Incomplete"):
         paired_score._rates(data, 3)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

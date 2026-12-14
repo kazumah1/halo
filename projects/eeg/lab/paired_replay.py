@@ -8,7 +8,15 @@ import tempfile
 from hashlib import file_digest
 from pathlib import Path
 
-from projects.eeg.lab import paired_language, paired_motor, paired_oddball, paired_score, paired_transfer, task
+from projects.eeg.lab import (
+    paired_language,
+    paired_motor,
+    paired_oddball,
+    paired_score,
+    paired_syntax,
+    paired_transfer,
+    task,
+)
 
 DOC = Path(__file__).resolve().parents[3] / "agent-docs/eeg/ministral"
 ARMS = ("previous", "balanced", "bare")
@@ -26,7 +34,7 @@ def answers(archive, root):
 
 
 def replay(archive, motor=None, erp=None):
-    for study in (paired_language, paired_transfer, paired_oddball):
+    for study in (paired_language, paired_transfer, paired_oddball, paired_syntax):
         if study.freeze() != json.loads(study.LOCK.read_bytes()):
             raise ValueError("Study changed")
     with tempfile.TemporaryDirectory() as tmp:
@@ -53,6 +61,7 @@ def replay(archive, motor=None, erp=None):
                 oddball[arm] = paired_oddball.score(root / "oddball" / f"{arm}.jsonl", epochs, previous)
         return {
             "primary": paired_score.summarize(panels),
+            "syntax": paired_syntax.score(root / "syntax"),
             "language": language,
             "transfer": transfer,
             "oddball": oddball,

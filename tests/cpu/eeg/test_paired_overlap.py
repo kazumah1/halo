@@ -1,5 +1,7 @@
 """Guards for analyst-level overlap reporting."""
 
+import pytest
+
 from projects.eeg.lab import paired_overlap
 
 
@@ -17,3 +19,7 @@ def test_rules_and_lists_are_excluded():
     text = 'Rules\n\nA minus B.\nComplete list of stored condition names: ["B","A"]'
     assert paired_overlap._analyst(text) == "A minus B."
     assert paired_overlap._grams("A minus B.") == {("a", "minus", "b")}
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

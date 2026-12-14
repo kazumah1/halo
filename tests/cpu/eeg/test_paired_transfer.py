@@ -3,6 +3,8 @@
 import json
 from collections import Counter
 
+import pytest
+
 from projects.eeg.lab import epoch_tasks, paired_tasks
 from projects.eeg.lab import paired_transfer as study
 
@@ -32,3 +34,7 @@ def test_motor_direction():
             row = {"text": paired_tasks.gold(target), "finish": "stop"}
             assert study._status(row, spec, [rows]) == label
             assert study._status(row | {"finish": "length"}, spec, [rows]) == "length"
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

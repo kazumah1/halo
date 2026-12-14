@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+
 from projects.eeg.lab import paired_syntax as study
 from projects.eeg.lab import paired_tasks
 
@@ -29,3 +31,7 @@ def test_fresh_coverage():
         if o == "0":
             assert study._grade(int(i), r, d, paired_tasks.gold(spec)) == "ok"
             assert study._grade(int(i), r, d, paired_tasks.gold(paired_tasks.opposite(spec))) == "reverse"
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
