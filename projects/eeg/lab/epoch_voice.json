@@ -1,0 +1,706 @@
+[
+  [
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "Pz",
+      "first": "Target",
+      "second": "Standard",
+      "limit": 70,
+      "minimum": 4,
+      "question": "For each participant, how much higher or lower is the mean for Target than for Standard at Pz? Use ERP amplitude (response minus baseline) on each trial and compute Target minus Standard. Keep trials with artifact scores up to and including 70. Report a null difference if either condition has fewer than 4 usable trials."
+    },
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "Pz",
+      "first": "Target",
+      "second": "Standard",
+      "limit": 70,
+      "minimum": 4,
+      "question": "For each participant, how much higher or lower is the mean for Target than for Standard at Pz? Use power change as a percentage of baseline on each trial and compute Target minus Standard. Keep trials with artifact scores up to and including 70. Report a null difference if either condition has fewer than 4 usable trials."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "FCz",
+      "first": "Stop",
+      "second": "Go",
+      "limit": 55,
+      "minimum": 3,
+      "question": "At FCz, drop any trial whose artifact score exceeds 55. On each remaining trial, calculate the percentage change in power from baseline. For each person, take the largest signed value in each condition and subtract the Go peak from the Stop peak. Return null if that person has fewer than 3 trials left in either condition."
+    },
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "FCz",
+      "first": "Stop",
+      "second": "Go",
+      "limit": 55,
+      "minimum": 3,
+      "question": "At FCz, drop any trial whose artifact score exceeds 55. On each remaining trial, subtract the baseline from the response. For each person, take the largest signed value in each condition and subtract the Go peak from the Stop peak. Return null if that person has fewer than 3 trials left in either condition."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "O1",
+      "first": "Open",
+      "second": "Closed",
+      "limit": 90,
+      "minimum": 5,
+      "question": "I need a per-subject contrast at O1, with Closed as the condition to subtract from Open. The trial measure is percent power change from baseline. Average it separately for the two conditions using only trials with artifact scores of 90 or less. If either group falls short of 5 retained trials for a subject, leave their contrast null."
+    },
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "O1",
+      "first": "Open",
+      "second": "Closed",
+      "limit": 90,
+      "minimum": 5,
+      "question": "I need a per-subject contrast at O1, with Closed as the condition to subtract from Open. The trial measure is ERP (response minus baseline). Average it separately for the two conditions using only trials with artifact scores of 90 or less. If either group falls short of 5 retained trials for a subject, leave their contrast null."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "C4",
+      "first": "LeftHand",
+      "second": "Rest",
+      "limit": 42,
+      "minimum": 2,
+      "question": "Could you find each person’s peak ERP amplitude (response minus baseline) for LeftHand and for Rest on C4, then give me the former minus the latter? Use the highest signed trial value for each peak. Reject artifact scores above 42 and set the difference to null unless both conditions have at least 2 trials left."
+    },
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "C4",
+      "first": "LeftHand",
+      "second": "Rest",
+      "limit": 42,
+      "minimum": 2,
+      "question": "Could you find each person’s peak power change as a percentage of baseline for LeftHand and for Rest on C4, then give me the former minus the latter? Use the highest signed trial value for each peak. Reject artifact scores above 42 and set the difference to null unless both conditions have at least 2 trials left."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "Fz",
+      "first": "Incongruent",
+      "second": "Congruent",
+      "limit": 75,
+      "minimum": 6,
+      "question": "Using Fz, calculate response minus baseline for every trial with an artifact score no greater than 75. Within each participant and condition, average the values. Give me the difference for Incongruent minus Congruent, or null if either condition has fewer than 6 retained trials."
+    },
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "Fz",
+      "first": "Incongruent",
+      "second": "Congruent",
+      "limit": 75,
+      "minimum": 6,
+      "question": "Using Fz, calculate response minus baseline for every trial with an artifact score no greater than 75. Within each participant and condition, take the highest signed value. Give me the difference for Incongruent minus Congruent, or null if either condition has fewer than 6 retained trials."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "PO8",
+      "first": "Face",
+      "second": "House",
+      "limit": 60,
+      "minimum": 4,
+      "question": "For every participant, compare Face with House at PO8. Compute the percent change in power from baseline on individual trials. Exclude trials if the artifact score is greater than 60. Take the maximum signed value for Face and subtract the same statistic for House. Require at least 4 included trials in each condition, otherwise return null for the contrast."
+    },
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "PO8",
+      "first": "Face",
+      "second": "House",
+      "limit": 60,
+      "minimum": 4,
+      "question": "For every participant, compare Face with House at PO8. Compute the percent change in power from baseline on individual trials. Exclude trials if the artifact score is greater than 60. Take the mean for Face and subtract the same statistic for House. Require at least 4 included trials in each condition, otherwise return null for the contrast."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "Cz",
+      "first": "Novel",
+      "second": "Familiar",
+      "limit": 105,
+      "minimum": 3,
+      "question": "What is the Novel minus Familiar difference in peak (largest signed) ERP across trials at Cz for each subject? Use response minus baseline per trial. Count only trials scoring 105 or below on the artifact measure, and return a null difference for anyone with fewer than 3 such trials in either condition."
+    },
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "Cz",
+      "first": "Novel",
+      "second": "Familiar",
+      "limit": 105,
+      "minimum": 3,
+      "question": "What is the Novel minus Familiar difference in mean ERP across trials at Cz for each subject? Use response minus baseline per trial. Count only trials scoring 105 or below on the artifact measure, and return a null difference for anyone with fewer than 3 such trials in either condition."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "CP3",
+      "first": "RightCue",
+      "second": "Neutral",
+      "limit": 48,
+      "minimum": 5,
+      "question": "Please discard trials above 48 on the artifact scale. For each remaining CP3 trial, express the change in power relative to baseline as a percentage. For each person, average the values within each condition, then subtract the Neutral result from the RightCue result. A person needs at least 5 surviving trials per condition to get a difference. Otherwise report null."
+    },
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "CP3",
+      "first": "RightCue",
+      "second": "Neutral",
+      "limit": 48,
+      "minimum": 5,
+      "question": "Please discard trials above 48 on the artifact scale. For each remaining CP3 trial, express the change in power relative to baseline as a percentage. For each person, take the highest signed value within each condition, then subtract the Neutral result from the RightCue result. A person needs at least 5 surviving trials per condition to get a difference. Otherwise report null."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "P3",
+      "first": "Hit",
+      "second": "Miss",
+      "limit": 65,
+      "minimum": 3,
+      "question": "At electrode P3, what is each subject’s average ERP for Hit minus their average ERP for Miss? Subtract baseline from response within each trial and ignore trials with artifact scores over 65. Give a null contrast when either condition has fewer than 3 accepted trials for that subject."
+    },
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "P4",
+      "first": "Hit",
+      "second": "Miss",
+      "limit": 65,
+      "minimum": 3,
+      "question": "At electrode P4, what is each subject’s average ERP for Hit minus their average ERP for Miss? Subtract baseline from response within each trial and ignore trials with artifact scores over 65. Give a null contrast when either condition has fewer than 3 accepted trials for that subject."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "F3",
+      "first": "Error",
+      "second": "Correct",
+      "limit": 38,
+      "minimum": 4,
+      "question": "I’m looking at F3 only. For each person, keep artifact scores of 38 or lower and find the largest signed response minus baseline across the retained trials of each condition. Compute the Error peak minus the Correct peak. Use null for this difference if either peak would be based on fewer than 4 trials."
+    },
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "F4",
+      "first": "Error",
+      "second": "Correct",
+      "limit": 38,
+      "minimum": 4,
+      "question": "I’m looking at F4 only. For each person, keep artifact scores of 38 or lower and find the largest signed response minus baseline across the retained trials of each condition. Compute the Error peak minus the Correct peak. Use null for this difference if either peak would be based on fewer than 4 trials."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "O2",
+      "first": "Flicker",
+      "second": "Steady",
+      "limit": 80,
+      "minimum": 2,
+      "question": "For the Flicker minus Steady comparison, use just O2. I want the difference between the two condition means for each participant, using trialwise percentage change in power from baseline. An artifact score above 80 disqualifies a trial. Return null for participants with fewer than 2 qualifying trials in either condition."
+    },
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "Oz",
+      "first": "Flicker",
+      "second": "Steady",
+      "limit": 80,
+      "minimum": 2,
+      "question": "For the Flicker minus Steady comparison, use just Oz. I want the difference between the two condition means for each participant, using trialwise percentage change in power from baseline. An artifact score above 80 disqualifies a trial. Return null for participants with fewer than 2 qualifying trials in either condition."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "C3",
+      "first": "Move",
+      "second": "Imagine",
+      "limit": 100,
+      "minimum": 6,
+      "question": "What is the signed difference between peak percentage changes in power at C3 for each person? Compute percent change from baseline trial by trial, take the highest signed value per condition, and report Move minus Imagine. Include trials through an artifact score of 100, inclusive. If fewer than 6 trials qualify in either condition, the difference should be null."
+    },
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "C4",
+      "first": "Move",
+      "second": "Imagine",
+      "limit": 100,
+      "minimum": 6,
+      "question": "What is the signed difference between peak percentage changes in power at C4 for each person? Compute percent change from baseline trial by trial, take the highest signed value per condition, and report Move minus Imagine. Include trials through an artifact score of 100, inclusive. If fewer than 6 trials qualify in either condition, the difference should be null."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "TP7",
+      "first": "Word",
+      "second": "Nonword",
+      "limit": 57,
+      "minimum": 5,
+      "question": "Please work out the contrast for each reader on TP7. Keep trials whose artifact score is at most 57. Average the single-trial ERP values (response minus baseline) for Word and Nonword separately and subtract the Nonword mean from the Word mean. Unless each condition contributes at least 5 trials, return null."
+    },
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "TP8",
+      "first": "Word",
+      "second": "Nonword",
+      "limit": 57,
+      "minimum": 5,
+      "question": "Please work out the contrast for each reader on TP8. Keep trials whose artifact score is at most 57. Average the single-trial ERP values (response minus baseline) for Word and Nonword separately and subtract the Nonword mean from the Word mean. Unless each condition contributes at least 5 trials, return null."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "FC1",
+      "first": "Rare",
+      "second": "Frequent",
+      "limit": 85,
+      "minimum": 3,
+      "question": "For each subject, use FC1 to get the Rare minus Frequent difference in peak ERP. Define each condition’s peak as the maximum signed value of response minus baseline over trials with artifact scores no higher than 85. If a subject has fewer than 3 trials in either condition after filtering, set the difference to null."
+    },
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "FC2",
+      "first": "Rare",
+      "second": "Frequent",
+      "limit": 85,
+      "minimum": 3,
+      "question": "For each subject, use FC2 to get the Rare minus Frequent difference in peak ERP. Define each condition’s peak as the maximum signed value of response minus baseline over trials with artifact scores no higher than 85. If a subject has fewer than 3 trials in either condition after filtering, set the difference to null."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "P7",
+      "first": "Attend",
+      "second": "Ignore",
+      "limit": 35,
+      "minimum": 2,
+      "question": "Compute the mean percent change in power from baseline for each condition at P7, calculating the percentage separately on each trial. For each participant, take Attend minus Ignore. Exclude artifact scores greater than 35 and use null for the contrast if either condition has fewer than 2 trials remaining."
+    },
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "P7",
+      "first": "Ignore",
+      "second": "Attend",
+      "limit": 35,
+      "minimum": 2,
+      "question": "Compute the mean percent change in power from baseline for each condition at P7, calculating the percentage separately on each trial. For each participant, take Ignore minus Attend. Exclude artifact scores greater than 35 and use null for the contrast if either condition has fewer than 2 trials remaining."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "CPz",
+      "first": "Reward",
+      "second": "Loss",
+      "limit": 76,
+      "minimum": 4,
+      "question": "After excluding trials with artifact scores above 76, find the peak for Reward and the peak for Loss at CPz for each person. Each peak is the largest signed single-trial percentage change in power from baseline. Subtract Loss from Reward. Return null if either condition has fewer than 4 usable trials."
+    },
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "CPz",
+      "first": "Loss",
+      "second": "Reward",
+      "limit": 76,
+      "minimum": 4,
+      "question": "After excluding trials with artifact scores above 76, find the peak for Loss and the peak for Reward at CPz for each person. Each peak is the largest signed single-trial percentage change in power from baseline. Subtract Reward from Loss. Return null if either condition has fewer than 4 usable trials."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "F7",
+      "first": "Happy",
+      "second": "Neutral",
+      "limit": 95,
+      "minimum": 6,
+      "question": "Can you give me each participant’s mean ERP for Happy less their mean ERP for Neutral, measured at F7? Use response minus baseline on trials with artifact scores of 95 or less. The difference is null if either condition has fewer than 6 qualifying trials."
+    },
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "F7",
+      "first": "Neutral",
+      "second": "Happy",
+      "limit": 95,
+      "minimum": 6,
+      "question": "Can you give me each participant’s mean ERP for Neutral less their mean ERP for Happy, measured at F7? Use response minus baseline on trials with artifact scores of 95 or less. The difference is null if either condition has fewer than 6 qualifying trials."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "POz",
+      "first": "Valid",
+      "second": "Invalid",
+      "limit": 53,
+      "minimum": 3,
+      "question": "For each subject, find the highest signed ERP across trials in each condition on POz, where ERP is response minus baseline. Use an inclusive upper artifact cutoff of 53. I need the Valid peak minus the Invalid peak, with null if either condition has fewer than 3 trials after rejection."
+    },
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "POz",
+      "first": "Invalid",
+      "second": "Valid",
+      "limit": 53,
+      "minimum": 3,
+      "question": "For each subject, find the highest signed ERP across trials in each condition on POz, where ERP is response minus baseline. Use an inclusive upper artifact cutoff of 53. I need the Invalid peak minus the Valid peak, with null if either condition has fewer than 3 trials after rejection."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "T8",
+      "first": "Speech",
+      "second": "Noise",
+      "limit": 68,
+      "minimum": 5,
+      "question": "Keep only trials at or below 68 on the artifact scale. At T8, compute each trial’s power change from baseline in percent, then average within each condition for each listener. Subtract the average for Noise from the average for Speech. Report null for the difference if either average has fewer than 5 trials behind it."
+    },
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "T8",
+      "first": "Noise",
+      "second": "Speech",
+      "limit": 68,
+      "minimum": 5,
+      "question": "Keep only trials at or below 68 on the artifact scale. At T8, compute each trial’s power change from baseline in percent, then average within each condition for each listener. Subtract the average for Speech from the average for Noise. Report null for the difference if either average has fewer than 5 trials behind it."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "P8",
+      "first": "Old",
+      "second": "New",
+      "limit": 110,
+      "minimum": 4,
+      "question": "Please calculate a signed contrast for every participant on P8, using Old as the first term and New as the term to subtract. For each condition use the maximum signed percentage change in power from baseline across trials. Reject trials scoring over 110 for artifacts. Both conditions need at least 4 remaining trials or the contrast is null."
+    },
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "P8",
+      "first": "New",
+      "second": "Old",
+      "limit": 110,
+      "minimum": 4,
+      "question": "Please calculate a signed contrast for every participant on P8, using New as the first term and Old as the term to subtract. For each condition use the maximum signed percentage change in power from baseline across trials. Reject trials scoring over 110 for artifacts. Both conditions need at least 4 remaining trials or the contrast is null."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "Fp1",
+      "first": "Match",
+      "second": "Mismatch",
+      "limit": 45,
+      "minimum": 3,
+      "question": "I need the difference in average ERP at Fp1 for each participant, in the direction Match minus Mismatch. Use response minus baseline for each trial. Remove trials whose artifact score exceeds 45 before averaging within conditions. If that leaves fewer than 3 trials in either condition, return null for that participant’s difference."
+    },
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "Fp1",
+      "first": "Match",
+      "second": "Mismatch",
+      "limit": 89,
+      "minimum": 3,
+      "question": "I need the difference in average ERP at Fp1 for each participant, in the direction Match minus Mismatch. Use response minus baseline for each trial. Remove trials whose artifact score exceeds 89 before averaging within conditions. If that leaves fewer than 3 trials in either condition, return null for that participant’s difference."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "CP4",
+      "first": "Touch",
+      "second": "Sham",
+      "limit": 92,
+      "minimum": 5,
+      "question": "What is the peak ERP contrast at CP4 for each person? For each condition, take the largest signed response minus baseline among trials with an artifact score of 92 or lower. Subtract the peak for Sham from the peak for Touch, using null when either condition has fewer than 5 eligible trials."
+    },
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "CP4",
+      "first": "Touch",
+      "second": "Sham",
+      "limit": 59,
+      "minimum": 5,
+      "question": "What is the peak ERP contrast at CP4 for each person? For each condition, take the largest signed response minus baseline among trials with an artifact score of 59 or lower. Subtract the peak for Sham from the peak for Touch, using null when either condition has fewer than 5 eligible trials."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "PO3",
+      "first": "Bright",
+      "second": "Dim",
+      "limit": 50,
+      "minimum": 2,
+      "question": "Use an artifact score ceiling of 50, including the ceiling itself. For each subject, calculate the percent change in power from baseline per accepted trial at PO3. Compare the condition averages by taking Bright minus Dim. Give null if either condition contributes fewer than 2 accepted trials."
+    },
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "PO3",
+      "first": "Bright",
+      "second": "Dim",
+      "limit": 73,
+      "minimum": 2,
+      "question": "Use an artifact score ceiling of 73, including the ceiling itself. For each subject, calculate the percent change in power from baseline per accepted trial at PO3. Compare the condition averages by taking Bright minus Dim. Give null if either condition contributes fewer than 2 accepted trials."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "FC5",
+      "first": "Fast",
+      "second": "Slow",
+      "limit": 103,
+      "minimum": 6,
+      "question": "At FC5, which signed difference do we get for each person when we subtract the Slow peak from the Fast peak? Use the largest signed trialwise percent change in power from baseline for each peak. Only scores at or below 103 pass the artifact check. Require 6 or more passing trials in each condition and report null otherwise."
+    },
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "FC5",
+      "first": "Fast",
+      "second": "Slow",
+      "limit": 36,
+      "minimum": 6,
+      "question": "At FC5, which signed difference do we get for each person when we subtract the Slow peak from the Fast peak? Use the largest signed trialwise percent change in power from baseline for each peak. Only scores at or below 36 pass the artifact check. Require 6 or more passing trials in each condition and report null otherwise."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "T7",
+      "first": "ToneA",
+      "second": "ToneB",
+      "limit": 72,
+      "minimum": 4,
+      "question": "Please take the response minus the baseline on each T7 trial and find each listener’s mean for each tone. Discard trials with artifact scores higher than 72 before computing the means. Return the ToneA mean minus the ToneB mean, or null if either tone has fewer than 4 retained trials."
+    },
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "T7",
+      "first": "ToneA",
+      "second": "ToneB",
+      "limit": 96,
+      "minimum": 4,
+      "question": "Please take the response minus the baseline on each T7 trial and find each listener’s mean for each tone. Discard trials with artifact scores higher than 96 before computing the means. Return the ToneA mean minus the ToneB mean, or null if either tone has fewer than 4 retained trials."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "AFz",
+      "first": "Cue",
+      "second": "NoCue",
+      "limit": 81,
+      "minimum": 3,
+      "question": "For each subject, drop trials above 81 on the artifact measure. Use the remaining trials at AFz to find the maximum signed ERP (response minus baseline) separately for Cue and NoCue. Report the first peak minus the second, with a null difference if either condition falls below 3 trials after filtering."
+    },
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "AFz",
+      "first": "Cue",
+      "second": "NoCue",
+      "limit": 44,
+      "minimum": 3,
+      "question": "For each subject, drop trials above 44 on the artifact measure. Use the remaining trials at AFz to find the maximum signed ERP (response minus baseline) separately for Cue and NoCue. Report the first peak minus the second, with a null difference if either condition falls below 3 trials after filtering."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "C1",
+      "first": "Tap",
+      "second": "Hold",
+      "limit": 67,
+      "minimum": 2,
+      "question": "How does average percent power change at C1 differ between Tap and Hold for each person? Calculate each trial’s percentage change from baseline before averaging, and give the Tap average minus the Hold average. Keep artifact scores up to and including 67. Return null if fewer than 2 trials survive for either condition."
+    },
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "C1",
+      "first": "Tap",
+      "second": "Hold",
+      "limit": 67,
+      "minimum": 5,
+      "question": "How does average percent power change at C1 differ between Tap and Hold for each person? Calculate each trial’s percentage change from baseline before averaging, and give the Tap average minus the Hold average. Keep artifact scores up to and including 67. Return null if fewer than 5 trials survive for either condition."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "P1",
+      "first": "Near",
+      "second": "Far",
+      "limit": 88,
+      "minimum": 6,
+      "question": "Use P1 and exclude trials with artifact scores greater than 88. For each participant, take the largest signed percent change in power from baseline over the remaining trials in each condition. Subtract the Far value from the Near value. If either condition has fewer than 6 remaining trials for that participant, make the contrast null."
+    },
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "P1",
+      "first": "Near",
+      "second": "Far",
+      "limit": 88,
+      "minimum": 3,
+      "question": "Use P1 and exclude trials with artifact scores greater than 88. For each participant, take the largest signed percent change in power from baseline over the remaining trials in each condition. Subtract the Far value from the Near value. If either condition has fewer than 3 remaining trials for that participant, make the contrast null."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "F8",
+      "first": "Spoken",
+      "second": "Written",
+      "limit": 40,
+      "minimum": 4,
+      "question": "For each participant, I’d like the Spoken minus Written contrast at F8, based on condition means of the per-trial response minus baseline. Only include artifact scores of 40 or less. The participant needs at least 4 included trials for each condition. If they fall short in either one, return null for the difference."
+    },
+    {
+      "metric": "erp",
+      "summary": "mean",
+      "channel": "F8",
+      "first": "Spoken",
+      "second": "Written",
+      "limit": 40,
+      "minimum": 2,
+      "question": "For each participant, I’d like the Spoken minus Written contrast at F8, based on condition means of the per-trial response minus baseline. Only include artifact scores of 40 or less. The participant needs at least 2 included trials for each condition. If they fall short in either one, return null for the difference."
+    }
+  ],
+  [
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "PO7",
+      "first": "Upright",
+      "second": "Inverted",
+      "limit": 99,
+      "minimum": 3,
+      "question": "Find each person’s peak ERP for each condition at PO7 after rejecting artifact scores above 99. By peak I mean the highest signed value across trials, with baseline subtracted from response on each trial. Give me Upright minus Inverted, or null unless there are at least 3 accepted trials per condition."
+    },
+    {
+      "metric": "erp",
+      "summary": "peak",
+      "channel": "PO7",
+      "first": "Upright",
+      "second": "Inverted",
+      "limit": 99,
+      "minimum": 6,
+      "question": "Find each person’s peak ERP for each condition at PO7 after rejecting artifact scores above 99. By peak I mean the highest signed value across trials, with baseline subtracted from response on each trial. Give me Upright minus Inverted, or null unless there are at least 6 accepted trials per condition."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "CP6",
+      "first": "HighLoad",
+      "second": "LowLoad",
+      "limit": 62,
+      "minimum": 5,
+      "question": "At CP6, take the mean of the single-trial power changes expressed as percentages of baseline for each subject and condition. Use trials with artifact scores no higher than 62. Subtract the mean for LowLoad from the mean for HighLoad for each subject, setting the result to null if either condition has fewer than 5 eligible trials."
+    },
+    {
+      "metric": "power",
+      "summary": "mean",
+      "channel": "CP6",
+      "first": "HighLoad",
+      "second": "LowLoad",
+      "limit": 62,
+      "minimum": 4,
+      "question": "At CP6, take the mean of the single-trial power changes expressed as percentages of baseline for each subject and condition. Use trials with artifact scores no higher than 62. Subtract the mean for LowLoad from the mean for HighLoad for each subject, setting the result to null if either condition has fewer than 4 eligible trials."
+    }
+  ],
+  [
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "C2",
+      "first": "Reach",
+      "second": "Watch",
+      "limit": 79,
+      "minimum": 2,
+      "question": "For each person, what is the Reach peak minus the Watch peak on C2? Compute the percentage change in power from baseline for every trial scoring 79 or below for artifacts. Use the largest signed change in each condition as its peak. The contrast should be null if fewer than 2 trials qualify in either condition."
+    },
+    {
+      "metric": "power",
+      "summary": "peak",
+      "channel": "C2",
+      "first": "Reach",
+      "second": "Watch",
+      "limit": 79,
+      "minimum": 6,
+      "question": "For each person, what is the Reach peak minus the Watch peak on C2? Compute the percentage change in power from baseline for every trial scoring 79 or below for artifacts. Use the largest signed change in each condition as its peak. The contrast should be null if fewer than 6 trials qualify in either condition."
+    }
+  ]
+]

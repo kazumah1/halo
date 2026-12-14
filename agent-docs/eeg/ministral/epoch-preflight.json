@@ -1,0 +1,26 @@
+{
+  "recipe_sha256": "b36c68df2afc93ed21b00c2730ad855bd7dba34e2b8a794f28ee6fb41b384b0f",
+  "splits": {
+    "test": {
+      "assistant_tokens": 7718,
+      "messages_sha256": "f7425e14137a5ec5abf48e0320c1c2deaf9c23a6b220ed020ae8a5634dd3ce27",
+      "rows": 64,
+      "tokenized_sha256": "af6ef226ccaaad73cfe08c523aca37c6e71e29f3fd12a365d78b8a0ab0351efc"
+    },
+    "train": {
+      "assistant_tokens": 123636,
+      "messages_sha256": "457cc9ee86229ef26275c18b797b51d39d494df50e2d0e2f42d178c52e7268c4",
+      "rows": 1024,
+      "tokenized_sha256": "38a8c360f75b017a0738ef6549fbf73395e47bd9badd4a90f64d95722f76076c"
+    }
+  },
+  "tokenizer": {
+    "chat_template.jinja": "cd8b19160e8547fc2530c40d191959144bd5c47a5f399628b413366f271416b1",
+    "config.json": "c89d1a0b4f237d2892ce911d1fe03e9e5a4834579f7149ebc715a4c3fa564214",
+    "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+    "special_tokens_map.json": "0a5c981e8c5c6f8886ee007a6d4543a0be6b221cb9ca32a8709384a4c6fc8cbb",
+    "tekken.json": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843",
+    "tokenizer.json": "d5f6046775b112f0e2d456ee9dba450684ab964fe5c4e231599bdc6773028135",
+    "tokenizer_config.json": "9ea1ba673223b06cbb2ad13af6c01b44aa45f2a17da7c7da7829048f325b41cc"
+  }
+}

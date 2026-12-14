@@ -45,6 +45,10 @@ def _rows():
     examples = list(program_varied.examples())
     if task.fingerprint(examples) != json.loads(LOCK.read_bytes())["training"]:
         raise ValueError("Training data differ from the frozen varied study")
+    return conversations(examples)
+
+
+def conversations(examples):
     data = {"train": [], "test": []}
     for split, _, chat in examples:
         data["train" if split == "train" else "test"].append({"messages": task.encode(chat), "tools": "[]"})
@@ -62,7 +66,7 @@ def _check_labels(ids, labels, expected):
         raise ValueError("Expected only the assistant marker, full SQL and EOS as labels")
 
 
-def prepare(folder, config):
+def prepare(folder, config, *, conversations_by_split=None):
     files = {p.name: _digest(p) for p in sorted(folder.iterdir()) if p.is_file()}
     if task.fingerprint(files) != TOKENIZER:
         raise ValueError("Expected exactly the seven pinned Ministral tokenizer and configuration files")
@@ -82,7 +86,7 @@ def prepare(folder, config):
         eos_token_ids=eos,
     )
     collator = DataCollatorForCompletionOnlyLM(marker, tokenizer=tokenizer, eos_token_ids=eos)
-    data = _rows()
+    data = _rows() if conversations_by_split is None else conversations_by_split
     STAGE.mkdir(parents=True)
     dataset = config["dataset"][0]
     DatasetDict({k: Dataset.from_list(v) for k, v in data.items()}).save_to_disk(dataset)
