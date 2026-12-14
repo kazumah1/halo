@@ -9,7 +9,34 @@ import yaml
 
 from projects.eeg.lab import paired_syntax_fit, paired_tasks, task
 
-_WORDS = ["acorn", "briar", "cedar", "dragon", "ember", "fjord", "glen", "haze", "igloo", "jewel", "kernel", "leaf", "marlin", "net", "oak", "pebble", "quill", "reed", "seashell", "tulip", "urn", "vine", "wedge", "xylem", "yarn", "zebra"]
+_WORDS = [
+    "acorn",
+    "briar",
+    "cedar",
+    "dragon",
+    "ember",
+    "fjord",
+    "glen",
+    "haze",
+    "igloo",
+    "jewel",
+    "kernel",
+    "leaf",
+    "marlin",
+    "net",
+    "oak",
+    "pebble",
+    "quill",
+    "reed",
+    "seashell",
+    "tulip",
+    "urn",
+    "vine",
+    "wedge",
+    "xylem",
+    "yarn",
+    "zebra",
+]
 _STUDIES = (
     "tone detection",
     "memory encoding",
