@@ -36,4 +36,4 @@ def test_joint_reference_and_wrong_sign():
 
 
 if __name__ == "__main__":
-    raise SystemExit(pytest.main([__file__]))
+    raise SystemExit(pytest.main([__file__, "-v"]))
