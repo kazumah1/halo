@@ -23,13 +23,16 @@ def run(
 ):
     root = pilot
     info = {}
+    composition = panel == "composition"
+    if composition and (replica is not None or original == candidate):
+        raise ValueError("Use two different fold adapters")
     for name, receipt in (("original", original), ("candidate", candidate)):
         bundle = locked / name / "serving"
         freeze, identity, record = verify_inputs(root.resolve(strict=True), freeze_path, bundle, receipt)
         if (
             freeze["split"] != "development"
             or record["seed"] != (replica if replica and name == "candidate" else 42)
-            or record["step"] != {"candidate": 64, "original": 24}[name]
+            or record["step"] != (64 if composition or name == "candidate" else 24)
         ):
             raise ValueError("Unexpected cohort or checkpoint")
         info[name] = (bundle, receipt, record)
@@ -40,14 +43,17 @@ def run(
         if only_seed is not None and seed != only_seed:
             continue
         order = ["candidate"] if replica else ["base", "original", "candidate"]
-        for checklist in [True] if panel in ("filtered", "balanced", "blind", "lemon") or replica else [True, False]:
+        for checklist in (
+            [True] if panel in ("filtered", "balanced", "blind", "lemon", "composition") or replica else [True, False]
+        ):
             for model in order[offset:] + order[:offset]:
                 arm = (
                     ("base" if model == "base" else "trained")
                     if not checklist
                     else ("checklist" if model == "base" else "trained_checklist")
                 )
-                folder = output / str(seed) / model
+                label = {"original": "even", "candidate": "odd"}.get(model, model) if composition else model
+                folder = output / str(seed) / label
                 folder.mkdir(parents=True, exist_ok=True)
                 bundle, receipt, record = info["candidate" if model == "candidate" else "original"]
                 request = argparse.Namespace(

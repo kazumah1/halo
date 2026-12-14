@@ -1,0 +1,12 @@
+{
+  "generator_sha256": "73eaeabd8d3916ac7c0aeb843cb57e7fc866048ffa6678920fbef8ca9d69e66c",
+  "identity": {
+    "cases": 32,
+    "dataset_sha256": "cc9c34b6f9f5bb73ba2453963d60fb6c951887218ec7b93c9413087c6c73f800",
+    "evaluation_config_sha256": "f0bdbeb9f701597f9d847b5b7d2cf7dc5974f1b1cc3dbc641d8a85cfce3980ae",
+    "freeze_sha256": "5a55ba02b57054a78ce4de38df9cc7c9c8b0cb743914b0d6e8261d8388c3669a"
+  },
+  "pairs_sha256": "b512410947e0c052a62dede1bdbbf53264b2047d594c777da2151b9828cc56ef",
+  "parity_sha256": "6581db2fa530778f8b98cbca9eaefcd3bd3f2a202b75a5920ba6fdf76dbef68b",
+  "seed": 965132
+}
