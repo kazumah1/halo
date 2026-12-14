@@ -51,3 +51,15 @@ th:first-child{text-align:left}
   .controls label{font-size:13px}
   #viewer .controls,.split .pad{padding-inline:10px}
 }
+#joint>*{min-width:0}
+#joint h2{margin-bottom:12px}
+#joint caption{text-align:left;font-size:14px;font-weight:600;margin-bottom:6px}
+#joint-case{display:block;width:100%;margin:6px 0 15px}
+#joint-viewer label{display:block;margin-top:24px}
+#joint-totals td:last-child{background:#e0ece2;color:var(--slate);font-weight:650}
+#joint-rows th{width:42%}
+#joint-rows td{width:19%;padding:5px}
+#joint-rows span{display:block;text-align:center;font:600 14px/2.1 var(--mono);border-radius:3px;background:#f1e3dc;color:#843418}
+#joint-rows span.pass{color:#fff;background:var(--green)}
+.contrast{background:#ebefe9;margin:12px 0;padding:12px 16px;border-left:3px solid var(--green)}
+.contrast strong{display:block;font:600 14px/1.5 var(--mono);color:var(--green);margin-top:6px}

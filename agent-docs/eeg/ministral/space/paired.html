@@ -8,11 +8,13 @@
 <link rel="stylesheet" href="paired.css">
 <script defer src="paired-data.js"></script>
 <script defer src="paired.js"></script>
+<script defer src="paired-joint-data.js"></script>
+<script defer src="paired-joint.js"></script>
 </head>
 <body>
 <nav>
   <a class="brand" href="index.html">← EEG query lab</a>
-  <div class="links"><a href="trials.html">Trial study</a><a href="#viewer">Explore</a><a href="#results">Scores</a></div>
+  <div class="links"><a href="trials.html">Trial study</a><a href="#viewer">Explore</a><a href="#results">Scores</a><a href="#joint">Six models</a></div>
 </nav>
 <main>
 <header>
@@ -90,6 +92,35 @@
     <p>The model saw the schema, rules and request. A separate Python calculation supplied the expected values on four synthetic tables, including tables with just one complete pair and with none. The grader required exact NULLs and allowed a numeric difference of at most 0.00001.</p>
     <p>Cohort queries return the complete pair count, the mean difference and the requested statistic in that order. With no pairs the count is zero and all other fields are NULL. With one pair the mean and positive fraction are defined, but the sample variance, standard error and interval are NULL.</p>
     <p class="small">The task specifies the calculation, including the normal approximation for the interval. It tests SQL generation. It cannot establish clinical validity or show whether the interval has 95% coverage in a small sample.</p>
+  </div>
+</article>
+<article id="joint">
+  <div>
+    <div class="kicker">Fresh questions</div>
+    <h2>Can it do both jobs?</h2>
+    <p class="small">32 scenarios · 3 sampling seeds<br>8 prompts per scenario and seed</p>
+  </div>
+  <div class="text">
+    <p>Keep the order of names in the question fixed, but change which value gets subtracted. Add background about the study. Can each model handle both directions and both lists for a per-person contrast <em>and</em> a group statistic?</p>
+    <p>We kept the three adapters above and trained two more. The language fit practices different ways to request subtraction. The mixed fit adds study background, short condition names and some everyday tasks. Each fit started from the same untuned Ministral 3B.</p>
+    <p id="joint-error" class="small">Keep both paired-joint files alongside this page to explore the new scores.</p>
+    <div hidden id="joint-viewer">
+      <table id="joint-totals"><caption>Complete blocks across all scenarios, out of 96</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Person</th><th scope="col">Group</th><th scope="col">Both</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="small">The two middle columns require four correct programs each. The last requires all eight at the same seed. Each program has to work on four synthetic tables.</p>
+      <label for="joint-case" class="micro">Explore a scenario</label>
+      <select id="joint-case"></select>
+      <div aria-live="polite">
+        <p id="joint-question"></p>
+        <div class="contrast"><span id="joint-left"></span><strong id="joint-minus"></strong></div>
+        <div class="contrast"><span id="joint-right"></span><strong id="joint-plus"></strong></div>
+        <p id="joint-report"></p>
+        <table id="joint-rows"><caption>Seeds passing all eight requests for this scenario</caption><thead><tr><th scope="col">Model</th><th scope="col">1042</th><th scope="col">1043</th><th scope="col">1044</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+    <p class="small">These are recorded results. The writer knew the schema and parameter schedule. All 64 condition names are new to the training examples. This checks execution under new wording within the same task family.</p>
   </div>
 </article>
 </main>

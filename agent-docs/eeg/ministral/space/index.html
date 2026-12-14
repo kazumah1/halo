@@ -80,6 +80,10 @@
 </tbody></table>
 <p>Changing the list flipped a correct answer to its opposite 163 times in 192 per-person comparisons with the earlier trial model and zero times with the balanced model. Without a list, correct answers fell from 173 to 168. Each new model learned four group calculations the earlier model never saw. The difference between the two new fits on group reports is uncertain.</p>
 <p><a href="paired.html">Try the comparison and inspect the generated programs</a>. In scenario 06, the balanced model consistently got “take A away from B” backwards. Swapping the list no longer changed the answer, but the answer was still wrong.</p>
+<h3>When the harder tasks come together</h3>
+<p>We practiced more ways to say subtraction. On new questions that kept both names in the same order, passing both directions and both lists rose from 57 to 135 of 192 sets. Yet this language model could still mistake “visual oddball” for a label. A mixed recipe added background descriptions, short names and everyday requests.</p>
+<p>Then we gave <a href="paired.html#joint">all six models the same 32 new scenarios</a>. To pass, a model had to get both the person and group calculations right in both directions with either list. Balanced passed the same 23 scenarios at each of three seeds, 69/96 in all. Mixed passed 52/96. With only 32 scenarios, the uncertainty interval for the difference includes a tie.</p>
+<p>Balanced still reversed 66 of 768 answers. On reused hand imagery tables it passed only 3 of 120 sets. Mixed passed all 120, but missed 46 of 60 visual oddball sets. We would check the selected conditions and sign before using any of these queries.</p>
 <h3>How far does the original model travel?</h3>
 <p>Renaming the fields cost the original adapter one pair on the first pass, from 31/32 to 30/32. Asking for a grouped summary instead cost it all 32. Giving one worked example left it at zero. On a separate set of 32 new pairs over three seeds, preference training reduced completion from 93/96 to 66/96. We kept the original model. <a href="https://github.com/kazumah1/halo/blob/ft-mistral-eeg/agent-docs/eeg/ministral/SENSITIVITY.md">Regrade these controls and the three retrains</a>.</p>
 </div></article>
@@ -92,6 +96,7 @@
 <h3>Platforms used</h3>
 <p>OpenRouter supplied 256 synthetic-only requests across the two Claude and GPT comparisons. Reported cost was $1.40 in credits. No participant data went to either provider.</p>
 <p>Hugging Face Jobs supplied a prepaid H200 for Halo training and inference. Training took 229.8 seconds in the trainer. The three-seed run and instruction follow-up together used about $0.50 in prepaid credits. Nine additional prepaid H200 jobs covered three retrains, preference training, two interface checks, trial training and two label-order controls. The retrain trainers took 240.4, 248.9 and 216.3 seconds. The trial trainer took 207.4 seconds. These times exclude setup and scoring. The Hub stores the weights and data. This static Hugging Face Space replays the answers. Local Docker ran the Halo evaluator. The queries ran only against disposable SQLite databases.</p>
+<p>The paired studies used twelve more prepaid Hugging Face H200 jobs, each on one GPU. The balance fell by about $15.75. The balanced, no-list, language and mixed trainers took 247.5, 253.4, 246.5 and 241.0 seconds respectively, excluding setup, generation and grading. We used local offline containers for the recording checks. Independent AI writers drafted test prompts from the task specifications.</p>
 </div></article>
 </main>
 <footer>White Circle Halo Competition · Team lead @kazumah1 · ft-mistral</footer>
